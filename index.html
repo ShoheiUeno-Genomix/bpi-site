@@ -55,23 +55,41 @@ figure{margin:0}
 
 
 /* data */
-.data{background:#F5F3EC;padding:84px 22px 72px;text-align:center}
+.data{background:#F5F3EC;padding:84px 0 72px;text-align:center}
+.data .sec-title,.data .sec-lead{padding:0 22px}
 .data .sec-lead{max-width:560px}
-.data-part+.dt{margin-top:40px}
-.dt{max-width:560px;margin:64px auto 0}
-.data-part{margin:88px auto 0;max-width:560px;font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.24em;color:var(--gold)}
-.dt h4{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.8vw,32px);line-height:1.55;letter-spacing:.04em;color:var(--matcha-900)}
-.dt img{display:block;width:100%;height:auto;margin:22px auto 0;border-radius:6px}
-.dt p{margin:18px 0 0;font-size:15px;line-height:1.95;color:var(--ink-2)}
-.dt small{display:block;margin-top:10px;font-size:11px;line-height:1.7;color:#8A938E;letter-spacing:.02em}
-.dt-text h4{margin-top:4px}
+.data-part{margin:64px auto 0;padding:0 22px;font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.2em;color:var(--gold)}
+.dcards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-padding-inline:22px;padding:24px 22px 6px;scrollbar-width:none;text-align:left}
+.dcards::-webkit-scrollbar{display:none}
+.dcard{flex:0 0 82%;max-width:360px;scroll-snap-align:center;display:flex;flex-direction:column;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px -18px rgba(20,35,29,.35)}
+.dcard img{display:block;width:100%;height:auto;aspect-ratio:980/1224}
+.dcard>p{margin:0;padding:16px 18px 0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.dsrc{margin-top:auto;padding:10px 18px 16px}
+.dsrc summary{cursor:pointer;list-style:none;display:inline-block;font-size:11px;letter-spacing:.08em;color:#8A938E}
+.dsrc summary::-webkit-details-marker{display:none}
+.dsrc summary::after{content:" ＋"}
+.dsrc[open] summary::after{content:" −"}
+.dsrc p{margin:6px 0 0;font-size:11px;line-height:1.7;color:#8A938E}
+.dpanel{aspect-ratio:980/1224;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px 22px;background:#F7F4EC;text-align:center}
+.dp-lead{margin:0;font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.7;color:var(--matcha-900)}
+.dt-num{display:block;margin:14px 0 6px;font-family:var(--serif);font-weight:700;font-size:72px;line-height:1.1;color:var(--gold)}
 .dt-num em{font-style:normal;font-size:.4em;margin-left:2px}
-.dt-list{list-style:none;margin:18px auto 0;padding:0;max-width:440px;text-align:left}
-.dt-list li{position:relative;padding:8px 0 8px 20px;font-size:15px;line-height:1.8;color:var(--ink)}
-.dt-list li::before{content:"";position:absolute;left:2px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.dt-num{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(54px,16vw,88px);line-height:1.1;color:var(--matcha-900)}
-.data-end{margin:72px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(22px,6.2vw,34px);line-height:1.6;letter-spacing:.05em;color:var(--matcha-900)}
-@media (min-width:901px){.data{padding:120px 40px 110px}.dt{margin-top:88px}}
+.dp-big{display:block;margin:16px 0 10px;font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.5;color:var(--matcha-900)}
+.dp-sub{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.dt-list{list-style:none;margin:6px 0 0;padding:0;text-align:left}
+.dt-list li{position:relative;padding:6px 0 6px 16px;font-size:13px;line-height:1.7;color:var(--ink)}
+.dt-list li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.ddots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.ddots i{width:6px;height:6px;border-radius:50%;background:rgba(31,61,51,.2);transition:background .2s,width .2s}
+.ddots i.on{width:18px;border-radius:3px;background:var(--matcha-900)}
+.data-end{margin:64px 0 0;padding:0 22px;font-family:var(--serif);font-weight:700;font-size:clamp(22px,6.2vw,34px);line-height:1.6;letter-spacing:.05em;color:var(--matcha-900)}
+@media (min-width:901px){
+  .data{padding:120px 40px 110px}
+  .dcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto;overflow:visible;padding:32px 0 0}
+  .dcards-4{grid-template-columns:repeat(4,1fr);max-width:1240px}
+  .dcard{max-width:none}
+  .ddots{display:none}
+}
 
 /* 2. Before */
 .before{background:var(--mist);padding:0 0 88px}
@@ -293,7 +311,7 @@ figure{margin:0}
 
 <section class="fv" aria-label="はじめに">
   <div class="fv-copy">
-    <p class="ribbon"><span>社会で戦い続けるあなたへ。</span></p>
+    <p class="ribbon"><span>社会で戦い続けるあなたへ</span></p>
     <h1 class="catch"><img fetchpriority="high" src="img/catch.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"></h1>
   </div>
   <div class="fv-bottom">
@@ -303,64 +321,69 @@ figure{margin:0}
 </section>
 
 <section class="data" id="data">
-  <h2 class="sec-title">その関わり方で、<br>家族の数字は変わる。</h2>
+  <h2 class="sec-title">あなたの関わり方で<br>家族のアウトカムは変わる</h2>
   <p class="sec-lead">妊娠・出産のころに、夫がどれだけ関わるか。それはパートナーとの関係にも、子どもの育ちにも、次の子を持つかどうかにも表れることが、国や研究機関の調査で分かっています。</p>
 
   <h3 class="data-part">関わらないと、起きること。</h3>
-
-  <div class="dt">
-    <h4>出産後、妻の愛情は<br>半分以下になる。</h4>
-    <img src="img/data-love.webp" alt="「配偶者を本当に愛している」と答えた割合。妊娠期は夫婦とも74.3%。子どもが2歳の時点で、妻から夫は34.0%、夫から妻は51.7%" width="980" height="1224">
-    <p>「配偶者を本当に愛している」と答えた妻は、妊娠中の74.3%から、子どもが2歳になるころには34.0%に。夫の側は51.7%で、気持ちのずれも広がります。</p>
-    <small>出典：ベネッセ次世代育成研究所「第1回妊娠出産子育て基本調査・フォローアップ調査」（初めての子どもを持つ夫婦を妊娠期から追跡、2006〜2009年）</small>
+  <div class="dcards">
+    <article class="dcard">
+      <img src="img/data-love.webp" alt="「配偶者を本当に愛している」と答えた割合。妊娠期は夫婦とも74.3%。子どもが2歳の時点で、妻から夫は34.0%、夫から妻は51.7%" width="980" height="1224">
+      <p>「配偶者を本当に愛している」と答えた妻は、妊娠中の74.3%から、子どもが2歳になるころには34.0%に。</p>
+      <details class="dsrc"><summary>出典</summary><p>ベネッセ次世代育成研究所「第1回妊娠出産子育て基本調査・フォローアップ調査」（初めての子どもを持つ夫婦を妊娠期から追跡、2006〜2009年）</p></details>
+    </article>
+    <article class="dcard">
+      <img src="img/data-time.webp" alt="6歳未満の子どもがいる夫婦の1日の家事・育児などの時間。妻7時間28分、夫1時間54分" width="980" height="1224">
+      <p>夫の時間は増えてきたものの、いまも妻のおよそ4分の1にとどまります。</p>
+      <details class="dsrc"><summary>出典</summary><p>総務省「令和3年社会生活基本調査」</p></details>
+    </article>
+    <article class="dcard">
+      <img src="img/data-mental.webp" alt="産後1年間に心の不調のリスクありとされた割合。父親11.0%、母親10.8%、夫婦そろって3.4%" width="980" height="1224">
+      <p>産後の心の不調は、母親だけの問題ではありません。父親の長時間労働や母親の睡眠不足が要因として挙げられています。</p>
+      <details class="dsrc"><summary>出典</summary><p>国立成育医療研究センター（2020年）。厚生労働省「国民生活基礎調査」（2016年）の、生後1歳未満の子どもがいる3,514世帯を分析</p></details>
+    </article>
   </div>
-
-  <div class="dt">
-    <h4>妻7時間28分、<br>夫1時間54分。</h4>
-    <img src="img/data-time.webp" alt="6歳未満の子どもがいる夫婦の1日の家事・育児などの時間。妻7時間28分、夫1時間54分" width="980" height="1224">
-    <p>6歳未満の子どもがいる夫婦の、1日の家事・育児などの時間です。夫の時間は増えてきたものの、いまも妻のおよそ4分の1にとどまります。</p>
-    <small>出典：総務省「令和3年社会生活基本調査」</small>
-  </div>
-
-  <div class="dt">
-    <h4>産後1年、父親の10人に1人が<br>心の不調のリスクを抱える。</h4>
-    <img src="img/data-mental.webp" alt="産後1年間に心の不調のリスクありとされた割合。父親11.0%、母親10.8%、夫婦そろって3.4%" width="980" height="1224">
-    <p>産後のメンタル不調は、母親だけの問題ではありません。父親は11.0%、母親は10.8%。夫婦そろってリスクを抱える家庭も3.4%あり、父親の長時間労働や母親の睡眠不足が要因として挙げられています。</p>
-    <small>出典：国立成育医療研究センター（2020年）。厚生労働省「国民生活基礎調査」（2016年）の、生後1歳未満の子どもがいる3,514世帯を分析</small>
-  </div>
+  <div class="ddots" aria-hidden="true"></div>
 
   <h3 class="data-part">関わると、変わること。</h3>
-
-  <div class="dt">
-    <h4>休日に6時間関わる家庭では、<br>87.1%に2人目が生まれた。</h4>
-    <img src="img/data-second.webp" alt="休日の夫の家事・育児時間別、第2子以降が生まれた割合。なし10.0%、2時間未満32.8%、2〜4時間59.2%、4〜6時間79.7%、6時間以上87.1%" width="980" height="1224">
-    <p>夫の家事・育児時間が長い家庭ほど、2人目以降が生まれています。関わらない家庭の10.0%と比べると、およそ9倍です。</p>
-    <small>出典：厚生労働省「第14回21世紀成年者縦断調査（平成14年成年者）」（2015年）</small>
+  <div class="dcards dcards-4">
+    <article class="dcard">
+      <img src="img/data-second.webp" alt="休日の夫の家事・育児時間別、第2子以降が生まれた割合。なし10.0%、2時間未満32.8%、2〜4時間59.2%、4〜6時間79.7%、6時間以上87.1%" width="980" height="1224">
+      <p>休日に6時間以上関わる家庭では87.1%に2人目以降が。関わらない家庭のおよそ9倍です。</p>
+      <details class="dsrc"><summary>出典</summary><p>厚生労働省「第14回21世紀成年者縦断調査（平成14年成年者）」（2015年）</p></details>
+    </article>
+    <article class="dcard dcard-text">
+      <div class="dpanel">
+        <p class="dp-lead">父親がよく関わった子の、<br>3歳時点の発達の遅れのリスク</p>
+        <span class="dt-num">0.76<em>倍</em></span>
+        <p class="dp-sub">体の動き（粗大運動）の領域。手先の動き、問題解決、人との関わりでも同じ傾向。</p>
+      </div>
+      <p>生後6か月ごろの父親の関わりが、子どもの育ちにまで表れていました。</p>
+      <details class="dsrc"><summary>出典</summary><p>環境省「子どもの健康と環境に関する全国調査（エコチル調査）」より、Kato T, et al. Pediatric Research（2023年）。約2万8千人を分析</p></details>
+    </article>
+    <article class="dcard dcard-text">
+      <div class="dpanel">
+        <p class="dp-lead">父親がよく育児をする家庭ほど</p>
+        <span class="dp-big">妻の心の負担が<br>軽くなる</span>
+        <p class="dp-sub">おむつ替え、入浴、寝かしつけ。どの育児でも同じ傾向。</p>
+      </div>
+      <p>約7万5千組を調べた結果、子どもが1歳の時点で母親が強い心理的苦痛を抱える割合が低くなっていました。</p>
+      <details class="dsrc"><summary>出典</summary><p>環境省「エコチル調査」より、Kasamatsu H, et al. European Psychiatry（2021年）</p></details>
+    </article>
+    <article class="dcard dcard-text">
+      <div class="dpanel">
+        <p class="dp-lead">先輩パパたちの実感</p>
+        <span class="dp-big">仕事の力も<br>上がる</span>
+        <ul class="dt-list">
+          <li>お迎えがあるから、段取りを考えて生産性が上がった</li>
+          <li>休みに備えて、チームで情報を共有するようになった</li>
+          <li>思いどおりにいかない子育てで、状況判断力がついた</li>
+        </ul>
+      </div>
+      <p>厚生労働省がまとめた、子育て中の父親の声です。</p>
+      <details class="dsrc"><summary>出典</summary><p>厚生労働省「父親のワーク・ライフ・バランス ハンドブック」（平成26年度 イクメンプロジェクト）</p></details>
+    </article>
   </div>
-
-  <div class="dt dt-text">
-    <span class="dt-num">0.76<em>倍</em></span>
-    <h4>子どもの発達の遅れが、少なくなる。</h4>
-    <p>生後6か月のころに父親がよく育児に関わっていた子どもは、3歳時点で体の動き（粗大運動）の発達が遅れるリスクが0.76倍でした。手先の動き、問題解決、人との関わりの発達でも、同じ傾向が見られています。</p>
-    <small>出典：環境省「子どもの健康と環境に関する全国調査（エコチル調査）」より、Kato T, et al. Pediatric Research（2023年）。約2万8千人を分析</small>
-  </div>
-
-  <div class="dt dt-text">
-    <h4>妻の心の負担が、軽くなる。</h4>
-    <p>約7万5千組の親子を調べた結果、おむつ替え、入浴、寝かしつけなど、どの育児も「よくする」父親の家庭ほど、子どもが1歳の時点で母親が強い心理的苦痛を抱える割合が低くなっていました。</p>
-    <small>出典：環境省「エコチル調査」より、Kasamatsu H, et al. European Psychiatry（2021年）</small>
-  </div>
-
-  <div class="dt dt-text">
-    <h4>仕事の力も、上がる。</h4>
-    <p>厚生労働省がまとめた先輩パパたちの声では、子育てを通じて次のような変化があったと語られています。</p>
-    <ul class="dt-list">
-      <li>お迎えの時間があるから、段取りを考えて生産性が上がった</li>
-      <li>休みに備えて、チームで情報を共有するようになった</li>
-      <li>思いどおりにいかない子育てで、状況判断力が身についた</li>
-    </ul>
-    <small>出典：厚生労働省「父親のワーク・ライフ・バランス ハンドブック」（平成26年度 イクメンプロジェクト）</small>
-  </div>
+  <div class="ddots" aria-hidden="true"></div>
 
   <p class="data-end">知らなかった、では<br>取り戻せない時間がある。</p>
 </section>
@@ -482,6 +505,18 @@ figure{margin:0}
 
 
 <script src="js/site.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('.dcards').forEach(function(row){
+    var dots=row.nextElementSibling; if(!dots||!dots.classList.contains('ddots')) return;
+    var n=row.children.length; for(var k=0;k<n;k++) dots.appendChild(document.createElement('i'));
+    var items=dots.children, cur=-1;
+    function upd(){var w=row.children[0].getBoundingClientRect().width+14; var i=Math.min(n-1,Math.round(row.scrollLeft/w)); if(i!==cur){if(cur>=0)items[cur].classList.remove('on'); items[i].classList.add('on'); cur=i;}}
+    row.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true}); upd();
+  });
+})();
+</script>
+
 
 
 
