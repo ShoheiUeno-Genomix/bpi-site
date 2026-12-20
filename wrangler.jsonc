@@ -1,0 +1,25 @@
+// BirthPrep Intelligence 紹介サイト（bpi.genomix.co.jp）を Cloudflare Workers で公開する設定
+// 静的ページ＝docs/（GitHub Pages と共用）。/api/contact だけ worker/index.js が処理
+{
+  "name": "bpi-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "bpi.genomix.co.jp", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "docs",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "NOTIFY_TO": "s.ueno@genomix.co.jp",
+    "FROM_ADDRESS": "noreply@form.genomix.co.jp",
+    "FROM_NAME": "BPI お問い合わせフォーム"
+  },
+  "observability": { "enabled": true },
+  "previews": {}
+}

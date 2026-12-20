@@ -505,23 +505,6 @@ figure{margin:0}
 
 
 <script src="js/site.js"></script>
-<script>
-(function(){
-  document.querySelectorAll('.dcards').forEach(function(row){
-    var dots=row.nextElementSibling; if(!dots||!dots.classList.contains('ddots')) return;
-    var n=row.children.length; for(var k=0;k<n;k++) dots.appendChild(document.createElement('i'));
-    var items=dots.children, cur=-1;
-    function upd(){var w=row.children[0].getBoundingClientRect().width+14; var i=Math.min(n-1,Math.round(row.scrollLeft/w)); if(i!==cur){if(cur>=0)items[cur].classList.remove('on'); items[i].classList.add('on'); cur=i;}}
-    row.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true}); upd();
-  });
-})();
-</script>
-
-
-
-
-
-
 
 <section class="hospbanner" id="hospitals">
   <a class="hb" href="hospitals.html">
@@ -545,6 +528,24 @@ figure{margin:0}
   <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
   <div><ul class="ft-nav"><li><a href="index.html">トップ</a></li><li><a href="index.html#features">サービス詳細</a></li><li><a href="index.html#ai">AIに任せる</a></li><li><a href="hospitals.html">医療機関をさがす</a></li><li><a href="columns.html">コラム</a></li><li><a href="index.html#start">はじめ方</a></li><li><a href="info.html#faq">よくある質問</a></li><li><a href="info.html#contact">お問い合わせ</a></li></ul><div class="ft-sub"><a href="info.html#company">運営会社</a><a href="info.html#privacy">プライバシーポリシー</a><a href="info.html#terms">利用規約</a><a href="info.html#medical">医療に関するご注意</a></div></div>
 </div><p class="ft-copy">© 2026 GENOMIX LLC. All rights reserved.</p></div></footer>
+<script>
+(function(){
+  document.querySelectorAll('.dcards').forEach(function(row){
+    var dots=row.nextElementSibling; if(!dots||!dots.classList.contains('ddots')) return;
+    var n=row.children.length; for(var k=0;k<n;k++) dots.appendChild(document.createElement('i'));
+    var items=dots.children, cur=-1;
+    function upd(){var w=row.children[0].getBoundingClientRect().width+14; var i=Math.min(n-1,Math.round(row.scrollLeft/w)); if(i!==cur){if(cur>=0)items[cur].classList.remove('on'); items[i].classList.add('on'); cur=i;}}
+    row.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true}); upd();
+  });
+})();
+</script>
+
+
+
+
+
+
+
 <script>
 (function(){
   var q='出産準備 なにから', el=document.getElementById('typed'), res=document.getElementById('results');
