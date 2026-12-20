@@ -53,6 +53,26 @@ figure{margin:0}
 .catch img{width:100%;max-width:640px;margin:0 auto}
 .service{margin:0;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:.12em;color:var(--matcha-900)}
 
+
+/* data */
+.data{background:#F5F3EC;padding:84px 22px 72px;text-align:center}
+.data .sec-lead{max-width:560px}
+.data-part+.dt{margin-top:40px}
+.dt{max-width:560px;margin:64px auto 0}
+.data-part{margin:88px auto 0;max-width:560px;font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.24em;color:var(--gold)}
+.dt h4{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(21px,5.8vw,32px);line-height:1.55;letter-spacing:.04em;color:var(--matcha-900)}
+.dt img{display:block;width:100%;height:auto;margin:22px auto 0;border-radius:6px}
+.dt p{margin:18px 0 0;font-size:15px;line-height:1.95;color:var(--ink-2)}
+.dt small{display:block;margin-top:10px;font-size:11px;line-height:1.7;color:#8A938E;letter-spacing:.02em}
+.dt-text h4{margin-top:4px}
+.dt-num em{font-style:normal;font-size:.4em;margin-left:2px}
+.dt-list{list-style:none;margin:18px auto 0;padding:0;max-width:440px;text-align:left}
+.dt-list li{position:relative;padding:8px 0 8px 20px;font-size:15px;line-height:1.8;color:var(--ink)}
+.dt-list li::before{content:"";position:absolute;left:2px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.dt-num{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(54px,16vw,88px);line-height:1.1;color:var(--matcha-900)}
+.data-end{margin:72px 0 0;font-family:var(--serif);font-weight:700;font-size:clamp(22px,6.2vw,34px);line-height:1.6;letter-spacing:.05em;color:var(--matcha-900)}
+@media (min-width:901px){.data{padding:120px 40px 110px}.dt{margin-top:88px}}
+
 /* 2. Before */
 .before{background:var(--mist);padding:0 0 88px}
 .before-photo{position:relative}
@@ -278,8 +298,71 @@ figure{margin:0}
   </div>
   <div class="fv-bottom">
     <p class="service">AIによる伴走型バース支援サービス</p>
-    <a class="scroll" href="#about" aria-label="下にスクロール"><span>SCROLL</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+    <a class="scroll" href="#data" aria-label="下にスクロール"><span>SCROLL</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
   </div>
+</section>
+
+<section class="data" id="data">
+  <h2 class="sec-title">その関わり方で、<br>家族の数字は変わる。</h2>
+  <p class="sec-lead">妊娠・出産のころに、夫がどれだけ関わるか。それはパートナーとの関係にも、子どもの育ちにも、次の子を持つかどうかにも表れることが、国や研究機関の調査で分かっています。</p>
+
+  <h3 class="data-part">関わらないと、起きること。</h3>
+
+  <div class="dt">
+    <h4>出産後、妻の愛情は<br>半分以下になる。</h4>
+    <img src="img/data-love.webp" alt="「配偶者を本当に愛している」と答えた割合。妊娠期は夫婦とも74.3%。子どもが2歳の時点で、妻から夫は34.0%、夫から妻は51.7%" width="980" height="1224">
+    <p>「配偶者を本当に愛している」と答えた妻は、妊娠中の74.3%から、子どもが2歳になるころには34.0%に。夫の側は51.7%で、気持ちのずれも広がります。</p>
+    <small>出典：ベネッセ次世代育成研究所「第1回妊娠出産子育て基本調査・フォローアップ調査」（初めての子どもを持つ夫婦を妊娠期から追跡、2006〜2009年）</small>
+  </div>
+
+  <div class="dt">
+    <h4>妻7時間28分、<br>夫1時間54分。</h4>
+    <img src="img/data-time.webp" alt="6歳未満の子どもがいる夫婦の1日の家事・育児などの時間。妻7時間28分、夫1時間54分" width="980" height="1224">
+    <p>6歳未満の子どもがいる夫婦の、1日の家事・育児などの時間です。夫の時間は増えてきたものの、いまも妻のおよそ4分の1にとどまります。</p>
+    <small>出典：総務省「令和3年社会生活基本調査」</small>
+  </div>
+
+  <div class="dt">
+    <h4>産後1年、父親の10人に1人が<br>心の不調のリスクを抱える。</h4>
+    <img src="img/data-mental.webp" alt="産後1年間に心の不調のリスクありとされた割合。父親11.0%、母親10.8%、夫婦そろって3.4%" width="980" height="1224">
+    <p>産後のメンタル不調は、母親だけの問題ではありません。父親は11.0%、母親は10.8%。夫婦そろってリスクを抱える家庭も3.4%あり、父親の長時間労働や母親の睡眠不足が要因として挙げられています。</p>
+    <small>出典：国立成育医療研究センター（2020年）。厚生労働省「国民生活基礎調査」（2016年）の、生後1歳未満の子どもがいる3,514世帯を分析</small>
+  </div>
+
+  <h3 class="data-part">関わると、変わること。</h3>
+
+  <div class="dt">
+    <h4>休日に6時間関わる家庭では、<br>87.1%に2人目が生まれた。</h4>
+    <img src="img/data-second.webp" alt="休日の夫の家事・育児時間別、第2子以降が生まれた割合。なし10.0%、2時間未満32.8%、2〜4時間59.2%、4〜6時間79.7%、6時間以上87.1%" width="980" height="1224">
+    <p>夫の家事・育児時間が長い家庭ほど、2人目以降が生まれています。関わらない家庭の10.0%と比べると、およそ9倍です。</p>
+    <small>出典：厚生労働省「第14回21世紀成年者縦断調査（平成14年成年者）」（2015年）</small>
+  </div>
+
+  <div class="dt dt-text">
+    <span class="dt-num">0.76<em>倍</em></span>
+    <h4>子どもの発達の遅れが、少なくなる。</h4>
+    <p>生後6か月のころに父親がよく育児に関わっていた子どもは、3歳時点で体の動き（粗大運動）の発達が遅れるリスクが0.76倍でした。手先の動き、問題解決、人との関わりの発達でも、同じ傾向が見られています。</p>
+    <small>出典：環境省「子どもの健康と環境に関する全国調査（エコチル調査）」より、Kato T, et al. Pediatric Research（2023年）。約2万8千人を分析</small>
+  </div>
+
+  <div class="dt dt-text">
+    <h4>妻の心の負担が、軽くなる。</h4>
+    <p>約7万5千組の親子を調べた結果、おむつ替え、入浴、寝かしつけなど、どの育児も「よくする」父親の家庭ほど、子どもが1歳の時点で母親が強い心理的苦痛を抱える割合が低くなっていました。</p>
+    <small>出典：環境省「エコチル調査」より、Kasamatsu H, et al. European Psychiatry（2021年）</small>
+  </div>
+
+  <div class="dt dt-text">
+    <h4>仕事の力も、上がる。</h4>
+    <p>厚生労働省がまとめた先輩パパたちの声では、子育てを通じて次のような変化があったと語られています。</p>
+    <ul class="dt-list">
+      <li>お迎えの時間があるから、段取りを考えて生産性が上がった</li>
+      <li>休みに備えて、チームで情報を共有するようになった</li>
+      <li>思いどおりにいかない子育てで、状況判断力が身についた</li>
+    </ul>
+    <small>出典：厚生労働省「父親のワーク・ライフ・バランス ハンドブック」（平成26年度 イクメンプロジェクト）</small>
+  </div>
+
+  <p class="data-end">知らなかった、では<br>取り戻せない時間がある。</p>
 </section>
 
 <section class="before" id="about">
