@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>病院をさがす｜BirthPrep Intelligence</title><meta name="description" content="分娩費用、エリア、支援、ホスピタリティ、予約の取りやすさで出産する病院を比べる。"><meta name="theme-color" content="#F5F3EC">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/site.css">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}img{display:block;max-width:100%;height:auto}a{color:var(--matcha)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hs-top{padding:18px 18px 0}
+.hs-top h1{margin:0;font-family:var(--serif);font-weight:600;font-size:24px;color:var(--matcha-900)}
+.hs-bar{position:sticky;top:51px;z-index:20;background:var(--ivory);padding:12px 18px 10px;border-bottom:1px solid var(--line)}
+.sbox{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.sbox input{flex:1;border:0;outline:0;font:16px var(--sans);background:transparent;color:var(--ink)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer;font-family:var(--sans)}
+.pick small{font-size:11px;color:var(--ink-2)}
+.pick b{font-size:15px;color:var(--ink);font-weight:700}
+.tools{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font-size:13px;color:var(--ink-2)}
+.tools .tbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:500 13px var(--sans);color:var(--ink);cursor:pointer}
+.tools select{font:500 13px var(--sans);border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;color:var(--ink)}
+.list{margin:0;padding:0 18px 40px;list-style:none}
+.row{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.ph{flex:0 0 96px;height:96px;border-radius:8px;background:#E3E6E0 center/cover}
+.rb{flex:1;min-width:0}
+.rn,.ra,.rp,.rs{display:block}
+.rn{font-weight:700;font-size:16px;line-height:1.45;color:var(--ink)}
+.ra{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.rp{margin-top:6px;font-size:13px;color:var(--ink)}
+.rp b{font-size:15px}
+.rs{margin-top:4px;font-size:12px;color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;font-weight:700}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{color:#2E6B4F}.soon{color:#9A6512}.wait{color:#8A3B2B}
+.note{padding:4px 18px 56px;font-size:11.5px;color:var(--ink-2)}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(14,26,21,.45);display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;padding:8px 18px max(18px,env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+body.sheet-open .sheet-bg{display:block}body.sheet-open .sheet{transform:none;visibility:visible;transition:transform .3s ease}body.sheet-open{overflow:hidden}
+.grab{width:36px;height:4px;border-radius:2px;background:#D6D3CA;margin:0 auto 10px}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sh-head h2{margin:0;font-size:16px}
+.sh-head button{border:0;background:none;font:500 14px var(--sans);color:var(--matcha);cursor:pointer}
+.fg{padding:16px 0;border-bottom:1px solid #EEECE6}
+.fg h3{margin:0 0 10px;font-size:13px;color:var(--ink-2);font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;cursor:pointer}
+.opts input{accent-color:#2E5547}
+.fg select{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font:15px var(--sans);background:#fff}
+.rng{width:100%;accent-color:#2E5547}
+.rlab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+.sheet-foot{position:sticky;bottom:0;padding-top:12px;background:#fff}
+.sheet-foot button{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--matcha-900);color:#fff;font:700 15px var(--sans);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+@media (min-width:900px){.hs-top,.hs-bar>*,.tools,.list,.note{max-width:880px;margin-left:auto;margin-right:auto}.hs-top{padding-top:36px}.hs-bar{padding-left:0;padding-right:0}.sheet{max-width:520px;margin:0 auto;border-radius:16px 16px 0 0}}
+</style></head>
+<body>
+<header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span></button></header>
+<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="メインメニュー"><a href="index.html">トップ<small>TOP</small></a><a href="index.html#features">サービス詳細<small>SERVICE</small></a><a href="index.html#ai">AIに任せる<small>AI</small></a><a href="hospitals.html">医療機関をさがす<small>HOSPITALS</small></a><a href="columns.html">コラム<small>COLUMN</small></a><a href="index.html#start">はじめ方<small>START</small></a><a href="info.html#faq">よくある質問<small>FAQ</small></a><a href="info.html#contact">お問い合わせ<small>CONTACT</small></a></nav><a class="drawer-cta" href="https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc">BirthPrep Intelligence をはじめる</a><div class="drawer-sub"><a href="info.html#company">運営会社</a><a href="info.html#privacy">プライバシーポリシー</a><a href="info.html#terms">利用規約</a><a href="info.html#medical">医療に関するご注意</a></div></div>
+<main><div class="hs-top"><h1>病院をさがす</h1></div>
+<div class="hs-bar">
+  <label class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33433C" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="駅名・病院名" aria-label="駅名・病院名で検索"></label>
+  <div class="pick"><button type="button" class="open-sheet"><small>エリア</small><b>世田谷区</b></button><button type="button" class="open-sheet"><small>いまの週数</small><b>妊娠11週</b></button></div>
+</div>
+<div class="tools"><button type="button" class="tbtn open-sheet"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>絞り込み</button><span>5件</span><label><span style="position:absolute;left:-9999px">並び替え</span><select><option>予約締切が遅い順</option><option>分娩費用が安い順</option><option>支援の評価順</option><option>ホスピタリティ順</option><option>近い順</option></select></label></div>
+<ul class="list"><li><a class="row" href="hospital.html"><span class="ph" style="background-image:url(img/col-hosp.webp)" role="img" aria-label=""></span><span class="rb"><span class="rn">サンプル総合病院</span><span class="ra">世田谷区・経堂駅 徒歩8分</span><span class="rp">分娩費用 <b>62万円</b>〜</span><span class="rs">総合病院・無痛分娩・NICU　支援 4.6・ホスピタリティ 4.2</span><span class="st wait">予約締切（8週ごろ）を過ぎています</span></span></a></li><li><a class="row" href="hospital.html"><span class="ph" style="background-image:url(img/col-hold.webp)" role="img" aria-label=""></span><span class="rb"><span class="rn">サンプル産婦人科クリニック</span><span class="ra">世田谷区・三軒茶屋駅 徒歩5分</span><span class="rp">分娩費用 <b>78万円</b>〜</span><span class="rs">無痛分娩・個室・立ち会い　支援 4.8・ホスピタリティ 4.7</span><span class="st wait">予約締切（10週ごろ）を過ぎています</span></span></a></li><li><a class="row" href="hospital.html"><span class="ph" style="background-image:url(img/col-board.webp)" role="img" aria-label=""></span><span class="rb"><span class="rn">サンプル医療センター</span><span class="ra">世田谷区・成城学園前駅 バス10分</span><span class="rp">分娩費用 <b>58万円</b>〜</span><span class="rs">総合病院・ハイリスク対応　支援 4.3・ホスピタリティ 3.9</span><span class="st soon">あと1週で予約締切（12週ごろ）</span></span></a></li><li><a class="row" href="hospital.html"><span class="ph" style="background-image:url(img/col-still.webp)" role="img" aria-label=""></span><span class="rb"><span class="rn">サンプルレディースクリニック</span><span class="ra">目黒区・自由が丘駅 徒歩6分</span><span class="rp">分娩費用 <b>85万円</b>〜</span><span class="rs">個室・母子同室・食事　支援 4.7・ホスピタリティ 4.8</span><span class="st ok">予約できます（締切 16週ごろ）</span></span></a></li><li><a class="row" href="hospital.html"><span class="ph" style="background-image:url(img/col-after.webp)" role="img" aria-label=""></span><span class="rb"><span class="rn">サンプル助産院</span><span class="ra">杉並区・荻窪駅 徒歩10分</span><span class="rp">分娩費用 <b>55万円</b>〜</span><span class="rs">自然分娩・少人数　支援 4.5・ホスピタリティ 4.9</span><span class="st ok">予約できます（締切 20週ごろ）</span></span></a></li></ul>
+<p class="note">掲載している病院・金額・評価はサンプルです。</p>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="grab"></div>
+  <div class="sh-head"><button type="button" id="resetF">クリア</button><h2 id="sheetTitle">絞り込み</h2><button type="button" id="closeF">閉じる</button></div>
+  <div class="fg"><h3>エリア</h3><div class="opts"><label><input type="checkbox" checked>世田谷区</label><label><input type="checkbox">目黒区</label><label><input type="checkbox">渋谷区</label><label><input type="checkbox">杉並区</label><label><input type="checkbox">大田区</label><label><input type="checkbox">品川区</label><label><input type="checkbox">港区</label><label><input type="checkbox">新宿区</label></div></div>
+  <div class="fg"><h3>いまの週数</h3><select><option>妊娠 8週</option><option selected>妊娠 11週</option><option>妊娠 14週</option><option>妊娠 20週</option></select><label style="display:flex;gap:8px;margin-top:10px;font-size:13.5px"><input type="checkbox" checked style="accent-color:#2E5547">予約が間に合う病院だけ</label></div>
+  <div class="fg"><h3>分娩費用の上限</h3><input class="rng" type="range" min="40" max="120" value="80" aria-label="分娩費用の上限（万円）"><div class="rlab"><span>40万円</span><span id="rv">80万円まで</span><span>120万円</span></div></div>
+  <div class="fg"><h3>分娩方法</h3><div class="opts"><label><input type="checkbox">無痛分娩</label><label><input type="checkbox">計画無痛</label><label><input type="checkbox">自然分娩</label></div></div>
+  <div class="fg"><h3>支援</h3><div class="opts"><label><input type="checkbox">両親学級</label><label><input type="checkbox">産後ケア</label><label><input type="checkbox">授乳指導</label><label><input type="checkbox">24時間電話相談</label></div></div>
+  <div class="fg"><h3>過ごしやすさ</h3><div class="opts"><label><input type="checkbox">個室</label><label><input type="checkbox">食事が評判</label><label><input type="checkbox">立ち会い</label><label><input type="checkbox">家族の宿泊</label></div></div>
+  <div class="fg"><h3>医療体制</h3><div class="opts"><label><input type="checkbox">NICU</label><label><input type="checkbox">ハイリスク対応</label><label><input type="checkbox">小児科併設</label></div></div>
+  <div class="sheet-foot"><button type="button" id="applyF">5件を表示</button></div>
+</div>
+<script>
+(function(){
+ function s(o){document.body.classList.toggle('sheet-open',o)}
+ document.querySelectorAll('.open-sheet').forEach(function(b){b.addEventListener('click',function(){s(true)})});
+ ['sheetBg','closeF','applyF'].forEach(function(i){document.getElementById(i).addEventListener('click',function(){s(false)})});
+ document.getElementById('resetF').addEventListener('click',function(){document.querySelectorAll('.sheet input[type=checkbox]').forEach(function(c){c.checked=false})});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')s(false)});
+ var r=document.querySelector('.rng');r.addEventListener('input',function(){document.getElementById('rv').textContent=r.value+'万円まで'});
+})();
+</script></main>
+<footer class="ft"><div class="wrap"><div class="ft-inner">
+  <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
+  <div><ul class="ft-nav"><li><a href="index.html">トップ</a></li><li><a href="index.html#features">サービス詳細</a></li><li><a href="index.html#ai">AIに任せる</a></li><li><a href="hospitals.html">医療機関をさがす</a></li><li><a href="columns.html">コラム</a></li><li><a href="index.html#start">はじめ方</a></li><li><a href="info.html#faq">よくある質問</a></li><li><a href="info.html#contact">お問い合わせ</a></li></ul><div class="ft-sub"><a href="info.html#company">運営会社</a><a href="info.html#privacy">プライバシーポリシー</a><a href="info.html#terms">利用規約</a><a href="info.html#medical">医療に関するご注意</a></div></div>
+</div><p class="ft-copy">© 2026 GENOMIX LLC. All rights reserved.</p></div></footer>
+<script src="js/site.js"></script>
+</body></html>
