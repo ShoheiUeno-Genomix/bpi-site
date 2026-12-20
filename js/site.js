@@ -11,14 +11,6 @@
   drawer.addEventListener('click',function(e){if(e.target.closest('a')) set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
 })();
-/* ファーストビューの高さを開いた時点の画面で固定（スクロール中のアドレスバー伸縮で動かないように） */
-(function(){
-  var fv=document.querySelector('.fv'); if(!fv) return;
-  var w=innerWidth;
-  function lock(){fv.style.setProperty('--fvh',innerHeight+'px');}
-  lock();
-  addEventListener('resize',function(){ if(innerWidth!==w){w=innerWidth;lock();} });
-})();
 /* 画像を先に展開しておき、スクロール中のカクつきと黒い表示を防ぐ */
 (function(){
   function run(){

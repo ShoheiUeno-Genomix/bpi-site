@@ -1,3 +1,5 @@
+@font-face{font-family:"Noto Serif JP";src:url(serif.woff2) format("woff2");font-weight:600 700;font-display:block}
+@font-face{font-family:"Noto Sans JP";src:url(sans.woff2) format("woff2");font-weight:400 700;font-display:block}
 /* Shared: header, menu, footer, sub pages */
 :root{
   --matcha:#2E5547; --matcha-900:#1F3D33; --deep:#17302A; --gold:#A88E5E; --gold-l:#D9C49A;
@@ -6,7 +8,7 @@
   --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
 }
 .hdr-actions{display:flex;align-items:center;gap:10px}
-.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(247,245,239,.85);color:var(--matcha-900);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.menu-btn{box-shadow:0 1px 3px rgba(20,35,29,.12);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:#F7F5EF;color:var(--matcha-900);cursor:pointer;}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:1.6px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s ease,opacity .2s}
 .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
 .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
@@ -48,7 +50,7 @@ body.menu-open .hdr img.logo-light{display:block!important}
 }
 
 /* Sub page shell */
-.sub-hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:rgba(245,243,236,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sub-hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:#F5F3EC;;border-bottom:1px solid var(--line)}
 .sub-hdr img{height:26px;width:auto}
 .sub-hdr .menu-btn{background:transparent}
 .page-head{padding:36px 20px 20px;text-align:center}

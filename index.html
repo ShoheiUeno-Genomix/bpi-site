@@ -7,9 +7,7 @@
 <meta name="description" content="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします。社会で戦い続けるあなたへ、AIによる伴走型バース支援サービス BirthPrep Intelligence。">
 <meta name="theme-color" content="#F7F5EF">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="css/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-sp.webp" media="(max-width:900px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/ribbon.webp">
@@ -33,10 +31,10 @@ figure{margin:0}
 /* Header */
 .hdr{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;padding-top:max(16px,env(safe-area-inset-top))}
 .hdr img{height:28px;width:auto}
-.hdr .cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--matcha);border-radius:2px;color:var(--matcha-900);background:rgba(247,245,239,.75);font-size:13px;font-weight:500;letter-spacing:.12em;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hdr .cta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--matcha);border-radius:2px;color:var(--matcha-900);background:rgba(247,245,239,.75);font-size:13px;font-weight:500;letter-spacing:.12em;text-decoration:none;}
 
 /* 1. First view (phone first) */
-.fv{position:relative;min-height:100vh;min-height:100svh;min-height:var(--fvh,100svh);overflow:hidden;background:var(--mist) url(img/hero-sp.webp) center top/100% auto no-repeat}
+.fv{position:relative;min-height:calc(177.7vw + 90px);overflow:hidden;background:var(--mist) url(img/hero-sp.webp) center top/100% auto no-repeat}
 .fv::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,245,239,.55) 0%,rgba(247,245,239,.35) 40%,rgba(247,245,239,0) 58%)}
 .fv::after{content:"";position:absolute;left:0;right:0;top:calc(177.7vw - 120px);height:121px;background:linear-gradient(180deg,rgba(236,234,227,0),var(--mist));z-index:1}
 .fv-bottom{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));z-index:3;text-align:center;text-shadow:0 0 10px rgba(247,245,239,.95),0 0 22px rgba(247,245,239,.8)}
@@ -154,7 +152,7 @@ figure{margin:0}
   .hdr{padding:28px 48px}
   .hdr img{height:36px}
   .hdr .cta{min-height:44px;padding:0 24px;font-size:14px}
-  .fv{display:flex;align-items:center;background:#F7F5EF url(img/hero.webp) 70% center/cover no-repeat}
+  .fv{min-height:100vh;display:flex;align-items:center;background:#F7F5EF url(img/hero.webp) 70% center/cover no-repeat}
   .fv::after{top:auto;bottom:0}
   .fv-bottom{left:0;right:auto;width:56%;padding-left:4vw;bottom:36px}
   .fv::before{background:linear-gradient(90deg,rgba(248,246,240,.96) 0%,rgba(248,246,240,.9) 34%,rgba(248,246,240,.5) 50%,rgba(248,246,240,0) 62%)}
@@ -279,7 +277,7 @@ figure{margin:0}
 </section>
 
 <section class="before" id="about">
-  <figure class="before-photo"><img decoding="async" src="img/before.webp" alt="書類の山を前に頭を抱える男性" width="1456" height="819"></figure>
+  <figure class="before-photo"><img src="img/before.webp" alt="書類の山を前に頭を抱える男性" width="1456" height="819"></figure>
   <div class="wrap">
     <div class="before-head">
       <p class="stmt-sub">仕事では、成功体験を積み上げてきた。<br>迷えば、指南してくれる先輩もいた。</p>
@@ -333,14 +331,14 @@ figure{margin:0}
       <p class="sec-lead">予定日と病院を入れるだけ。出産までの40週が、毎朝の「今日やること」に変わります。</p>
     </div>
     <div class="slides">
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-board.webp" alt="ホーム画面。今日やることと出産予定日までの日数" width="600" height="1208"></div><h3>今日やることだけ、<br>毎朝届く。</h3><p>40週の段取りを、AIが一日ずつに分解。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-road.webp" alt="全体ロードマップの画面。12月から出産後までの準備と手続きを時系列で並べた工程表" width="600" height="1208"></div><h3>出産までの40週を、<br>一枚のロードマップに。</h3><p>買い物も、手続きも、仕事の調整も時系列で。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-ken.webp" alt="健診の画面。次の健診と持ち物、聞くこと" width="600" height="1208"></div><h3>健診の前に、<br>聞くことが揃う。</h3><p>健診メモと次の予約を、ふたりで共有。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-proc.webp" alt="手続きの画面。もらえるお金の見込みと手続きの一覧" width="600" height="1208"></div><h3>もらえるお金を、<br>取りこぼさない。</h3><p>区と都の給付を、期限つきで先回り。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-money.webp" alt="医療費の画面。領収書の記録と医療費の合計" width="600" height="1208"></div><h3>医療費の控除も、<br>領収書から自動で。</h3><p>健診のたびに記録して、確定申告に備える。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-prep.webp" alt="買い物の画面。妊娠中・入院・産後に分けたリスト" width="600" height="1208"></div><h3>何を、いつ買うか、<br>迷わない。</h3><p>妊娠中・入院・産後に分けた買い物リスト。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-ai.webp" alt="AIデスクの画面。AIでできるタスクと自分でやるタスク" width="600" height="1208"></div><h3>面倒な下書きは、<br>AIの仕事。</h3><p>書類も、予約の文面も、下書きまで。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-board2.webp" alt="準備の進み具合とこれからの予定の画面" width="600" height="1208"></div><h3>進み具合と次の予定が、<br>ひと目で分かる。</h3><p>準備の残りと、これからの健診や手続き。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-board.webp" alt="ホーム画面。今日やることと出産予定日までの日数" width="600" height="1208"></div><h3>今日やることだけ、<br>毎朝届く。</h3><p>40週の段取りを、AIが一日ずつに分解。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-road.webp" alt="全体ロードマップの画面。12月から出産後までの準備と手続きを時系列で並べた工程表" width="600" height="1208"></div><h3>出産までの40週を、<br>一枚のロードマップに。</h3><p>買い物も、手続きも、仕事の調整も時系列で。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-ken.webp" alt="健診の画面。次の健診と持ち物、聞くこと" width="600" height="1208"></div><h3>健診の前に、<br>聞くことが揃う。</h3><p>健診メモと次の予約を、ふたりで共有。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-proc.webp" alt="手続きの画面。もらえるお金の見込みと手続きの一覧" width="600" height="1208"></div><h3>もらえるお金を、<br>取りこぼさない。</h3><p>区と都の給付を、期限つきで先回り。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-money.webp" alt="医療費の画面。領収書の記録と医療費の合計" width="600" height="1208"></div><h3>医療費の控除も、<br>領収書から自動で。</h3><p>健診のたびに記録して、確定申告に備える。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-prep.webp" alt="買い物の画面。妊娠中・入院・産後に分けたリスト" width="600" height="1208"></div><h3>何を、いつ買うか、<br>迷わない。</h3><p>妊娠中・入院・産後に分けた買い物リスト。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-ai.webp" alt="AIデスクの画面。AIでできるタスクと自分でやるタスク" width="600" height="1208"></div><h3>面倒な下書きは、<br>AIの仕事。</h3><p>書類も、予約の文面も、下書きまで。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-board2.webp" alt="準備の進み具合とこれからの予定の画面" width="600" height="1208"></div><h3>進み具合と次の予定が、<br>ひと目で分かる。</h3><p>準備の残りと、これからの健診や手続き。</p></figure>
     </div>
   </div>
 </section>
@@ -359,11 +357,11 @@ figure{margin:0}
       </div>
     </div>
     <div class="slides">
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-ai.webp" alt="AIデスクの画面。AIに任せられるタスクの一覧" width="600" height="1208"></div><h3>任せられることは、<br>AIデスクに集まる。</h3><p>AIでできることと、自分でやることを自動で仕分け。</p></figure>
-      <figure class="slide"><div class="phone"><img decoding="async" src="img/app-ai_sheet.webp" alt="タスクの詳細画面。AIに任せるボタンとClaude用の依頼文" width="600" height="1208"></div><h3>ボタンひとつで、<br>AIへの依頼文が完成。</h3><p>ClaudeでもChatGPTでも。あとは貼り付けるだけ。</p></figure>
-      <figure class="slide pc"><div class="pcstack"><div class="pcframe"><img decoding="async" src="img/pc-chat.webp" alt="PCのAIに、BPIからコピーした依頼文を貼り付けた画面（イメージ）" width="1600" height="1000"></div><div class="pcframe"><img decoding="async" src="img/pc-form.webp" alt="AIが区の給付金の申請フォームに入力している画面（イメージ）" width="1920" height="1200"></div></div><h3>依頼文を貼れば、<br>AIが申請を入力する。</h3><p>登録した情報から、区のフォームを自動で埋めていく。</p></figure>
-      <figure class="slide pc"><div class="pcstack"><div class="pcframe"><img decoding="async" src="img/pc-confirm.webp" alt="申請の確認画面で、AIが送信の直前で止めている画面（イメージ）" width="1600" height="1000"></div><div class="pcframe"><img decoding="async" src="img/pc-booking.webp" alt="AIが病院の予約画面で、健診の後の枠を選んでいる画面（イメージ）" width="1600" height="1000"></div></div><h3>送信と確定は、<br>あなたの確認のあとに。</h3><p>AIは直前で止まる。病院の予約も、空き枠探しから。</p></figure>
-      <figure class="slide pc"><div class="pcstack"><div class="pcframe"><img decoding="async" src="img/pc-class.webp" alt="AIが区の両親学級の申込みページで回を選んでいる画面（イメージ）" width="1600" height="1000"></div><div class="pcframe"><img decoding="async" src="img/pc-done.webp" alt="AIが依頼の結果をまとめて報告している画面（イメージ）" width="1600" height="1000"></div></div><h3>終わったら、<br>結果をまとめて報告。</h3><p>BPIのタスクとカレンダーにも反映される。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-ai.webp" alt="AIデスクの画面。AIに任せられるタスクの一覧" width="600" height="1208"></div><h3>任せられることは、<br>AIデスクに集まる。</h3><p>AIでできることと、自分でやることを自動で仕分け。</p></figure>
+      <figure class="slide"><div class="phone"><img src="img/app-ai_sheet.webp" alt="タスクの詳細画面。AIに任せるボタンとClaude用の依頼文" width="600" height="1208"></div><h3>ボタンひとつで、<br>AIへの依頼文が完成。</h3><p>ClaudeでもChatGPTでも。あとは貼り付けるだけ。</p></figure>
+      <figure class="slide pc"><div class="pcstack"><div class="pcframe"><img src="img/pc-chat.webp" alt="PCのAIに、BPIからコピーした依頼文を貼り付けた画面（イメージ）" width="1600" height="1000"></div><div class="pcframe"><img src="img/pc-form.webp" alt="AIが区の給付金の申請フォームに入力している画面（イメージ）" width="1920" height="1200"></div></div><h3>依頼文を貼れば、<br>AIが申請を入力する。</h3><p>登録した情報から、区のフォームを自動で埋めていく。</p></figure>
+      <figure class="slide pc"><div class="pcstack"><div class="pcframe"><img src="img/pc-confirm.webp" alt="申請の確認画面で、AIが送信の直前で止めている画面（イメージ）" width="1600" height="1000"></div><div class="pcframe"><img src="img/pc-booking.webp" alt="AIが病院の予約画面で、健診の後の枠を選んでいる画面（イメージ）" width="1600" height="1000"></div></div><h3>送信と確定は、<br>あなたの確認のあとに。</h3><p>AIは直前で止まる。病院の予約も、空き枠探しから。</p></figure>
+      <figure class="slide pc"><div class="pcstack"><div class="pcframe"><img src="img/pc-class.webp" alt="AIが区の両親学級の申込みページで回を選んでいる画面（イメージ）" width="1600" height="1000"></div><div class="pcframe"><img src="img/pc-done.webp" alt="AIが依頼の結果をまとめて報告している画面（イメージ）" width="1600" height="1000"></div></div><h3>終わったら、<br>結果をまとめて報告。</h3><p>BPIのタスクとカレンダーにも反映される。</p></figure>
     </div>
     <p class="ai-note">PCでClaudeやChatGPTのブラウザ操作機能を使います。口座番号などの入力と、最後の送信・確定は、必ずご本人が確認して行います。画面はイメージです。</p>
   </div>
@@ -376,10 +374,10 @@ figure{margin:0}
     <p class="sec-lead"><span class="nb">登録で、妊娠・出産に向けた</span><span class="nb">準備の80％は完了します。</span><br><strong class="just-do">あとは、やるだけです。</strong></p>
   </div>
   <div class="steps">
-    <figure class="step-item"><div class="phone light"><img decoding="async" src="img/ob-name.webp" alt="はじめての設定。あなたの名前とパートナーの呼び名を入れる画面" width="600" height="1298"></div><span class="step-time">20秒</span><h3>ふたりの呼び方を入れる</h3><p>AIへの依頼文にも使われます。</p></figure>
-    <figure class="step-item"><div class="phone light"><img decoding="async" src="img/ob-date.webp" alt="出産予定日と今日の週数を入れる画面" width="600" height="1298"></div><span class="step-time">20秒</span><h3>予定日を入れる</h3><p>健診で聞いた日を入れるだけ。</p></figure>
-    <figure class="step-item"><div class="phone light"><img decoding="async" src="img/ob-place.webp" alt="住まいの町名と出産する病院、パートナーの働き方を選ぶ画面" width="600" height="1298"></div><span class="step-time">20秒</span><h3>住まいと病院を選ぶ</h3><p>区の窓口と、病院ごとの手続きに切り替わります。</p></figure>
-    <figure class="step-item"><div class="phone light"><img decoding="async" src="img/ob-home.webp" alt="設定が終わったあとのホーム画面。今日やることが3件表示されている" width="600" height="1208"></div><span class="step-time">あとはやるだけ</span><h3>今日やることが届く</h3><p>40週ぶんの段取りが、もう組まれています。</p></figure>
+    <figure class="step-item"><div class="phone light"><img src="img/ob-name.webp" alt="はじめての設定。あなたの名前とパートナーの呼び名を入れる画面" width="600" height="1298"></div><span class="step-time">20秒</span><h3>ふたりの呼び方を入れる</h3><p>AIへの依頼文にも使われます。</p></figure>
+    <figure class="step-item"><div class="phone light"><img src="img/ob-date.webp" alt="出産予定日と今日の週数を入れる画面" width="600" height="1298"></div><span class="step-time">20秒</span><h3>予定日を入れる</h3><p>健診で聞いた日を入れるだけ。</p></figure>
+    <figure class="step-item"><div class="phone light"><img src="img/ob-place.webp" alt="住まいの町名と出産する病院、パートナーの働き方を選ぶ画面" width="600" height="1298"></div><span class="step-time">20秒</span><h3>住まいと病院を選ぶ</h3><p>区の窓口と、病院ごとの手続きに切り替わります。</p></figure>
+    <figure class="step-item"><div class="phone light"><img src="img/ob-home.webp" alt="設定が終わったあとのホーム画面。今日やることが3件表示されている" width="600" height="1208"></div><span class="step-time">あとはやるだけ</span><h3>今日やることが届く</h3><p>40週ぶんの段取りが、もう組まれています。</p></figure>
   </div>
   <div class="cta-wrap">
     <a class="cta-main" href="https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc">スマホのブラウザでそのまま使う<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -400,6 +398,7 @@ figure{margin:0}
 
 
 
+
 <section class="hospbanner" id="hospitals">
   <a class="hb" href="hospitals.html">
     <span class="hb-eye">HOSPITALS</span>
@@ -414,12 +413,12 @@ figure{margin:0}
     <h2 class="sec-title"><span class="nb">コラム</span></h2>
     <p class="sec-lead">妊娠・出産の「暗黙知」を、仕事の言葉で。</p>
   </div>
-  <div class="crow"><a class="ccard" href="column.html" data-cat="prep"><img decoding="async" src="img/col-still.webp" alt="" width="640" height="360"><span class="ccat">準備・段取り</span><span class="ct">妊娠がわかったら最初の1週間でやること5つ</span><span class="cm">2026.12/18 ・ 6分で読める</span></a><a class="ccard" href="column.html" data-cat="money"><img decoding="async" src="img/col-board.webp" alt="" width="640" height="360"><span class="ccat">お金・手続き</span><span class="ct">出産でもらえるお金、全部でいくら？ 区と国の給付を一覧に</span><span class="cm">2026.12/16 ・ 8分で読める</span></a><a class="ccard" href="column.html" data-cat="ken"><img decoding="async" src="img/col-hosp.webp" alt="" width="640" height="360"><span class="ccat">健診・病院</span><span class="ct">妊婦健診に付き添うとき、夫が聞いておきたい7つの質問</span><span class="cm">2026.12/15 ・ 5分で読める</span></a><a class="ccard" href="column.html" data-cat="work"><img decoding="async" src="img/col-night.webp" alt="" width="640" height="360"><span class="ccat">仕事と育休</span><span class="ct">育休を上司に切り出すタイミングと、角が立たない伝え方</span><span class="cm">2026.12/12 ・ 7分で読める</span></a><a class="ccard" href="column.html" data-cat="partner"><img decoding="async" src="img/col-after.webp" alt="" width="640" height="360"><span class="ccat">パートナー</span><span class="ct">つわりの時期、夫が「言われる前に」できること</span><span class="cm">2026.12/10 ・ 5分で読める</span></a><a class="ccard" href="column.html" data-cat="ai"><img decoding="async" src="img/col-before.webp" alt="" width="640" height="360"><span class="ccat">AI活用</span><span class="ct">ChatGPTとClaudeで、出産の手続きを半分にする方法</span><span class="cm">2026.12/08 ・ 9分で読める</span></a><a class="ccard" href="column.html" data-cat="prep"><img decoding="async" src="img/col-street.webp" alt="" width="640" height="360"><span class="ccat">準備・段取り</span><span class="ct">ベビーカーとチャイルドシート、いつ・何を買うか</span><span class="cm">2026.12/05 ・ 6分で読める</span></a><a class="ccard" href="column.html" data-cat="money"><img decoding="async" src="img/col-board.webp" alt="" width="640" height="360"><span class="ccat">お金・手続き</span><span class="ct">医療費控除は出産でも使える？ 領収書の残し方</span><span class="cm">2026.12/03 ・ 6分で読める</span></a></div>
+  <div class="crow"><a class="ccard" href="column.html" data-cat="prep"><img src="img/col-still.webp" alt="" width="640" height="360"><span class="ccat">準備・段取り</span><span class="ct">妊娠がわかったら最初の1週間でやること5つ</span><span class="cm">2026.12/18 ・ 6分で読める</span></a><a class="ccard" href="column.html" data-cat="money"><img src="img/col-board.webp" alt="" width="640" height="360"><span class="ccat">お金・手続き</span><span class="ct">出産でもらえるお金、全部でいくら？ 区と国の給付を一覧に</span><span class="cm">2026.12/16 ・ 8分で読める</span></a><a class="ccard" href="column.html" data-cat="ken"><img src="img/col-hosp.webp" alt="" width="640" height="360"><span class="ccat">健診・病院</span><span class="ct">妊婦健診に付き添うとき、夫が聞いておきたい7つの質問</span><span class="cm">2026.12/15 ・ 5分で読める</span></a><a class="ccard" href="column.html" data-cat="work"><img src="img/col-night.webp" alt="" width="640" height="360"><span class="ccat">仕事と育休</span><span class="ct">育休を上司に切り出すタイミングと、角が立たない伝え方</span><span class="cm">2026.12/12 ・ 7分で読める</span></a><a class="ccard" href="column.html" data-cat="partner"><img src="img/col-after.webp" alt="" width="640" height="360"><span class="ccat">パートナー</span><span class="ct">つわりの時期、夫が「言われる前に」できること</span><span class="cm">2026.12/10 ・ 5分で読める</span></a><a class="ccard" href="column.html" data-cat="ai"><img src="img/col-before.webp" alt="" width="640" height="360"><span class="ccat">AI活用</span><span class="ct">ChatGPTとClaudeで、出産の手続きを半分にする方法</span><span class="cm">2026.12/08 ・ 9分で読める</span></a><a class="ccard" href="column.html" data-cat="prep"><img src="img/col-street.webp" alt="" width="640" height="360"><span class="ccat">準備・段取り</span><span class="ct">ベビーカーとチャイルドシート、いつ・何を買うか</span><span class="cm">2026.12/05 ・ 6分で読める</span></a><a class="ccard" href="column.html" data-cat="money"><img src="img/col-board.webp" alt="" width="640" height="360"><span class="ccat">お金・手続き</span><span class="ct">医療費控除は出産でも使える？ 領収書の残し方</span><span class="cm">2026.12/03 ・ 6分で読める</span></a></div>
   <div class="cmore"><a href="columns.html">コラムをすべて見る</a></div>
 </section>
 
 <footer class="ft"><div class="wrap"><div class="ft-inner">
-  <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img decoding="async" class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
+  <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
   <div><ul class="ft-nav"><li><a href="index.html">トップ</a></li><li><a href="index.html#features">サービス詳細</a></li><li><a href="index.html#ai">AIに任せる</a></li><li><a href="hospitals.html">医療機関をさがす</a></li><li><a href="columns.html">コラム</a></li><li><a href="index.html#start">はじめ方</a></li><li><a href="info.html#faq">よくある質問</a></li><li><a href="info.html#contact">お問い合わせ</a></li></ul><div class="ft-sub"><a href="info.html#company">運営会社</a><a href="info.html#privacy">プライバシーポリシー</a><a href="info.html#terms">利用規約</a><a href="info.html#medical">医療に関するご注意</a></div></div>
 </div><p class="ft-copy">© 2026 GENOMIX LLC. All rights reserved.</p></div></footer>
 <script>
