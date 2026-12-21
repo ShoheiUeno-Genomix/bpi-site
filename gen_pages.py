@@ -1,7 +1,7 @@
 # Builds sub pages and the shared header / drawer / footer. Run: python3 gen_pages.py
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans.woff2" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', 'TOP'), ('index.html#features', 'サービス詳細', 'SERVICE'), ('index.html#ai', 'AIに任せる', 'AI'),
         ('hospitals.html', '医療機関をさがす', 'HOSPITALS'), ('columns.html', 'コラム', 'COLUMN'), ('index.html#start', 'はじめ方', 'START'),
         ('info.html#faq', 'よくある質問', 'FAQ'), ('info.html#contact', 'お問い合わせ', 'CONTACT')]
@@ -131,7 +131,7 @@ HOSP_CSS = '''
 .rs{margin-top:4px;font-size:12px;color:var(--ink-2)}
 .st{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;font-weight:700}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.ok{color:#2E6B4F}.soon{color:#9A6512}.wait{color:#8A3B2B}
+.ok{color:#2E6B4F}.soon{color:#8A5A0F}.wait{color:#8A3B2B}
 .note{padding:4px 18px 56px;font-size:11.5px;color:var(--ink-2)}
 .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(14,26,21,.45);display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88vh;overflow-y:auto;background:#fff;border-radius:16px 16px 0 0;padding:8px 18px max(18px,env(safe-area-inset-bottom));transform:translateY(100%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
