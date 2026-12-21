@@ -200,12 +200,12 @@ const FT = (() => {
     if (writing) { again = true; return; }
     writing = true;
     const keys = Array.from(dirty); dirty.clear();
-    let ok = true;
+    let ok = true, why = '';
     for (const k of keys) {
       try { await db.doc('family/' + k).set({ v: 2, at: atMap[k], data: JSON.parse(saved[k]) }); }
-      catch (e) { ok = false; dirty.add(k); console.warn('save failed', k, e); }
+      catch (e) { ok = false; if (/同意/.test(e && e.message || '')) { why = e.message; } else { dirty.add(k); } console.warn('save failed', k, e); }
     }
-    toast(ok ? '保存しました' : '保存できませんでした。通信を確認してください', ok ? 1200 : 2600);
+    toast(ok ? '保存しました' : (why || '保存できませんでした。通信を確認してください'), ok ? 1200 : (why ? 5000 : 2600)); why = '';
     writing = false;
     if (again || (!ok && false)) { again = false; pushDb(); }
   }

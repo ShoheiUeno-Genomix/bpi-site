@@ -20,7 +20,7 @@
 <form id="f-signup" novalidate>
 <label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
 <label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
-<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナー本人の了解を得てから入力します</span></label>
+<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナーご本人の同意を当社が確認してから入力します</span></label>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">確認メールを送る</button>
 </form>
@@ -80,6 +80,16 @@
 <div class="ac-sh" role="dialog" aria-modal="true" aria-labelledby="ac-t">
 <div class="ac-head"><h2 id="ac-t">アカウント</h2><button type="button" class="ac-x" aria-label="閉じる">×</button></div>
 <p class="ac-mail"></p>
+<section class="ac-pc">
+<h3>パートナーご本人の同意</h3>
+<p class="ac-pc-st"></p>
+<div class="ac-pc-how">
+<p>健診・体重・食事・医療費などパートナーの記録を保存するには、パートナーご本人の同意が必要です。パートナーご本人のメールから、下の同意用コードを書いて当社に送っていただくと、確認のうえ保存できるようになります。</p>
+<p class="ac-code">同意用コード：<strong class="pc-code"></strong></p>
+<a class="au-btn au-btn-o pc-mail" href="#">パートナーのメールで同意を送る</a>
+<p class="au-hint">送る前に、パートナーご本人に <a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">プライバシーポリシー</a> を読んでいただいてください。同意はいつでも撤回でき、撤回や記録の削除は、会員を通さずに info@genomix.co.jp へ直接申し出ていただけます。</p>
+</div>
+</section>
 <details class="ac-d"><summary>パスワードを変更する</summary>
 <form id="f-pw" novalidate>
 <label>今のパスワード<input type="password" name="current" autocomplete="current-password"></label>

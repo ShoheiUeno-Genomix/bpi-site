@@ -71,3 +71,11 @@ html,body{height:100%;background:#F3F4EF}
 .ac form label{display:block;margin:0 0 12px;font-size:13px;font-weight:700}
 .ac-link{display:block!important;width:100%;margin:14px 0 18px;text-align:center!important;font-size:13.5px;color:#2E5547!important;text-decoration:underline}
 .ac-danger summary{color:#A3261E}
+
+.ac-pc{margin:0 0 16px;padding:14px 14px 16px;border:1px solid #DADDD2;border-radius:12px;background:#F7F8F3}
+.ac-pc h3{margin:0;font-size:15px}
+.ac-pc p{margin:8px 0 0;font-size:13.5px;line-height:1.75}
+.ac-pc-st{font-weight:700;color:#2E5547}
+.ac-code{font-size:14px!important}.ac-code strong{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.08em}
+.ac-pc .au-btn{margin-top:12px}
+.ac-pc a{color:#2E5547}

@@ -18,7 +18,15 @@ const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const KEYS = new Set(['done', 'weights', 'meals', 'ate', 'baths', 'wishes', 'prof', 'aiTool', 'visits', 'labs', 'qDone', 'age', 'pal', 'receipts', 'onboarded', 'ownerData', 'sampleMode', 'feed']);
 const IMG_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const EMAIL_RE = /^[^\s@<>,;"()\[\]\\]+@[^\s@<>,;"()\[\]\\]+\.[A-Za-z]{2,}$/;
-const CONSENT_VERSION = '2026-12-22';
+const CONSENT_VERSION = '2026-12-22b';
+// パートナー（妊娠している本人）の健康・生活の記録。本人の同意を当社が確認するまで中身のある保存を受け付けない
+const PARTNER_KEYS = new Set(['visits', 'labs', 'receipts', 'weights', 'meals', 'ate', 'baths']);
+const NEED_CONSENT = 'パートナーご本人の同意を確認するまで、健診・体重・食事・医療費などの記録は保存できません（右上のアカウントから手続きを確認できます）。';
+const isEmpty = (v) => v == null || (Array.isArray(v) && v.length === 0) || (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
+function newPartnerCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from(rand(8), (x) => A[x % A.length]).join('').replace(/^(.{4})/, '$1-');
+}
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -135,6 +143,10 @@ async function schema(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS files_user ON files(user_id)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`),
   ]);
+  // 追加の列（既存のDBにも足す）
+  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER']) {
+    try { await db.prepare(sql).run(); } catch (e) { /* すでにある */ }
+  }
   schemaReady = true;
 }
 
@@ -272,7 +284,9 @@ export async function handleApp(request, env, url) {
     const cur = await currentUser(request, env);
     if (p === '/api/auth/me' && m === 'GET') {
       if (!cur) return err('ログインしてください。', 401);
-      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at });
+      let code = cur.user.partner_code;
+      if (!code) { code = newPartnerCode(); await env.DB.prepare('UPDATE users SET partner_code = ? WHERE id = ? AND partner_code IS NULL').bind(code, cur.user.id).run(); }
+      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code });
     }
     if (!cur) return err('ログインしてください。', 401);
     const u = cur.user;
@@ -509,6 +523,7 @@ async function putState(req, env, u, k) {
   if (!KEYS.has(k)) return err('Not Found', 404);
   if (await limited(env, 'put:' + u.id, 600, 600)) return err('保存が続いたため、少しお待ちください。', 429);
   const b = await readJson(req);
+  if (PARTNER_KEYS.has(k) && !u.partner_consent_at && !isEmpty(b.data)) return err(NEED_CONSENT, 403);
   const at = Number(b.at) || now();
   const plain = enc.encode(JSON.stringify(b.data === undefined ? null : b.data));
   if (plain.byteLength > MAX_KEY_BYTES) return err('データが大きすぎます。', 413);
@@ -521,6 +536,7 @@ async function putState(req, env, u, k) {
 }
 
 async function putFile(req, env, u) {
+  if (!u.partner_consent_at) return err(NEED_CONSENT, 403);
   if (await limited(env, 'file:' + u.id, 60, 3600)) return err('写真の保存が続いたため、少しお待ちください。', 429);
   const mime = (req.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
   if (!IMG_TYPES.has(mime)) return err('画像（JPEG・PNG・WebP）を選んでください。', 415);

@@ -98,6 +98,13 @@ rt = rt.replace(old_on, """      if (name.indexOf('x-on') === 0 || (name.length 
         if (typeof fn === 'function') (el._h || (el._h = {}))[name.slice(name.indexOf('x-on') === 0 ? 4 : 2)] = fn;
         continue; // インラインのイベント属性は付けない（CSP）
       }""")
+old_catch = "catch (e) { ok = false; dirty.add(k); console.warn('save failed', k, e); }"
+assert old_catch in rt
+rt = rt.replace(old_catch, "catch (e) { ok = false; if (/同意/.test(e && e.message || '')) { why = e.message; } else { dirty.add(k); } console.warn('save failed', k, e); }")
+old_toast = "toast(ok ? '保存しました' : '保存できませんでした。通信を確認してください', ok ? 1200 : 2600);"
+assert old_toast in rt, 'toast'
+rt = rt.replace(old_toast, "toast(ok ? '保存しました' : (why || '保存できませんでした。通信を確認してください'), ok ? 1200 : (why ? 5000 : 2600)); why = '';")
+rt = rt.replace("let ok = true;", "let ok = true, why = '';", 1)
 rt = rt.replace("if (hadData && !st.onboarded) o.onboarded = true;", "// ブラウザ版：はじめの設定が終わるまで毎回表示する")
 rt = rt.replace("comp = new Component({});", "comp = new Component({}); window.__bpi = comp;")
 assert 'localStorage.setItem' not in rt and 'localStorage.getItem' not in rt

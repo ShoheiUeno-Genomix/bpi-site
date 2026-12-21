@@ -105,6 +105,12 @@
     const tick = () => { const st = window.__bpi && window.__bpi.state; $('#acct-open').hidden = !(st && st.onboarded); };
     tick(); setInterval(tick, 800);
     $('.ac-mail').textContent = 'ログイン中：' + me.j.email;
+    const pc = !!me.j.partnerConsent;
+    $('.ac-pc-st').textContent = pc ? '確認済みです。パートナーの記録を保存できます。' : 'まだ確認できていません。確認できるまで、パートナーの記録は保存されません。';
+    $('.ac-pc-how').hidden = pc;
+    $('.pc-code').textContent = me.j.partnerCode || '';
+    const body = 'BPI（BirthPrep Intelligence）の個人情報の取扱いについて\n\n私は、BPIのプライバシーポリシーを読み、次のことに同意します。\n・パートナー（会員）が、私の妊娠・出産や健康に関する情報（出産予定日、出産予定の医療機関、働き方、体重、食事、妊婦健診の結果、医師の説明、医療費、写真など）をBPIに記録し、会員のアカウントで閲覧すること\n・GENOMIX合同会社が、BPIの提供と安全な運営のためにこれらの情報を取り扱うこと\n・保存と処理に米国のCloudflare, Inc.のサービスが使われ、日本国外で保存または処理されることがあること\n\n同意用コード：' + (me.j.partnerCode || '') + '\nお名前：\n会員の呼び方（例：夫）：\n\n同意はいつでも撤回できることを理解しています。';
+    $('.pc-mail').setAttribute('href', 'mailto:info@genomix.co.jp?subject=' + encodeURIComponent('【BPI】パートナー本人の同意（' + (me.j.partnerCode || '') + '）') + '&body=' + encodeURIComponent(body));
     if (!started) { started = true; FT.start(Component); }
   }
 
