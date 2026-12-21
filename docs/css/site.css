@@ -1,10 +1,13 @@
-@font-face{font-family:"Noto Serif JP";src:url(serif.woff2) format("woff2");font-weight:600 700;font-display:block}
+@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261221c) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261221c) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261221c) format("woff2");font-weight:600 900;font-display:swap}
+button,input,select,textarea{font-family:inherit}
 /* Shared: header, menu, footer, sub pages */
 :root{
   --matcha:#2E5547; --matcha-900:#1F3D33; --deep:#17302A; --gold:#A88E5E; --gold-l:#D9C49A;
   --ivory:#F5F3EC; --mist:#ECEAE3; --ink:#14231D; --ink-2:#33433C; --line:#DEDBD2;
-  --serif:"Noto Serif JP","Hiragino Mincho ProN",serif;
-  --sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
 }
 .hdr-actions{display:flex;align-items:center;gap:10px}
 .menu-btn{box-shadow:0 1px 3px rgba(20,35,29,.12);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:#F7F5EF;color:var(--matcha-900);cursor:pointer;}
