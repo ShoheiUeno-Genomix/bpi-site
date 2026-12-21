@@ -27,6 +27,61 @@
 .art .note{margin-top:48px;font-size:12px;line-height:1.8;color:var(--ink-2)}
 .art .back{margin-top:40px;text-align:center}
 .art .back a{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border:1px solid var(--matcha);border-radius:4px;color:var(--matcha-900);text-decoration:none;font-weight:700;font-size:14px}
+.art h3{margin:36px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.6;color:var(--matcha-900);padding-left:14px;border-left:3px solid var(--gold)}
+.sum{margin-top:28px;padding:20px 22px;border-radius:12px;background:var(--matcha-900);color:var(--ivory)}
+.sum-h{margin:0!important;font-family:var(--serif);font-weight:600;font-size:15px!important;color:var(--gold-l)}
+.sum ul{margin:10px 0 0;padding-left:1.1em}.sum li{margin-top:6px;font-size:14.5px;line-height:1.85}
+.fig{margin:28px 0 0;padding:22px 16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.fig figcaption{margin-top:14px;font-size:12.5px;line-height:1.8;color:var(--ink-2);text-align:center}
+.tree{text-align:center}
+.tree-root{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--matcha-900);color:#fff;font-family:var(--serif);font-weight:600;font-size:15px}
+.tree-eq{margin:6px 0;font-size:20px;color:#806B3E;font-weight:700}
+.tree-row{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.tree-col{border:1px solid var(--matcha);border-radius:10px;overflow:hidden;text-align:left}
+.tree-f{padding:8px 12px;background:#E7EDE9;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--matcha-900);text-align:center}
+.tree-col ul{margin:0;padding:8px 12px 10px 28px}.tree-col li{font-size:13.5px;line-height:1.8}
+.tree-x{font-size:20px;font-weight:700;color:#806B3E;line-height:1}
+.mx{display:grid;grid-template-columns:20px 1fr 1fr;gap:6px}
+.mx-top{text-align:center;font-size:12px;font-weight:700;color:var(--ink-2)}
+.mx-side{writing-mode:vertical-rl;align-self:center;justify-self:center;font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:.08em}
+.mx-c{display:flex;flex-direction:column;gap:4px;min-height:128px;padding:10px;border-radius:8px;font-size:12.5px;line-height:1.55}
+.mx-c b{font-size:13px;margin-bottom:2px}
+.mx-c span::before{content:"・"}
+.mx-a{background:var(--matcha-900);color:#fff}.mx-a b{color:var(--gold-l)}
+.mx-b{background:#E7EDE9;color:var(--matcha-900)}
+.mx-c3{background:#F3EFE6;color:var(--ink-2)}
+.mx-d{background:#F7F5EF;color:#6B716D;border:1px dashed var(--line)}.mx-d span{text-decoration:line-through;text-decoration-color:#B5651D}
+.gt{font-size:12.5px}
+.gt-head,.gt-row{display:grid;grid-template-columns:1fr;gap:4px}
+.gt-head{display:none}
+.gt-row{padding:10px 0;border-top:1px solid #EFEDE6}.gt-row:first-of-type{border-top:0}
+.gt-l{font-weight:700;color:var(--ink)}
+.gt-t{position:relative;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#F3F1EB 0 calc(33.33% - 1px),#fff calc(33.33% - 1px) 33.33%)}
+.gt-b{position:absolute;top:4px;bottom:4px;border-radius:3px;background:var(--matcha)}
+.gt-soft{background:#B9C9BF}.gt-gold{background:#A87A2A}.gt-line{background:transparent;border:1.5px dashed var(--matcha)}
+.gt-t em{position:absolute;left:61.5%;top:3px;line-height:16px;white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;color:#8A5A0F}
+.gt::before{content:"4〜7週　｜　8〜11週　｜　12〜15週";display:block;margin-bottom:4px;font-size:11px;color:var(--ink-2);text-align:center;letter-spacing:.02em}
+.ra{width:100%;border-collapse:collapse;font-size:13px}
+.ra th{padding:6px 4px;font-family:var(--serif);font-size:14px;color:var(--matcha-900);border-bottom:1px solid var(--line)}
+.ra td{padding:10px 4px;border-bottom:1px solid #EFEDE6;text-align:center;vertical-align:middle}
+.ra td:first-child{text-align:left;font-weight:700;width:46%}
+.ra b{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;white-space:nowrap}
+.ra-m{background:var(--matcha-900);color:#fff}.ra-s{border:1px solid var(--matcha);color:var(--matcha-900)}
+.kpi{list-style:none;margin:0;padding:0}
+.kpi li{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid #EFEDE6;font-size:14.5px}
+.kpi li:last-child{border-bottom:0}
+.kpi li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height:18px;border:1.5px solid var(--matcha);border-radius:4px}
+.kpi li:first-child{font-weight:700}.kpi li:first-child::after{content:"必須";position:absolute;right:0;top:12px;padding:1px 8px;border-radius:999px;background:#A87A2A;color:#fff;font-size:11px}
+@media (min-width:600px){
+.tree-row{flex-direction:row;align-items:flex-start;gap:8px}.tree-col{flex:1}.tree-x{align-self:center}
+.gt::before{display:none}
+.gt-head{display:grid;grid-template-columns:170px 1fr 1fr 1fr;gap:0;font-size:11.5px;font-weight:700;color:var(--ink-2);text-align:center;padding-bottom:6px}
+.gt-row{grid-template-columns:170px 1fr;align-items:center;gap:0}
+.gt-l{font-size:12.5px;padding-right:10px}
+.fig{padding:28px 26px 20px}
+.mx{grid-template-columns:24px 1fr 1fr}.mx-c{min-height:120px;font-size:13.5px;padding:14px}
+.ra{font-size:14px}.ra td:first-child{width:52%}
+}
 @media (min-width:901px){.art{padding-top:28px}.art p{font-size:17px}.art .lead{font-size:21px}.art h2{font-size:25px}}
 </style></head>
 <body>
@@ -36,44 +91,132 @@
 <article class="art">
 <span class="acat">準備・段取り</span>
 <h1>妊娠がわかったら最初の1週間でやること5つ</h1>
-<p class="ameta">2026.12.21 ・ 5分で読める</p>
+<p class="ameta">2026.12.21 ・ 7分で読める</p>
 <img class="ahero" src="img/col-still.webp" alt="手帳とスマートフォン、小さな赤ちゃんの靴下" width="1280" height="720">
+<div class="sum">
+<p class="sum-h">先に結論</p>
+<ul>
+<li>最初の1週間の出来は「妻の安心 × 締切の把握 × 自分の段取り」の掛け算で決まる。どれかがゼロなら、全部ゼロ。</li>
+<li>いちばん早く締め切られる可能性があるのは、出産する病院の予約。ここだけは今週動く。</li>
+<li>ベビーカーの比較表づくりは、まだ早い。来月のあなたに任せる。</li>
+</ul>
+</div>
+
 <p class="lead">スマホの画面に、二本の線。<br>「できたみたい」と言った彼女の声が、少しだけ震えていた。</p>
 <p>うれしい。本当にうれしい。なのに次の瞬間、頭に浮かんだのは「で、俺は何をすればいいんだ」だった。</p>
-<p>仕事なら、こういうときの動き方は分かっている。状況を整理して、関係者を洗い出して、締切から逆算する。でも妊娠には、社内マニュアルがない。検索して出てくるのは妊婦さん向けの情報ばかりで、お腹の赤ちゃんがいまどれくらいの大きさかは教えてくれても、夫が今日やることは書いていない。</p>
-<p>この記事は、そんな最初の1週間のための5つです。どれも今日から、仕事の合間にできます。</p>
+<p>仕事なら、動き方は分かっている。状況を整理して、論点を分けて、締切から逆算する。ところが妊娠には、社内マニュアルも引き継ぎ資料もない。検索して出てくるのは、お腹の赤ちゃんがいま何ミリかという話ばかり。それはそれで胸が熱くなるが、今日の夫のやることは書いていない。</p>
+<p>ならば、いつものやり方でいきましょう。まずは分解からです。</p>
 
-<h2>段取りより先に、「ありがとう」を言う</h2>
+<h2>最初の1週間を、因数分解する</h2>
+<p>「良い夫になる」は、目標としては大きすぎます。測れない目標は、だいたい達成されません。そこで、成果を3つの因子に分けます。</p>
+
+<figure class="fig">
+<div class="tree">
+<div class="tree-root">最初の1週間がうまくいく</div>
+<div class="tree-eq">＝</div>
+<div class="tree-row">
+<div class="tree-col"><div class="tree-f">妻の安心</div><ul><li>「ありがとう」を言う</li><li>台所とにおいを引き受ける</li></ul></div>
+<div class="tree-x">×</div>
+<div class="tree-col"><div class="tree-f">締切の把握</div><ul><li>産院の候補を3つ出す</li></ul></div>
+<div class="tree-x">×</div>
+<div class="tree-col"><div class="tree-f">自分の段取り</div><ul><li>報告の時期をふたりで決める</li><li>仕事の予定を確かめる</li></ul></div>
+</div>
+</div>
+<figcaption>足し算ではなく掛け算。段取りが完璧でも、妻が不安なままなら結果はゼロです。</figcaption>
+</figure>
+
+<p>ポイントは、足し算ではなく掛け算だということ。病院を完璧に調べ上げても、その間ずっと彼女をひとりにしていたら、評価はゼロです。逆に、気持ちに寄り添うだけで締切を逃しても、やはりゼロ。3つを少しずつ、同時に進めます。</p>
+
+<h2>優先順位は、緊急度と重要度で決める</h2>
+<p>やることを並べたら、次は優先順位です。おなじみの4つの箱に入れてみると、意外な結果になります。</p>
+
+<figure class="fig">
+<div class="mx">
+<span></span><span class="mx-top">急ぐ</span><span class="mx-top">急がない</span>
+<span class="mx-side">重要度が高い</span>
+<div class="mx-c mx-a"><b>今週やる</b><span>「ありがとう」を言う</span><span>産院の候補を出す</span><span>台所を引き受ける</span></div>
+<div class="mx-c mx-b"><b>予定に入れる</b><span>報告の時期を決める</span><span>育休の制度を調べる</span></div>
+<span class="mx-side">重要度が低い</span>
+<div class="mx-c mx-c3"><b>短く済ませる</b><span>ネットの体験談を読みあさる</span></div>
+<div class="mx-c mx-d"><b>やらない</b><span>ベビーカーの比較表づくり</span><span>名前の画数の鑑定</span></div>
+</div>
+<figcaption>急ぐかどうかと、重要かどうか。左上から順に手をつけます。</figcaption>
+</figure>
+
+<p>左下の体験談も要注意です。読めば読むほど不安が増える割に、今日やることは増えません。15分で切り上げましょう。そして右下。ベビーカーの比較表は、作り始めると楽しいのです。重さ、折りたたみの手順、価格の推移、口コミの分布。気づけば深夜2時。その熱量は、来月のあなたに取っておきましょう。</p>
+
+<h2>締切は、思ったより早く来る</h2>
+<p>妊娠はおよそ40週のプロジェクトですが、最初の締切は序盤に集まっています。妊娠初期の動きを、工程表にするとこうなります。</p>
+
+<figure class="fig">
+<div class="gt">
+<div class="gt-head"><span></span><span>4〜7週</span><span>8〜11週</span><span>12〜15週</span></div>
+<div class="gt-row"><span class="gt-l">つわり</span><div class="gt-t"><i class="gt-b gt-soft" style="left:30%;right:0"></i></div></div>
+<div class="gt-row"><span class="gt-l">初めての受診・心拍の確認</span><div class="gt-t"><i class="gt-b" style="left:12%;right:55%"></i></div></div>
+<div class="gt-row"><span class="gt-l">出産する病院の予約</span><div class="gt-t"><i class="gt-b gt-gold" style="left:18%;right:40%"></i><em>早い病院はここで締切</em></div></div>
+<div class="gt-row"><span class="gt-l">妊娠の届け出・母子手帳</span><div class="gt-t"><i class="gt-b" style="left:36%;right:30%"></i></div></div>
+<div class="gt-row"><span class="gt-l">職場・家族への報告</span><div class="gt-t"><i class="gt-b gt-line" style="left:66%;right:0"></i></div></div>
+</div>
+<figcaption>時期は一般的な目安です。病院・自治体・体調によって変わります。</figcaption>
+</figure>
+
+<p>見てのとおり、出産する病院の予約だけが、ほかより早く締め切られることがあります。都市部の人気の産院や、無痛分娩を扱う病院では、妊娠初期のうちに予約が埋まることも珍しくありません。「まだ早いよね」と言っているうちに、選べる病院が減っていく。ここは仕事と同じで、先に動いた人だけが選べます。</p>
+
+<h2>今週の5つのアクション</h2>
+
+<h3>「ありがとう」を言う</h3>
 <p>妊娠がわかった直後、彼女の頭の中はあなたの何倍も忙しい。体はもう変わり始めていて、気持ちは喜びと不安のあいだを行ったり来たりしています。</p>
-<p>だから最初の仕事は、計画を立てることではありません。「教えてくれてありがとう」「一緒にやろう」と、言葉にして伝えること。</p>
-<p>照れくさくても、言わなくても伝わっていると思っても、言う。この一言を、彼女はたぶん何年も覚えています。</p>
+<p>だから最初のアクションは、計画を立てることではありません。「教えてくれてありがとう」「一緒にやろう」と言葉にすること。照れくさくても、言わなくても伝わっていると思っても、言う。この一言を、彼女はたぶん何年も覚えています。</p>
 
-<h2>産院の候補を、今週のうちに3つ出す</h2>
-<p>意外と知られていないのが、出産する病院の予約には締切があることです。都市部の人気の産院や、無痛分娩を扱う病院では、妊娠初期のうちに予約が埋まってしまうことがあります。</p>
-<p>「まだ早いよね」と言っているうちに、選べる病院が減っていく。ここは仕事と同じで、先に動いた人だけが選べます。</p>
-<p>家からの距離、通いやすさ、費用、無痛分娩ができるか。条件を彼女と話して、候補を3つまで絞る。病院に電話して予約の状況を聞くのは、あなたが引き受けていい役割です。</p>
+<h3>産院の候補を3つ出す</h3>
+<p>家からの距離、通いやすさ、費用、無痛分娩ができるか。条件を彼女とすり合わせて、候補を3つまで絞ります。病院に電話して予約の状況を聞くのは、あなたが引き受けていい仕事です。取引先への電話に比べれば、相手はずっと親切です。</p>
 
-<h2>台所とにおいを、引き受ける</h2>
-<p>妊娠初期には、つわりが始まる人が多くいます。炊きたてのご飯、冷蔵庫を開けたときのにおい、生ゴミ。昨日まで平気だったものが、急につらくなる。</p>
-<p>彼女が「大丈夫」と言っても、台所に立つ回数はあなたが減らす。ゴミ出しは黙って全部やる。食べられるものを、食べられるときに買ってくる。</p>
-<p>つわりの重さには個人差があります。水分もとれないほどつらそうなときは、ためらわずに病院へ相談してください。</p>
+<h3>台所とにおいを引き受ける</h3>
+<p>つわりは、妊娠5〜6週ごろに始まり、12〜16週ごろに落ち着く人が多いと言われます。炊きたてのご飯、冷蔵庫を開けたときのにおい、生ゴミ。昨日まで平気だったものが、急につらくなります。</p>
+<p>彼女が「大丈夫」と言っても、台所に立つ回数はあなたが減らす。ゴミ出しは黙って全部やる。食べられるものを、食べられるときに買ってくる。つわりの重さには個人差があり、水分もとれないほどつらそうなときは、ためらわずに病院へ相談してください。</p>
 
-<h2>誰に、いつ言うかを、ふたりで決める</h2>
-<p>親に、上司に、友人に。うれしい知らせほど、早く話したくなります。</p>
-<p>でも妊娠初期は、体調が揺れやすい時期です。報告のタイミングは彼女の気持ちを優先して、ふたりで決める。あなたが先走って話してしまうことだけは、避けてください。</p>
-<p>決めたら、あとはその日まで「ふたりだけの秘密」を楽しめばいい。</p>
+<h3>報告の時期を、ふたりで決める</h3>
+<p>親に、上司に、友人に。うれしい知らせほど、早く話したくなります。でも妊娠初期は、体調が揺れやすい時期です。報告は、彼女の気持ちを優先してふたりで「解禁日」を決める。プレスリリースの解禁日を破る広報担当者はいません。あなたも破らないでください。</p>
 
-<h2>自分の仕事の、来年の予定を確かめる</h2>
+<h3>仕事の予定を確かめる</h3>
 <p>予定日がわかったら、その前後の自分の仕事を見てみてください。大きな案件の山場、繁忙期、出張。ぶつかりそうなものはありませんか。</p>
-<p>男性がとれる育休の制度もあります。子どもが生まれてから8週間以内に最大4週間とれる「産後パパ育休」もそのひとつです。いま申請する必要はありません。会社の規程がどこにあるか、誰に相談すればいいか。それだけ、今週のうちに確かめておきましょう。</p>
-<p>家族の予定から、仕事の段取りを逆算する。これは、あなたがいちばん得意なことのはずです。</p>
+<p>男性がとれる育休の制度もあります。子どもが生まれてから8週間以内に最大4週間、2回まで分けてとれる「産後パパ育休」もそのひとつです。いま申請する必要はありません。会社の規程がどこにあり、誰に相談すればいいか。今週はそれだけ確かめておきましょう。</p>
 
-<h2>全部できなくても、立ち止まらない</h2>
-<p>5つ並べましたが、1週間で完璧にこなす必要はありません。</p>
-<p>大事なのは、「何をすればいいかわからない」まま立ち止まらないこと。そして、彼女をひとりで調べものに向かわせないこと。</p>
+<h2>役割分担を、見える化する</h2>
+<p>妊娠初期は、思っている以上に夫の担当が多い時期です。誰が主で、誰が支えるのか。表にしておくと、言わなくても回るようになります。</p>
+
+<figure class="fig">
+<table class="ra">
+<thead><tr><th></th><th>妻</th><th>夫</th></tr></thead>
+<tbody>
+<tr><td>体調の変化を伝える・聞く</td><td><b class="ra-m">伝える</b></td><td><b class="ra-s">聞く</b></td></tr>
+<tr><td>産院の候補を出す</td><td><b class="ra-s">条件を決める</b></td><td><b class="ra-m">調べる</b></td></tr>
+<tr><td>病院への電話</td><td></td><td><b class="ra-m">担当</b></td></tr>
+<tr><td>台所・ゴミ出し</td><td><b class="ra-s">休む</b></td><td><b class="ra-m">担当</b></td></tr>
+<tr><td>報告の解禁日</td><td><b class="ra-m">ふたりで</b></td><td><b class="ra-m">ふたりで</b></td></tr>
+</tbody>
+</table>
+<figcaption>濃い緑が主担当、枠だけが支える側。妻の主担当は「体のことを伝える」と「休む」です。</figcaption>
+</figure>
+
+<h2>今週の目標を、5つに絞る</h2>
+<p>最後に、今週の達成目標です。金曜の夜に、ひとりでこっそり振り返ってみてください。</p>
+
+<figure class="fig">
+<ul class="kpi">
+<li>「ありがとう」を言葉で伝えた</li>
+<li>産院の候補が3つある</li>
+<li>ゴミ出しを全部担当した</li>
+<li>報告の解禁日をふたりで決めた</li>
+<li>会社の育休の規程の場所を確かめた</li>
+</ul>
+<figcaption>全部できなくても構いません。ただし、一つめだけは必須です。</figcaption>
+</figure>
+
+<h2>結び</h2>
 <p>妊娠から出産まで、およそ40週。長いようで、締切は次々にやってきます。BPIは、その段取りを毎日ひとつずつ、仕事の言葉でお渡しするために作りました。</p>
 <p class="last">家族のヒーローは、特別なことをする人ではありません。<br>今日やることを、今日やる人です。</p>
-<p class="note">この記事は一般的な情報をまとめたものです。体調や治療については、必ず医師・助産師にご相談ください。</p>
+<p class="note">この記事は一般的な情報をまとめたものです。時期や手続きは、病院・自治体・体調によって異なります。体調や治療については、必ず医師・助産師にご相談ください。</p>
 
 <p class="back"><a href="columns.html">コラム一覧へ</a></p>
 </article></main>
