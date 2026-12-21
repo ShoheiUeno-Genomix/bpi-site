@@ -1,0 +1,103 @@
+<main id="auth" class="au" hidden>
+<div class="au-in">
+<p class="au-logo"><span class="au-bpi">BPI</span><span class="au-sub">BirthPrep Intelligence</span></p>
+
+<section id="s-login" class="au-s" hidden>
+<h1>ログイン</h1>
+<form id="f-login" novalidate>
+<label>メールアドレス<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+<label>パスワード<span class="pw"><input type="password" name="password" autocomplete="current-password" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">ログイン</button>
+</form>
+<p class="au-links"><a href="#forgot">パスワードを忘れた方</a></p>
+<div class="au-new"><p>はじめての方</p><a class="au-btn au-btn-o" href="#signup">新規登録（無料）</a></div>
+</section>
+
+<section id="s-signup" class="au-s" hidden>
+<h1>新規登録</h1>
+<p class="au-lead">メールアドレスを入れてください。確認のためのURLをお送りします。URLを開いたら、パスワードを決めて登録が完了します。</p>
+<form id="f-signup" novalidate>
+<label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
+<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナー本人の了解を得てから入力します</span></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">確認メールを送る</button>
+</form>
+<p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
+</section>
+
+<section id="s-sent" class="au-s" hidden>
+<h1>確認メールを送りました</h1>
+<p class="au-lead"><strong class="sent-to"></strong> 宛てに、確認のURLをお送りしました。メールのURLを開いて、パスワードを決めると登録が完了します（24時間有効）。</p>
+<p class="au-hint">数分たっても届かない場合は、迷惑メールのフォルダと、アドレスの入力ミスがないかをご確認ください。送信元は noreply@form.genomix.co.jp です。</p>
+<button class="au-btn au-btn-o" type="button" id="b-resend">確認メールをもう一度送る</button>
+<p class="au-ok" role="status"></p>
+<p class="au-links"><a href="#login">ログイン画面へ</a></p>
+</section>
+
+<section id="s-verify" class="au-s" hidden>
+<h1>パスワードを決める</h1>
+<p class="au-lead v-msg">メールアドレスの確認ができました。ログインに使うパスワードを決めてください。</p>
+<form id="f-verify" novalidate>
+<label>パスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-hint">単語を3〜4つつなげた長めのフレーズがおすすめです。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">登録を完了する</button>
+</form>
+<p class="au-links v-bad" hidden><a href="#signup">新規登録の画面へ</a></p>
+</section>
+
+<section id="s-forgot" class="au-s" hidden>
+<h1>パスワードの再設定</h1>
+<p class="au-lead">登録したメールアドレスを入れてください。再設定用のURLをお送りします（30分有効）。</p>
+<form id="f-forgot" novalidate>
+<label>メールアドレス<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">再設定のメールを送る</button>
+</form>
+<p class="au-ok" role="status"></p>
+<p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
+</section>
+
+<section id="s-reset" class="au-s" hidden>
+<h1>新しいパスワード</h1>
+<form id="f-reset" novalidate>
+<label>新しいパスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">パスワードを変更する</button>
+</form>
+<p class="au-ok" role="status"></p>
+</section>
+
+<p class="au-foot"><a href="https://bpi.genomix.co.jp/">BPIについて</a>　<a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約・プライバシーポリシー</a></p>
+</div>
+</main>
+
+<div id="acct" class="ac" hidden>
+<div class="ac-sh" role="dialog" aria-modal="true" aria-labelledby="ac-t">
+<div class="ac-head"><h2 id="ac-t">アカウント</h2><button type="button" class="ac-x" aria-label="閉じる">×</button></div>
+<p class="ac-mail"></p>
+<details class="ac-d"><summary>パスワードを変更する</summary>
+<form id="f-pw" novalidate>
+<label>今のパスワード<input type="password" name="current" autocomplete="current-password"></label>
+<label>新しいパスワード（15文字以上）<input type="password" name="password" autocomplete="new-password"></label>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password"></label>
+<p class="au-err" role="alert"></p><p class="au-ok" role="status"></p>
+<button class="au-btn" type="submit">変更する</button>
+</form></details>
+<button type="button" class="au-btn au-btn-o" id="b-logout">ログアウト</button>
+<button type="button" class="ac-link" id="b-logout-all">すべての端末からログアウト</button>
+<details class="ac-d ac-danger"><summary>アカウントを削除する</summary>
+<p class="au-hint">アカウントと、保存したすべての記録・写真を削除します。元に戻せません。</p>
+<form id="f-del" novalidate>
+<label>パスワード<input type="password" name="password" autocomplete="current-password"></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn au-btn-d" type="submit">削除する</button>
+</form></details>
+<p class="au-foot"><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約・プライバシーポリシー</a></p>
+</div>
+</div>
+<button type="button" id="acct-open" class="ac-open" hidden aria-label="アカウント"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></button>

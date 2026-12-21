@@ -123,4 +123,4 @@ lines = ['# BirthPrep Intelligence（BPI）', '',
 for a in ARTICLES:
     lines.append(f'- [{a["h1"]}]({BASE}/{a["slug"]}): {a["desc"]}')
 open('llms.txt', 'w').write('\n'.join(lines) + '\n')
-open('_redirects', 'w').write('/column /column-first-week 301\n/column.html /column-first-week 301\n/hospital /hospitals 301\n/hospital.html /hospitals 301\n')
+open('_redirects', 'w').write('/column /column-first-week 301\n/column.html /column-first-week 301\n/hospital /hospitals 301\n/hospital.html /hospitals 301\n/legal/app /legal-app 301\n')

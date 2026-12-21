@@ -478,7 +478,11 @@ def notfound_page():
 def thanks_page():
     return sub_page('送信しました', 'お問い合わせを受け付けました', '<div class="wrap" style="max-width:640px;padding:80px 20px 96px;text-align:center"><h1 style="font-family:var(--serif);font-size:24px;color:var(--matcha-900)">送信しました</h1><p>お問い合わせありがとうございます。内容を確認のうえ、担当者からメールでご連絡します。</p><p style="margin-top:32px"><a href="./">トップへ戻る</a></p></div>').replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
 
-for name, fn in [('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
+def legal_app_page():
+    from legal_app import LEGAL_CSS, LEGAL_BODY
+    return sub_page('ブラウザ版 利用規約・プライバシーポリシー', 'BirthPrep Intelligence ブラウザ版アプリの利用規約とプライバシーポリシー。お預かりする情報、利用目的、安全管理、削除の方法。', LEGAL_BODY, LEGAL_CSS).replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
+
+for name, fn in [('legal-app.html', legal_app_page), ('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
     open(name, 'w').write(fn())
 for a in ARTICLES:
     open(a['slug'] + '.html', 'w').write(article_page(a))

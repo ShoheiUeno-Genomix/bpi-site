@@ -4,7 +4,10 @@
   "name": "bpi-site",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "bpi.genomix.co.jp", "custom_domain": true }],
+  "routes": [
+    { "pattern": "bpi.genomix.co.jp", "custom_domain": true },
+    { "pattern": "app.bpi.genomix.co.jp", "custom_domain": true }
+  ],
   "workers_dev": false,
   "preview_urls": true,
   "assets": {
@@ -12,14 +15,16 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": true
   },
   "send_email": [{ "name": "EMAIL" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "bpi-app", "database_id": "fdf069ff-e8ba-48c7-a5ea-10fcf9ba4e0a" }],
   "vars": {
     "NOTIFY_TO": "s.ueno@genomix.co.jp",
     "FROM_ADDRESS": "noreply@form.genomix.co.jp",
-    "FROM_NAME": "BPI お問い合わせフォーム"
+    "FROM_NAME": "BPI お問い合わせフォーム",
+    "APP_FROM": "noreply@form.genomix.co.jp"
   },
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "logs": { "invocation_logs": true } },
   "previews": {}
 }

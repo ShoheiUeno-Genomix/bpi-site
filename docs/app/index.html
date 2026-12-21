@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>BirthPrep Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/app.css?v=bb8e180de1">
+</head>
+<body>
+<main id="auth" class="au" hidden>
+<div class="au-in">
+<p class="au-logo"><span class="au-bpi">BPI</span><span class="au-sub">BirthPrep Intelligence</span></p>
+
+<section id="s-login" class="au-s" hidden>
+<h1>ログイン</h1>
+<form id="f-login" novalidate>
+<label>メールアドレス<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+<label>パスワード<span class="pw"><input type="password" name="password" autocomplete="current-password" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">ログイン</button>
+</form>
+<p class="au-links"><a href="#forgot">パスワードを忘れた方</a></p>
+<div class="au-new"><p>はじめての方</p><a class="au-btn au-btn-o" href="#signup">新規登録（無料）</a></div>
+</section>
+
+<section id="s-signup" class="au-s" hidden>
+<h1>新規登録</h1>
+<p class="au-lead">メールアドレスを入れてください。確認のためのURLをお送りします。URLを開いたら、パスワードを決めて登録が完了します。</p>
+<form id="f-signup" novalidate>
+<label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
+<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナー本人の了解を得てから入力します</span></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">確認メールを送る</button>
+</form>
+<p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
+</section>
+
+<section id="s-sent" class="au-s" hidden>
+<h1>確認メールを送りました</h1>
+<p class="au-lead"><strong class="sent-to"></strong> 宛てに、確認のURLをお送りしました。メールのURLを開いて、パスワードを決めると登録が完了します（24時間有効）。</p>
+<p class="au-hint">数分たっても届かない場合は、迷惑メールのフォルダと、アドレスの入力ミスがないかをご確認ください。送信元は noreply@form.genomix.co.jp です。</p>
+<button class="au-btn au-btn-o" type="button" id="b-resend">確認メールをもう一度送る</button>
+<p class="au-ok" role="status"></p>
+<p class="au-links"><a href="#login">ログイン画面へ</a></p>
+</section>
+
+<section id="s-verify" class="au-s" hidden>
+<h1>パスワードを決める</h1>
+<p class="au-lead v-msg">メールアドレスの確認ができました。ログインに使うパスワードを決めてください。</p>
+<form id="f-verify" novalidate>
+<label>パスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-hint">単語を3〜4つつなげた長めのフレーズがおすすめです。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">登録を完了する</button>
+</form>
+<p class="au-links v-bad" hidden><a href="#signup">新規登録の画面へ</a></p>
+</section>
+
+<section id="s-forgot" class="au-s" hidden>
+<h1>パスワードの再設定</h1>
+<p class="au-lead">登録したメールアドレスを入れてください。再設定用のURLをお送りします（30分有効）。</p>
+<form id="f-forgot" novalidate>
+<label>メールアドレス<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">再設定のメールを送る</button>
+</form>
+<p class="au-ok" role="status"></p>
+<p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
+</section>
+
+<section id="s-reset" class="au-s" hidden>
+<h1>新しいパスワード</h1>
+<form id="f-reset" novalidate>
+<label>新しいパスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">パスワードを変更する</button>
+</form>
+<p class="au-ok" role="status"></p>
+</section>
+
+<p class="au-foot"><a href="https://bpi.genomix.co.jp/">BPIについて</a>　<a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約・プライバシーポリシー</a></p>
+</div>
+</main>
+
+<div id="acct" class="ac" hidden>
+<div class="ac-sh" role="dialog" aria-modal="true" aria-labelledby="ac-t">
+<div class="ac-head"><h2 id="ac-t">アカウント</h2><button type="button" class="ac-x" aria-label="閉じる">×</button></div>
+<p class="ac-mail"></p>
+<details class="ac-d"><summary>パスワードを変更する</summary>
+<form id="f-pw" novalidate>
+<label>今のパスワード<input type="password" name="current" autocomplete="current-password"></label>
+<label>新しいパスワード（15文字以上）<input type="password" name="password" autocomplete="new-password"></label>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password"></label>
+<p class="au-err" role="alert"></p><p class="au-ok" role="status"></p>
+<button class="au-btn" type="submit">変更する</button>
+</form></details>
+<button type="button" class="au-btn au-btn-o" id="b-logout">ログアウト</button>
+<button type="button" class="ac-link" id="b-logout-all">すべての端末からログアウト</button>
+<details class="ac-d ac-danger"><summary>アカウントを削除する</summary>
+<p class="au-hint">アカウントと、保存したすべての記録・写真を削除します。元に戻せません。</p>
+<form id="f-del" novalidate>
+<label>パスワード<input type="password" name="password" autocomplete="current-password"></label>
+<p class="au-err" role="alert"></p>
+<button class="au-btn au-btn-d" type="submit">削除する</button>
+</form></details>
+<p class="au-foot"><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約・プライバシーポリシー</a></p>
+</div>
+</div>
+<button type="button" id="acct-open" class="ac-open" hidden aria-label="アカウント"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></button>
+
+<div id="appwrap" hidden>
+<div id="app"><div id="boot"><span class="boot-logo">BPI</span></div></div>
+<div id="sync" role="status" aria-live="polite"></div>
+<template id="tpl">
+<div style="width:100%;max-width:520px;margin:0 auto;height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;background:#F2F2EF;color:#1D1D1F;font-family:'Noto Sans JP','Hiragino Sans',sans-serif;font-size:15px;line-height:1.6;word-break:auto-phrase;text-wrap:pretty">
+
+<header style="height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)!important;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 20px">
+<div style="display:flex;align-items:center;gap:10px">
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTgwLjggMzE5LjIiIHdpZHRoPSIxMTgxIiBoZWlnaHQ9IjMxOSI+PHRpdGxlPkJpcnRoUHJlcCBJbnRlbGxpZ2VuY2U8L3RpdGxlPjxwYXRoIGZpbGw9IiMyRTU1NDciIGQ9Ik02MC4wIDI1OS4yVjI0Ny42TDk4LjIgMjQzLjNIMTAzLjBWMjU5LjJaTTgzLjkgMjU5LjJRODQuNSAyNDQuOCA4NC44IDIyOS4zUTg1LjAgMjEzLjcgODUuMCAxOTcuNVE4NS4wIDE4MS4yIDg1LjAgMTY1LjVWMTUzLjJRODUuMCAxMzcuNiA4NS4wIDEyMS42UTg1LjAgMTA1LjYgODQuOCA5MC4wUTg0LjYgNzQuMyA4NC4wIDU5LjlIMTIyLjFRMTIxLjcgNzQuMSAxMjEuNCA4OS43UTEyMS4xIDEwNS40IDEyMS4xIDEyMS40UTEyMS4xIDEzNy40IDEyMS4xIDE1My4yVjE2My4zUTEyMS4xIDE4MC4wIDEyMS4xIDE5Ni42UTEyMS4xIDIxMy4xIDEyMS40IDIyOC45UTEyMS43IDI0NC42IDEyMi4xIDI1OS4yWk0xMDIuNCAyNTkuMlYyNDYuMEgxMzUuM1ExNjAuMSAyNDYuMCAxNzIuOSAyMzUuMlExODUuOCAyMjQuNCAxODUuOCAyMDQuNFExODUuOCAxODMuMCAxNzMuMiAxNzIuNlExNjAuNyAxNjIuMSAxMzMuOSAxNjIuMUgxMDIuNFYxNDkuNUgxMzIuNlExNDguMSAxNDkuNSAxNTguMCAxNDUuMlExNjguMCAxNDAuOCAxNzIuOCAxMzIuMFExNzcuNyAxMjMuMSAxNzcuNyAxMDkuOFExNzcuNyA5Ni43IDE3My4xIDg4LjdRMTY4LjUgODAuNiAxNTkuNCA3Ni44UTE1MC4zIDczLjAgMTM2LjggNzMuMEgxMDIuNFY1OS45SDE0Ni4wUTE2OS4wIDU5LjkgMTgzLjggNjYuMVExOTguNiA3Mi4yIDIwNS44IDgyLjhRMjEzLjAgOTMuNSAyMTMuMCAxMDcuM1EyMTMuMCAxMTkuNCAyMDYuOCAxMjkuOFEyMDAuNyAxNDAuMiAxODcuMiAxNDcuMVExNzMuNyAxNTQuMSAxNTEuMiAxNTYuMVYxNTMuNVExNzYuMyAxNTQuOCAxOTIuMiAxNjEuNlEyMDguMSAxNjguNCAyMTUuNyAxNzkuM1EyMjMuMyAxOTAuMSAyMjMuMyAyMDQuM1EyMjMuMyAyMTQuOCAyMTguNyAyMjQuN1EyMTQuMCAyMzQuNSAyMDQuMSAyNDIuM1ExOTQuMiAyNTAuMSAxNzguMiAyNTQuNlExNjIuMiAyNTkuMiAxMzkuNiAyNTkuMlpNNjAuMCA3MS41VjU5LjlIMTAzLjBWNzUuOEg5OC4yWiBNMjQ0LjUgMjU5LjJWMjQ3LjZMMjgyLjcgMjQzLjNIMjk0LjNMMzMzLjUgMjQ3LjZWMjU5LjJaTTI2OC40IDI1OS4yUTI2OS4wIDI0NC45IDI2OS4zIDIyOS40UTI2OS41IDIxMy45IDI2OS41IDE5Ny43UTI2OS41IDE4MS41IDI2OS41IDE2NS45VjE1Mi44UTI2OS41IDEzNy4zIDI2OS41IDEyMS4zUTI2OS41IDEwNS40IDI2OS4zIDg5LjhRMjY5LjEgNzQuMiAyNjguNSA1OS45SDMwNi45UTMwNi41IDc0LjAgMzA2LjIgODkuNlEzMDUuOSAxMDUuMiAzMDUuOSAxMjEuMVEzMDUuOSAxMzcuMCAzMDUuOSAxNTIuOFYxNjkuNlEzMDUuOSAxODQuMCAzMDUuOSAxOTkuMlEzMDUuOSAyMTQuMyAzMDYuMiAyMjkuNVEzMDYuNSAyNDQuNyAzMDYuOSAyNTkuMlpNMjg2LjggMTc5LjZWMTY2LjVIMzIwLjNRMzM2LjAgMTY2LjUgMzQ1LjggMTYwLjRRMzU1LjYgMTU0LjIgMzYwLjMgMTQzLjNRMzY0LjkgMTMyLjMgMzY0LjkgMTE4LjJRMzY0LjkgOTYuNSAzNTMuNiA4NC44UTM0Mi4zIDczLjAgMzE5LjEgNzMuMEgyODYuOFY1OS45SDMyMi4zUTM0OS42IDU5LjkgMzY2LjggNjcuMlEzODQuMSA3NC41IDM5Mi41IDg3LjZRNDAwLjkgMTAwLjcgNDAwLjkgMTE4LjJRNDAwLjkgMTM0LjggMzkyLjggMTQ4LjhRMzg0LjggMTYyLjggMzY2LjYgMTcxLjJRMzQ4LjUgMTc5LjYgMzE3LjggMTc5LjZaTTI0NC41IDcxLjVWNTkuOUgyODkuOFY3NS44SDI4Mi43WiBNNDE2LjcgMjU5LjJWMjQ3LjZMNDU0LjkgMjQzLjNINDY0LjZMNTAzLjEgMjQ3LjZWMjU5LjJaTTQ0MC42IDI1OS4yUTQ0MS4yIDI0NC45IDQ0MS41IDIyOS40UTQ0MS43IDIxMy45IDQ0MS43IDE5Ny43UTQ0MS43IDE4MS41IDQ0MS43IDE2NS45VjE1Mi44UTQ0MS43IDEzNy4zIDQ0MS43IDEyMS4zUTQ0MS43IDEwNS40IDQ0MS41IDg5LjhRNDQxLjIgNzQuMiA0NDAuNiA1OS45SDQ3OS4xUTQ3OC43IDc0LjAgNDc4LjQgODkuNlE0NzguMSAxMDUuMiA0NzguMSAxMjEuMVE0NzguMSAxMzcuMCA0NzguMSAxNTIuOFYxNjUuOFE0NzguMSAxODEuMyA0NzguMSAxOTcuNFE0NzguMSAyMTMuNSA0NzguNCAyMjkuMVE0NzguNyAyNDQuNyA0NzkuMSAyNTkuMlpNNDE2LjcgNzEuNVY1OS45SDUwMy4xVjcxLjVMNDY0LjYgNzUuOEg0NTQuOVogTTU4OS41IDEyOC44VjEyMy42TDYwMS40IDEyMi45SDYwMi42VjEyOC44Wk01OTguMyAxMjguOFE1OTguNCAxMjQuMCA1OTguNCAxMTkuMlE1OTguNCAxMTQuNCA1OTguNCAxMDkuNVE1OTguNCAxMDQuNiA1OTguNCA5OS44Vjk1LjJRNTk4LjQgOTAuMyA1OTguNCA4NS41UTU5OC40IDgwLjcgNTk4LjQgNzUuOFE1OTguNCA3MS4wIDU5OC4zIDY2LjJINjA5LjdRNjA5LjYgNzAuOSA2MDkuNiA3NS44UTYwOS41IDgwLjYgNjA5LjUgODUuNFE2MDkuNSA5MC4zIDYwOS41IDk1LjJWOTkuMlE2MDkuNSAxMDQuMyA2MDkuNSAxMDkuM1E2MDkuNSAxMTQuMyA2MDkuNiAxMTkuMVE2MDkuNiAxMjQuMCA2MDkuNyAxMjguOFpNNjA1LjMgMTI4LjhWMTIzLjVINjE1LjdRNjI0LjUgMTIzLjUgNjI4LjYgMTIwLjNRNjMyLjggMTE3LjIgNjMyLjggMTExLjNRNjMyLjggMTA1LjIgNjI4LjcgMTAyLjFRNjI0LjYgOTguOSA2MTUuNyA5OC45SDYwNC4zVjkzLjhINjE1LjJRNjIwLjIgOTMuOCA2MjMuNCA5Mi41UTYyNi43IDkxLjMgNjI4LjMgODguN1E2MjkuOSA4Ni4yIDYyOS45IDgyLjNRNjI5LjkgNzguNSA2MjguMyA3Ni4xUTYyNi44IDczLjcgNjIzLjcgNzIuNlE2MjAuNiA3MS41IDYxNi4wIDcxLjVINjA1LjNWNjYuMkg2MTguM1E2MjUuNCA2Ni4yIDYzMC40IDY4LjBRNjM1LjUgNjkuOCA2MzguMiA3My4yUTY0MS4wIDc2LjUgNjQxLjAgODEuMlE2NDEuMCA4NS43IDYzOC42IDg4LjhRNjM2LjMgOTEuOSA2MzEuOSA5My42UTYyNy42IDk1LjQgNjIxLjQgOTUuOFY5Ni4zUTYyOC44IDk2LjYgNjMzLjkgOTguNFE2MzkuMCAxMDAuMSA2NDEuNiAxMDMuM1E2NDQuMyAxMDYuNSA2NDQuMyAxMTEuMlE2NDQuMyAxMTQuOSA2NDIuNyAxMTguMlE2NDEuMCAxMjEuNCA2MzcuNyAxMjMuOFE2MzQuNCAxMjYuMiA2MjkuMyAxMjcuNVE2MjQuMiAxMjguOCA2MTcuMyAxMjguOFpNNTg5LjUgNzEuNFY2Ni4ySDYwMi42VjcyLjFINjAxLjRaIE02NTEuOCAxMjguOFYxMjQuMUw2NjIuMSAxMjMuMUg2NjUuOEw2NzUuOSAxMjQuMVYxMjguOFpNNjU4LjcgMTI4LjhRNjU4LjggMTI2LjAgNjU4LjggMTIyLjVRNjU4LjggMTE5LjEgNjU4LjggMTE1LjRRNjU4LjkgMTExLjggNjU4LjkgMTA4LjZWMTAzLjhRNjU4LjkgMTAwLjMgNjU4LjggOTcuNFE2NTguOCA5NC41IDY1OC43IDkxLjVMNjUxLjMgOTEuMVY4Ni44TDY2Ni40IDgxLjlMNjY5LjEgODIuNEw2NjkuMCA5NC4yVjEwOC42UTY2OS4wIDExMS44IDY2OS4wIDExNS40UTY2OS4xIDExOS4xIDY2OS4xIDEyMi41UTY2OS4xIDEyNi4wIDY2OS4xIDEyOC44Wk02NjMuNyA3My4xUTY2MC44IDczLjEgNjU4LjkgNzEuMlE2NTYuOSA2OS4zIDY1Ni45IDY2LjVRNjU2LjkgNjMuNyA2NTguOSA2MS44UTY2MC44IDYwLjAgNjYzLjcgNjAuMFE2NjYuNiA2MC4wIDY2OC41IDYxLjhRNjcwLjQgNjMuNyA2NzAuNCA2Ni41UTY3MC40IDY5LjMgNjY4LjUgNzEuMlE2NjYuNiA3My4xIDY2My43IDczLjFaIE02ODMuMiAxMjguOFYxMjQuMUw2OTMuNSAxMjMuMUg2OTcuN0w3MDkuMyAxMjQuMVYxMjguOFpNNjkwLjEgMTI4LjhRNjkwLjEgMTI2LjAgNjkwLjEgMTIyLjVRNjkwLjIgMTE5LjEgNjkwLjIgMTE1LjRRNjkwLjIgMTExLjggNjkwLjIgMTA4LjZWMTAzLjZRNjkwLjIgMTAxLjIgNjkwLjIgOTkuM1E2OTAuMiA5Ny4zIDY5MC4xIDk1LjRRNjkwLjEgOTMuNSA2OTAuMSA5MS41TDY4Mi42IDkxLjFWODYuOEw2OTYuMSA4MS45TDY5OC44IDgyLjRMNjk5LjcgOTUuMEw3MDAuMyA5NS4xVjEwOC42UTcwMC4zIDExMS44IDcwMC40IDExNS40UTcwMC40IDExOS4xIDcwMC40IDEyMi41UTcwMC40IDEyNi4wIDcwMC41IDEyOC44Wk02OTkuNCAxMDIuNSA2OTguNSA5NS4zSDcwMC44UTcwMi40IDkxLjAgNzA0LjQgODcuOVE3MDYuNCA4NC44IDcwOC45IDgzLjJRNzExLjQgODEuNSA3MTQuNCA4MS41UTcxNy4zIDgxLjUgNzE5LjIgODMuMFE3MjEuMSA4NC40IDcyMS44IDg2LjVRNzIxLjYgODkuNiA3MjAuMCA5MS42UTcxOC40IDkzLjcgNzE1LjMgOTMuN1E3MTMuMyA5My43IDcxMS44IDkyLjlRNzEwLjIgOTIuMCA3MDguOSA5MC43TDcwNi44IDg4LjZMNzExLjcgODguNFE3MDcuMiA5MC41IDcwNC4yIDk0LjJRNzAxLjIgOTguMCA2OTkuNCAxMDIuNVogTTczNy41IDg4LjRWODIuNkg3NTQuOVY4OC40Wk03NDQuNiAxMjkuOVE3MzkuMCAxMjkuOSA3MzUuNiAxMjYuOVE3MzIuMiAxMjMuOSA3MzIuMiAxMTcuNVE3MzIuMiAxMTUuNiA3MzIuMyAxMTMuOVE3MzIuMyAxMTIuMSA3MzIuMyAxMDkuOFY4OC40SDcyNC41VjgzLjZMNzM2LjMgODIuMkw3MzIuNiA4NS4yTDczNi40IDY5LjVINzQzLjFMNzQyLjEgODUuNkw3NDIuNCA4Ni41VjExNi42UTc0Mi40IDEyMC4yIDc0NC4wIDEyMS44UTc0NS41IDEyMy40IDc0OC4yIDEyMy40UTc0OS45IDEyMy40IDc1MS4zIDEyMi45UTc1Mi43IDEyMi40IDc1NC4wIDEyMS42TDc1Ni4yIDEyNS4zUTc1NS4yIDEyNi41IDc1My41IDEyNy41UTc1MS45IDEyOC42IDc0OS42IDEyOS4yUTc0Ny40IDEyOS45IDc0NC42IDEyOS45WiBNNzYwLjUgMTI4LjhWMTI0LjFMNzcwLjggMTIzLjFINzc0LjVMNzg0LjQgMTI0LjFWMTI4LjhaTTc2Ny41IDEyOC44UTc2Ny41IDEyNi4wIDc2Ny41IDEyMi41UTc2Ny42IDExOS4xIDc2Ny42IDExNS40UTc2Ny42IDExMS44IDc2Ny42IDEwOC42VjY4LjlMNzU5LjkgNjcuNVY2My40TDc3NS4wIDYwLjFMNzc3LjggNjAuNUw3NzcuNiA3Mi43TDc3Ny41IDkyLjRMNzc3LjcgOTMuMFYxMDguNlE3NzcuNyAxMTEuOCA3NzcuNyAxMTUuNFE3NzcuOCAxMTkuMSA3NzcuOCAxMjIuNVE3NzcuOCAxMjYuMCA3NzcuOSAxMjguOFpNNzkxLjQgMTI4LjhWMTI0LjFMODAxLjQgMTIzLjFIODA1LjFMODE1LjIgMTI0LjFWMTI4LjhaTTc5OC4wIDEyOC44UTc5OC4wIDEyNi4wIDc5OC4xIDEyMi42UTc5OC4xIDExOS4xIDc5OC4xIDExNS41UTc5OC4xIDExMS44IDc5OC4xIDEwOC42Vjk5LjRRNzk4LjEgOTMuOSA3OTYuMyA5MS42UTc5NC41IDg5LjMgNzkwLjUgODkuM1E3ODguMiA4OS4zIDc4NS45IDkwLjFRNzgzLjUgOTAuOCA3ODEuMiA5Mi4yUTc3OC44IDkzLjYgNzc2LjMgOTUuN0w3NzUuNSA5MS4ySDc3OC41UTc4MC40IDg4LjQgNzgyLjggODYuMVE3ODUuMyA4My45IDc4OC4yIDgyLjZRNzkxLjIgODEuMyA3OTQuNyA4MS4zUTgwMS40IDgxLjMgODA0LjkgODUuNFE4MDguMyA4OS41IDgwOC4zIDk3LjhWMTA4LjZRODA4LjMgMTExLjggODA4LjMgMTE1LjVRODA4LjMgMTE5LjEgODA4LjMgMTIyLjZRODA4LjQgMTI2LjAgODA4LjQgMTI4LjhaIE04MjEuMCAxMjguOFYxMjMuNkw4MzMuNiAxMjIuOUg4MzcuNkw4NTAuOSAxMjMuNlYxMjguOFpNODI5LjggMTI4LjhRODI5LjggMTI0LjAgODI5LjkgMTE5LjJRODI5LjkgMTE0LjQgODI5LjkgMTA5LjZRODI5LjkgMTA0LjcgODI5LjkgOTkuOFY5NS4xUTgyOS45IDkwLjMgODI5LjkgODUuNVE4MjkuOSA4MC42IDgyOS45IDc1LjhRODI5LjggNzEuMCA4MjkuOCA2Ni4ySDg0MS4yUTg0MS4yIDcwLjkgODQxLjEgNzUuOFE4NDEuMSA4MC42IDg0MS4xIDg1LjRRODQxLjEgOTAuMiA4NDEuMSA5NS4xVjEwMS4zUTg0MS4xIDEwNS42IDg0MS4xIDExMC4xUTg0MS4xIDExNC42IDg0MS4xIDExOS4zUTg0MS4yIDEyNC4wIDg0MS4yIDEyOC44Wk04MzYuMCAxMDQuNVY5OS4zSDg0NS45UTg1MS45IDk5LjMgODU1LjYgOTcuNlE4NTkuMiA5NS45IDg2MC44IDkyLjdRODYyLjUgODkuNSA4NjIuNSA4NS4wUTg2Mi41IDc4LjMgODU4LjcgNzQuOVE4NTQuOSA3MS41IDg0Ni40IDcxLjVIODM2LjhWNjYuMkg4NDcuNVE4NTYuMyA2Ni4yIDg2Mi4xIDY4LjVRODY4LjAgNzAuNyA4NzAuOSA3NC45UTg3My44IDc5LjEgODczLjggODQuOVE4NzMuOCA5MC40IDg3MC45IDk0LjlRODY4LjAgOTkuNCA4NjEuOSAxMDEuOVE4NTUuNyAxMDQuNSA4NDUuOCAxMDQuNVpNODIxLjAgNzEuNFY2Ni4ySDgzNC4xVjcyLjFIODMyLjhaIE04ODAuNiAxMjguOFYxMjQuMUw4OTAuOSAxMjMuMUg4OTUuMUw5MDYuNyAxMjQuMVYxMjguOFpNODg3LjUgMTI4LjhRODg3LjUgMTI2LjAgODg3LjUgMTIyLjVRODg3LjYgMTE5LjEgODg3LjYgMTE1LjRRODg3LjYgMTExLjggODg3LjYgMTA4LjZWMTAzLjZRODg3LjYgMTAxLjIgODg3LjYgOTkuM1E4ODcuNiA5Ny4zIDg4Ny41IDk1LjRRODg3LjUgOTMuNSA4ODcuNSA5MS41TDg4MC4wIDkxLjFWODYuOEw4OTMuNSA4MS45TDg5Ni4yIDgyLjRMODk3LjEgOTUuMEw4OTcuOCA5NS4xVjEwOC42UTg5Ny44IDExMS44IDg5Ny44IDExNS40UTg5Ny44IDExOS4xIDg5Ny44IDEyMi41UTg5Ny44IDEyNi4wIDg5Ny45IDEyOC44Wk04OTYuOCAxMDIuNSA4OTUuOSA5NS4zSDg5OC4yUTg5OS44IDkxLjAgOTAxLjggODcuOVE5MDMuOCA4NC44IDkwNi4zIDgzLjJROTA4LjggODEuNSA5MTEuOCA4MS41UTkxNC43IDgxLjUgOTE2LjYgODMuMFE5MTguNSA4NC40IDkxOS4yIDg2LjVROTE5LjAgODkuNiA5MTcuNCA5MS42UTkxNS44IDkzLjcgOTEyLjcgOTMuN1E5MTAuNyA5My43IDkwOS4yIDkyLjlROTA3LjYgOTIuMCA5MDYuMyA5MC43TDkwNC4yIDg4LjZMOTA5LjEgODguNFE5MDQuNiA5MC41IDkwMS42IDk0LjJRODk4LjYgOTguMCA4OTYuOCAxMDIuNVogTTk0Ny41IDEzMC4xUTk0MC40IDEzMC4xIDkzNS4yIDEyNy4yUTkzMC4wIDEyNC4zIDkyNy4yIDExOC45UTkyNC40IDExMy42IDkyNC40IDEwNi4zUTkyNC40IDk4LjkgOTI3LjMgOTMuMlE5MzAuMiA4Ny42IDkzNS4zIDg0LjRROTQwLjUgODEuMyA5NDcuMCA4MS4zUTk1Mi45IDgxLjMgOTU3LjIgODMuNlE5NjEuNSA4NS45IDk2NC4wIDkwLjFROTY2LjQgOTQuMyA5NjYuNCAxMDAuMVE5NjYuNCAxMDEuOSA5NjYuMiAxMDMuNVE5NjYuMCAxMDUuMiA5NjUuNyAxMDYuNEg5MzAuNlYxMDEuOEg5NTMuN1E5NTUuNiAxMDEuMSA5NTYuMiA5OS44UTk1Ni44IDk4LjYgOTU2LjggOTYuOFE5NTYuOCA5My4zIDk1NS42IDkxLjBROTU0LjQgODguNiA5NTIuMiA4Ny41UTk1MC4wIDg2LjMgOTQ3LjAgODYuM1E5NDMuNiA4Ni4zIDk0MC45IDg4LjJROTM4LjEgOTAuMSA5MzYuNSA5NC4yUTkzNC45IDk4LjQgOTM0LjkgMTA1LjFROTM0LjkgMTEwLjkgOTM2LjggMTE0LjlROTM4LjcgMTE4LjkgOTQyLjIgMTIxLjBROTQ1LjYgMTIzLjEgOTUwLjIgMTIzLjFROTU0LjkgMTIzLjEgOTU4LjEgMTIxLjRROTYxLjMgMTE5LjcgOTYzLjggMTE2LjdMOTY2LjkgMTE5LjNROTY0LjkgMTIyLjUgOTYyLjMgMTI0LjlROTU5LjcgMTI3LjQgOTU2LjIgMTI4LjdROTUyLjYgMTMwLjEgOTQ3LjUgMTMwLjFaIE05NzQuMyAxNTAuNVYxNDUuN0w5ODQuOCAxNDQuOEg5ODguOEwxMDAwLjEgMTQ1LjdWMTUwLjVaTTk4MS41IDE1MC41UTk4MS42IDE0Ny4yIDk4MS42IDE0NC4xUTk4MS42IDE0MC45IDk4MS42IDEzNy44UTk4MS43IDEzNC42IDk4MS43IDEzMS42VjEwMy42UTk4MS43IDEwMS4yIDk4MS42IDk5LjNROTgxLjYgOTcuMyA5ODEuNiA5NS40UTk4MS42IDkzLjUgOTgxLjUgOTEuNUw5NzQuMSA5MS4xVjg2LjhMOTg3LjQgODEuOUw5OTAuMSA4Mi4zTDk5MS4yIDkxLjBMOTkxLjggOTEuM1YxMjAuNkw5OTEuMyAxMjEuMEw5OTEuNyAxMzIuMlE5OTEuNyAxMzUuMSA5OTEuNyAxMzguMlE5OTEuNyAxNDEuMiA5OTEuNyAxNDQuM1E5OTEuOCAxNDcuMyA5OTEuOCAxNTAuNVpNMTAwNS45IDEzMC4xUTEwMDIuNCAxMzAuMSA5OTkuOSAxMjkuMFE5OTcuMyAxMjcuOSA5OTUuMyAxMjUuOFE5OTMuMyAxMjMuNyA5OTEuNiAxMjAuOEg5ODcuOUw5ODguNCAxMTQuMlE5OTEuOSAxMTguOCA5OTUuMSAxMjEuMVE5OTguNCAxMjMuNCAxMDAyLjQgMTIzLjRRMTAwNS45IDEyMy40IDEwMDguNyAxMjEuNlExMDExLjQgMTE5LjggMTAxMy4wIDExNS45UTEwMTQuNyAxMTIuMCAxMDE0LjcgMTA2LjBRMTAxNC43IDk3LjAgMTAxMS4zIDkyLjZRMTAwOC4wIDg4LjIgMTAwMi45IDg4LjJRMTAwMC4zIDg4LjIgOTk4LjAgODkuMlE5OTUuNiA5MC4yIDk5My4zIDkyLjNROTkwLjkgOTQuMyA5ODguMyA5Ny4zTDk4Ny44IDkwLjhIOTkxLjZROTkzLjUgODcuOSA5OTUuNiA4NS44UTk5Ny43IDgzLjcgMTAwMC40IDgyLjVRMTAwMy4xIDgxLjMgMTAwNi42IDgxLjNRMTAxMS45IDgxLjMgMTAxNi4yIDg0LjFRMTAyMC40IDg2LjkgMTAyMi45IDkyLjNRMTAyNS40IDk3LjcgMTAyNS40IDEwNS41UTEwMjUuNCAxMTMuMiAxMDIyLjggMTE4LjdRMTAyMC4zIDEyNC4yIDEwMTUuOCAxMjcuMVExMDExLjQgMTMwLjEgMTAwNS45IDEzMC4xWiBNNTg5LjUgMjU5LjJWMjU0LjBMNjAyLjEgMjUzLjNINjA1LjhMNjE4LjUgMjU0LjBWMjU5LjJaTTU5OC4zIDI1OS4yUTU5OC40IDI1NC40IDU5OC40IDI0OS42UTU5OC40IDI0NC44IDU5OC40IDIzOS45UTU5OC40IDIzNS4wIDU5OC40IDIzMC4yVjIyNS41UTU5OC40IDIyMC42IDU5OC40IDIxNS44UTU5OC40IDIxMS4wIDU5OC40IDIwNi4yUTU5OC40IDIwMS4zIDU5OC4zIDE5Ni41SDYwOS43UTYwOS43IDIwMS4zIDYwOS42IDIwNi4xUTYwOS42IDIxMC45IDYwOS42IDIxNS43UTYwOS42IDIyMC42IDYwOS42IDIyNS41VjIzMC4yUTYwOS42IDIzNS4wIDYwOS42IDIzOS44UTYwOS42IDI0NC43IDYwOS42IDI0OS41UTYwOS43IDI1NC4zIDYwOS43IDI1OS4yWk01ODkuNSAyMDEuN1YxOTYuNUg2MTguNVYyMDEuN0w2MDUuOCAyMDIuNEg2MDIuMVogTTYyNS42IDI1OS4yVjI1NC40TDYzNS45IDI1My41SDYzOS43TDY0OS40IDI1NC40VjI1OS4yWk02MzIuNiAyNTkuMlE2MzIuNiAyNTYuNCA2MzIuNiAyNTIuOVE2MzIuNiAyNDkuNCA2MzIuNyAyNDUuOFE2MzIuNyAyNDIuMSA2MzIuNyAyMzkuMFYyMzQuMFE2MzIuNyAyMzEuNiA2MzIuNyAyMjkuNlE2MzIuNiAyMjcuNiA2MzIuNiAyMjUuOFE2MzIuNiAyMjMuOSA2MzIuNiAyMjEuOUw2MjUuMSAyMjEuNVYyMTcuMkw2MzguNCAyMTIuMkw2NDEuMSAyMTIuN0w2NDIuNCAyMjIuOEw2NDIuOCAyMjIuOVYyMzkuMFE2NDIuOCAyNDIuMSA2NDIuOSAyNDUuOFE2NDIuOSAyNDkuNCA2NDIuOSAyNTIuOVE2NDIuOSAyNTYuNCA2NDMuMCAyNTkuMlpNNjU2LjMgMjU5LjJWMjU0LjRMNjY2LjMgMjUzLjVINjcwLjFMNjgwLjEgMjU0LjRWMjU5LjJaTTY2Mi45IDI1OS4yUTY2My4wIDI1Ni40IDY2My4wIDI1Mi45UTY2My4wIDI0OS40IDY2My4xIDI0NS44UTY2My4xIDI0Mi4yIDY2My4xIDIzOS4wVjIyOS44UTY2My4xIDIyNC4yIDY2MS4zIDIyMi4wUTY1OS40IDIxOS43IDY1NS40IDIxOS43UTY1My4xIDIxOS43IDY1MC44IDIyMC40UTY0OC40IDIyMS4xIDY0Ni4xIDIyMi41UTY0My43IDIyMy45IDY0MS4yIDIyNi4wTDY0MC43IDIyMS40SDY0My4xUTY0NS4yIDIxOC42IDY0Ny43IDIxNi40UTY1MC4yIDIxNC4yIDY1My4yIDIxMi45UTY1Ni4yIDIxMS42IDY1OS43IDIxMS42UTY2Ni40IDIxMS42IDY2OS44IDIxNS43UTY3My4yIDIxOS44IDY3My4yIDIyOC4xVjIzOS4wUTY3My4yIDI0Mi4yIDY3My4yIDI0NS44UTY3My4yIDI0OS40IDY3My4zIDI1Mi45UTY3My4zIDI1Ni40IDY3My4zIDI1OS4yWiBNNjk3LjIgMjE4LjdWMjEzLjBINzE0LjZWMjE4LjdaTTcwNC4zIDI2MC4yUTY5OC43IDI2MC4yIDY5NS4zIDI1Ny4yUTY5Mi4wIDI1NC4yIDY5Mi4wIDI0Ny44UTY5Mi4wIDI0Ni4wIDY5Mi4wIDI0NC4yUTY5Mi4wIDI0Mi40IDY5Mi4wIDI0MC4yVjIxOC43SDY4NC4yVjIxNC4wTDY5Ni4wIDIxMi41TDY5Mi4zIDIxNS41TDY5Ni4xIDE5OS45SDcwMi44TDcwMS44IDIxNS45TDcwMi4yIDIxNi45VjI0Ni45UTcwMi4yIDI1MC42IDcwMy43IDI1Mi4yUTcwNS4yIDI1My44IDcwNy45IDI1My44UTcwOS42IDI1My44IDcxMS4wIDI1My4yUTcxMi40IDI1Mi43IDcxMy43IDI1MS45TDcxNS45IDI1NS42UTcxNC45IDI1Ni44IDcxMy4yIDI1Ny45UTcxMS42IDI1OC45IDcwOS4zIDI1OS42UTcwNy4xIDI2MC4yIDcwNC4zIDI2MC4yWiBNNzQzLjkgMjYwLjRRNzM2LjggMjYwLjQgNzMxLjYgMjU3LjVRNzI2LjQgMjU0LjYgNzIzLjYgMjQ5LjNRNzIwLjggMjQzLjkgNzIwLjggMjM2LjZRNzIwLjggMjI5LjIgNzIzLjcgMjIzLjZRNzI2LjYgMjE4LjAgNzMxLjcgMjE0LjhRNzM2LjkgMjExLjYgNzQzLjQgMjExLjZRNzQ5LjMgMjExLjYgNzUzLjYgMjEzLjlRNzU3LjkgMjE2LjIgNzYwLjMgMjIwLjRRNzYyLjggMjI0LjYgNzYyLjggMjMwLjRRNzYyLjggMjMyLjIgNzYyLjYgMjMzLjlRNzYyLjQgMjM1LjUgNzYyLjEgMjM2LjdINzI3LjBWMjMyLjFINzUwLjBRNzUyLjAgMjMxLjQgNzUyLjYgMjMwLjJRNzUzLjIgMjI4LjkgNzUzLjIgMjI3LjFRNzUzLjIgMjIzLjYgNzUyLjAgMjIxLjNRNzUwLjggMjE5LjAgNzQ4LjYgMjE3LjhRNzQ2LjQgMjE2LjYgNzQzLjQgMjE2LjZRNzQwLjAgMjE2LjYgNzM3LjMgMjE4LjZRNzM0LjUgMjIwLjUgNzMyLjkgMjI0LjZRNzMxLjMgMjI4LjcgNzMxLjMgMjM1LjRRNzMxLjMgMjQxLjIgNzMzLjIgMjQ1LjJRNzM1LjEgMjQ5LjIgNzM4LjYgMjUxLjNRNzQyLjAgMjUzLjQgNzQ2LjYgMjUzLjRRNzUxLjMgMjUzLjQgNzU0LjUgMjUxLjdRNzU3LjcgMjUwLjAgNzYwLjIgMjQ3LjFMNzYzLjMgMjQ5LjZRNzYxLjMgMjUyLjggNzU4LjcgMjU1LjNRNzU2LjEgMjU3LjcgNzUyLjYgMjU5LjBRNzQ5LjAgMjYwLjQgNzQzLjkgMjYwLjRaIE03NzAuMyAyNTkuMlYyNTQuNEw3ODAuOCAyNTMuNUg3ODQuNUw3OTUuMSAyNTQuNFYyNTkuMlpNNzc3LjUgMjU5LjJRNzc3LjYgMjU1LjggNzc3LjYgMjUyLjRRNzc3LjYgMjQ5LjEgNzc3LjYgMjQ1LjdRNzc3LjcgMjQyLjMgNzc3LjcgMjM5LjBWMTk5LjNMNzY5LjkgMTk3LjlWMTkzLjhMNzg1LjIgMTkwLjRMNzg4LjAgMTkwLjhMNzg3LjggMjAzLjBWMjM5LjBRNzg3LjggMjQyLjMgNzg3LjggMjQ1LjdRNzg3LjggMjQ5LjEgNzg3LjggMjUyLjRRNzg3LjkgMjU1LjggNzg3LjkgMjU5LjJaIE04MDEuNiAyNTkuMlYyNTQuNEw4MTIuMSAyNTMuNUg4MTUuOEw4MjYuNCAyNTQuNFYyNTkuMlpNODA4LjggMjU5LjJRODA4LjggMjU1LjggODA4LjkgMjUyLjRRODA4LjkgMjQ5LjEgODA4LjkgMjQ1LjdRODA4LjkgMjQyLjMgODA4LjkgMjM5LjBWMTk5LjNMODAxLjIgMTk3LjlWMTkzLjhMODE2LjUgMTkwLjRMODE5LjIgMTkwLjhMODE5LjAgMjAzLjBWMjM5LjBRODE5LjAgMjQyLjMgODE5LjEgMjQ1LjdRODE5LjEgMjQ5LjEgODE5LjEgMjUyLjRRODE5LjEgMjU1LjggODE5LjIgMjU5LjJaIE04MzMuMyAyNTkuMlYyNTQuNEw4NDMuNiAyNTMuNUg4NDcuNEw4NTcuNCAyNTQuNFYyNTkuMlpNODQwLjMgMjU5LjJRODQwLjMgMjU2LjQgODQwLjMgMjUyLjlRODQwLjMgMjQ5LjQgODQwLjQgMjQ1LjhRODQwLjQgMjQyLjEgODQwLjQgMjM5LjBWMjM0LjFRODQwLjQgMjMwLjYgODQwLjQgMjI3LjhRODQwLjMgMjI0LjkgODQwLjMgMjIxLjlMODMyLjggMjIxLjVWMjE3LjJMODQ3LjkgMjEyLjJMODUwLjcgMjEyLjdMODUwLjUgMjI0LjZWMjM5LjBRODUwLjUgMjQyLjEgODUwLjYgMjQ1LjhRODUwLjYgMjQ5LjQgODUwLjYgMjUyLjlRODUwLjYgMjU2LjQgODUwLjcgMjU5LjJaTTg0NS4yIDIwMy40UTg0Mi40IDIwMy40IDg0MC40IDIwMS42UTgzOC40IDE5OS43IDgzOC40IDE5Ni45UTgzOC40IDE5NC4wIDg0MC40IDE5Mi4yUTg0Mi40IDE5MC4zIDg0NS4yIDE5MC4zUTg0OC4xIDE5MC4zIDg1MC4wIDE5Mi4yUTg1Mi4wIDE5NC4wIDg1Mi4wIDE5Ni45UTg1Mi4wIDE5OS43IDg1MC4wIDIwMS41UTg0OC4xIDIwMy40IDg0NS4yIDIwMy40WiBNODg0LjEgMjgxLjJRODc3LjQgMjgxLjIgODcyLjkgMjc5LjdRODY4LjMgMjc4LjIgODY2LjAgMjc1LjZRODYzLjcgMjczLjEgODYzLjcgMjY5LjhRODYzLjcgMjY3LjAgODY1LjEgMjY1LjBRODY2LjUgMjYyLjkgODY5LjUgMjYxLjRRODcyLjQgMjU5LjggODc3LjEgMjU4LjVMODc3LjggMjU5LjJRODc2LjIgMjYwLjQgODc1LjEgMjYxLjhRODc0LjAgMjYzLjIgODczLjQgMjY0LjdRODcyLjggMjY2LjMgODcyLjggMjY4LjFRODcyLjggMjcwLjUgODc0LjIgMjcyLjNRODc1LjUgMjc0LjEgODc4LjMgMjc1LjFRODgxLjEgMjc2LjEgODg1LjUgMjc2LjFRODkwLjYgMjc2LjEgODk0LjEgMjc0LjlRODk3LjYgMjczLjYgODk5LjQgMjcxLjVROTAxLjEgMjY5LjQgOTAxLjEgMjY3LjBROTAxLjEgMjY0LjAgODk5LjAgMjYyLjFRODk3LjAgMjYwLjMgODkyLjQgMjYwLjNIODgwLjNRODc4LjcgMjYwLjMgODc3LjIgMjYwLjNRODc1LjcgMjYwLjIgODc0LjMgMjYwLjFWMjU4LjRRODcwLjcgMjU3LjcgODY4LjUgMjU2LjBRODY2LjMgMjU0LjMgODY2LjMgMjUxLjBRODY2LjMgMjQ4LjAgODY4LjQgMjQ1LjhRODcwLjUgMjQzLjYgODc0LjYgMjQxLjdWMjM5LjVMODc5LjMgMjQwLjJRODc3LjAgMjQyLjIgODc1LjkgMjQzLjdRODc0LjkgMjQ1LjEgODc0LjkgMjQ3LjBRODc0LjkgMjQ5LjMgODc2LjUgMjUwLjVRODc4LjAgMjUxLjcgODgxLjcgMjUxLjdIODkzLjdRODk5LjMgMjUxLjcgOTAyLjkgMjUzLjNROTA2LjUgMjU0LjkgOTA4LjMgMjU3LjdROTEwLjAgMjYwLjUgOTEwLjAgMjY0LjJROTEwLjAgMjY3LjcgOTA4LjEgMjcwLjhROTA2LjIgMjczLjggOTAyLjggMjc2LjJRODk5LjMgMjc4LjUgODk0LjYgMjc5LjlRODg5LjggMjgxLjIgODg0LjEgMjgxLjJaTTg4NC41IDI0My4wUTg3OC45IDI0My4wIDg3NC43IDI0MS4yUTg3MC41IDIzOS4zIDg2OC4xIDIzNS44UTg2NS44IDIzMi4zIDg2NS44IDIyNy40UTg2NS44IDIyMi42IDg2OC4yIDIxOS4xUTg3MC41IDIxNS41IDg3NC43IDIxMy42UTg3OC45IDIxMS42IDg4NC41IDIxMS42UTg4OC4zIDIxMS42IDg5MS4yIDIxMi41UTg5NC4xIDIxMy40IDg5Ni4zIDIxNC45UTg5OC40IDIxNi41IDg5OS42IDIxOC41TDkwMC40IDIxOC42UTkwMS44IDIyMC4zIDkwMi41IDIyMi40UTkwMy4yIDIyNC41IDkwMy4yIDIyNy4zUTkwMy4yIDIzMi4wIDkwMC44IDIzNS42UTg5OC41IDIzOS4xIDg5NC4zIDI0MS4xUTg5MC4xIDI0My4wIDg4NC41IDI0My4wWk04ODQuNCAyMzguNFE4ODcuMiAyMzguNCA4ODkuMyAyMzcuMFE4OTEuMyAyMzUuNyA4OTIuNCAyMzMuMVE4OTMuNSAyMzAuNiA4OTMuNSAyMjcuMlE4OTMuNSAyMjMuOCA4OTIuNCAyMjEuNFE4OTEuNCAyMTguOSA4ODkuNCAyMTcuNlE4ODcuNCAyMTYuMyA4ODQuNiAyMTYuM1E4ODEuOCAyMTYuMyA4NzkuOCAyMTcuNlE4NzcuNyAyMTkuMCA4NzYuNiAyMjEuNVE4NzUuNiAyMjMuOSA4NzUuNiAyMjcuNFE4NzUuNiAyMzAuNyA4NzYuNiAyMzMuMlE4NzcuNyAyMzUuNyA4NzkuNyAyMzcuMVE4ODEuNiAyMzguNCA4ODQuNCAyMzguNFpNODk3LjAgMjIwLjNWMjE3LjVIODk5LjNMOTA4LjIgMjExLjJMOTExLjMgMjExLjZWMjIwLjNaIE05NDEuMCAyNjAuNFE5MzMuOSAyNjAuNCA5MjguNyAyNTcuNVE5MjMuNSAyNTQuNiA5MjAuNyAyNDkuM1E5MTcuOSAyNDMuOSA5MTcuOSAyMzYuNlE5MTcuOSAyMjkuMiA5MjAuOCAyMjMuNlE5MjMuNyAyMTguMCA5MjguOSAyMTQuOFE5MzQuMCAyMTEuNiA5NDAuNSAyMTEuNlE5NDYuNCAyMTEuNiA5NTAuNyAyMTMuOVE5NTUuMSAyMTYuMiA5NTcuNSAyMjAuNFE5NTkuOSAyMjQuNiA5NTkuOSAyMzAuNFE5NTkuOSAyMzIuMiA5NTkuNyAyMzMuOVE5NTkuNSAyMzUuNSA5NTkuMiAyMzYuN0g5MjQuMVYyMzIuMUg5NDcuMlE5NDkuMSAyMzEuNCA5NDkuNyAyMzAuMlE5NTAuMyAyMjguOSA5NTAuMyAyMjcuMVE5NTAuMyAyMjMuNiA5NDkuMSAyMjEuM1E5NDguMCAyMTkuMCA5NDUuNyAyMTcuOFE5NDMuNSAyMTYuNiA5NDAuNSAyMTYuNlE5MzcuMSAyMTYuNiA5MzQuNCAyMTguNlE5MzEuNyAyMjAuNSA5MzAuMSAyMjQuNlE5MjguNCAyMjguNyA5MjguNCAyMzUuNFE5MjguNCAyNDEuMiA5MzAuNCAyNDUuMlE5MzIuMyAyNDkuMiA5MzUuNyAyNTEuM1E5MzkuMSAyNTMuNCA5NDMuNyAyNTMuNFE5NDguNCAyNTMuNCA5NTEuNiAyNTEuN1E5NTQuOCAyNTAuMCA5NTcuMyAyNDcuMUw5NjAuNSAyNDkuNlE5NTguNCAyNTIuOCA5NTUuOCAyNTUuM1E5NTMuMyAyNTcuNyA5NDkuNyAyNTkuMFE5NDYuMSAyNjAuNCA5NDEuMCAyNjAuNFogTTk2Ny45IDI1OS4yVjI1NC40TDk3OC4yIDI1My41SDk4Mi4wTDk5MS43IDI1NC40VjI1OS4yWk05NzQuOSAyNTkuMlE5NzQuOSAyNTYuNCA5NzQuOSAyNTIuOVE5NzUuMCAyNDkuNCA5NzUuMCAyNDUuOFE5NzUuMCAyNDIuMSA5NzUuMCAyMzkuMFYyMzQuMFE5NzUuMCAyMzEuNiA5NzUuMCAyMjkuNlE5NzUuMCAyMjcuNiA5NzQuOSAyMjUuOFE5NzQuOSAyMjMuOSA5NzQuOSAyMjEuOUw5NjcuNCAyMjEuNVYyMTcuMkw5ODAuNyAyMTIuMkw5ODMuNCAyMTIuN0w5ODQuNyAyMjIuOEw5ODUuMiAyMjIuOVYyMzkuMFE5ODUuMiAyNDIuMSA5ODUuMiAyNDUuOFE5ODUuMiAyNDkuNCA5ODUuMiAyNTIuOVE5ODUuMyAyNTYuNCA5ODUuMyAyNTkuMlpNOTk4LjYgMjU5LjJWMjU0LjRMMTAwOC42IDI1My41SDEwMTIuNEwxMDIyLjQgMjU0LjRWMjU5LjJaTTEwMDUuMyAyNTkuMlExMDA1LjMgMjU2LjQgMTAwNS4zIDI1Mi45UTEwMDUuNCAyNDkuNCAxMDA1LjQgMjQ1LjhRMTAwNS40IDI0Mi4yIDEwMDUuNCAyMzkuMFYyMjkuOFExMDA1LjQgMjI0LjIgMTAwMy42IDIyMi4wUTEwMDEuNyAyMTkuNyA5OTcuNyAyMTkuN1E5OTUuNCAyMTkuNyA5OTMuMSAyMjAuNFE5OTAuNyAyMjEuMSA5ODguNCAyMjIuNVE5ODYuMCAyMjMuOSA5ODMuNSAyMjYuMEw5ODMuMCAyMjEuNEg5ODUuNVE5ODcuNSAyMTguNiA5OTAuMCAyMTYuNFE5OTIuNSAyMTQuMiA5OTUuNSAyMTIuOVE5OTguNSAyMTEuNiAxMDAyLjAgMjExLjZRMTAwOC43IDIxMS42IDEwMTIuMSAyMTUuN1ExMDE1LjUgMjE5LjggMTAxNS41IDIyOC4xVjIzOS4wUTEwMTUuNSAyNDIuMiAxMDE1LjUgMjQ1LjhRMTAxNS42IDI0OS40IDEwMTUuNiAyNTIuOVExMDE1LjYgMjU2LjQgMTAxNS43IDI1OS4yWiBNMTA1Mi4wIDI2MC40UTEwNDQuOSAyNjAuNCAxMDM5LjggMjU3LjVRMTAzNC42IDI1NC42IDEwMzEuOCAyNDkuMlExMDI5LjAgMjQzLjkgMTAyOS4wIDIzNi42UTEwMjkuMCAyMjkuMCAxMDMyLjEgMjIzLjRRMTAzNS4yIDIxNy44IDEwNDAuNSAyMTQuN1ExMDQ1LjggMjExLjYgMTA1Mi4zIDIxMS42UTEwNTcuNSAyMTEuNiAxMDYxLjQgMjEzLjJRMTA2NS4zIDIxNC44IDEwNjcuNyAyMTcuNVExMDcwLjEgMjIwLjEgMTA3MC45IDIyMy4yUTEwNzAuNSAyMjUuNCAxMDY5LjMgMjI2LjdRMTA2OC4wIDIyOC4wIDEwNjUuNyAyMjguMFExMDYzLjIgMjI4LjAgMTA2MS43IDIyNi40UTEwNjAuMyAyMjQuOCAxMDU5LjggMjIyLjNMMTA1Ny42IDIxNC4wTDEwNjMuNCAyMTguN1ExMDYxLjMgMjE3LjcgMTA1OS4wIDIxNy4xUTEwNTYuNiAyMTYuNSAxMDUzLjcgMjE2LjVRMTA0OS43IDIxNi41IDEwNDYuNSAyMTguN1ExMDQzLjMgMjIwLjkgMTA0MS41IDIyNS4xUTEwMzkuNyAyMjkuMyAxMDM5LjcgMjM1LjNRMTAzOS43IDI0MS4zIDEwNDEuNyAyNDUuM1ExMDQzLjYgMjQ5LjMgMTA0Ni45IDI1MS4zUTEwNTAuMiAyNTMuMiAxMDU0LjUgMjUzLjJRMTA1Ny41IDI1My4yIDEwNTkuOCAyNTIuNVExMDYyLjEgMjUxLjcgMTA2NC4wIDI1MC4zUTEwNjUuOSAyNDguOSAxMDY3LjUgMjQ3LjBMMTA3MC45IDI1MC4wUTEwNjkuMiAyNTIuOSAxMDY2LjcgMjU1LjJRMTA2NC4zIDI1Ny42IDEwNjAuNyAyNTkuMFExMDU3LjEgMjYwLjQgMTA1Mi4wIDI2MC40WiBNMTEwMS4zIDI2MC40UTEwOTQuMiAyNjAuNCAxMDg5LjAgMjU3LjVRMTA4My44IDI1NC42IDEwODEuMCAyNDkuM1ExMDc4LjMgMjQzLjkgMTA3OC4zIDIzNi42UTEwNzguMyAyMjkuMiAxMDgxLjEgMjIzLjZRMTA4NC4wIDIxOC4wIDEwODkuMiAyMTQuOFExMDk0LjMgMjExLjYgMTEwMC44IDIxMS42UTExMDYuNyAyMTEuNiAxMTExLjAgMjEzLjlRMTExNS40IDIxNi4yIDExMTcuOCAyMjAuNFExMTIwLjIgMjI0LjYgMTEyMC4yIDIzMC40UTExMjAuMiAyMzIuMiAxMTIwLjAgMjMzLjlRMTExOS44IDIzNS41IDExMTkuNSAyMzYuN0gxMDg0LjRWMjMyLjFIMTEwNy41UTExMDkuNCAyMzEuNCAxMTEwLjAgMjMwLjJRMTExMC42IDIyOC45IDExMTAuNiAyMjcuMVExMTEwLjYgMjIzLjYgMTEwOS40IDIyMS4zUTExMDguMyAyMTkuMCAxMTA2LjAgMjE3LjhRMTEwMy44IDIxNi42IDExMDAuOCAyMTYuNlExMDk3LjQgMjE2LjYgMTA5NC43IDIxOC42UTEwOTIuMCAyMjAuNSAxMDkwLjQgMjI0LjZRMTA4OC44IDIyOC43IDEwODguOCAyMzUuNFExMDg4LjggMjQxLjIgMTA5MC43IDI0NS4yUTEwOTIuNiAyNDkuMiAxMDk2LjAgMjUxLjNRMTA5OS40IDI1My40IDExMDQuMCAyNTMuNFExMTA4LjcgMjUzLjQgMTExMS45IDI1MS43UTExMTUuMSAyNTAuMCAxMTE3LjYgMjQ3LjFMMTEyMC44IDI0OS42UTExMTguOCAyNTIuOCAxMTE2LjIgMjU1LjNRMTExMy42IDI1Ny43IDExMTAuMCAyNTkuMFExMTA2LjQgMjYwLjQgMTEwMS4zIDI2MC40WiIvPjwvc3ZnPg==" alt="BirthPrep Intelligence" style="height:26px;width:auto;display:block">
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<button aria-label="お知らせ" x-onClick="{{ntOpenFn}}" style="position:relative;width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><sc-if value="{{ntBadge}}" hint-placeholder-val="{{ true }}"><span class="num" style="position:absolute;top:2px;right:2px;min-width:16px;height:16px;border-radius:8px;background:#C0392B;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box">{{ntBadge}}</span></sc-if></button>
+
+<button x-onClick="{{goSet}}" aria-label="設定" style="display:flex;align-items:center;padding:0">
+<span style="width:30px;height:30px;border-radius:15px;background:#4F6A2E;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #F2F2EF">{{avP}}</span>
+<span style="width:30px;height:30px;border-radius:15px;background:#26301B;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #F2F2EF;margin-left:-8px">{{avM}}</span>
+</button>
+</div>
+</header>
+
+<main class="scroll" style="flex:1;overflow-y:auto;padding:16px 20px 88px">
+
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{sampleOn}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;border-radius:16px;background:#26301B;color:#fff;padding:12px 16px"><span style="flex:1;font-size:14px">サンプルの内容を表示しています</span><button x-onClick="{{ob.start}}" style="height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#26301B;font-size:14px;font-weight:600">自分の内容ではじめる</button></div></sc-if>
+<sc-if value="{{decDone}}" hint-placeholder-val="{{ false }}">
+<section style="border-radius:22px;overflow:hidden;background:#FFFFFF;color:#26301B">
+<img src="img/done.jpg" alt="" style="display:block;width:100%;height:170px;object-fit:cover">
+<div style="padding:14px 18px 16px"><div style="font-size:18px;font-weight:700">今日やることは終わりました。</div><div style="font-size:13px;color:#3A3A3C;margin-top:4px">あとは{{partnerName}}との時間に。明日の分は朝に並べておきます。</div></div>
+</section>
+</sc-if>
+<sc-if value="{{decOpen}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin:4px 4px 10px"><h1 style="font-size:28px;line-height:1.25;margin:0">今日やること</h1><span class="num" style="font-size:20px;font-weight:700;color:#4F6A2E">{{decN}}件</span></div>
+<section class="rows" style="border-radius:20px;background:#FFFFFF;padding:0 16px">
+<sc-for list="{{decisions}}" as="t" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 0">
+<button aria-label="完了にする" x-onClick="{{t.toggle}}" style="width:24px;height:24px;flex:none;border-radius:12px;border:1.5px solid #4F6A2E"></button>
+<button x-onClick="{{t.open}}" style="flex:1;min-width:0;text-align:left"><span style="display:block;font-size:16px;font-weight:600;line-height:1.4">{{t.n}}</span><span style="display:block;font-size:14px;color:#3A3A3C;margin-top:2px">{{t.act}} · {{t.due}}</span></button>
+<span style="font-size:20px;color:#3A3A3C">›</span>
+</div>
+</sc-for>
+</section>
+</sc-if>
+<section style="position:relative;border-radius:22px;overflow:hidden;background:#FFFFFF;height:200px;color:#26301B;margin-top:24px">
+<img src="img/hero.jpg" alt="" style="position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:left bottom">
+<div style="position:absolute;top:22px;right:20px;text-align:right">
+<div style="font-size:12px;opacity:.9">出産予定日 {{dueShort}} まで</div>
+<div style="display:flex;align-items:baseline;justify-content:flex-end;gap:4px"><span class="num big" style="font-size:48px;font-weight:700;line-height:1.05">{{daysLeft}}</span><span style="font-size:14px;font-weight:700">日</span></div>
+<div class="num" style="font-size:13px;opacity:.9;margin-top:2px">{{gaText}}</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(38,48,27,.1)"><div style="{{progStyle}}"></div></div>
+</section>
+<div style="display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 18px;border-radius:20px;background:#FFFFFF">
+<img src="{{fimg}}" alt="" style="width:40px;height:40px;flex:none;object-fit:contain">
+<span style="font-size:15px">現在のサイズ：<b>{{fruit}}</b>級 <span class="num" style="color:#3A3A3C">{{fsize}}</span></span>
+</div>
+<div style="margin-top:12px;border-radius:20px;overflow:hidden;background:#FFFFFF;color:#1D1D1F"><div style="padding:16px 18px;font-size:14px;line-height:1.65"><span style="display:block;font-size:12px;font-weight:600;color:#4F6A2E;margin-bottom:4px">今週のまとめ</span>{{brief}}</div></div>
+
+<sc-if value="{{niptUrgent}}" hint-placeholder-val="{{ true }}">
+<button x-onClick="{{goNipt}}" style="width:100%;margin-top:14px;border-radius:18px;padding:14px;box-sizing:border-box;background:#FFFFFF;border:0;display:flex;gap:12px;align-items:center">
+<span style="width:28px;height:44px;flex:none;color:#4F6A2E;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:700">NIPTの予約</span><span style="display:block;font-size:13px;color:#3A3A3C">予約締切 12/25（あと{{niptBookDays}}日）・採血 {{niptEnd}}まで</span></span>
+</button>
+</sc-if>
+<sc-if value="{{nv.show}}" hint-placeholder-val="{{ true }}">
+<button x-onClick="{{goKen}}" style="display:block;width:100%;margin-top:12px;border-radius:20px;padding:18px;box-sizing:border-box;background:#FFFFFF;color:#1D1D1F;text-align:left">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;font-weight:600;color:#4F6A2E">次の受診</span><span class="num" style="font-size:13px;font-weight:600;color:#1D1D1F">{{nv.left}}</span></div>
+<div style="font-size:18px;font-weight:700;margin-top:4px"><span class="num">{{nv.when}}</span>　{{nv.t}}</div>
+<div style="font-size:14px;color:#3A3A3C;margin-top:2px">{{nv.where}}</div>
+<div style="margin-top:10px;font-size:12px;line-height:1.7"><span style="font-weight:700;margin-right:8px">持ち物</span><span class="dots"><sc-for list="{{nv.bring}}" as="b" hint-placeholder-count="4"><span>{{b.t}}</span></sc-for></span></div>
+</button>
+</sc-if>
+<button x-onClick="{{goAi}}" style="display:flex;width:100%;align-items:center;gap:12px;margin-top:12px;border-radius:20px;background:#FFFFFF;padding:16px 18px;text-align:left">
+<span style="width:36px;height:36px;flex:none;border-radius:18px;background:#26301B;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:700">AIに任せられるタスク <span class="num">{{aiq.count}}</span>件</span><span style="display:block;font-size:14px;color:#3A3A3C">依頼文はコピペで使えます · 約{{aiq.hours}}時間浮く</span></span>
+<span style="font-size:18px;color:#4F6A2E">›</span>
+</button>
+
+<h2 style="font-size:20px;margin:28px 4px 10px">準備</h2>
+<div class="rows" style="background:#FFFFFF;border-radius:20px;padding:0 18px">
+<sc-for list="{{progress}}" as="p" hint-placeholder-count="4">
+<button x-onClick="{{p.go}}" style="width:100%;display:flex;align-items:center;gap:12px;padding:14px 0"><span style="flex:1;font-size:16px">{{p.label}}</span><span class="num" style="font-size:15px;font-weight:600">{{p.done}}<span style="font-weight:400"> / {{p.total}}</span></span><span style="font-size:20px;color:#3A3A3C">›</span></button>
+</sc-for>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin:28px 4px 10px"><h2 style="font-size:20px;margin:0">これからの予定</h2><button x-onClick="{{goRoad}}" style="font-size:13px;font-weight:700;color:#4F6A2E">全体ロードマップ</button></div>
+<div style="background:#FFFFFF;border-radius:20px;padding:0 12px">
+<div class="rows">
+<sc-for list="{{timeline}}" as="m" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 6px">
+<span class="num" style="width:40px;flex:none;font-size:12px;font-weight:700;color:#26301B">{{m.date}}</span>
+<span style="flex:1;min-width:0;font-size:14px;font-weight:500">{{m.t}}</span>
+<span class="num" style="font-size:13px;color:#3A3A3C;white-space:nowrap">あと{{m.left}}日</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<h2 style="font-size:20px;margin:28px 4px 10px">{{partnerName}}の記録</h2>
+<div class="rows" style="background:#FFFFFF;border-radius:20px;padding:0 18px">
+<button x-onClick="{{goBody}}" style="width:100%;display:flex;align-items:center;padding:14px 0"><span style="flex:1;font-size:15px">体調</span><span style="font-size:14px;color:#3A3A3C">{{bodyLast}}</span><span style="font-size:18px;margin-left:10px;color:#3A3A3C">›</span></button>
+<button x-onClick="{{goFood}}" style="width:100%;display:flex;align-items:center;padding:14px 0"><span style="flex:1;font-size:15px">食事</span><span style="font-size:14px;color:#3A3A3C">{{foodLast}}</span><span style="font-size:18px;margin-left:10px;color:#3A3A3C">›</span></button>
+</div>
+<p style="margin:8px 4px 0;font-size:14px;color:#3A3A3C">{{partnerName}}が共有した分だけ表示します。</p>
+<div class="rows" style="margin-top:28px;background:#FFFFFF;border-radius:20px;padding:0 18px"><button x-onClick="{{goGuide}}" style="width:100%;display:flex;align-items:center;padding:14px 0"><span style="flex:1;font-size:16px">育児ガイド</span><span style="font-size:20px;color:#3A3A3C">›</span></button><button x-onClick="{{goRoad}}" style="width:100%;display:flex;align-items:center;padding:14px 0"><span style="flex:1;font-size:16px">全体ロードマップ</span><span style="font-size:20px;color:#3A3A3C">›</span></button></div>
+</sc-if>
+
+<sc-if value="{{isPrep}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:28px;margin:4px 4px 12px">買い物</h1>
+<div style="position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;background:#FFFFFF"><img src="img/chotatsu.jpg" alt="" style="display:block;width:100%;height:132px;object-fit:cover;object-position:center 40%"></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#E4E4DF;border-radius:10px;padding:2px">
+<sc-for list="{{phases}}" as="ph" hint-placeholder-count="3">
+<button x-onClick="{{ph.pick}}" style="{{ph.style}}">{{ph.label}}<span class="num" style="display:block;font-size:12px;font-weight:500;opacity:.9">{{ph.count}}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px;margin:14px 0 4px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="2">
+<button x-onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{prepGroups}}" as="g" hint-placeholder-count="2">
+<h2 style="font-size:15px;font-weight:700;margin:24px 4px 8px">{{g.title}}</h2>
+<div class="rows" style="background:#FFFFFF;border-radius:20px;padding:0 16px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 0">
+<button aria-label="用意した" x-onClick="{{it.toggle}}" style="{{it.checkStyle}}"><sc-if value="{{it.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></button>
+<button x-onClick="{{it.open}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left">
+<span style="flex:1;min-width:0"><span style="display:block;{{it.nameStyle}};font-size:16px;line-height:1.4">{{it.n}}</span><span class="num" style="display:block;font-size:14px;color:#3A3A3C;margin-top:2px">{{it.q}}</span></span>
+<sc-if value="{{it.img}}" hint-placeholder-val="{{ false }}"><img src="{{it.img}}" alt="" style="width:44px;height:44px;flex:none;object-fit:contain"></sc-if><sc-if value="{{it.noImg}}" hint-placeholder-val="{{ true }}"><span style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;color:#4F6A2E"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{it.ic}}"></path></svg></span></sc-if>
+<span style="font-size:20px;color:#3A3A3C">›</span>
+</button>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{isBagPhase}}" hint-placeholder-val="{{ false }}">
+<a href="https://claude.ai/artifact/XfNVynMT1yCTi7gNTgvUP5" style="display:block;margin-top:14px;border-radius:20px;background:#FFFFFF;padding:16px 18px;font-size:14px;font-weight:500">入院バッグ全47品目のマスターはこちら ›</a>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isProc}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:28px;margin:4px 4px 12px">手続き</h1>
+<div style="position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;background:#FFFFFF"><img src="img/shinsei.jpg" alt="" style="display:block;width:100%;height:132px;object-fit:cover;object-position:center 40%"></div>
+<div style="border-radius:20px;background:#FFFFFF;padding:18px 18px 4px;margin-bottom:14px">
+<div style="font-size:13px;font-weight:600;color:#4F6A2E">世田谷区と東京都でもらえるお金（見込み）</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><span class="num big" style="font-size:34px;font-weight:700">約26万円</span><span style="font-size:14px">＋月5,000円</span></div>
+<div style="font-size:14px;color:#3A3A3C;margin-top:4px">申請しないともらえません。出産育児一時金50万円は病院で精算します。</div>
+<details style="margin-top:12px;border-top:1px solid #ECECE7"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px">内訳<span style="font-size:20px;color:#3A3A3C">›</span></summary><div class="rows"><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">妊婦支援給付金<span style="display:block;font-size:13px;color:#3A3A3C">区・現金</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">5万＋5万</span></div><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">出産費助成<span style="display:block;font-size:13px;color:#3A3A3C">区・現金</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">5万</span></div><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">無痛分娩費用助成<span style="display:block;font-size:13px;color:#3A3A3C">都</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">最大10万</span></div><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">せたがや子育て利用券<span style="display:block;font-size:13px;color:#3A3A3C">区・券</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">1万円分</span></div><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">018サポート<span style="display:block;font-size:13px;color:#3A3A3C">都・0〜18歳</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">月5,000円</span></div><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">赤ちゃんファースト<span style="display:block;font-size:13px;color:#3A3A3C">都・ギフト</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">未発表</span></div><div style="display:flex;align-items:baseline;gap:10px;padding:12px 0"><span style="flex:1;font-size:15px">出産育児一時金<span style="display:block;font-size:13px;color:#3A3A3C">病院で精算</span></span><span class="num" style="font-size:15px;font-weight:600;white-space:nowrap">50万</span></div></div></details>
+<details style="border-top:1px solid #ECECE7"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px">問い合わせ先<span style="font-size:20px;color:#3A3A3C">›</span></summary><div class="rows"><a href="tel:0354322896" style="display:flex;align-items:center;padding:12px 0;color:#1D1D1F"><span style="flex:1;font-size:15px">健康づくり課（経堂）</span><span class="num" style="font-size:15px;color:#4F6A2E;white-space:nowrap">03-5432-2896</span></a><a href="tel:0367050258" style="display:flex;align-items:center;padding:12px 0;color:#1D1D1F"><span style="flex:1;font-size:15px">給付金事務局</span><span class="num" style="font-size:15px;color:#4F6A2E;white-space:nowrap">03-6705-0258</span></a><a href="tel:0120620620" style="display:flex;align-items:center;padding:12px 0;color:#1D1D1F"><span style="flex:1;font-size:15px">無痛分娩助成（都）</span><span class="num" style="font-size:15px;color:#4F6A2E;white-space:nowrap">0120-620-620</span></a><a href="tel:0344555321" style="display:flex;align-items:center;padding:12px 0;color:#1D1D1F"><span style="flex:1;font-size:15px">シッター事務センター</span><span class="num" style="font-size:15px;color:#4F6A2E;white-space:nowrap">03-4455-5321</span></a></div></details>
+</div>
+<sc-for list="{{procGroups}}" as="g" hint-placeholder-count="2">
+<h2 style="font-size:15px;font-weight:700;margin:24px 4px 8px">{{g.title}}</h2>
+<div class="rows" style="border:0;background:#FFFFFF;border-radius:20px;overflow:hidden;padding:0 16px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:13px 0">
+<button aria-label="完了にする" x-onClick="{{it.toggle}}" style="{{it.checkStyle}}"><sc-if value="{{it.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></button>
+<button x-onClick="{{it.open}}" style="flex:1;min-width:0;display:flex;gap:10px;align-items:center;text-align:left">
+<span style="flex:1;min-width:0">
+<span style="display:block;{{it.nameStyle}}">{{it.n}}</span>
+<span style="display:block;font-size:13px;color:#3A3A3C">担当 {{it.who}}</span>
+</span>
+</button>
+<span style="{{it.dueStyle}}">{{it.due}}</span>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isBody}}" hint-placeholder-val="{{ false }}">
+<div style="position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;background:#FFFFFF"><img src="img/kpi.jpg" alt="" style="display:block;width:100%;height:132px;object-fit:cover;object-position:center"></div>
+<div class="scroll" style="display:flex;gap:6px;overflow-x:auto;margin:0 -20px 14px;padding:0 20px 2px">
+<sc-for list="{{recTabs}}" as="rt" hint-placeholder-count="5">
+<button x-onClick="{{rt.pick}}" style="{{rt.style}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{rt.ic}}"></path></svg>{{rt.l}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isAteView}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:18px;background:#E7EBDD;padding:16px;display:flex;gap:12px;align-items:center">
+<span style="width:48px;height:48px;flex:none;border-radius:24px;background:#fff;color:#3A4A24;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span>
+<div><div style="font-size:14px;font-weight:700;color:#3A4A24">つわり中の「通った」食べ物</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px">
+<div style="border:0;background:#FFFFFF;border-radius:16px;padding:12px"><div style="font-size:13px;color:#3A3A3C">通った</div><div class="num" style="font-size:22px;font-weight:700;color:#3A4A24">{{okCount}}</div></div>
+<div style="border:0;background:#FFFFFF;border-radius:16px;padding:12px"><div style="font-size:13px;color:#3A3A3C">NG</div><div class="num" style="font-size:22px;font-weight:700;color:#3A3A3C">{{ngCount}}</div></div>
+</div>
+<div style="height:14px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{ateSuggest}}" as="sg" hint-placeholder-count="8"><button x-onClick="{{sg.add}}" style="height:34px;padding:0 12px;border-radius:17px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:13px">＋ {{sg.n}}</button></sc-for>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<label style="flex:1"><span style="position:absolute;width:1px;height:1px;overflow:hidden">食べた物を入力</span><input value="{{ateText}}" x-onChange="{{onAteText}}" placeholder="ほかに食べられた物" style="width:100%;box-sizing:border-box;height:44px;border-radius:12px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 12px;font:inherit"></label>
+<button x-onClick="{{addAteText}}" style="height:44px;padding:0 16px;border-radius:12px;background:#26301B;color:#fff;font-weight:700">追加</button>
+</div>
+<div class="rows" style="border:0;background:#FFFFFF;border-radius:20px;overflow:hidden;margin-top:12px">
+<sc-for list="{{ateRows}}" as="a" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;padding:11px 14px">
+<span style="{{a.dot}}"></span>
+<div style="flex:1;font-size:14px;font-weight:500">{{a.n}}<span class="num" style="font-size:13px;color:#3A3A3C;margin-left:6px">{{a.wk}}</span></div>
+<button x-onClick="{{a.flip}}" style="{{a.btnStyle}}">{{a.btn}}</button>
+</div>
+</sc-for>
+<sc-if value="{{ateEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding:18px;text-align:center;font-size:14px;color:#3A3A3C">データなし。1件目から始めましょう</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isBathView}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:18px;background:#EEF2E4;padding:16px;display:flex;gap:12px;align-items:center">
+<span style="width:48px;height:48px;flex:none;border-radius:24px;background:#fff;color:#4F6A2E;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM6 12V6a2 2 0 0 1 4 0M8 20l-1 2M16 20l1 2"/></svg></span>
+<div><div style="font-size:14px;font-weight:700;color:#26301B">最後のお風呂：{{lastBath}}</div></div>
+</div>
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:14px;margin-top:12px">
+<div style="font-size:13px;font-weight:700">この14日間</div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px">
+<sc-for list="{{bathCal}}" as="bc" hint-placeholder-count="14"><div style="text-align:center"><span style="{{bc.style}}"></span><span class="num" style="display:block;font-size:13px;color:#3A3A3C;margin-top:2px">{{bc.d}}</span></div></sc-for>
+</div>
+</div>
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:14px;margin-top:12px">
+<div style="font-size:13px;font-weight:700">お風呂を記録</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px">
+<sc-for list="{{bathKinds}}" as="bk" hint-placeholder-count="4"><button x-onClick="{{bk.pick}}" style="{{bk.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bk.ic}}"></path></svg><span style="display:block;font-size:12px;margin-top:2px">{{bk.l}}</span></button></sc-for>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+<button aria-label="30分前にする" x-onClick="{{bathEarlier}}" style="width:44px;height:44px;border-radius:22px;background:#F4F4F5;text-align:center">−</button>
+<div style="text-align:center"><div style="font-size:13px;color:#3A3A3C">{{bathDay}}</div><div class="num" style="font-size:28px;font-weight:700">{{bathTime}}</div></div>
+<button aria-label="30分後にする" x-onClick="{{bathLater}}" style="width:44px;height:44px;border-radius:22px;background:#F4F4F5;text-align:center">＋</button>
+</div>
+<button x-onClick="{{saveBath}}" style="width:100%;margin-top:12px;height:48px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;text-align:center">{{bathSaveLabel}}</button>
+</div>
+<div class="rows" style="border:0;background:#FFFFFF;border-radius:20px;overflow:hidden;margin-top:12px">
+<sc-for list="{{bathRows}}" as="br" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;padding:11px 14px;font-size:13px"><span class="num">{{br.d}}　{{br.t}}</span><span style="font-weight:700">{{br.k}}</span></div></sc-for>
+<sc-if value="{{bathEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding:18px;text-align:center;font-size:14px;color:#3A3A3C">データなし。1件目から始めましょう</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isWishView}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,#4F6A2E,#3A4A24);display:flex;gap:12px;align-items:center">
+<span style="width:48px;height:48px;flex:none;border-radius:24px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>
+<div><div style="font-size:15px;font-weight:700">産後のごほうびリスト</div><div style="font-size:12px;opacity:.9">いま我慢している物を積み立て。産後に一括で回収します。</div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#E4E4DF;border-radius:10px;padding:2px;margin-top:12px">
+<sc-for list="{{wishTabs}}" as="wt" hint-placeholder-count="2"><button x-onClick="{{wt.pick}}" style="{{wt.style}}">{{wt.l}}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
+<sc-for list="{{wishSuggest}}" as="ws" hint-placeholder-count="6"><button x-onClick="{{ws.add}}" style="height:34px;padding:0 12px;border-radius:17px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:13px">＋ {{ws.n}}</button></sc-for>
+</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<label style="flex:1"><span style="position:absolute;width:1px;height:1px;overflow:hidden">ウィッシュを入力</span><input value="{{wishText}}" x-onChange="{{onWishText}}" placeholder="{{wishPh}}" style="width:100%;box-sizing:border-box;height:44px;border-radius:12px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 12px;font:inherit"></label>
+<button x-onClick="{{addWishText}}" style="height:44px;padding:0 16px;border-radius:12px;background:#26301B;color:#fff;font-weight:700">追加</button>
+</div>
+<div class="rows" style="border:0;background:#FFFFFF;border-radius:20px;overflow:hidden;margin-top:12px">
+<sc-for list="{{wishRows}}" as="wr" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+<button aria-label="叶えた" x-onClick="{{wr.toggle}}" style="{{wr.checkStyle}}"><sc-if value="{{wr.done}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></button>
+<div style="{{wr.nameStyle}}">{{wr.n}}</div>
+</div>
+</sc-for>
+<sc-if value="{{wishEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding:18px;text-align:center;font-size:14px;color:#3A3A3C">上の候補から追加するか、自由に書いてください</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{lossAlert}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;background:#FFFFFF;padding:16px 18px;font-size:14px;margin-bottom:12px"><b style="color:#4F6A2E">妊娠前から {{lossKg}} kg（{{lossPct}}%）減っています。</b><br>12/15の健診では順調との判断。先生から言われた「すぐ電話」の目安：1週間で元の体重の10%減る／水を飲んでも吐く／尿が出ない。<a href="tel:0334160181" class="num" style="display:inline-block;margin-top:6px;font-weight:700;color:#9B1C1C">代表（24時間）03-3416-0181</a></div>
+</sc-if>
+
+<sc-if value="{{isFoodView}}" hint-placeholder-val="{{ false }}">
+<div class="scroll" style="display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px">
+<sc-for list="{{days}}" as="dy" hint-placeholder-count="7">
+<button x-onClick="{{dy.pick}}" style="{{dy.style}}"><span style="display:block;font-size:12px;font-weight:500">{{dy.wd}}</span><span class="num" style="display:block;font-size:15px">{{dy.d}}</span></button>
+</sc-for>
+</div>
+
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px;margin-top:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<div><div style="font-size:13px;color:#3A3A3C">{{dayLabel}}にとれたカロリー</div><div class="num" style="font-size:30px;font-weight:700;line-height:1.2">{{intake}}<span style="font-size:14px;font-weight:500"> kcal</span></div></div>
+<div style="text-align:right;font-size:13px;color:#3A3A3C">{{gapText}}</div>
+</div>
+<div style="margin-top:12px;display:flex;flex-direction:column;gap:9px">
+<sc-for list="{{cmpBars}}" as="b" hint-placeholder-count="3">
+<div><div style="display:flex;justify-content:space-between;font-size:12px"><span>{{b.l}}</span><span class="num" style="font-weight:700">{{b.v}} kcal</span></div>
+<div style="height:8px;border-radius:4px;background:#F4F4F5;margin-top:3px;overflow:hidden"><div style="{{b.style}}"></div></div></div>
+</sc-for>
+</div>
+</div>
+
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px;margin-top:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:13px;font-weight:700">7日間の推移</div><span style="font-size:13px;color:#3A3A3C">{{sampleNote}}</span></div>
+<div style="position:relative;height:150px;margin-top:10px">
+<div style="position:absolute;left:0;right:0;top:0;bottom:22px;display:flex;align-items:flex-end;gap:10px;padding-left:4px">
+<sc-for list="{{weekBars}}" as="wb" hint-placeholder-count="7"><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><span class="num" style="font-size:13px;color:#3A3A3C;text-align:center">{{wb.v}}</span><div style="{{wb.style}}"></div></div></sc-for>
+</div>
+<div style="{{needLine}}"></div>
+<div style="{{bmrLine}}"></div>
+<div style="position:absolute;left:4px;right:0;bottom:0;display:flex;gap:10px"><sc-for list="{{weekBars}}" as="wb" hint-placeholder-count="7"><span class="num" style="flex:1;text-align:center;font-size:13px;color:#3A3A3C">{{wb.d}}</span></sc-for></div>
+</div>
+<div style="display:flex;gap:12px;font-size:13px;color:#3A3A3C;margin-top:8px;flex-wrap:wrap"><span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:linear-gradient(180deg,#4F6A2E,#26301B);vertical-align:-1px"></span> とれた量</span><span><span style="display:inline-block;width:14px;border-top:2px dashed #4F6A2E;vertical-align:3px"></span> 1日の目安 {{need}}</span><span><span style="display:inline-block;width:14px;border-top:2px dashed #3A4A24;vertical-align:3px"></span> 基礎代謝 {{bmr}}</span></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-top:12px">
+<label style="flex:1;height:52px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>写真で記録<input type="file" accept="image/*" capture="environment" x-onChange="{{onPhoto}}" style="display:none"></label>
+<button x-onClick="{{trySample}}" style="height:52px;padding:0 14px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:13px;font-weight:500">例で試す</button>
+</div>
+
+<sc-for list="{{meals}}" as="ml" hint-placeholder-count="3">
+<div style="border:0;background:#FFFFFF;border-radius:16px;padding:12px 14px;margin-top:10px">
+<div style="display:flex;align-items:center;gap:10px">
+<sc-if value="{{ml.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{ml.img}}" alt="{{ml.slot}}の写真" style="width:44px;height:44px;border-radius:10px;object-fit:cover"></sc-if>
+<div style="flex:1"><div style="font-size:13px;color:#3A3A3C">{{ml.slot}}</div><div style="font-size:14px;font-weight:700">{{ml.title}}</div></div>
+<span class="num" style="font-size:15px;font-weight:700">{{ml.total}}<span style="font-size:12px;font-weight:500"> kcal</span></span>
+</div>
+<div style="margin-top:6px;font-size:13px;color:#3A3A3C">{{ml.detail}}</div>
+</div>
+</sc-for>
+
+<div style="border-radius:20px;background:#FFFFFF;padding:14px;margin-top:12px;font-size:13px;color:#3A3A3C">
+<div style="font-weight:700;color:#1D1D1F;margin-bottom:6px">計算の前提</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span>年齢</span><span style="display:flex;align-items:center;gap:10px"><button aria-label="1歳減らす" x-onClick="{{ageDec}}" style="width:30px;height:30px;border-radius:15px;background:#fff;text-align:center">−</button><b class="num" style="color:#1D1D1F">{{age}}歳</b><button aria-label="1歳増やす" x-onClick="{{ageInc}}" style="width:30px;height:30px;border-radius:15px;background:#fff;text-align:center">＋</button></span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>ふだんの活動量</span><span style="display:flex;gap:6px"><sc-for list="{{palOpts}}" as="po" hint-placeholder-count="2"><button x-onClick="{{po.pick}}" style="{{po.style}}">{{po.l}}</button></sc-for></span></div>
+<p style="margin:10px 0 0;line-height:1.7">妊娠前の体重を47kgとした計算例です。基礎代謝量＝基礎代謝基準値 {{bmrStd}} kcal/kg × 47kg。1日の目安＝基礎代謝量 × 活動量 {{pal}} ＋ 妊娠{{tri}}の付加量 {{add}} kcal（日本人の食事摂取基準2025年版）。写真からの推定は目安です。つわりの間は量を気にしすぎず、食べられる物を食べられる時に。</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isWeightView}}" hint-placeholder-val="{{ true }}">
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end">
+<div><div style="font-size:13px;color:#3A3A3C">最新の体重</div><div class="num" style="font-size:30px;font-weight:700;line-height:1.2">{{latestW}}<span style="font-size:14px;font-weight:500"> kg</span></div></div>
+<div style="text-align:right;font-size:13px;color:#3A3A3C">妊娠前 47.0 kg<br>出産時の目安 <b style="color:#1D1D1F">57〜60 kg</b></div>
+</div>
+<div style="position:relative;width:308px;height:170px;margin-top:14px">
+<svg width="308" height="170" viewBox="0 0 308 170" aria-hidden="true" style="position:absolute;left:0;top:0">
+<path d="{{bandPath}}" fill="#EEF2E4"></path>
+<line x1="28" y1="150" x2="304" y2="150" stroke="#E6E6E6"></line>
+<polyline points="{{linePts}}" fill="none" stroke="#4F6A2E" stroke-width="2" stroke-linejoin="round"></polyline>
+</svg>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><span style="{{d.style}}"></span></sc-for>
+<sc-for list="{{yTicks}}" as="y" hint-placeholder-count="3"><span class="num" style="{{y.style}}">{{y.l}}</span></sc-for>
+<sc-for list="{{xTicks}}" as="x" hint-placeholder-count="5"><span class="num" style="{{x.style}}">{{x.l}}</span></sc-for>
+</div>
+<div style="display:flex;gap:14px;font-size:13px;color:#3A3A3C;margin-top:8px"><span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#EEF2E4;vertical-align:-1px"></span> 増え方の目安（+10〜13kg）</span><span><span style="display:inline-block;width:10px;height:2px;background:#4F6A2E;vertical-align:3px"></span> 記録</span></div>
+</div>
+
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px;margin-top:12px">
+<div style="font-size:13px;font-weight:700">本日の体重を入力</div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+<button aria-label="0.1kg減らす" x-onClick="{{dec}}" style="width:48px;height:48px;border-radius:24px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:22px;text-align:center">−</button>
+<div class="num" style="font-size:32px;font-weight:700">{{inputW}}<span style="font-size:14px;font-weight:500"> kg</span></div>
+<button aria-label="0.1kg増やす" x-onClick="{{inc}}" style="width:48px;height:48px;border-radius:24px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:22px;text-align:center">＋</button>
+</div>
+<button x-onClick="{{saveW}}" style="width:100%;margin-top:12px;height:48px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;text-align:center">{{saveLabel}}</button>
+</div>
+
+<h2 style="font-size:14px;color:#3A3A3C;margin:18px 0 6px">記録の一覧</h2>
+<div class="rows" style="border:0;background:#FFFFFF;border-radius:20px;overflow:hidden">
+<sc-for list="{{logRows}}" as="r" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;padding:11px 14px;font-size:13px"><span class="num">{{r.date}}　<span style="color:#3A3A3C">{{r.wk}}</span></span><span class="num" style="font-weight:700">{{r.w}} kg</span></div>
+</sc-for>
+</div>
+<p style="font-size:13px;color:#3A3A3C;margin:12px 0 0">水分がとれない・体重が短期間に大きく減る・ぐったりしている時は、記録より先に産婦人科へ連絡を。</p>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isKen}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:28px;margin:4px 4px 12px">健診</h1>
+<sc-if value="{{kBanner}}" hint-placeholder-val="{{ true }}"><div style="position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;background:#FFFFFF"><img src="img/teirei.jpg" alt="" style="display:block;width:100%;height:132px;object-fit:cover;object-position:center 35%"></div>
+</sc-if>
+<sc-if value="{{niptUrgent}}" hint-placeholder-val="{{ true }}">
+<div style="border-radius:18px;padding:16px;color:#fff;background:#26301B">
+<div style="font-size:12px;opacity:.9">NIPT</div>
+<div style="font-size:17px;font-weight:700;margin-top:2px">予約の締切まであと {{niptBookDays}}日</div>
+<div style="font-size:12px;opacity:.9;margin-top:4px">締切 12/25・採血は 1/15（16週）まで。動画2本（PW ptest7239;）→ 電話</div>
+<div style="display:flex;gap:8px;margin-top:12px">
+<a href="tel:0354948141" style="flex:1;height:44px;border-radius:12px;background:#fff;color:#26301B;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>予約センターに電話</a>
+<button x-onClick="{{markNipt}}" style="height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:700">予約完了</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isSeiikuHosp}}" hint-placeholder-val="{{ true }}"><a href="tel:0334160181" style="display:flex;align-items:center;gap:10px;margin-top:12px;padding:0 4px;color:#9B1C1C"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span style="font-size:15px;font-weight:600">産科救急に電話</span><span style="font-size:13px;color:#9B1C1C">24時間</span><span class="num" style="margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap">03-3416-0181</span></a></sc-if>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#E4E4DF;border-radius:10px;padding:2px;margin-top:14px">
+<sc-for list="{{kTabs}}" as="kt" hint-placeholder-count="3"><button x-onClick="{{kt.pick}}" style="{{kt.style}}">{{kt.l}}</button></sc-for>
+</div>
+
+<sc-if value="{{kMoney}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;border-radius:20px;background:#26301B;color:#fff;padding:16px 18px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:12px;opacity:.9">{{rc.year}}年の医療費（家族の合計）</span><span class="num" style="font-size:12px;opacity:.9">目安 10万円</span></div>
+<div class="num big" style="font-size:32px;font-weight:700;margin-top:2px">¥{{rc.total}}</div>
+<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden"><div style="{{rc.bar}}"></div></div>
+<div style="font-size:12px;opacity:.9;margin-top:8px">{{rc.note}}</div>
+</div>
+
+<button x-onClick="{{rc.toggleForm}}" style="width:100%;margin-top:12px;height:50px;border-radius:14px;background:#FFFFFF;color:#4F6A2E;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">{{rc.formLabel}}</button>
+<sc-if value="{{rc.formOpen}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:12px;border-radius:20px;background:#FFFFFF;padding:4px 14px 14px">
+<div style="font-size:14px;font-weight:700;margin-top:12px">領収書を追加</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<label style="display:block;font-size:12px;font-weight:700;color:#3A4A24;margin-top:10px">日付<input type="date" value="{{rc.f.d}}" x-onChange="{{rc.on.d}}" style="display:block;width:100%;height:44px;margin-top:4px;border-radius:12px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 12px;font:inherit;font-size:16px;color:#1D1D1F;box-sizing:border-box"></label>
+<label style="display:block;font-size:12px;font-weight:700;color:#3A4A24;margin-top:10px">区分<select x-onChange="{{rc.on.kind}}" style="display:block;width:100%;height:44px;margin-top:4px;border-radius:12px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 12px;font:inherit;font-size:16px;color:#1D1D1F;box-sizing:border-box" data-opts="{{rc.kinds}}"></select></label>
+</div>
+<label style="display:block;font-size:12px;font-weight:700;color:#3A4A24;margin-top:10px">病院・薬局・区間<input value="{{rc.f.place}}" x-onChange="{{rc.on.place}}" placeholder="例：成育 / 経堂→成城学園前" style="display:block;width:100%;height:44px;margin-top:4px;border-radius:12px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 12px;font:inherit;font-size:16px;color:#1D1D1F;box-sizing:border-box"></label>
+<label style="display:block;font-size:12px;font-weight:700;color:#3A4A24;margin-top:10px">金額（円）<input type="number" inputmode="numeric" value="{{rc.f.amt}}" x-onChange="{{rc.on.amt}}" placeholder="例：5000" style="display:block;width:100%;height:44px;margin-top:4px;border-radius:12px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 12px;font:inherit;font-size:16px;color:#1D1D1F;box-sizing:border-box"></label>
+<div style="display:flex;gap:8px;margin-top:12px">
+<label style="flex:1;height:46px;border-radius:12px;background:#FFFFFF;color:#4F6A2E;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{rc.photoLabel}}<input type="file" accept="image/*" x-onChange="{{rc.on.img}}" style="display:none"></label>
+<button x-onClick="{{rc.add}}" style="flex:1;height:46px;border-radius:12px;background:#26301B;color:#fff;font-size:14px;font-weight:700;text-align:center">追加する</button>
+</div>
+<sc-if value="{{rc.err}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;font-size:12px;color:#9B1C1C">{{rc.err}}</p></sc-if>
+</div>
+</sc-if>
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 8px"><h2 style="font-size:15px;margin:0">記録した領収書</h2><span class="num" style="font-size:13px;color:#3A3A3C">{{rc.count}}件</span></div>
+<sc-if value="{{rc.empty}}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:14px;color:#3A3A3C">まだありません。受診のたびに写真と金額を残しておくと、年明けの確定申告（医療費控除）でAIに明細を作らせられます。</p></sc-if>
+<div class="rows" style="background:#FFFFFF;border-radius:20px;overflow:hidden">
+<sc-for list="{{rc.list}}" as="r" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 14px">
+<sc-if value="{{r.img}}" hint-placeholder-val="{{ false }}"><a href="{{r.img}}" target="_blank" rel="noopener" style="flex:none"><img src="{{r.img}}" alt="領収書" style="width:44px;height:44px;border-radius:8px;object-fit:cover;display:block"></a></sc-if>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:13px;font-weight:500">{{r.place}}</span><span class="num" style="display:block;font-size:13px;color:#3A3A3C">{{r.date}} · {{r.kind}}</span></span>
+<span class="num" style="font-size:14px;font-weight:700">¥{{r.amt}}</span>
+<button aria-label="削除" x-onClick="{{r.del}}" style="width:32px;height:32px;border-radius:16px;color:#3A3A3C;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</sc-for>
+</div>
+<button x-onClick="{{rc.ai}}" style="display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:14px;height:46px;border-radius:12px;background:#FFFFFF;color:#4F6A2E;font-size:14px;font-weight:700">{{rc.aiLabel}}</button>
+</sc-if>
+<sc-if value="{{kRec}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{nextVisits}}" as="nv" hint-placeholder-count="1">
+<div style="margin-top:14px;border-radius:20px;background:#FFFFFF;padding:18px">
+<div style="display:flex;align-items:flex-start;gap:16px">
+<span style="width:44px;flex:none;text-align:center;padding-top:2px"><span class="num" style="display:block;font-size:12px;color:#4F6A2E;font-weight:700">{{nv.m}}</span><span class="num" style="display:block;font-size:22px;font-weight:700;line-height:1.1">{{nv.d}}</span><span style="display:block;font-size:13px;color:#3A3A3C">{{nv.wd}}</span></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:12px;font-weight:600;color:#4F6A2E">次の健診 · あと{{nv.left}}日</span><span style="display:block;font-size:17px;font-weight:700;margin-top:2px">{{nv.t}}</span><span class="num" style="display:block;font-size:14px;color:#3A3A3C;margin-top:4px;line-height:1.6">{{nv.time}}　{{nv.place}}</span></span>
+</div>
+<details style="margin-top:14px;border-top:1px solid #ECECE7"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px">持ち物 <span class="num" style="margin-left:6px">{{nv.bringN}}点</span><span style="margin-left:auto;font-size:20px;color:#3A3A3C">›</span></summary><div class="rows"><sc-for list="{{nv.bring}}" as="b" hint-placeholder-count="4"><div style="display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px"><span style="width:18px;height:18px;flex:none;border-radius:5px;border:1.5px solid #8A9178"></span>{{b.t}}</div></sc-for></div></details>
+<button x-onClick="{{nv.ask}}" style="width:100%;min-height:48px;border-top:1px solid #ECECE7;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:#4F6A2E">先生に聞くこと（{{nv.qn}}）<span style="font-size:18px">›</span></button>
+</div>
+</sc-for>
+<sc-if value="{{noVisits}}" hint-placeholder-val="{{ false }}"><div style="margin-top:14px;border-radius:20px;background:#FFFFFF;padding:18px"><div style="font-size:17px;font-weight:700">健診のメモはまだありません</div><p style="margin:6px 0 0;font-size:15px;line-height:1.6">受診のあとに、先生の話・赤ちゃんの大きさ・次回の予定を残しておくと、次の健診で聞くことや体重の流れがここにまとまります。</p></div></sc-if>
+<button x-onClick="{{newVisit}}" style="width:100%;margin-top:12px;height:50px;border-radius:14px;background:#26301B;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>健診メモを書く</button>
+<sc-for list="{{visitCards}}" as="vc" hint-placeholder-count="2">
+<button x-onClick="{{vc.open}}" style="width:100%;margin-top:12px;border:0;background:#FFFFFF;border-radius:20px;padding:18px;box-sizing:border-box">
+<div style="display:flex;align-items:baseline;gap:12px">
+<span style="flex:1;min-width:0"><span class="num" style="display:block;font-size:17px;font-weight:700">{{vc.date}}<span style="font-size:13px;font-weight:500;margin-left:8px">{{vc.wk}} · {{vc.hosp}}</span></span></span>
+<span style="{{vc.hbStyle}}">{{vc.hb}}</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;column-gap:20px;row-gap:6px;margin-top:10px">
+<sc-for list="{{vc.stats}}" as="st" hint-placeholder-count="3"><span><span style="display:block;font-size:13px;color:#3A3A3C">{{st.l}}</span><span class="num" style="display:block;font-size:15px;font-weight:600">{{st.v}}</span></span></sc-for>
+</div>
+<div style="margin-top:12px;padding-top:12px;border-top:1px solid #ECECE7"><span style="font-size:14px;color:#1D1D1F;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{vc.doc}}</span></div>
+</button>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{kTest}}" hint-placeholder-val="{{ false }}">
+<div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px;margin-top:14px">
+<div style="font-size:16px;font-weight:700">ヘモグロビン（貧血の目安）</div><div style="font-size:13px;color:#3A3A3C;margin-top:2px">11.0 g/dL 未満で貧血の目安</div>
+<sc-if value="{{hbHas}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:10px">
+<sc-for list="{{hbBars}}" as="hb" hint-placeholder-count="2"><div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center"><span class="num" style="font-size:12px;font-weight:700">{{hb.v}}</span><div style="{{hb.style}}"></div><span class="num" style="font-size:13px;color:#3A3A3C">{{hb.d}}</span></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hbNone}}" hint-placeholder-val="{{ true }}"><div style="margin-top:10px;border-radius:12px;background:#FFFFFF;padding:14px;font-size:14px;color:#3A3A3C;text-align:center">血液検査の結果を撮れば、ここにトレンドが出ます</div></sc-if>
+</div>
+<h2 style="font-size:15px;font-weight:700;margin:24px 4px 8px">検査スケジュール</h2>
+<div class="rows" style="border:0;background:#FFFFFF;border-radius:20px;overflow:hidden">
+<sc-for list="{{testRows}}" as="tr" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;gap:10px;padding:11px 14px">
+<span style="{{tr.dot}}"></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:500">{{tr.n}}</span><span style="display:block;font-size:13px;color:#3A3A3C">{{tr.when}}</span></span>
+<span style="{{tr.stStyle}}">{{tr.st}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{kAsk}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{askPlans}}" as="ap" hint-placeholder-count="3">
+<section style="{{ap.box}}">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="{{ap.icBg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ap.ic}}"></path></svg></span>
+<span style="flex:1;min-width:0"><span class="num" style="display:block;font-size:12px;font-weight:700;color:#3A3A3C">{{ap.when}}</span><span style="display:block;font-size:15px;font-weight:700">{{ap.t}}</span></span>
+<span class="num" style="font-size:13px;color:#3A3A3C">{{ap.cnt}}</span>
+</div>
+<sc-for list="{{ap.qs}}" as="q" hint-placeholder-count="3">
+<button x-onClick="{{q.toggle}}" style="width:100%;display:flex;gap:10px;align-items:flex-start;padding:9px 0;margin-top:6px">
+<span style="{{q.box}}"><sc-if value="{{q.done}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></span>
+<span style="{{q.txt}}">{{q.t}}</span>
+</button>
+</sc-for>
+<button x-onClick="{{ap.ai}}" style="margin-top:8px;height:36px;padding:0 12px;border-radius:10px;background:#FFFFFF;color:#4F6A2E;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>記録から質問メモを作る</button>
+</section>
+</sc-for>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isRoad}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+<button x-onClick="{{goHome}}" aria-label="ホームに戻る" style="width:36px;height:36px;border-radius:20px;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<span style="font-size:17px;font-weight:700">全体ロードマップ</span>
+<span class="num" style="font-size:13px;color:#3A3A3C">{{gaText}}</span>
+</div>
+<div style="position:sticky;top:-16px;z-index:3;background:#F2F2EF;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:6px 0 6px;border-bottom:1px solid #EEF0E8">
+<sc-for list="{{roadMonths}}" as="rm" hint-placeholder-count="9"><span class="num" style="{{rm.style}}">{{rm.l}}</span></sc-for>
+</div>
+<div style="position:relative;background-image:linear-gradient(to right,#F0F2EA 1px,transparent 1px);background-size:calc(100% / 9) 100%;padding-bottom:8px">
+<div style="{{roadPast}}"></div>
+<sc-for list="{{roadLanes}}" as="ln" hint-placeholder-count="4">
+<div style="position:relative;z-index:1;padding:14px 0 2px"><span style="{{ln.style}}">{{ln.l}}</span></div>
+<sc-for list="{{ln.items}}" as="it" hint-placeholder-count="5">
+<button x-onClick="{{it.open}}" style="display:block;width:100%;position:relative;z-index:1;height:38px;padding:0;text-align:left">
+<span style="{{it.lStyle}}">{{it.t}}</span>
+<span style="{{it.bStyle}}"></span>
+</button>
+</sc-for>
+</sc-for>
+<div style="{{roadToday}}"><span class="num" style="position:absolute;top:-2px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:#fff;background:#26301B;border-radius:8px;padding:1px 6px;letter-spacing:.04em;white-space:nowrap">NOW</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGuide}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:20px;margin:0 0 14px">育児ガイド</h1>
+<sc-for list="{{guides}}" as="gd" hint-placeholder-count="3">
+<section style="border:0;background:#FFFFFF;border-radius:18px;padding:16px;margin-bottom:12px">
+<div style="font-size:12px;font-weight:700;color:#3A4A24;letter-spacing:.06em">{{gd.kicker}}</div>
+<h2 style="font-size:16px;margin:2px 0 8px">{{gd.title}}</h2>
+<ol style="margin:0;padding-left:18px;font-size:13px">
+<sc-for list="{{gd.steps}}" as="s" hint-placeholder-count="3"><li style="margin-bottom:4px">{{s.t}}</li></sc-for>
+</ol>
+<sc-for list="{{gd.videos}}" as="v" hint-placeholder-count="2">
+<a href="{{v.u}}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#FFFFFF;color:#1D1D1F">
+<span style="width:28px;height:28px;flex:none;border-radius:14px;background:#1A1A1A;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>
+<span style="flex:1;min-width:0;font-size:13px;line-height:1.4">{{v.t}}<span style="display:block;font-size:13px;color:#3A3A3C">{{v.m}}</span></span>
+</a>
+</sc-for>
+</section>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isAi}}" hint-placeholder-val="{{ false }}">
+<div style="padding:0">
+<h1 style="font-size:28px;margin:4px 4px 12px">AIデスク</h1>
+<div style="position:relative;border-radius:20px;overflow:hidden;background:#FFFFFF"><img src="img/aidesk.jpg" alt="" style="display:block;width:100%;height:100px;object-fit:cover;object-position:center 45%"></div>
+</div>
+<div style="margin-top:14px;border-radius:20px;background:#FFFFFF;padding:18px">
+<div style="font-size:14px;font-weight:600;margin-bottom:8px">残りのタスク <span class="num">{{aiq.openN}}</span>件</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{aiq.stats}}" as="st" hint-placeholder-count="3"><button x-onClick="{{st.go}}" style="text-align:left"><div class="num big" style="font-size:30px;font-weight:700;line-height:1.1">{{st.n}}</div><div style="font-size:13px;margin-top:4px">{{st.l}}</div></button></sc-for>
+</div>
+<div style="font-size:13px;color:#3A3A3C;margin-top:14px;padding-top:12px;border-top:1px solid #ECECE7;line-height:1.55">約{{aiq.hours}}時間を短縮　·　全<span class="num">{{aiq.allN}}</span>件中<span class="num">{{aiq.doneN}}</span>件完了</div>
+</div>
+<div style="margin-top:20px;font-size:13px;font-weight:600">使うAI</div>
+<div style="display:flex;gap:2px;margin-top:6px;background:#E4E4DF;border-radius:10px;padding:2px"><button x-onClick="{{aiq.setClaude}}" style="{{aiq.tlClaude}}">Claude</button><button x-onClick="{{aiq.setGpt}}" style="{{aiq.tlGpt}}">ChatGPT</button></div>
+<p style="margin:8px 4px 0;font-size:14px;color:#3A3A3C">{{aiq.toolNote}}</p>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;border-bottom:1px solid #DCDCD6">
+<sc-for list="{{aiq.filters}}" as="f" hint-placeholder-count="4"><button x-onClick="{{f.go}}" style="{{f.style}}">{{f.l}}</button></sc-for>
+</div>
+<div class="rows" style="margin-top:10px;background:#FFFFFF;border-radius:20px;overflow:hidden">
+<sc-for list="{{aiq.list}}" as="q" hint-placeholder-count="5">
+<button x-onClick="{{q.open}}" style="display:flex;width:100%;align-items:center;gap:12px;padding:14px 16px;text-align:left">
+<span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:500;line-height:1.4">{{q.n}}</span><span style="display:block;margin-top:3px;font-size:13px;line-height:1.5"><span style="{{q.chip}}">{{q.mode}}</span><span class="num" style="color:#3A3A3C"> · 期限 {{q.due}}</span></span></span>
+<span class="num" style="font-size:13px;color:#4F6A2E;font-weight:600;white-space:nowrap">−{{q.min}}分</span>
+</button>
+</sc-for>
+</div>
+
+<h2 style="font-size:20px;margin:28px 4px 10px">定番の自動化</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{aiq.recipes}}" as="r" hint-placeholder-count="4">
+<button x-onClick="{{r.go}}" style="border-radius:20px;background:#FFFFFF;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px">
+<span style="width:34px;height:34px;border-radius:17px;background:#EEF2E4;color:#4F6A2E;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.ic}}"></path></svg></span>
+<span style="font-size:13px;font-weight:700;line-height:1.4">{{r.t}}</span>
+<span style="font-size:13px;color:#3A3A3C;line-height:1.4">{{r.s}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top:22px;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:14px 16px">
+<div style="font-size:13px;font-weight:700">AIに渡さない・本人がやること</div>
+<div style="font-size:13px;color:#3A3A3C;line-height:1.7;margin-top:6px">・ログイン、マイナンバーカードの読み取り、暗証番号・口座番号の入力<br>・最後の送信、決済、電話・窓口<br>・依頼文には住まいと予定日だけを入れ、体重や検査結果は入れない（健診メモだけ例外。送る前に確認）</div>
+</div>
+<div style="height:24px"></div>
+</sc-if>
+<sc-if value="{{isSet}}" hint-placeholder-val="{{ false }}">
+<button x-onClick="{{goHome}}" style="font-size:13px;font-weight:700;color:#4F6A2E;padding:4px 0">‹ ホーム</button>
+<h1 style="font-size:24px;margin:6px 0 0">設定</h1>
+<p style="margin:4px 0 0;font-size:14px;color:#3A3A3C">ここを変えると、手続き・窓口・ロードマップ・AIへの依頼文が自動で切り替わります。</p>
+<div style="margin-top:16px;border-radius:20px;background:#FFFFFF;padding:0 16px 4px"><span style="display:block;font-size:13px;font-weight:600;color:#4F6A2E;padding:14px 0 8px">あなた</span>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">名前
+<input value="{{set.v.name}}" x-onChange="{{set.on.name}}" placeholder="例：山田 太郎" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">年齢
+<select x-onChange="{{set.on.age}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.ages}}"></select></label>
+</div>
+<div style="margin-top:16px;border-radius:20px;background:#FFFFFF;padding:0 16px 4px"><span style="display:block;font-size:13px;font-weight:600;color:#4F6A2E;padding:14px 0 8px">住まい</span>
+<div style="display:flex;align-items:center;min-height:50px;font-size:16px;border-top:1px solid #ECECE7"><span style="flex:1">区</span><span>東京都 世田谷区</span></div>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">町名
+<select x-onChange="{{set.on.town}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.towns}}"></select></label>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">区の窓口
+<select x-onChange="{{set.on.office}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.offices}}"></select></label>
+<p style="margin:0 0 12px;font-size:14px;color:#3A3A3C;line-height:1.55">{{set.officeNote}}<br><a href="{{set.officeTelHref}}" class="num" style="white-space:nowrap;color:#4F6A2E;font-size:15px">{{set.officeTel}}</a></p>
+</div>
+<div style="margin-top:16px;border-radius:20px;background:#FFFFFF;padding:0 16px 4px"><span style="display:block;font-size:13px;font-weight:600;color:#4F6A2E;padding:14px 0 8px">パートナー</span>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">呼び名
+<input value="{{set.v.partner}}" x-onChange="{{set.on.partner}}" placeholder="例：はなこさん" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">働き方
+<select x-onChange="{{set.on.work}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.works}}"></select></label>
+<p style="margin:0 0 12px;font-size:14px;color:#3A3A3C;line-height:1.55">働き方で、出産手当金や保険料免除などの手続きが増減します。</p>
+</div>
+<div style="margin-top:16px;border-radius:20px;background:#FFFFFF;padding:0 16px 4px"><span style="display:block;font-size:13px;font-weight:600;color:#4F6A2E;padding:14px 0 8px">妊娠・出産</span>
+<div>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">今日の週数
+<select x-onChange="{{set.on.gaW}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.gaWs}}"></select></label>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">日
+<select x-onChange="{{set.on.gaD}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.gaDs}}"></select></label>
+</div>
+<div style="min-height:50px;border-top:1px solid #ECECE7;display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px">出産予定日</span><span class="num" style="font-size:20px;font-weight:700">{{set.eddL}}</span></div>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">予定日（病院の指定）
+<input type="date" value="{{set.v.edd}}" x-onChange="{{set.on.edd}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none"></label>
+<label style="display:flex;align-items:center;gap:12px;min-height:50px;font-size:16px;color:#1D1D1F;border-top:1px solid #ECECE7">出産予定の病院
+<select x-onChange="{{set.on.hosp}}" style="flex:1;min-width:0;height:50px;border:0;background:transparent;text-align:right;text-align-last:right;direction:ltr;padding:0;font:inherit;font-size:16px;color:#4F6A2E;box-sizing:border-box;-webkit-appearance:none;appearance:none" data-opts="{{set.hospsL}}"></select></label>
+<p style="margin:0 0 12px;font-size:14px;color:#3A3A3C;line-height:1.55">{{set.hospNote}}</p>
+</div>
+<h2 style="font-size:15px;margin:28px 4px 8px">この設定で表示しているもの</h2>
+<div class="rows" style="border-radius:20px;background:#FFFFFF;padding:0 16px">
+<sc-for list="{{set.summary}}" as="x" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px"><span style="flex:none">{{x.k}}</span><span style="text-align:right">{{x.v}}</span></div></sc-for>
+</div>
+<p style="margin:12px 0 24px;font-size:13px;color:#3A3A3C">病院の一覧は、世田谷区内で分娩を扱う施設のうち国の「出産なび」などで確認できたものです。設定はこの家族の全員に共有されます。</p>
+</sc-if>
+</main>
+
+<nav style="flex:none;height:calc(72px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)!important;box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(250,250,248,.96);border-top:1px solid #E2E2DC;padding-bottom:6px">
+<button x-onClick="{{goHome}}" style="{{navHome}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+<button x-onClick="{{goPrep}}" style="{{navPrep}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>買い物</button>
+<button x-onClick="{{goAi}}" aria-label="AIデスク" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:{{aiNavColor}}"><span style="width:48px;height:48px;margin-top:-16px;border-radius:24px;background:linear-gradient(135deg,#4F6A2E,#26301B 65%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(38,48,27,.3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>AI</button>
+<button x-onClick="{{goProc}}" style="{{navProc}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></svg>手続き</button>
+<button x-onClick="{{goKen}}" style="{{navKen}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></svg>健診</button>
+</nav>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ov" style="position:absolute;inset:0;background:rgba(24,30,16,.42);display:flex;align-items:flex-end;z-index:5">
+<button aria-label="閉じる" x-onClick="{{closeSheet}}" style="position:absolute;inset:0"></button>
+<div class="scroll sh" style="position:relative;width:100%;max-height:82%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 24px;box-sizing:border-box">
+<div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
+<div style="display:flex;gap:6px;align-items:center"><span style="{{sh.tagStyle}}">{{sh.t}}</span><span style="font-size:13px;color:#3A3A3C">{{sh.who}}</span></div>
+<h2 style="font-size:19px;margin:8px 0 2px;line-height:1.4">{{sh.n}}</h2>
+<div style="font-size:14px;color:#3A3A3C">{{sh.q}}</div>
+<sc-if value="{{sh.isProc}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:16px;padding-top:16px;border-top:1px solid #ECECE7">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:28px;height:28px;border-radius:14px;background:#26301B;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><b style="font-size:14px">AIに任せる</b></div>
+<p style="margin:8px 0 0;font-size:13px">{{sh.aiText}}</p>
+<div style="font-size:14px;font-weight:600;color:#4F6A2E;margin-top:8px">進め方：{{sh.modeLabel}}</div>
+<div style="display:flex;gap:2px;margin-top:14px;background:#E4E4DF;border-radius:10px;padding:2px"><button x-onClick="{{sh.setClaude}}" style="{{sh.tlClaude}}">Claude</button><button x-onClick="{{sh.setGpt}}" style="{{sh.tlGpt}}">ChatGPT</button></div>
+<button x-onClick="{{sh.copy}}" style="width:100%;height:50px;margin-top:12px;border-radius:14px;background:#26301B;color:#fff;font-size:16px;font-weight:600;text-align:center">{{sh.copyLabel}}</button>
+<details style="margin-top:10px;border-top:1px solid #ECECE7"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px">依頼文に入れる情報<span style="font-size:14px;color:#3A3A3C">タップで伏せる ›</span></summary><div style="display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px"><sc-for list="{{sh.priv}}" as="pv" hint-placeholder-count="4"><button x-onClick="{{pv.go}}" style="{{pv.style}}">{{pv.l}}</button></sc-for></div></details>
+<details style="border-top:1px solid #ECECE7;border-bottom:1px solid #ECECE7"><summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px">依頼文を見る<span style="font-size:20px;color:#3A3A3C">›</span></summary><div style="margin-bottom:12px;background:#F2F2EF;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;user-select:text;white-space:pre-wrap;max-height:220px;overflow-y:auto">{{sh.prompt}}</div></details>
+<p style="margin:8px 0 0;font-size:13px;color:#3A3A3C">ログイン、マイナンバーカードの読み取り、暗証番号・口座番号の入力、最後の送信は必ずご本人が行います。AIはその直前で止まって確認します。</p>
+</div>
+</sc-if>
+<div style="font-size:16px;font-weight:700;margin-top:20px">なぜ要る？どう使う？</div>
+<p style="margin:4px 0 0;font-size:14px">{{sh.w}}</p>
+<sc-if value="{{sh.isProc}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span style="{{sh.onStyle}}">{{sh.onLabel}}</span><span style="{{sh.aiStyle}}">{{sh.aiLabel}}</span></div>
+<div style="font-size:16px;font-weight:700;margin-top:20px">実行手順</div>
+<div style="margin-top:6px">
+<sc-for list="{{sh.steps}}" as="st" hint-placeholder-count="3">
+<div style="display:flex;gap:10px;padding:6px 0"><span class="num" style="width:22px;height:22px;flex:none;border-radius:11px;background:#26301B;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{st.i}}</span><span style="font-size:14px">{{st.t}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{sh.hasNeed}}" hint-placeholder-val="{{ true }}">
+<div style="font-size:12px;font-weight:700;color:#3A4A24;margin-top:12px">必要なもの</div>
+<div class="dots" style="margin-top:4px;font-size:14px;line-height:1.7"><sc-for list="{{sh.need}}" as="nd" hint-placeholder-count="3"><span>{{nd.t}}</span></sc-for></div>
+</sc-if>
+</sc-if>
+<sc-if value="{{sh.hasAlt}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:16px"><span style="font-size:12px;font-weight:700;color:#3A4A24">候補（最終決裁はふたりで）</span><span style="font-size:13px;color:#3A3A3C">PR</span></div>
+<sc-for list="{{sh.alt}}" as="c" hint-placeholder-count="2">
+<div style="border:0;background:#FFFFFF;border-radius:14px;padding:12px;margin-top:8px">
+<div style="font-size:14px;font-weight:700;line-height:1.4">{{c.n}}</div>
+<div style="font-size:13px;color:#3A3A3C;margin-top:2px">{{c.p}}</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<a href="{{c.az}}" target="_blank" rel="noopener sponsored" style="flex:1;height:48px;border-radius:12px;background:#FF9900;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:#0F1111;text-decoration:none">Amazonで見る<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<a href="{{c.rk}}" target="_blank" rel="noopener sponsored" style="flex:1;height:48px;border-radius:12px;background:#BF0000;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;color:#fff;text-decoration:none">楽天で見る<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{sh.hasRef}}" hint-placeholder-val="{{ true }}">
+<div style="font-size:16px;font-weight:700;margin-top:20px">比較検討資料</div>
+<sc-for list="{{sh.ref}}" as="r" hint-placeholder-count="2">
+<a href="{{r.u}}" target="_blank" rel="noopener" style="display:block;padding:10px 0;font-size:13px">{{r.l}} ↗</a>
+</sc-for>
+</sc-if>
+<button x-onClick="{{sh.toggle}}" style="{{sh.btnStyle}}">{{sh.btnLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{aiOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ov" style="position:absolute;inset:0;background:rgba(24,30,16,.42);display:flex;align-items:flex-end;z-index:7">
+<button aria-label="閉じる" x-onClick="{{closeAi}}" style="position:absolute;inset:0"></button>
+<div class="scroll sh" style="position:relative;width:100%;max-height:86%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 24px;box-sizing:border-box">
+<div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;border-radius:20px;background:linear-gradient(135deg,#4F6A2E,#3A4A24);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><div><h2 style="font-size:18px;margin:0">AIに任せる</h2><div style="font-size:13px;color:#3A3A3C">期限と工数から、いま任せられるタスクを選びました</div></div></div>
+<sc-if value="{{aiNoMode}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{aiTasks}}" as="at" hint-placeholder-count="4">
+<button x-onClick="{{at.go}}" style="width:100%;display:flex;gap:12px;align-items:center;border:0;background:#FFFFFF;border-radius:16px;padding:12px;margin-top:10px;box-sizing:border-box">
+<span style="{{at.icBg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{at.ic}}"></path></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:14px;font-weight:700">{{at.t}}</span><span style="display:block;font-size:13px;color:#3A3A3C">{{at.s}}</span></span>
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{aiMemo}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:16px;font-weight:700;margin-top:14px">{{aiTitle}}</div>
+<div style="display:flex;gap:6px;margin-top:10px"><button x-onClick="{{aiSetClaude}}" style="{{aiTlClaude}}">Claude</button><button x-onClick="{{aiSetGpt}}" style="{{aiTlGpt}}">ChatGPT</button></div>
+<sc-if value="{{aiHealth}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;font-size:12px;color:#9B1C1C;line-height:1.5">体重などの健康情報を含みます。送る前に、そのAIでの会話を学習に使わない設定になっているか確認してください。</p></sc-if>
+<div style="margin-top:8px;background:#F2F2EF;border-radius:12px;padding:12px;font-size:13px;line-height:1.6;user-select:text;white-space:pre-wrap;max-height:260px;overflow-y:auto">{{aiPrompt}}</div>
+<button x-onClick="{{aiCopy}}" style="width:100%;height:42px;margin-top:8px;border-radius:12px;background:#4F6A2E;color:#fff;font-weight:700;text-align:center">{{aiCopyLabel}}</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ntOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ov" style="position:absolute;inset:0;background:rgba(24,30,16,.42);display:flex;align-items:flex-end;z-index:9">
+<button aria-label="閉じる" x-onClick="{{ntClose}}" style="position:absolute;inset:0"></button>
+<div class="scroll sh" style="position:relative;width:100%;max-height:82%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 26px;box-sizing:border-box">
+<div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
+<h2 style="font-size:19px;margin:0">お知らせ</h2>
+<sc-for list="{{ntGroups}}" as="g" hint-placeholder-count="2">
+<div style="font-size:16px;font-weight:700;margin-top:20px">{{g.l}}</div>
+<sc-for list="{{g.items}}" as="n" hint-placeholder-count="2">
+<button x-onClick="{{n.go}}" style="display:block;width:100%;text-align:left;margin-top:8px;border-radius:14px;padding:12px 14px;{{n.box}}">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-size:14px;font-weight:700;line-height:1.4">{{n.t}}</span><span class="num" style="font-size:12px;font-weight:700;white-space:nowrap;{{n.whenStyle}}">{{n.when}}</span></div>
+<sc-if value="{{n.hasBring}}" hint-placeholder-val="{{ false }}"><div style="margin-top:6px;font-size:12px;line-height:1.7"><span style="font-weight:700;margin-right:8px">持ち物</span><span class="dots"><sc-for list="{{n.bring}}" as="b" hint-placeholder-count="3"><span>{{b.t}}</span></sc-for></span></div></sc-if>
+</button>
+</sc-for>
+</sc-for>
+<sc-if value="{{ntEmpty}}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:#3A3A3C;margin-top:14px">2週間以内の予定・締切はありません。</p></sc-if>
+<div style="margin-top:18px;padding:0 4px;font-size:14px;color:#3A3A3C;line-height:1.6">スマホへの通知：毎晩20時ごろ、翌日の予定と持ち物、3日以内の締切をClaudeアプリからお知らせします（通知はアプリの通知設定がオンのとき届きます）。</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{rdOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ov" style="position:absolute;inset:0;background:rgba(24,30,16,.42);display:flex;align-items:flex-end;z-index:8">
+<button aria-label="閉じる" x-onClick="{{rdClose}}" style="position:absolute;inset:0"></button>
+<div class="sh" style="position:relative;width:100%;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 26px;box-sizing:border-box">
+<div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
+<span style="{{rd.laneStyle}}">{{rd.lane}}</span>
+<h2 style="font-size:19px;margin:8px 0 2px">{{rd.t}}</h2>
+<div class="num" style="font-size:14px;color:#3A3A3C">{{rd.period}}</div>
+<div style="display:flex;align-items:baseline;gap:6px;margin-top:14px"><span class="num big" style="font-size:34px;font-weight:700;color:#26301B">{{rd.big}}</span><span style="font-size:14px;color:#3A3A3C">{{rd.unit}}</span></div>
+<sc-if value="{{rd.hasNote}}" hint-placeholder-val="{{ true }}"><p style="margin:10px 0 0;font-size:14px;line-height:1.6">{{rd.note}}</p></sc-if>
+<sc-if value="{{rd.hasGo}}" hint-placeholder-val="{{ true }}"><button x-onClick="{{rd.go}}" style="margin-top:18px;width:100%;height:48px;border-radius:14px;background:#26301B;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">{{rd.goLabel}}</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ov" style="position:absolute;inset:0;background:rgba(24,30,16,.42);display:flex;align-items:flex-end;z-index:8">
+<button aria-label="閉じる" x-onClick="{{vClose}}" style="position:absolute;inset:0"></button>
+<div class="scroll sh" style="position:relative;width:100%;max-height:90%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 24px;box-sizing:border-box">
+<div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
+
+<sc-if value="{{vView}}" hint-placeholder-val="{{ false }}">
+<div class="num" style="font-size:13px;color:#3A3A3C">{{vd.date}} · {{vd.wk}}</div>
+<h2 style="font-size:19px;margin:2px 0 10px">{{vd.hosp}}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{vd.facts}}" as="f" hint-placeholder-count="4"><div style="background:#FFFFFF;border-radius:12px;padding:10px"><div style="font-size:13px;color:#3A3A3C">{{f.l}}</div><div style="font-size:14px;font-weight:700">{{f.v}}</div></div></sc-for>
+</div>
+<div style="font-size:16px;font-weight:700;margin-top:20px">先生の話</div>
+<p style="margin:4px 0 0;font-size:14px">{{vd.doc}}</p>
+<div style="font-size:16px;font-weight:700;margin-top:20px">メモ</div>
+<p style="margin:4px 0 0;font-size:14px">{{vd.memo}}</p>
+<div style="font-size:16px;font-weight:700;margin-top:20px">次回までにやること</div>
+<sc-for list="{{vd.todos}}" as="td" hint-placeholder-count="2">
+<button x-onClick="{{td.toggle}}" style="width:100%;display:flex;gap:10px;align-items:center;padding:8px 0"><span style="{{td.box}}"><sc-if value="{{td.done}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></span><span style="{{td.txt}}">{{td.t}}</span></button>
+</sc-for>
+<sc-if value="{{vd.hasImg}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:16px;font-weight:700;margin-top:20px">写真</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px"><sc-for list="{{vd.imgs}}" as="im" hint-placeholder-count="2"><span style="position:relative;display:block"><img src="{{im.u}}" alt="{{im.k}}" style="width:100%;height:96px;object-fit:cover;border-radius:10px"><span style="position:absolute;left:4px;bottom:4px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px">{{im.k}}</span></span></sc-for></div>
+</sc-if>
+<sc-if value="{{vd.hasLab}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:16px;font-weight:700;margin-top:20px">検査結果</div>
+<sc-for list="{{vd.labs}}" as="lb" hint-placeholder-count="3"><div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px"><span>{{lb.k}}</span><span class="num" style="{{lb.style}}">{{lb.v}}</span></div></sc-for>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{vForm}}" hint-placeholder-val="{{ true }}">
+<h2 style="font-size:19px;margin:0">健診メモを書く</h2>
+<div class="num" style="font-size:13px;color:#3A3A3C">{{vf.dateLabel}}</div>
+<div style="font-size:16px;font-weight:700;margin-top:20px">病院</div>
+<div style="display:flex;gap:6px;margin-top:6px"><sc-for list="{{vf.hosps}}" as="h" hint-placeholder-count="2"><button x-onClick="{{h.pick}}" style="{{h.style}}">{{h.l}}</button></sc-for></div>
+<div style="font-size:16px;font-weight:700;margin-top:20px">赤ちゃん</div>
+<div style="display:flex;gap:6px;margin-top:6px"><sc-for list="{{vf.hbs}}" as="h" hint-placeholder-count="3"><button x-onClick="{{h.pick}}" style="{{h.style}}">{{h.l}}</button></sc-for></div>
+<label style="display:block;margin-top:8px;font-size:13px;color:#3A3A3C">大きさ（CRL・推定体重など）<input value="{{vf.size}}" x-onChange="{{vf.onSize}}" placeholder="例：CRL 45mm" style="display:block;width:100%;box-sizing:border-box;height:42px;margin-top:4px;border-radius:10px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 10px;font:inherit;color:#1D1D1F"></label>
+<div style="font-size:16px;font-weight:700;margin-top:20px">ママ</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px">
+<label style="font-size:13px;color:#3A3A3C">体重（kg）<input value="{{vf.w}}" x-onChange="{{vf.onW}}" inputmode="decimal" placeholder="例：52.0" style="display:block;width:100%;box-sizing:border-box;height:42px;margin-top:4px;border-radius:10px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 10px;font:inherit;color:#1D1D1F"></label>
+<label style="font-size:13px;color:#3A3A3C">血圧<input value="{{vf.bp}}" x-onChange="{{vf.onBp}}" placeholder="110/70" style="display:block;width:100%;box-sizing:border-box;height:42px;margin-top:4px;border-radius:10px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 10px;font:inherit;color:#1D1D1F"></label>
+</div>
+<label style="display:block;margin-top:20px;font-size:16px;font-weight:700">先生の話<textarea value="{{vf.doc}}" x-onChange="{{vf.onDoc}}" placeholder="言われたことをそのまま" style="display:block;width:100%;box-sizing:border-box;height:72px;margin-top:4px;border-radius:10px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:8px 10px;font:inherit;font-weight:400;color:#1D1D1F"></textarea></label>
+<label style="display:block;margin-top:20px;font-size:16px;font-weight:700">次回までにやること（1行に1つ）<textarea value="{{vf.memo}}" x-onChange="{{vf.onMemo}}" placeholder="例：次回の予約を入れる" style="display:block;width:100%;box-sizing:border-box;height:72px;margin-top:4px;border-radius:10px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:8px 10px;font:inherit;font-weight:400;color:#1D1D1F"></textarea></label>
+<div style="font-size:16px;font-weight:700;margin-top:20px">写真で残す</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px">
+<label style="height:72px;border-radius:14px;border:1.5px dashed #C3CDA5;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4F6A2E;font-size:13px;font-weight:700;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>エコー写真<input type="file" accept="image/*" capture="environment" x-onChange="{{vf.onEcho}}" style="display:none"></label>
+<label style="height:72px;border-radius:14px;border:1.5px dashed #A9B78A;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3A4A24;font-size:13px;font-weight:700;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg>検査結果を読み取る<input type="file" accept="image/*" capture="environment" x-onChange="{{vf.onLab}}" style="display:none"></label>
+</div>
+<button x-onClick="{{vf.tryLab}}" style="margin-top:8px;font-size:12px;color:#3A4A24;font-weight:700">検査結果の読み取りを例で試す ›</button>
+<sc-if value="{{vf.reading}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:12px;font-size:13px;color:#3A4A24;font-weight:700">検査結果の数字を読み取っています…</div></sc-if>
+<sc-if value="{{vf.hasImgs}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;margin-top:8px"><sc-for list="{{vf.imgs}}" as="im" hint-placeholder-count="2"><img src="{{im.u}}" alt="{{im.k}}" style="width:64px;height:64px;object-fit:cover;border-radius:10px"></sc-for></div></sc-if>
+<sc-if value="{{vf.hasLab}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top:10px;border:1px solid #DDE3CF;border-radius:14px;padding:10px 12px">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#3A4A24"><span>読み取った結果（{{vf.labNote}}）</span><span>{{vf.labCount}}項目</span></div>
+<sc-for list="{{vf.labs}}" as="lb" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px"><span>{{lb.k}}<span style="display:block;font-size:13px;color:#3A3A3C">{{lb.ref}}</span></span><span class="num" style="{{lb.style}}">{{lb.v}}</span></div></sc-for>
+</div>
+</sc-if>
+<button x-onClick="{{vf.save}}" style="width:100%;height:50px;margin-top:18px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;text-align:center">健診メモを保存</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{foodOpen}}" hint-placeholder-val="{{ false }}">
+<div class="ov" style="position:absolute;inset:0;background:rgba(24,30,16,.42);display:flex;align-items:flex-end;z-index:6">
+<button aria-label="閉じる" x-onClick="{{foodClose}}" style="position:absolute;inset:0"></button>
+<div class="scroll sh" style="position:relative;width:100%;max-height:86%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 24px;box-sizing:border-box">
+<div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
+<sc-if value="{{fd.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{fd.img}}" alt="撮影した食事" style="width:100%;height:180px;object-fit:cover;border-radius:16px"></sc-if>
+<sc-if value="{{fd.noImg}}" hint-placeholder-val="{{ true }}"><div style="height:120px;border-radius:16px;background:#F4F4F5;display:flex;align-items:center;justify-content:center;font-size:14px;color:#3A3A3C">例：鮭の塩焼き定食</div></sc-if>
+<sc-if value="{{fd.analyzing}}" hint-placeholder-val="{{ false }}">
+<div style="padding:28px 0;text-align:center"><div style="height:4px;border-radius:2px;background:#EEF2E4;overflow:hidden"><div style="width:60%;height:100%;background:linear-gradient(90deg,#4F6A2E,#3A4A24)"></div></div><div style="font-size:14px;font-weight:700;margin-top:14px">写真から食材を見分けています</div><div style="font-size:13px;color:#3A3A3C;margin-top:2px">食材ごとの量とカロリーを推定中</div></div>
+</sc-if>
+<sc-if value="{{fd.done}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px"><h2 style="font-size:18px;margin:0">{{fd.title}}</h2><span class="num" style="font-size:22px;font-weight:700">{{fd.total}}<span style="font-size:12px;font-weight:500"> kcal</span></span></div>
+<div style="font-size:13px;color:#3A3A3C">量が違えばタップで直せます（推定値）</div>
+<sc-for list="{{fd.items}}" as="fi" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:10px 0">
+<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{fi.n}}</div><div class="num" style="font-size:13px;color:#3A3A3C">{{fi.g}}</div></div>
+<span style="display:flex;gap:4px"><sc-for list="{{fi.opts}}" as="o" hint-placeholder-count="3"><button x-onClick="{{o.pick}}" style="{{o.style}}">{{o.l}}</button></sc-for></span>
+<span class="num" style="width:58px;text-align:right;font-weight:700">{{fi.kcal}}</span>
+</div>
+</sc-for>
+<div style="font-size:16px;font-weight:700;margin-top:20px">いつの食事？</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px"><sc-for list="{{fd.slots}}" as="sl" hint-placeholder-count="4"><button x-onClick="{{sl.pick}}" style="{{sl.style}}">{{sl.l}}</button></sc-for></div>
+<button x-onClick="{{foodSave}}" style="width:100%;height:50px;margin-top:18px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;text-align:center">{{fd.dayLabel}}の{{fd.slot}}として記録</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ob.show}}" hint-placeholder-val="{{ false }}">
+<div class="scroll" style="position:absolute;inset:0;z-index:30;background:#F2F2EF;overflow-y:auto;display:flex;flex-direction:column;padding:0 24px 28px;box-sizing:border-box">
+<sc-if value="{{ob.s0}}" hint-placeholder-val="{{ true }}">
+<div style="padding-top:64px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTgwLjggMzE5LjIiIHdpZHRoPSIxMTgxIiBoZWlnaHQ9IjMxOSI+PHRpdGxlPkJpcnRoUHJlcCBJbnRlbGxpZ2VuY2U8L3RpdGxlPjxwYXRoIGZpbGw9IiMyRTU1NDciIGQ9Ik02MC4wIDI1OS4yVjI0Ny42TDk4LjIgMjQzLjNIMTAzLjBWMjU5LjJaTTgzLjkgMjU5LjJRODQuNSAyNDQuOCA4NC44IDIyOS4zUTg1LjAgMjEzLjcgODUuMCAxOTcuNVE4NS4wIDE4MS4yIDg1LjAgMTY1LjVWMTUzLjJRODUuMCAxMzcuNiA4NS4wIDEyMS42UTg1LjAgMTA1LjYgODQuOCA5MC4wUTg0LjYgNzQuMyA4NC4wIDU5LjlIMTIyLjFRMTIxLjcgNzQuMSAxMjEuNCA4OS43UTEyMS4xIDEwNS40IDEyMS4xIDEyMS40UTEyMS4xIDEzNy40IDEyMS4xIDE1My4yVjE2My4zUTEyMS4xIDE4MC4wIDEyMS4xIDE5Ni42UTEyMS4xIDIxMy4xIDEyMS40IDIyOC45UTEyMS43IDI0NC42IDEyMi4xIDI1OS4yWk0xMDIuNCAyNTkuMlYyNDYuMEgxMzUuM1ExNjAuMSAyNDYuMCAxNzIuOSAyMzUuMlExODUuOCAyMjQuNCAxODUuOCAyMDQuNFExODUuOCAxODMuMCAxNzMuMiAxNzIuNlExNjAuNyAxNjIuMSAxMzMuOSAxNjIuMUgxMDIuNFYxNDkuNUgxMzIuNlExNDguMSAxNDkuNSAxNTguMCAxNDUuMlExNjguMCAxNDAuOCAxNzIuOCAxMzIuMFExNzcuNyAxMjMuMSAxNzcuNyAxMDkuOFExNzcuNyA5Ni43IDE3My4xIDg4LjdRMTY4LjUgODAuNiAxNTkuNCA3Ni44UTE1MC4zIDczLjAgMTM2LjggNzMuMEgxMDIuNFY1OS45SDE0Ni4wUTE2OS4wIDU5LjkgMTgzLjggNjYuMVExOTguNiA3Mi4yIDIwNS44IDgyLjhRMjEzLjAgOTMuNSAyMTMuMCAxMDcuM1EyMTMuMCAxMTkuNCAyMDYuOCAxMjkuOFEyMDAuNyAxNDAuMiAxODcuMiAxNDcuMVExNzMuNyAxNTQuMSAxNTEuMiAxNTYuMVYxNTMuNVExNzYuMyAxNTQuOCAxOTIuMiAxNjEuNlEyMDguMSAxNjguNCAyMTUuNyAxNzkuM1EyMjMuMyAxOTAuMSAyMjMuMyAyMDQuM1EyMjMuMyAyMTQuOCAyMTguNyAyMjQuN1EyMTQuMCAyMzQuNSAyMDQuMSAyNDIuM1ExOTQuMiAyNTAuMSAxNzguMiAyNTQuNlExNjIuMiAyNTkuMiAxMzkuNiAyNTkuMlpNNjAuMCA3MS41VjU5LjlIMTAzLjBWNzUuOEg5OC4yWiBNMjQ0LjUgMjU5LjJWMjQ3LjZMMjgyLjcgMjQzLjNIMjk0LjNMMzMzLjUgMjQ3LjZWMjU5LjJaTTI2OC40IDI1OS4yUTI2OS4wIDI0NC45IDI2OS4zIDIyOS40UTI2OS41IDIxMy45IDI2OS41IDE5Ny43UTI2OS41IDE4MS41IDI2OS41IDE2NS45VjE1Mi44UTI2OS41IDEzNy4zIDI2OS41IDEyMS4zUTI2OS41IDEwNS40IDI2OS4zIDg5LjhRMjY5LjEgNzQuMiAyNjguNSA1OS45SDMwNi45UTMwNi41IDc0LjAgMzA2LjIgODkuNlEzMDUuOSAxMDUuMiAzMDUuOSAxMjEuMVEzMDUuOSAxMzcuMCAzMDUuOSAxNTIuOFYxNjkuNlEzMDUuOSAxODQuMCAzMDUuOSAxOTkuMlEzMDUuOSAyMTQuMyAzMDYuMiAyMjkuNVEzMDYuNSAyNDQuNyAzMDYuOSAyNTkuMlpNMjg2LjggMTc5LjZWMTY2LjVIMzIwLjNRMzM2LjAgMTY2LjUgMzQ1LjggMTYwLjRRMzU1LjYgMTU0LjIgMzYwLjMgMTQzLjNRMzY0LjkgMTMyLjMgMzY0LjkgMTE4LjJRMzY0LjkgOTYuNSAzNTMuNiA4NC44UTM0Mi4zIDczLjAgMzE5LjEgNzMuMEgyODYuOFY1OS45SDMyMi4zUTM0OS42IDU5LjkgMzY2LjggNjcuMlEzODQuMSA3NC41IDM5Mi41IDg3LjZRNDAwLjkgMTAwLjcgNDAwLjkgMTE4LjJRNDAwLjkgMTM0LjggMzkyLjggMTQ4LjhRMzg0LjggMTYyLjggMzY2LjYgMTcxLjJRMzQ4LjUgMTc5LjYgMzE3LjggMTc5LjZaTTI0NC41IDcxLjVWNTkuOUgyODkuOFY3NS44SDI4Mi43WiBNNDE2LjcgMjU5LjJWMjQ3LjZMNDU0LjkgMjQzLjNINDY0LjZMNTAzLjEgMjQ3LjZWMjU5LjJaTTQ0MC42IDI1OS4yUTQ0MS4yIDI0NC45IDQ0MS41IDIyOS40UTQ0MS43IDIxMy45IDQ0MS43IDE5Ny43UTQ0MS43IDE4MS41IDQ0MS43IDE2NS45VjE1Mi44UTQ0MS43IDEzNy4zIDQ0MS43IDEyMS4zUTQ0MS43IDEwNS40IDQ0MS41IDg5LjhRNDQxLjIgNzQuMiA0NDAuNiA1OS45SDQ3OS4xUTQ3OC43IDc0LjAgNDc4LjQgODkuNlE0NzguMSAxMDUuMiA0NzguMSAxMjEuMVE0NzguMSAxMzcuMCA0NzguMSAxNTIuOFYxNjUuOFE0NzguMSAxODEuMyA0NzguMSAxOTcuNFE0NzguMSAyMTMuNSA0NzguNCAyMjkuMVE0NzguNyAyNDQuNyA0NzkuMSAyNTkuMlpNNDE2LjcgNzEuNVY1OS45SDUwMy4xVjcxLjVMNDY0LjYgNzUuOEg0NTQuOVogTTU4OS41IDEyOC44VjEyMy42TDYwMS40IDEyMi45SDYwMi42VjEyOC44Wk01OTguMyAxMjguOFE1OTguNCAxMjQuMCA1OTguNCAxMTkuMlE1OTguNCAxMTQuNCA1OTguNCAxMDkuNVE1OTguNCAxMDQuNiA1OTguNCA5OS44Vjk1LjJRNTk4LjQgOTAuMyA1OTguNCA4NS41UTU5OC40IDgwLjcgNTk4LjQgNzUuOFE1OTguNCA3MS4wIDU5OC4zIDY2LjJINjA5LjdRNjA5LjYgNzAuOSA2MDkuNiA3NS44UTYwOS41IDgwLjYgNjA5LjUgODUuNFE2MDkuNSA5MC4zIDYwOS41IDk1LjJWOTkuMlE2MDkuNSAxMDQuMyA2MDkuNSAxMDkuM1E2MDkuNSAxMTQuMyA2MDkuNiAxMTkuMVE2MDkuNiAxMjQuMCA2MDkuNyAxMjguOFpNNjA1LjMgMTI4LjhWMTIzLjVINjE1LjdRNjI0LjUgMTIzLjUgNjI4LjYgMTIwLjNRNjMyLjggMTE3LjIgNjMyLjggMTExLjNRNjMyLjggMTA1LjIgNjI4LjcgMTAyLjFRNjI0LjYgOTguOSA2MTUuNyA5OC45SDYwNC4zVjkzLjhINjE1LjJRNjIwLjIgOTMuOCA2MjMuNCA5Mi41UTYyNi43IDkxLjMgNjI4LjMgODguN1E2MjkuOSA4Ni4yIDYyOS45IDgyLjNRNjI5LjkgNzguNSA2MjguMyA3Ni4xUTYyNi44IDczLjcgNjIzLjcgNzIuNlE2MjAuNiA3MS41IDYxNi4wIDcxLjVINjA1LjNWNjYuMkg2MTguM1E2MjUuNCA2Ni4yIDYzMC40IDY4LjBRNjM1LjUgNjkuOCA2MzguMiA3My4yUTY0MS4wIDc2LjUgNjQxLjAgODEuMlE2NDEuMCA4NS43IDYzOC42IDg4LjhRNjM2LjMgOTEuOSA2MzEuOSA5My42UTYyNy42IDk1LjQgNjIxLjQgOTUuOFY5Ni4zUTYyOC44IDk2LjYgNjMzLjkgOTguNFE2MzkuMCAxMDAuMSA2NDEuNiAxMDMuM1E2NDQuMyAxMDYuNSA2NDQuMyAxMTEuMlE2NDQuMyAxMTQuOSA2NDIuNyAxMTguMlE2NDEuMCAxMjEuNCA2MzcuNyAxMjMuOFE2MzQuNCAxMjYuMiA2MjkuMyAxMjcuNVE2MjQuMiAxMjguOCA2MTcuMyAxMjguOFpNNTg5LjUgNzEuNFY2Ni4ySDYwMi42VjcyLjFINjAxLjRaIE02NTEuOCAxMjguOFYxMjQuMUw2NjIuMSAxMjMuMUg2NjUuOEw2NzUuOSAxMjQuMVYxMjguOFpNNjU4LjcgMTI4LjhRNjU4LjggMTI2LjAgNjU4LjggMTIyLjVRNjU4LjggMTE5LjEgNjU4LjggMTE1LjRRNjU4LjkgMTExLjggNjU4LjkgMTA4LjZWMTAzLjhRNjU4LjkgMTAwLjMgNjU4LjggOTcuNFE2NTguOCA5NC41IDY1OC43IDkxLjVMNjUxLjMgOTEuMVY4Ni44TDY2Ni40IDgxLjlMNjY5LjEgODIuNEw2NjkuMCA5NC4yVjEwOC42UTY2OS4wIDExMS44IDY2OS4wIDExNS40UTY2OS4xIDExOS4xIDY2OS4xIDEyMi41UTY2OS4xIDEyNi4wIDY2OS4xIDEyOC44Wk02NjMuNyA3My4xUTY2MC44IDczLjEgNjU4LjkgNzEuMlE2NTYuOSA2OS4zIDY1Ni45IDY2LjVRNjU2LjkgNjMuNyA2NTguOSA2MS44UTY2MC44IDYwLjAgNjYzLjcgNjAuMFE2NjYuNiA2MC4wIDY2OC41IDYxLjhRNjcwLjQgNjMuNyA2NzAuNCA2Ni41UTY3MC40IDY5LjMgNjY4LjUgNzEuMlE2NjYuNiA3My4xIDY2My43IDczLjFaIE02ODMuMiAxMjguOFYxMjQuMUw2OTMuNSAxMjMuMUg2OTcuN0w3MDkuMyAxMjQuMVYxMjguOFpNNjkwLjEgMTI4LjhRNjkwLjEgMTI2LjAgNjkwLjEgMTIyLjVRNjkwLjIgMTE5LjEgNjkwLjIgMTE1LjRRNjkwLjIgMTExLjggNjkwLjIgMTA4LjZWMTAzLjZRNjkwLjIgMTAxLjIgNjkwLjIgOTkuM1E2OTAuMiA5Ny4zIDY5MC4xIDk1LjRRNjkwLjEgOTMuNSA2OTAuMSA5MS41TDY4Mi42IDkxLjFWODYuOEw2OTYuMSA4MS45TDY5OC44IDgyLjRMNjk5LjcgOTUuMEw3MDAuMyA5NS4xVjEwOC42UTcwMC4zIDExMS44IDcwMC40IDExNS40UTcwMC40IDExOS4xIDcwMC40IDEyMi41UTcwMC40IDEyNi4wIDcwMC41IDEyOC44Wk02OTkuNCAxMDIuNSA2OTguNSA5NS4zSDcwMC44UTcwMi40IDkxLjAgNzA0LjQgODcuOVE3MDYuNCA4NC44IDcwOC45IDgzLjJRNzExLjQgODEuNSA3MTQuNCA4MS41UTcxNy4zIDgxLjUgNzE5LjIgODMuMFE3MjEuMSA4NC40IDcyMS44IDg2LjVRNzIxLjYgODkuNiA3MjAuMCA5MS42UTcxOC40IDkzLjcgNzE1LjMgOTMuN1E3MTMuMyA5My43IDcxMS44IDkyLjlRNzEwLjIgOTIuMCA3MDguOSA5MC43TDcwNi44IDg4LjZMNzExLjcgODguNFE3MDcuMiA5MC41IDcwNC4yIDk0LjJRNzAxLjIgOTguMCA2OTkuNCAxMDIuNVogTTczNy41IDg4LjRWODIuNkg3NTQuOVY4OC40Wk03NDQuNiAxMjkuOVE3MzkuMCAxMjkuOSA3MzUuNiAxMjYuOVE3MzIuMiAxMjMuOSA3MzIuMiAxMTcuNVE3MzIuMiAxMTUuNiA3MzIuMyAxMTMuOVE3MzIuMyAxMTIuMSA3MzIuMyAxMDkuOFY4OC40SDcyNC41VjgzLjZMNzM2LjMgODIuMkw3MzIuNiA4NS4yTDczNi40IDY5LjVINzQzLjFMNzQyLjEgODUuNkw3NDIuNCA4Ni41VjExNi42UTc0Mi40IDEyMC4yIDc0NC4wIDEyMS44UTc0NS41IDEyMy40IDc0OC4yIDEyMy40UTc0OS45IDEyMy40IDc1MS4zIDEyMi45UTc1Mi43IDEyMi40IDc1NC4wIDEyMS42TDc1Ni4yIDEyNS4zUTc1NS4yIDEyNi41IDc1My41IDEyNy41UTc1MS45IDEyOC42IDc0OS42IDEyOS4yUTc0Ny40IDEyOS45IDc0NC42IDEyOS45WiBNNzYwLjUgMTI4LjhWMTI0LjFMNzcwLjggMTIzLjFINzc0LjVMNzg0LjQgMTI0LjFWMTI4LjhaTTc2Ny41IDEyOC44UTc2Ny41IDEyNi4wIDc2Ny41IDEyMi41UTc2Ny42IDExOS4xIDc2Ny42IDExNS40UTc2Ny42IDExMS44IDc2Ny42IDEwOC42VjY4LjlMNzU5LjkgNjcuNVY2My40TDc3NS4wIDYwLjFMNzc3LjggNjAuNUw3NzcuNiA3Mi43TDc3Ny41IDkyLjRMNzc3LjcgOTMuMFYxMDguNlE3NzcuNyAxMTEuOCA3NzcuNyAxMTUuNFE3NzcuOCAxMTkuMSA3NzcuOCAxMjIuNVE3NzcuOCAxMjYuMCA3NzcuOSAxMjguOFpNNzkxLjQgMTI4LjhWMTI0LjFMODAxLjQgMTIzLjFIODA1LjFMODE1LjIgMTI0LjFWMTI4LjhaTTc5OC4wIDEyOC44UTc5OC4wIDEyNi4wIDc5OC4xIDEyMi42UTc5OC4xIDExOS4xIDc5OC4xIDExNS41UTc5OC4xIDExMS44IDc5OC4xIDEwOC42Vjk5LjRRNzk4LjEgOTMuOSA3OTYuMyA5MS42UTc5NC41IDg5LjMgNzkwLjUgODkuM1E3ODguMiA4OS4zIDc4NS45IDkwLjFRNzgzLjUgOTAuOCA3ODEuMiA5Mi4yUTc3OC44IDkzLjYgNzc2LjMgOTUuN0w3NzUuNSA5MS4ySDc3OC41UTc4MC40IDg4LjQgNzgyLjggODYuMVE3ODUuMyA4My45IDc4OC4yIDgyLjZRNzkxLjIgODEuMyA3OTQuNyA4MS4zUTgwMS40IDgxLjMgODA0LjkgODUuNFE4MDguMyA4OS41IDgwOC4zIDk3LjhWMTA4LjZRODA4LjMgMTExLjggODA4LjMgMTE1LjVRODA4LjMgMTE5LjEgODA4LjMgMTIyLjZRODA4LjQgMTI2LjAgODA4LjQgMTI4LjhaIE04MjEuMCAxMjguOFYxMjMuNkw4MzMuNiAxMjIuOUg4MzcuNkw4NTAuOSAxMjMuNlYxMjguOFpNODI5LjggMTI4LjhRODI5LjggMTI0LjAgODI5LjkgMTE5LjJRODI5LjkgMTE0LjQgODI5LjkgMTA5LjZRODI5LjkgMTA0LjcgODI5LjkgOTkuOFY5NS4xUTgyOS45IDkwLjMgODI5LjkgODUuNVE4MjkuOSA4MC42IDgyOS45IDc1LjhRODI5LjggNzEuMCA4MjkuOCA2Ni4ySDg0MS4yUTg0MS4yIDcwLjkgODQxLjEgNzUuOFE4NDEuMSA4MC42IDg0MS4xIDg1LjRRODQxLjEgOTAuMiA4NDEuMSA5NS4xVjEwMS4zUTg0MS4xIDEwNS42IDg0MS4xIDExMC4xUTg0MS4xIDExNC42IDg0MS4xIDExOS4zUTg0MS4yIDEyNC4wIDg0MS4yIDEyOC44Wk04MzYuMCAxMDQuNVY5OS4zSDg0NS45UTg1MS45IDk5LjMgODU1LjYgOTcuNlE4NTkuMiA5NS45IDg2MC44IDkyLjdRODYyLjUgODkuNSA4NjIuNSA4NS4wUTg2Mi41IDc4LjMgODU4LjcgNzQuOVE4NTQuOSA3MS41IDg0Ni40IDcxLjVIODM2LjhWNjYuMkg4NDcuNVE4NTYuMyA2Ni4yIDg2Mi4xIDY4LjVRODY4LjAgNzAuNyA4NzAuOSA3NC45UTg3My44IDc5LjEgODczLjggODQuOVE4NzMuOCA5MC40IDg3MC45IDk0LjlRODY4LjAgOTkuNCA4NjEuOSAxMDEuOVE4NTUuNyAxMDQuNSA4NDUuOCAxMDQuNVpNODIxLjAgNzEuNFY2Ni4ySDgzNC4xVjcyLjFIODMyLjhaIE04ODAuNiAxMjguOFYxMjQuMUw4OTAuOSAxMjMuMUg4OTUuMUw5MDYuNyAxMjQuMVYxMjguOFpNODg3LjUgMTI4LjhRODg3LjUgMTI2LjAgODg3LjUgMTIyLjVRODg3LjYgMTE5LjEgODg3LjYgMTE1LjRRODg3LjYgMTExLjggODg3LjYgMTA4LjZWMTAzLjZRODg3LjYgMTAxLjIgODg3LjYgOTkuM1E4ODcuNiA5Ny4zIDg4Ny41IDk1LjRRODg3LjUgOTMuNSA4ODcuNSA5MS41TDg4MC4wIDkxLjFWODYuOEw4OTMuNSA4MS45TDg5Ni4yIDgyLjRMODk3LjEgOTUuMEw4OTcuOCA5NS4xVjEwOC42UTg5Ny44IDExMS44IDg5Ny44IDExNS40UTg5Ny44IDExOS4xIDg5Ny44IDEyMi41UTg5Ny44IDEyNi4wIDg5Ny45IDEyOC44Wk04OTYuOCAxMDIuNSA4OTUuOSA5NS4zSDg5OC4yUTg5OS44IDkxLjAgOTAxLjggODcuOVE5MDMuOCA4NC44IDkwNi4zIDgzLjJROTA4LjggODEuNSA5MTEuOCA4MS41UTkxNC43IDgxLjUgOTE2LjYgODMuMFE5MTguNSA4NC40IDkxOS4yIDg2LjVROTE5LjAgODkuNiA5MTcuNCA5MS42UTkxNS44IDkzLjcgOTEyLjcgOTMuN1E5MTAuNyA5My43IDkwOS4yIDkyLjlROTA3LjYgOTIuMCA5MDYuMyA5MC43TDkwNC4yIDg4LjZMOTA5LjEgODguNFE5MDQuNiA5MC41IDkwMS42IDk0LjJRODk4LjYgOTguMCA4OTYuOCAxMDIuNVogTTk0Ny41IDEzMC4xUTk0MC40IDEzMC4xIDkzNS4yIDEyNy4yUTkzMC4wIDEyNC4zIDkyNy4yIDExOC45UTkyNC40IDExMy42IDkyNC40IDEwNi4zUTkyNC40IDk4LjkgOTI3LjMgOTMuMlE5MzAuMiA4Ny42IDkzNS4zIDg0LjRROTQwLjUgODEuMyA5NDcuMCA4MS4zUTk1Mi45IDgxLjMgOTU3LjIgODMuNlE5NjEuNSA4NS45IDk2NC4wIDkwLjFROTY2LjQgOTQuMyA5NjYuNCAxMDAuMVE5NjYuNCAxMDEuOSA5NjYuMiAxMDMuNVE5NjYuMCAxMDUuMiA5NjUuNyAxMDYuNEg5MzAuNlYxMDEuOEg5NTMuN1E5NTUuNiAxMDEuMSA5NTYuMiA5OS44UTk1Ni44IDk4LjYgOTU2LjggOTYuOFE5NTYuOCA5My4zIDk1NS42IDkxLjBROTU0LjQgODguNiA5NTIuMiA4Ny41UTk1MC4wIDg2LjMgOTQ3LjAgODYuM1E5NDMuNiA4Ni4zIDk0MC45IDg4LjJROTM4LjEgOTAuMSA5MzYuNSA5NC4yUTkzNC45IDk4LjQgOTM0LjkgMTA1LjFROTM0LjkgMTEwLjkgOTM2LjggMTE0LjlROTM4LjcgMTE4LjkgOTQyLjIgMTIxLjBROTQ1LjYgMTIzLjEgOTUwLjIgMTIzLjFROTU0LjkgMTIzLjEgOTU4LjEgMTIxLjRROTYxLjMgMTE5LjcgOTYzLjggMTE2LjdMOTY2LjkgMTE5LjNROTY0LjkgMTIyLjUgOTYyLjMgMTI0LjlROTU5LjcgMTI3LjQgOTU2LjIgMTI4LjdROTUyLjYgMTMwLjEgOTQ3LjUgMTMwLjFaIE05NzQuMyAxNTAuNVYxNDUuN0w5ODQuOCAxNDQuOEg5ODguOEwxMDAwLjEgMTQ1LjdWMTUwLjVaTTk4MS41IDE1MC41UTk4MS42IDE0Ny4yIDk4MS42IDE0NC4xUTk4MS42IDE0MC45IDk4MS42IDEzNy44UTk4MS43IDEzNC42IDk4MS43IDEzMS42VjEwMy42UTk4MS43IDEwMS4yIDk4MS42IDk5LjNROTgxLjYgOTcuMyA5ODEuNiA5NS40UTk4MS42IDkzLjUgOTgxLjUgOTEuNUw5NzQuMSA5MS4xVjg2LjhMOTg3LjQgODEuOUw5OTAuMSA4Mi4zTDk5MS4yIDkxLjBMOTkxLjggOTEuM1YxMjAuNkw5OTEuMyAxMjEuMEw5OTEuNyAxMzIuMlE5OTEuNyAxMzUuMSA5OTEuNyAxMzguMlE5OTEuNyAxNDEuMiA5OTEuNyAxNDQuM1E5OTEuOCAxNDcuMyA5OTEuOCAxNTAuNVpNMTAwNS45IDEzMC4xUTEwMDIuNCAxMzAuMSA5OTkuOSAxMjkuMFE5OTcuMyAxMjcuOSA5OTUuMyAxMjUuOFE5OTMuMyAxMjMuNyA5OTEuNiAxMjAuOEg5ODcuOUw5ODguNCAxMTQuMlE5OTEuOSAxMTguOCA5OTUuMSAxMjEuMVE5OTguNCAxMjMuNCAxMDAyLjQgMTIzLjRRMTAwNS45IDEyMy40IDEwMDguNyAxMjEuNlExMDExLjQgMTE5LjggMTAxMy4wIDExNS45UTEwMTQuNyAxMTIuMCAxMDE0LjcgMTA2LjBRMTAxNC43IDk3LjAgMTAxMS4zIDkyLjZRMTAwOC4wIDg4LjIgMTAwMi45IDg4LjJRMTAwMC4zIDg4LjIgOTk4LjAgODkuMlE5OTUuNiA5MC4yIDk5My4zIDkyLjNROTkwLjkgOTQuMyA5ODguMyA5Ny4zTDk4Ny44IDkwLjhIOTkxLjZROTkzLjUgODcuOSA5OTUuNiA4NS44UTk5Ny43IDgzLjcgMTAwMC40IDgyLjVRMTAwMy4xIDgxLjMgMTAwNi42IDgxLjNRMTAxMS45IDgxLjMgMTAxNi4yIDg0LjFRMTAyMC40IDg2LjkgMTAyMi45IDkyLjNRMTAyNS40IDk3LjcgMTAyNS40IDEwNS41UTEwMjUuNCAxMTMuMiAxMDIyLjggMTE4LjdRMTAyMC4zIDEyNC4yIDEwMTUuOCAxMjcuMVExMDExLjQgMTMwLjEgMTAwNS45IDEzMC4xWiBNNTg5LjUgMjU5LjJWMjU0LjBMNjAyLjEgMjUzLjNINjA1LjhMNjE4LjUgMjU0LjBWMjU5LjJaTTU5OC4zIDI1OS4yUTU5OC40IDI1NC40IDU5OC40IDI0OS42UTU5OC40IDI0NC44IDU5OC40IDIzOS45UTU5OC40IDIzNS4wIDU5OC40IDIzMC4yVjIyNS41UTU5OC40IDIyMC42IDU5OC40IDIxNS44UTU5OC40IDIxMS4wIDU5OC40IDIwNi4yUTU5OC40IDIwMS4zIDU5OC4zIDE5Ni41SDYwOS43UTYwOS43IDIwMS4zIDYwOS42IDIwNi4xUTYwOS42IDIxMC45IDYwOS42IDIxNS43UTYwOS42IDIyMC42IDYwOS42IDIyNS41VjIzMC4yUTYwOS42IDIzNS4wIDYwOS42IDIzOS44UTYwOS42IDI0NC43IDYwOS42IDI0OS41UTYwOS43IDI1NC4zIDYwOS43IDI1OS4yWk01ODkuNSAyMDEuN1YxOTYuNUg2MTguNVYyMDEuN0w2MDUuOCAyMDIuNEg2MDIuMVogTTYyNS42IDI1OS4yVjI1NC40TDYzNS45IDI1My41SDYzOS43TDY0OS40IDI1NC40VjI1OS4yWk02MzIuNiAyNTkuMlE2MzIuNiAyNTYuNCA2MzIuNiAyNTIuOVE2MzIuNiAyNDkuNCA2MzIuNyAyNDUuOFE2MzIuNyAyNDIuMSA2MzIuNyAyMzkuMFYyMzQuMFE2MzIuNyAyMzEuNiA2MzIuNyAyMjkuNlE2MzIuNiAyMjcuNiA2MzIuNiAyMjUuOFE2MzIuNiAyMjMuOSA2MzIuNiAyMjEuOUw2MjUuMSAyMjEuNVYyMTcuMkw2MzguNCAyMTIuMkw2NDEuMSAyMTIuN0w2NDIuNCAyMjIuOEw2NDIuOCAyMjIuOVYyMzkuMFE2NDIuOCAyNDIuMSA2NDIuOSAyNDUuOFE2NDIuOSAyNDkuNCA2NDIuOSAyNTIuOVE2NDIuOSAyNTYuNCA2NDMuMCAyNTkuMlpNNjU2LjMgMjU5LjJWMjU0LjRMNjY2LjMgMjUzLjVINjcwLjFMNjgwLjEgMjU0LjRWMjU5LjJaTTY2Mi45IDI1OS4yUTY2My4wIDI1Ni40IDY2My4wIDI1Mi45UTY2My4wIDI0OS40IDY2My4xIDI0NS44UTY2My4xIDI0Mi4yIDY2My4xIDIzOS4wVjIyOS44UTY2My4xIDIyNC4yIDY2MS4zIDIyMi4wUTY1OS40IDIxOS43IDY1NS40IDIxOS43UTY1My4xIDIxOS43IDY1MC44IDIyMC40UTY0OC40IDIyMS4xIDY0Ni4xIDIyMi41UTY0My43IDIyMy45IDY0MS4yIDIyNi4wTDY0MC43IDIyMS40SDY0My4xUTY0NS4yIDIxOC42IDY0Ny43IDIxNi40UTY1MC4yIDIxNC4yIDY1My4yIDIxMi45UTY1Ni4yIDIxMS42IDY1OS43IDIxMS42UTY2Ni40IDIxMS42IDY2OS44IDIxNS43UTY3My4yIDIxOS44IDY3My4yIDIyOC4xVjIzOS4wUTY3My4yIDI0Mi4yIDY3My4yIDI0NS44UTY3My4yIDI0OS40IDY3My4zIDI1Mi45UTY3My4zIDI1Ni40IDY3My4zIDI1OS4yWiBNNjk3LjIgMjE4LjdWMjEzLjBINzE0LjZWMjE4LjdaTTcwNC4zIDI2MC4yUTY5OC43IDI2MC4yIDY5NS4zIDI1Ny4yUTY5Mi4wIDI1NC4yIDY5Mi4wIDI0Ny44UTY5Mi4wIDI0Ni4wIDY5Mi4wIDI0NC4yUTY5Mi4wIDI0Mi40IDY5Mi4wIDI0MC4yVjIxOC43SDY4NC4yVjIxNC4wTDY5Ni4wIDIxMi41TDY5Mi4zIDIxNS41TDY5Ni4xIDE5OS45SDcwMi44TDcwMS44IDIxNS45TDcwMi4yIDIxNi45VjI0Ni45UTcwMi4yIDI1MC42IDcwMy43IDI1Mi4yUTcwNS4yIDI1My44IDcwNy45IDI1My44UTcwOS42IDI1My44IDcxMS4wIDI1My4yUTcxMi40IDI1Mi43IDcxMy43IDI1MS45TDcxNS45IDI1NS42UTcxNC45IDI1Ni44IDcxMy4yIDI1Ny45UTcxMS42IDI1OC45IDcwOS4zIDI1OS42UTcwNy4xIDI2MC4yIDcwNC4zIDI2MC4yWiBNNzQzLjkgMjYwLjRRNzM2LjggMjYwLjQgNzMxLjYgMjU3LjVRNzI2LjQgMjU0LjYgNzIzLjYgMjQ5LjNRNzIwLjggMjQzLjkgNzIwLjggMjM2LjZRNzIwLjggMjI5LjIgNzIzLjcgMjIzLjZRNzI2LjYgMjE4LjAgNzMxLjcgMjE0LjhRNzM2LjkgMjExLjYgNzQzLjQgMjExLjZRNzQ5LjMgMjExLjYgNzUzLjYgMjEzLjlRNzU3LjkgMjE2LjIgNzYwLjMgMjIwLjRRNzYyLjggMjI0LjYgNzYyLjggMjMwLjRRNzYyLjggMjMyLjIgNzYyLjYgMjMzLjlRNzYyLjQgMjM1LjUgNzYyLjEgMjM2LjdINzI3LjBWMjMyLjFINzUwLjBRNzUyLjAgMjMxLjQgNzUyLjYgMjMwLjJRNzUzLjIgMjI4LjkgNzUzLjIgMjI3LjFRNzUzLjIgMjIzLjYgNzUyLjAgMjIxLjNRNzUwLjggMjE5LjAgNzQ4LjYgMjE3LjhRNzQ2LjQgMjE2LjYgNzQzLjQgMjE2LjZRNzQwLjAgMjE2LjYgNzM3LjMgMjE4LjZRNzM0LjUgMjIwLjUgNzMyLjkgMjI0LjZRNzMxLjMgMjI4LjcgNzMxLjMgMjM1LjRRNzMxLjMgMjQxLjIgNzMzLjIgMjQ1LjJRNzM1LjEgMjQ5LjIgNzM4LjYgMjUxLjNRNzQyLjAgMjUzLjQgNzQ2LjYgMjUzLjRRNzUxLjMgMjUzLjQgNzU0LjUgMjUxLjdRNzU3LjcgMjUwLjAgNzYwLjIgMjQ3LjFMNzYzLjMgMjQ5LjZRNzYxLjMgMjUyLjggNzU4LjcgMjU1LjNRNzU2LjEgMjU3LjcgNzUyLjYgMjU5LjBRNzQ5LjAgMjYwLjQgNzQzLjkgMjYwLjRaIE03NzAuMyAyNTkuMlYyNTQuNEw3ODAuOCAyNTMuNUg3ODQuNUw3OTUuMSAyNTQuNFYyNTkuMlpNNzc3LjUgMjU5LjJRNzc3LjYgMjU1LjggNzc3LjYgMjUyLjRRNzc3LjYgMjQ5LjEgNzc3LjYgMjQ1LjdRNzc3LjcgMjQyLjMgNzc3LjcgMjM5LjBWMTk5LjNMNzY5LjkgMTk3LjlWMTkzLjhMNzg1LjIgMTkwLjRMNzg4LjAgMTkwLjhMNzg3LjggMjAzLjBWMjM5LjBRNzg3LjggMjQyLjMgNzg3LjggMjQ1LjdRNzg3LjggMjQ5LjEgNzg3LjggMjUyLjRRNzg3LjkgMjU1LjggNzg3LjkgMjU5LjJaIE04MDEuNiAyNTkuMlYyNTQuNEw4MTIuMSAyNTMuNUg4MTUuOEw4MjYuNCAyNTQuNFYyNTkuMlpNODA4LjggMjU5LjJRODA4LjggMjU1LjggODA4LjkgMjUyLjRRODA4LjkgMjQ5LjEgODA4LjkgMjQ1LjdRODA4LjkgMjQyLjMgODA4LjkgMjM5LjBWMTk5LjNMODAxLjIgMTk3LjlWMTkzLjhMODE2LjUgMTkwLjRMODE5LjIgMTkwLjhMODE5LjAgMjAzLjBWMjM5LjBRODE5LjAgMjQyLjMgODE5LjEgMjQ1LjdRODE5LjEgMjQ5LjEgODE5LjEgMjUyLjRRODE5LjEgMjU1LjggODE5LjIgMjU5LjJaIE04MzMuMyAyNTkuMlYyNTQuNEw4NDMuNiAyNTMuNUg4NDcuNEw4NTcuNCAyNTQuNFYyNTkuMlpNODQwLjMgMjU5LjJRODQwLjMgMjU2LjQgODQwLjMgMjUyLjlRODQwLjMgMjQ5LjQgODQwLjQgMjQ1LjhRODQwLjQgMjQyLjEgODQwLjQgMjM5LjBWMjM0LjFRODQwLjQgMjMwLjYgODQwLjQgMjI3LjhRODQwLjMgMjI0LjkgODQwLjMgMjIxLjlMODMyLjggMjIxLjVWMjE3LjJMODQ3LjkgMjEyLjJMODUwLjcgMjEyLjdMODUwLjUgMjI0LjZWMjM5LjBRODUwLjUgMjQyLjEgODUwLjYgMjQ1LjhRODUwLjYgMjQ5LjQgODUwLjYgMjUyLjlRODUwLjYgMjU2LjQgODUwLjcgMjU5LjJaTTg0NS4yIDIwMy40UTg0Mi40IDIwMy40IDg0MC40IDIwMS42UTgzOC40IDE5OS43IDgzOC40IDE5Ni45UTgzOC40IDE5NC4wIDg0MC40IDE5Mi4yUTg0Mi40IDE5MC4zIDg0NS4yIDE5MC4zUTg0OC4xIDE5MC4zIDg1MC4wIDE5Mi4yUTg1Mi4wIDE5NC4wIDg1Mi4wIDE5Ni45UTg1Mi4wIDE5OS43IDg1MC4wIDIwMS41UTg0OC4xIDIwMy40IDg0NS4yIDIwMy40WiBNODg0LjEgMjgxLjJRODc3LjQgMjgxLjIgODcyLjkgMjc5LjdRODY4LjMgMjc4LjIgODY2LjAgMjc1LjZRODYzLjcgMjczLjEgODYzLjcgMjY5LjhRODYzLjcgMjY3LjAgODY1LjEgMjY1LjBRODY2LjUgMjYyLjkgODY5LjUgMjYxLjRRODcyLjQgMjU5LjggODc3LjEgMjU4LjVMODc3LjggMjU5LjJRODc2LjIgMjYwLjQgODc1LjEgMjYxLjhRODc0LjAgMjYzLjIgODczLjQgMjY0LjdRODcyLjggMjY2LjMgODcyLjggMjY4LjFRODcyLjggMjcwLjUgODc0LjIgMjcyLjNRODc1LjUgMjc0LjEgODc4LjMgMjc1LjFRODgxLjEgMjc2LjEgODg1LjUgMjc2LjFRODkwLjYgMjc2LjEgODk0LjEgMjc0LjlRODk3LjYgMjczLjYgODk5LjQgMjcxLjVROTAxLjEgMjY5LjQgOTAxLjEgMjY3LjBROTAxLjEgMjY0LjAgODk5LjAgMjYyLjFRODk3LjAgMjYwLjMgODkyLjQgMjYwLjNIODgwLjNRODc4LjcgMjYwLjMgODc3LjIgMjYwLjNRODc1LjcgMjYwLjIgODc0LjMgMjYwLjFWMjU4LjRRODcwLjcgMjU3LjcgODY4LjUgMjU2LjBRODY2LjMgMjU0LjMgODY2LjMgMjUxLjBRODY2LjMgMjQ4LjAgODY4LjQgMjQ1LjhRODcwLjUgMjQzLjYgODc0LjYgMjQxLjdWMjM5LjVMODc5LjMgMjQwLjJRODc3LjAgMjQyLjIgODc1LjkgMjQzLjdRODc0LjkgMjQ1LjEgODc0LjkgMjQ3LjBRODc0LjkgMjQ5LjMgODc2LjUgMjUwLjVRODc4LjAgMjUxLjcgODgxLjcgMjUxLjdIODkzLjdRODk5LjMgMjUxLjcgOTAyLjkgMjUzLjNROTA2LjUgMjU0LjkgOTA4LjMgMjU3LjdROTEwLjAgMjYwLjUgOTEwLjAgMjY0LjJROTEwLjAgMjY3LjcgOTA4LjEgMjcwLjhROTA2LjIgMjczLjggOTAyLjggMjc2LjJRODk5LjMgMjc4LjUgODk0LjYgMjc5LjlRODg5LjggMjgxLjIgODg0LjEgMjgxLjJaTTg4NC41IDI0My4wUTg3OC45IDI0My4wIDg3NC43IDI0MS4yUTg3MC41IDIzOS4zIDg2OC4xIDIzNS44UTg2NS44IDIzMi4zIDg2NS44IDIyNy40UTg2NS44IDIyMi42IDg2OC4yIDIxOS4xUTg3MC41IDIxNS41IDg3NC43IDIxMy42UTg3OC45IDIxMS42IDg4NC41IDIxMS42UTg4OC4zIDIxMS42IDg5MS4yIDIxMi41UTg5NC4xIDIxMy40IDg5Ni4zIDIxNC45UTg5OC40IDIxNi41IDg5OS42IDIxOC41TDkwMC40IDIxOC42UTkwMS44IDIyMC4zIDkwMi41IDIyMi40UTkwMy4yIDIyNC41IDkwMy4yIDIyNy4zUTkwMy4yIDIzMi4wIDkwMC44IDIzNS42UTg5OC41IDIzOS4xIDg5NC4zIDI0MS4xUTg5MC4xIDI0My4wIDg4NC41IDI0My4wWk04ODQuNCAyMzguNFE4ODcuMiAyMzguNCA4ODkuMyAyMzcuMFE4OTEuMyAyMzUuNyA4OTIuNCAyMzMuMVE4OTMuNSAyMzAuNiA4OTMuNSAyMjcuMlE4OTMuNSAyMjMuOCA4OTIuNCAyMjEuNFE4OTEuNCAyMTguOSA4ODkuNCAyMTcuNlE4ODcuNCAyMTYuMyA4ODQuNiAyMTYuM1E4ODEuOCAyMTYuMyA4NzkuOCAyMTcuNlE4NzcuNyAyMTkuMCA4NzYuNiAyMjEuNVE4NzUuNiAyMjMuOSA4NzUuNiAyMjcuNFE4NzUuNiAyMzAuNyA4NzYuNiAyMzMuMlE4NzcuNyAyMzUuNyA4NzkuNyAyMzcuMVE4ODEuNiAyMzguNCA4ODQuNCAyMzguNFpNODk3LjAgMjIwLjNWMjE3LjVIODk5LjNMOTA4LjIgMjExLjJMOTExLjMgMjExLjZWMjIwLjNaIE05NDEuMCAyNjAuNFE5MzMuOSAyNjAuNCA5MjguNyAyNTcuNVE5MjMuNSAyNTQuNiA5MjAuNyAyNDkuM1E5MTcuOSAyNDMuOSA5MTcuOSAyMzYuNlE5MTcuOSAyMjkuMiA5MjAuOCAyMjMuNlE5MjMuNyAyMTguMCA5MjguOSAyMTQuOFE5MzQuMCAyMTEuNiA5NDAuNSAyMTEuNlE5NDYuNCAyMTEuNiA5NTAuNyAyMTMuOVE5NTUuMSAyMTYuMiA5NTcuNSAyMjAuNFE5NTkuOSAyMjQuNiA5NTkuOSAyMzAuNFE5NTkuOSAyMzIuMiA5NTkuNyAyMzMuOVE5NTkuNSAyMzUuNSA5NTkuMiAyMzYuN0g5MjQuMVYyMzIuMUg5NDcuMlE5NDkuMSAyMzEuNCA5NDkuNyAyMzAuMlE5NTAuMyAyMjguOSA5NTAuMyAyMjcuMVE5NTAuMyAyMjMuNiA5NDkuMSAyMjEuM1E5NDguMCAyMTkuMCA5NDUuNyAyMTcuOFE5NDMuNSAyMTYuNiA5NDAuNSAyMTYuNlE5MzcuMSAyMTYuNiA5MzQuNCAyMTguNlE5MzEuNyAyMjAuNSA5MzAuMSAyMjQuNlE5MjguNCAyMjguNyA5MjguNCAyMzUuNFE5MjguNCAyNDEuMiA5MzAuNCAyNDUuMlE5MzIuMyAyNDkuMiA5MzUuNyAyNTEuM1E5MzkuMSAyNTMuNCA5NDMuNyAyNTMuNFE5NDguNCAyNTMuNCA5NTEuNiAyNTEuN1E5NTQuOCAyNTAuMCA5NTcuMyAyNDcuMUw5NjAuNSAyNDkuNlE5NTguNCAyNTIuOCA5NTUuOCAyNTUuM1E5NTMuMyAyNTcuNyA5NDkuNyAyNTkuMFE5NDYuMSAyNjAuNCA5NDEuMCAyNjAuNFogTTk2Ny45IDI1OS4yVjI1NC40TDk3OC4yIDI1My41SDk4Mi4wTDk5MS43IDI1NC40VjI1OS4yWk05NzQuOSAyNTkuMlE5NzQuOSAyNTYuNCA5NzQuOSAyNTIuOVE5NzUuMCAyNDkuNCA5NzUuMCAyNDUuOFE5NzUuMCAyNDIuMSA5NzUuMCAyMzkuMFYyMzQuMFE5NzUuMCAyMzEuNiA5NzUuMCAyMjkuNlE5NzUuMCAyMjcuNiA5NzQuOSAyMjUuOFE5NzQuOSAyMjMuOSA5NzQuOSAyMjEuOUw5NjcuNCAyMjEuNVYyMTcuMkw5ODAuNyAyMTIuMkw5ODMuNCAyMTIuN0w5ODQuNyAyMjIuOEw5ODUuMiAyMjIuOVYyMzkuMFE5ODUuMiAyNDIuMSA5ODUuMiAyNDUuOFE5ODUuMiAyNDkuNCA5ODUuMiAyNTIuOVE5ODUuMyAyNTYuNCA5ODUuMyAyNTkuMlpNOTk4LjYgMjU5LjJWMjU0LjRMMTAwOC42IDI1My41SDEwMTIuNEwxMDIyLjQgMjU0LjRWMjU5LjJaTTEwMDUuMyAyNTkuMlExMDA1LjMgMjU2LjQgMTAwNS4zIDI1Mi45UTEwMDUuNCAyNDkuNCAxMDA1LjQgMjQ1LjhRMTAwNS40IDI0Mi4yIDEwMDUuNCAyMzkuMFYyMjkuOFExMDA1LjQgMjI0LjIgMTAwMy42IDIyMi4wUTEwMDEuNyAyMTkuNyA5OTcuNyAyMTkuN1E5OTUuNCAyMTkuNyA5OTMuMSAyMjAuNFE5OTAuNyAyMjEuMSA5ODguNCAyMjIuNVE5ODYuMCAyMjMuOSA5ODMuNSAyMjYuMEw5ODMuMCAyMjEuNEg5ODUuNVE5ODcuNSAyMTguNiA5OTAuMCAyMTYuNFE5OTIuNSAyMTQuMiA5OTUuNSAyMTIuOVE5OTguNSAyMTEuNiAxMDAyLjAgMjExLjZRMTAwOC43IDIxMS42IDEwMTIuMSAyMTUuN1ExMDE1LjUgMjE5LjggMTAxNS41IDIyOC4xVjIzOS4wUTEwMTUuNSAyNDIuMiAxMDE1LjUgMjQ1LjhRMTAxNS42IDI0OS40IDEwMTUuNiAyNTIuOVExMDE1LjYgMjU2LjQgMTAxNS43IDI1OS4yWiBNMTA1Mi4wIDI2MC40UTEwNDQuOSAyNjAuNCAxMDM5LjggMjU3LjVRMTAzNC42IDI1NC42IDEwMzEuOCAyNDkuMlExMDI5LjAgMjQzLjkgMTAyOS4wIDIzNi42UTEwMjkuMCAyMjkuMCAxMDMyLjEgMjIzLjRRMTAzNS4yIDIxNy44IDEwNDAuNSAyMTQuN1ExMDQ1LjggMjExLjYgMTA1Mi4zIDIxMS42UTEwNTcuNSAyMTEuNiAxMDYxLjQgMjEzLjJRMTA2NS4zIDIxNC44IDEwNjcuNyAyMTcuNVExMDcwLjEgMjIwLjEgMTA3MC45IDIyMy4yUTEwNzAuNSAyMjUuNCAxMDY5LjMgMjI2LjdRMTA2OC4wIDIyOC4wIDEwNjUuNyAyMjguMFExMDYzLjIgMjI4LjAgMTA2MS43IDIyNi40UTEwNjAuMyAyMjQuOCAxMDU5LjggMjIyLjNMMTA1Ny42IDIxNC4wTDEwNjMuNCAyMTguN1ExMDYxLjMgMjE3LjcgMTA1OS4wIDIxNy4xUTEwNTYuNiAyMTYuNSAxMDUzLjcgMjE2LjVRMTA0OS43IDIxNi41IDEwNDYuNSAyMTguN1ExMDQzLjMgMjIwLjkgMTA0MS41IDIyNS4xUTEwMzkuNyAyMjkuMyAxMDM5LjcgMjM1LjNRMTAzOS43IDI0MS4zIDEwNDEuNyAyNDUuM1ExMDQzLjYgMjQ5LjMgMTA0Ni45IDI1MS4zUTEwNTAuMiAyNTMuMiAxMDU0LjUgMjUzLjJRMTA1Ny41IDI1My4yIDEwNTkuOCAyNTIuNVExMDYyLjEgMjUxLjcgMTA2NC4wIDI1MC4zUTEwNjUuOSAyNDguOSAxMDY3LjUgMjQ3LjBMMTA3MC45IDI1MC4wUTEwNjkuMiAyNTIuOSAxMDY2LjcgMjU1LjJRMTA2NC4zIDI1Ny42IDEwNjAuNyAyNTkuMFExMDU3LjEgMjYwLjQgMTA1Mi4wIDI2MC40WiBNMTEwMS4zIDI2MC40UTEwOTQuMiAyNjAuNCAxMDg5LjAgMjU3LjVRMTA4My44IDI1NC42IDEwODEuMCAyNDkuM1ExMDc4LjMgMjQzLjkgMTA3OC4zIDIzNi42UTEwNzguMyAyMjkuMiAxMDgxLjEgMjIzLjZRMTA4NC4wIDIxOC4wIDEwODkuMiAyMTQuOFExMDk0LjMgMjExLjYgMTEwMC44IDIxMS42UTExMDYuNyAyMTEuNiAxMTExLjAgMjEzLjlRMTExNS40IDIxNi4yIDExMTcuOCAyMjAuNFExMTIwLjIgMjI0LjYgMTEyMC4yIDIzMC40UTExMjAuMiAyMzIuMiAxMTIwLjAgMjMzLjlRMTExOS44IDIzNS41IDExMTkuNSAyMzYuN0gxMDg0LjRWMjMyLjFIMTEwNy41UTExMDkuNCAyMzEuNCAxMTEwLjAgMjMwLjJRMTExMC42IDIyOC45IDExMTAuNiAyMjcuMVExMTEwLjYgMjIzLjYgMTEwOS40IDIyMS4zUTExMDguMyAyMTkuMCAxMTA2LjAgMjE3LjhRMTEwMy44IDIxNi42IDExMDAuOCAyMTYuNlExMDk3LjQgMjE2LjYgMTA5NC43IDIxOC42UTEwOTIuMCAyMjAuNSAxMDkwLjQgMjI0LjZRMTA4OC44IDIyOC43IDEwODguOCAyMzUuNFExMDg4LjggMjQxLjIgMTA5MC43IDI0NS4yUTEwOTIuNiAyNDkuMiAxMDk2LjAgMjUxLjNRMTA5OS40IDI1My40IDExMDQuMCAyNTMuNFExMTA4LjcgMjUzLjQgMTExMS45IDI1MS43UTExMTUuMSAyNTAuMCAxMTE3LjYgMjQ3LjFMMTEyMC44IDI0OS42UTExMTguOCAyNTIuOCAxMTE2LjIgMjU1LjNRMTExMy42IDI1Ny43IDExMTAuMCAyNTkuMFExMTA2LjQgMjYwLjQgMTEwMS4zIDI2MC40WiIvPjwvc3ZnPg==" alt="BirthPrep Intelligence" style="height:34px;width:auto;display:block"></div>
+<img src="img/hero.jpg" alt="" style="display:block;width:100%;height:220px;object-fit:cover;object-position:left bottom;border-radius:24px;margin-top:20px;background:#fff">
+<h1 style="font-size:30px;line-height:1.3;margin:28px 0 0">妊娠・出産の準備を、<br>AIと一緒に片付ける。</h1>
+<div class="rows" style="margin-top:20px;background:#FFFFFF;border-radius:20px;padding:0 18px">
+<div style="padding:14px 0;font-size:16px">今日やることを、毎日3つに絞って届けます</div>
+<div style="padding:14px 0;font-size:16px">区の手続きや給付金を、AIへの依頼文つきで</div>
+<div style="padding:14px 0;font-size:16px">スマホでもパソコンでも、同じ内容を見られます</div>
+</div>
+<div style="margin-top:auto;padding-top:28px">
+<button x-onClick="{{ob.start}}" style="width:100%;height:54px;border-radius:16px;background:#26301B;color:#fff;font-size:17px;font-weight:600;text-align:center">はじめる</button>
+<button x-onClick="{{ob.sample}}" style="width:100%;height:48px;margin-top:8px;font-size:15px;color:#4F6A2E;font-weight:600;text-align:center">サンプルの内容で見てみる</button>
+</div>
+</sc-if>
+<sc-if value="{{ob.inStep}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;height:44px"><button x-onClick="{{ob.back}}" style="font-size:16px;color:#4F6A2E;font-weight:600">‹ 戻る</button><span class="num" style="font-size:14px">{{ob.stepL}}</span></div>
+<div style="height:4px;border-radius:2px;background:#E4E4DF;margin-top:8px;overflow:hidden"><div style="{{ob.bar}}"></div></div>
+<sc-if value="{{ob.s1}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:28px;line-height:1.3;margin:32px 0 4px">あなたとパートナーの<br>呼び方を教えてください</h1>
+<p style="margin:0;font-size:15px;color:#3A3A3C">画面やAIへの依頼文で使います。</p>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">あなたの名前<input value="{{set.v.name}}" x-onChange="{{set.on.name}}" placeholder="例：山田 太郎" autocomplete="name" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box"></label>
+<sc-if value="{{ob.err}}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0;font-size:14px;color:#9B1C1C">{{ob.err}}</p></sc-if>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">パートナーの呼び名<input value="{{set.v.partner}}" x-onChange="{{set.on.partner}}" placeholder="例：あやさん" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box"></label>
+</sc-if>
+<sc-if value="{{ob.s2}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:28px;line-height:1.3;margin:32px 0 4px">出産予定日は<br>いつですか？</h1>
+<p style="margin:0;font-size:15px;color:#3A3A3C">健診で聞いた日を入れてください。今日の週数から逆算もできます。</p>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">出産予定日<input type="date" value="{{set.v.edd}}" x-onChange="{{set.on.edd}}" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">今日の週数<select x-onChange="{{set.on.gaW}}" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box" data-opts="{{set.gaWs}}"></select></label>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">日<select x-onChange="{{set.on.gaD}}" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box" data-opts="{{set.gaDs}}"></select></label>
+</div>
+<div style="margin-top:20px;background:#FFFFFF;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px">予定日</span><span class="num" style="font-size:20px;font-weight:700">{{set.eddL}}</span></div>
+</sc-if>
+<sc-if value="{{ob.s3}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size:28px;line-height:1.3;margin:32px 0 4px">住まいと<br>出産する病院は？</h1>
+<p style="margin:0;font-size:15px;color:#3A3A3C">区の窓口と、病院ごとの手続きに切り替わります。いまは世田谷区に対応しています。</p>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">町名（世田谷区）<select x-onChange="{{set.on.town}}" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box" data-opts="{{set.towns}}"></select></label>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">出産する病院<select x-onChange="{{set.on.hosp}}" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box" data-opts="{{set.hospsL}}"></select></label>
+<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">パートナーの働き方<select x-onChange="{{set.on.work}}" style="display:block;width:100%;height:52px;margin-top:8px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:0 14px;font:inherit;font-size:17px;color:#1D1D1F;box-sizing:border-box" data-opts="{{set.works}}"></select></label>
+</sc-if>
+<div style="margin-top:auto;padding-top:28px">
+<button x-onClick="{{ob.next}}" style="width:100%;height:54px;border-radius:16px;background:#26301B;color:#fff;font-size:17px;font-weight:600;text-align:center">{{ob.nextL}}</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</template>
+</div>
+<script src="/app/bpi.js?v=bb8e180de1"></script>
+<script src="/app/auth.js?v=bb8e180de1"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+// BPI ブラウザ版：ログイン・新規登録・メール確認・パスワード再設定・アカウント
+(function () {
+  const $ = (s, r) => (r || document).querySelector(s);
+  const call = window.BPI_API;
+  const api = async (method, path, body) => {
+    const r = await fetch(path, { method, credentials: 'same-origin', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-BPI': '1' }, body: body ? JSON.stringify(body) : undefined });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    return { ok: r.ok && j.ok !== false, status: r.status, j, unverified: r.headers.get('X-BPI-Unverified') === '1' };
+  };
+  const auth = $('#auth');
+  let token = null, lastEmail = '';
+
+  function show(id) {
+    auth.hidden = false;
+    document.querySelectorAll('.au-s').forEach(s => { s.hidden = s.id !== id; });
+    document.querySelectorAll('.au-err,.au-ok').forEach(e => { e.textContent = ''; });
+    const f = $('#' + id + ' input'); if (f && matchMedia('(pointer:fine)').matches) setTimeout(() => f.focus(), 50);
+    window.scrollTo(0, 0);
+  }
+  function route() {
+    const h = location.hash.replace('#', '');
+    if (h === 'signup') show('s-signup');
+    else if (h === 'forgot') show('s-forgot');
+    else show('s-login');
+  }
+  const busy = (form, on) => { const b = form.querySelector('[type=submit]'); if (b) b.disabled = on; };
+  const errOf = (r) => (r.j && r.j.error) || (r.status === 429 ? 'しばらくお待ちください。' : '通信に失敗しました。もう一度お試しください。');
+
+  // パスワードの表示・非表示
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('.pw-t'); if (!t) return;
+    const i = t.parentNode.querySelector('input'); const v = i.type === 'password';
+    i.type = v ? 'text' : 'password'; t.textContent = v ? '隠す' : '表示'; t.setAttribute('aria-label', v ? 'パスワードを隠す' : 'パスワードを表示');
+  });
+
+  $('#f-login').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    const email = f.email.value.trim(), password = f.password.value;
+    if (!email || !password) { er.textContent = 'メールアドレスとパスワードを入れてください。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/login', { email, password }); busy(f, false);
+    if (r.ok) { f.reset(); startApp(); return; }
+    if (r.unverified) { lastEmail = email; $('.sent-to').textContent = email; show('s-sent'); $('#s-sent .au-ok').textContent = 'メールアドレスの確認がまだです。届いたメールのURLを開いてください。'; return; }
+    er.textContent = errOf(r);
+  });
+
+  $('#f-signup').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    const email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
+    if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    lastEmail = email; f.reset(); $('.sent-to').textContent = email; show('s-sent');
+  });
+
+  $('#b-resend').addEventListener('click', async (e) => {
+    const b = e.target; b.disabled = true;
+    await api('POST', '/api/auth/resend', { email: lastEmail });
+    $('#s-sent .au-ok').textContent = '送り直しました（未確認のアドレスの場合）。';
+    setTimeout(() => { b.disabled = false; }, 30000);
+  });
+
+  $('#f-forgot').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    const email = f.email.value.trim();
+    if (!email) { er.textContent = 'メールアドレスを入れてください。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    $('#s-forgot .au-ok').textContent = '登録があるアドレスであれば、再設定のメールをお送りしました。メールのURLを開いてください。';
+  });
+
+  $('#f-reset').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
+    if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/reset', { token, password: f.password.value }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    f.hidden = true; token = null;
+    $('#s-reset .au-ok').innerHTML = 'パスワードを変更しました。<a href="/#login">ログインする</a>';
+  });
+
+  async function doVerify() {
+    show('s-verify');
+    const r = await api('POST', '/api/auth/peek', { token, kind: 'verify' });
+    if (!r.ok) { $('.v-msg').textContent = 'このURLは無効か、有効期限が切れています。新規登録の画面からもう一度メールを送ってください。'; $('#f-verify').hidden = true; $('.v-bad').hidden = false; }
+  }
+  $('#f-verify').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
+    if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/verify', { token, password: f.password.value }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    token = null; f.reset(); startApp();
+  });
+
+  // ---- アプリ本体 ----
+  let started = false;
+  async function startApp() {
+    const me = await api('GET', '/api/auth/me');
+    if (!me.ok) { route(); return; }
+    auth.hidden = true;
+    history.replaceState(null, '', '/');
+    $('#appwrap').hidden = false;
+    // はじめの設定が終わってからアカウントのボタンを出す
+    const tick = () => { const st = window.__bpi && window.__bpi.state; $('#acct-open').hidden = !(st && st.onboarded); };
+    tick(); setInterval(tick, 800);
+    $('.ac-mail').textContent = 'ログイン中：' + me.j.email;
+    if (!started) { started = true; FT.start(Component); }
+  }
+
+  // ---- アカウント ----
+  const ac = $('#acct');
+  $('#acct-open').addEventListener('click', () => { ac.hidden = false; });
+  ac.addEventListener('click', (e) => { if (e.target === ac || e.target.closest('.ac-x')) ac.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ac.hidden = true; });
+  $('#b-logout').addEventListener('click', async () => { await api('POST', '/api/auth/logout'); location.replace('/'); });
+  $('#b-logout-all').addEventListener('click', async () => {
+    if (!confirm('ほかの端末も含めて、すべてログアウトしますか？')) return;
+    await api('POST', '/api/auth/logout-all'); location.replace('/');
+  });
+  $('#f-pw').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f), ok = $('.au-ok', f); er.textContent = ''; ok.textContent = '';
+    if ([...f.password.value].length < 15) { er.textContent = '新しいパスワードは15文字以上にしてください。'; return; }
+    if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/password', { current: f.current.value, password: f.password.value }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    f.reset(); ok.textContent = '変更しました。ほかの端末はログアウトされました。';
+  });
+  $('#f-del').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    if (!confirm('アカウントと、すべての記録・写真を削除します。元に戻せません。よろしいですか？')) return;
+    busy(f, true); const r = await api('POST', '/api/auth/delete', { password: f.password.value }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    location.replace('/');
+  });
+
+  // ---- 入口 ----
+  const m = location.hash.match(/^#t=([A-Za-z0-9_-]{30,60})$/);
+  if (m) { token = m[1]; history.replaceState(null, '', location.pathname); }
+  if (token && location.pathname.startsWith('/verify')) doVerify();
+  else if (token && location.pathname.startsWith('/reset')) { show('s-reset'); api('POST', '/api/auth/peek', { token, kind: 'reset' }).then(r => { if (!r.ok) { $('#f-reset').hidden = true; $('#s-reset .au-ok').innerHTML = 'このURLは無効か、有効期限が切れています。<a href="/#forgot">もう一度再設定のメールを送る</a>'; } }); }
+  else startApp();
+  window.addEventListener('hashchange', () => { if (auth.hidden) return; route(); });
+  void call;
+})();
