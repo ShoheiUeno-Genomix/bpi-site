@@ -260,6 +260,29 @@ HOSP_CSS = """
 .hl .facts dd{margin:2px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
 .hl .facts dd.no{font-weight:500;color:var(--ink-2)}
 .hl .facts dd small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.5}
+.hl .mets{margin-top:16px;border-top:2px solid var(--matcha-900)}
+.hl .met{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hl .ic{width:24px;height:24px;fill:none;stroke:var(--matcha-900);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.hl .ml{margin:0;font-size:12.5px;color:var(--ink-2)}
+.hl .mv{margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.3;color:var(--ink);font-feature-settings:"palt"}
+.hl .mv span{margin-left:2px;font-size:13px;font-weight:700}
+.hl .met small,.hl .feat small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.5}
+.hl .scale{position:relative;height:10px;margin:8px 0 0;background:#E6E1D6}
+.hl .scale .band{position:absolute;top:0;bottom:0;background:#8FA596}
+.hl .scale .med{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--matcha-900)}
+.hl .scale .ref{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1px dashed #7A6235}
+.hl .ticks{position:relative;height:16px;margin-top:4px;font-size:10.5px;color:var(--ink-2)}
+.hl .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hl .ticks span:nth-child(1){left:9.1%;transform:translateX(-2px);color:#7A6235}.hl .ticks span:nth-child(2){left:54.5%}.hl .ticks span:nth-child(3){right:0;left:auto;transform:none}
+.hl .ticks.t3 span:nth-child(1){left:28.8%;transform:translateX(-50%);color:var(--ink-2)}.hl .ticks.t3 span:nth-child(2){left:57.5%}.hl .ticks.t3 span:nth-child(3){left:86.3%;right:auto;transform:translateX(-50%)}
+.hl .days{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}
+.hl .days i{height:10px;background:#E6E1D6}.hl .days i.on{background:var(--matcha-900)}.hl .days i.mid{background:#8FA596}
+.hl .bar{height:10px;margin-top:8px;background:#E6E1D6}.hl .bar span{display:block;height:100%;background:var(--matcha-900)}
+.hl .feat{list-style:none;margin:0;padding:0}
+.hl .feat li{display:grid;grid-template-columns:28px 8.6em 1fr;gap:0 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.hl .feat .fl{font-size:13px;color:var(--ink-2);padding-top:3px}
+.hl .feat .fv{font-size:14.5px;font-weight:700;color:var(--ink);padding-top:2px}
+.hl .feat li.off .ic{stroke:#B5AEA0}.hl .feat li.off .fv{font-weight:400;color:var(--ink-2)}
 .hl .more{margin-top:12px;border-bottom:1px solid var(--line)}
 .hl .more summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--matcha-900);cursor:pointer;list-style:none}
 .hl .more summary::-webkit-details-marker{display:none}
@@ -305,18 +328,57 @@ def hospitals_page():
         def cell(dt, dd, sub=None, no=False):
             s = f'<small>{E(sub)}</small>' if sub else ''
             return f'<div><dt>{dt}</dt><dd{" class=no" if no else ""}>{E(dd)}{s}</dd></div>'
+        import math, re as _re
+        def ico(p):
+            return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
+        I = dict(
+            yen='<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5 12 12l3.5-4.5M12 12v5.5M9 12.5h6M9 15.2h6"/>',
+            bed='<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="1.8"/>',
+            baby='<circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5"/>',
+            clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+            pair='<circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M11.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5"/>',
+            doc='<path d="M7 3h7l4 4v14H7z"/><path d="M10 13.5l2 2 4-4"/>',
+            home='<path d="M4 11 12 4l8 7v9H4z"/><path d="M12 17.2s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/>',
+            door='<path d="M6 21V4h10v17M4 21h16"/><circle cx="13" cy="12.5" r=".9"/>')
+        def man(s):
+            return float(s.replace('万円', ''))
+        lo, hi = [man(v) for v in x['cost'][1].split('〜')]
+        med = man(x['cost'][0])
+        S0, S1 = 40, 150
+        pct = lambda v: max(0, min(100, (v - S0) / (S1 - S0) * 100))
+        cost_vis = (f'<div class="scale" aria-hidden="true"><span class="band" style="left:{pct(lo):.1f}%;width:{pct(hi)-pct(lo):.1f}%"></span>'
+                    f'<span class="med" style="left:{pct(med):.1f}%"></span><span class="ref" style="left:{pct(50):.1f}%"></span></div>'
+                    f'<div class="ticks" aria-hidden="true"><span>出産育児一時金50万</span><span>100万</span><span>150万</span></div>')
+        nums = [float(n) for n in _re.findall(r'\d+(?:\.\d+)?', x['stay'])]
+        d1, d2 = (nums[0], nums[-1])
+        day_vis = '<div class="days" aria-hidden="true">' + ''.join(
+            f'<i class="{"on" if i <= d1 else "mid" if i <= d2 else ""}"></i>' for i in range(1, 11)) + '</div>'
+        bn = [int(n) for n in _re.findall(r'\d+', (h.get('births') or '0').replace(',', ''))]
+        bmid = sum(bn) / len(bn) if bn else 0
+        bw = math.log10(max(bmid, 10)) / math.log10(3000) * 100
+        birth_vis = f'<div class="bar" aria-hidden="true"><span style="width:{bw:.0f}%"></span></div><div class="ticks t3" aria-hidden="true"><span>10件</span><span>100件</span><span>1000件</span></div>'
+        def met(icon, label, val, unit, vis, sub=''):
+            s = f'<small>{E(sub)}</small>' if sub else ''
+            return f'<div class="met">{ico(I[icon])}<div class="mt"><p class="ml">{label}</p><p class="mv">{E(val)}<span>{unit}</span></p>{s}{vis}</div></div>'
+        metrics = (met('yen', '出産費用の総額（中央値）', x['cost'][0].replace('万円', ''), '万円', cost_vis, '半数が ' + x['cost'][1] + '・帯がその幅')
+                   + met('bed', '入院日数の目安', x['stay'].replace('日', '').replace('前後', ''), '日' + ('前後' if '前後' in x['stay'] else ''), day_vis)
+                   + met('baby', '年間の経腟分娩', (h.get('births') or '—').replace('件', ''), '件', birth_vis))
+        def feat(icon, label, val, sub='', on=True):
+            s = f'<small>{E(sub)}</small>' if sub else ''
+            return f'<li class="{"" if on else "off"}">{ico(I[icon])}<span class="fl">{label}</span><span class="fv">{E(val)}{s}</span></li>'
         if x['mutsu'] is None:
-            mt = cell('無痛分娩', '記載なし', no=True)
+            mf = feat('clock', '無痛分娩', '記載なし', on=False)
         else:
-            mt = cell('無痛分娩', '24時間対応' if x['mutsu'][0] else '対応（24時間ではない）' if False else '対応', ('' if x['mutsu'][0] else '24時間対応ではない。') + (('費用 ' + x['mutsu'][1]) if x['mutsu'][1] else '費用は施設のサイトで確認'))
-        facts = (cell('出産費用の総額（中央値）', x['cost'][0], '半数が ' + x['cost'][1])
-                 + mt
-                 + cell('立ち会い出産', x['tachi'] if x['tachi'] != 'あり' else '可（範囲は施設に確認）')
-                 + cell('入院日数の目安', x['stay'])
-                 + cell('年間の経腟分娩', h.get('births') or '—')
-                 + cell('個室の差額', x['room'] or '施設に確認', no=not x['room'])
-                 + cell('都の無痛分娩費用助成', '対象' if h['navi'] in TOKYO_MUTSU else '対象外', '最大10万円' if h['navi'] in TOKYO_MUTSU else '都の一覧に掲載なし', no=h['navi'] not in TOKYO_MUTSU)
-                 + cell('区の産後ケア（宿泊）', '利用できる' if h['navi'] in SANGO else '—', (SANGO.get(h['navi']) or '区の事業として実施') if h['navi'] in SANGO else 'この施設では実施なし', no=h['navi'] not in SANGO))
+            mf = feat('clock', '無痛分娩', '24時間対応' if x['mutsu'][0] else '対応（24時間ではない）', x['mutsu'][1] or '費用は施設のサイトで確認')
+        tm = h['navi'] in TOKYO_MUTSU
+        sg = h['navi'] in SANGO
+        feats = ('<ul class="feat">' + mf
+                 + feat('pair', '立ち会い出産', x['tachi'] if x['tachi'] != 'あり' else '可（範囲は施設に確認）')
+                 + feat('doc', '都の無痛分娩費用助成', '対象（最大10万円）' if tm else '対象外', '' if tm else '都の一覧に掲載なし', on=tm)
+                 + feat('home', '区の産後ケア（宿泊）', '利用できる' if sg else 'この施設ではなし', SANGO.get(h['navi'], ''), on=sg)
+                 + feat('door', '個室の差額', x['room'] or '施設に確認', on=bool(x['room']))
+                 + '</ul>')
+        facts = metrics
         st = x['staff']
         rows = [('産科医師', st[0]), ('小児科医師', st[1]), ('助産師', st[2]),
                 ('周産期センター指定', x['center'] or ('指定なし' if kind == 'clinic' else '—')),
@@ -339,7 +401,8 @@ def hospitals_page():
 <h2>{html.escape(h['name'])}</h2>
 <p class="kind">{html.escape(h['kind'])}</p>
 <p class="ad">世田谷区{html.escape(town)}{acc}</p>
-<dl class="facts">{facts}</dl>
+<div class="mets">{facts}</div>
+{feats}
 {more}
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/{h['navi']}" target="_blank" rel="noopener" aria-label="{html.escape(h['name'])}の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a>{web}{tel}</div>
 </li>''')
@@ -370,6 +433,7 @@ def hospitals_page():
 <p>当社は、掲載している医療機関から掲載料や紹介料を受け取っていません。特定の医療機関の受診をすすめるものではありません。</p>
 <h2>情報の見方</h2>
 <ul>
+<li>各施設の帯グラフは、全施設で同じ目盛りにそろえています。出産費用は40万〜150万円の目盛りで、濃い縦線が中央値、帯が半数の分娩が収まる幅、点線が出産育児一時金（50万円）の位置です。入院日数は1マス1日（濃い色が最短、薄い色が最長までの幅）、年間の経腟分娩は件数の差が大きいため10倍ごとに等間隔の目盛りにしています。</li>
 <li>「出産費用の総額」は、出産なびが2025年10月〜2026年3月の出産育児一時金（直接支払制度）の請求データから算出した値です。保険診療を行った分娩は含みません。入院料・分娩料・室料差額・産科医療補償制度の掛金・お祝い膳などを含む総額で、中央値と、半数の分娩が収まる幅を示しています。出産育児一時金（50万円）を差し引く前の金額です。無痛分娩の費用や個室の利用で金額は大きく変わるため、施設どうしの単純な比較には向きません。</li>
 <li>「無痛分娩」「立ち会い出産」「入院日数の目安」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
 <li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
