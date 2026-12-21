@@ -21,7 +21,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="css/serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-sp.webp" media="(max-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-pc.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/ribbon.webp">
 <link rel="preload" as="image" href="img/catch.webp">
 <link rel="stylesheet" href="css/site.css">
@@ -311,6 +311,30 @@ figure{margin:0}
   #ai .pcstack{gap:14px}
   .start{padding-top:64px!important}
 }
+
+/* PC 最適化（2026-12-21）：文字は中央、写真は全面背景、横スクロールは格子に */
+@media (min-width:901px){
+  .fv{display:flex;align-items:center;justify-content:center;min-height:max(100vh,720px);background:#F7F5EF url(img/hero-pc.webp) center center/cover no-repeat;text-align:center}
+  .fv::before{background:radial-gradient(ellipse 38% 58% at 50% 50%,rgba(250,248,243,.72) 0%,rgba(250,248,243,.5) 40%,rgba(250,248,243,0) 70%)}
+  .fv::after{top:auto;bottom:0;height:140px}
+  .fv-copy{width:100%;max-width:760px;margin:0 auto;padding:96px 24px 150px;text-align:center}
+  .ribbon{max-width:520px;margin:0 auto 28px}
+  .catch img{max-width:640px;margin:0 auto;display:block}
+  .fv-bottom{left:0;right:0;width:auto;padding:0;bottom:36px;top:auto;text-align:center}
+  .fv-bottom .service{font-size:24px;letter-spacing:.16em}
+  .films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:1200px;margin:0 auto;padding:56px 40px 8px;overflow:visible}
+  .film-item{flex:none;max-width:none}
+  #features .slides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 32px;max-width:1080px;margin:0 auto;padding:64px 48px 24px;overflow:visible}
+  #features .slide{flex:none;max-width:none;margin-top:0!important}
+  #ai .slides{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:56px 32px;max-width:1160px;margin:0 auto;padding:64px 40px 24px;overflow:visible}
+  #ai .slide{grid-column:span 3;width:250px;max-width:none;margin-top:0!important}
+  #ai .slide:nth-child(1){justify-self:end}
+  #ai .slide:nth-child(2){justify-self:start}
+  #ai .slide.pc{grid-column:span 2;width:auto;justify-self:stretch}
+  .crow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1160px;margin:0 auto;padding:48px 40px 8px;overflow:visible}
+  .crow>*{flex:none!important;max-width:none!important;width:auto!important}
+  .crow>*:nth-child(n+9){display:none}
+}
 </style>
 </head>
 <body>
@@ -516,6 +540,28 @@ figure{margin:0}
 
 
 
+
+<section class="hospbanner" id="hospitals">
+  <a class="hb" href="hospitals.html">
+    <span class="hb-t">病院検索はこちら</span>
+    <span class="hb-s">料金・エリア・支援の手厚さ・予約の締切で比べる</span>
+    <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+</section>
+
+<section class="columns" id="column">
+  <div class="wrap">
+    <h2 class="sec-title"><span class="nb">コラム</span></h2>
+    <p class="sec-lead">妊娠・出産の「暗黙知」を、仕事の言葉で。</p>
+  </div>
+  <div class="crow"><a class="ccard" href="column.html" data-cat="prep"><img src="img/col-still.webp" alt="" width="640" height="360"><span class="ccat">準備・段取り</span><span class="ct">妊娠がわかったら最初の1週間でやること5つ</span><span class="cm">2026.12/18 ・ 6分で読める</span></a><a class="ccard" href="column.html" data-cat="money"><img src="img/col-board.webp" alt="" width="640" height="360"><span class="ccat">お金・手続き</span><span class="ct">出産でもらえるお金、全部でいくら？ 区と国の給付を一覧に</span><span class="cm">2026.12/16 ・ 8分で読める</span></a><a class="ccard" href="column.html" data-cat="ken"><img src="img/col-hosp.webp" alt="" width="640" height="360"><span class="ccat">健診・病院</span><span class="ct">妊婦健診に付き添うとき、夫が聞いておきたい7つの質問</span><span class="cm">2026.12/15 ・ 5分で読める</span></a><a class="ccard" href="column.html" data-cat="work"><img src="img/col-night.webp" alt="" width="640" height="360"><span class="ccat">仕事と育休</span><span class="ct">育休を上司に切り出すタイミングと、角が立たない伝え方</span><span class="cm">2026.12/12 ・ 7分で読める</span></a><a class="ccard" href="column.html" data-cat="partner"><img src="img/col-after.webp" alt="" width="640" height="360"><span class="ccat">パートナー</span><span class="ct">つわりの時期、夫が「言われる前に」できること</span><span class="cm">2026.12/10 ・ 5分で読める</span></a><a class="ccard" href="column.html" data-cat="ai"><img src="img/col-before.webp" alt="" width="640" height="360"><span class="ccat">AI活用</span><span class="ct">ChatGPTとClaudeで、出産の手続きを半分にする方法</span><span class="cm">2026.12/08 ・ 9分で読める</span></a><a class="ccard" href="column.html" data-cat="prep"><img src="img/col-street.webp" alt="" width="640" height="360"><span class="ccat">準備・段取り</span><span class="ct">ベビーカーとチャイルドシート、いつ・何を買うか</span><span class="cm">2026.12/05 ・ 6分で読める</span></a><a class="ccard" href="column.html" data-cat="money"><img src="img/col-board.webp" alt="" width="640" height="360"><span class="ccat">お金・手続き</span><span class="ct">医療費控除は出産でも使える？ 領収書の残し方</span><span class="cm">2026.12/03 ・ 6分で読める</span></a></div>
+  <div class="cmore"><a href="columns.html">コラムをすべて見る</a></div>
+</section>
+
+<footer class="ft"><div class="wrap"><div class="ft-inner">
+  <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
+  <div><ul class="ft-nav"><li><a href="index.html">トップ</a></li><li><a href="index.html#features">サービス詳細</a></li><li><a href="index.html#ai">AIに任せる</a></li><li><a href="hospitals.html">医療機関をさがす</a></li><li><a href="columns.html">コラム</a></li><li><a href="index.html#start">はじめ方</a></li><li><a href="info.html#faq">よくある質問</a></li><li><a href="info.html#contact">お問い合わせ</a></li></ul><div class="ft-sub"><a href="info.html#company">運営会社</a><a href="info.html#privacy">プライバシーポリシー</a><a href="info.html#terms">利用規約</a><a href="info.html#medical">医療に関するご注意</a></div></div>
+</div><p class="ft-copy">© 2026 GENOMIX LLC. All rights reserved.</p></div></footer>
 <script src="js/site.js"></script>
 
 

@@ -311,7 +311,7 @@ extra = f'''
 '''
 s = re.sub(r'\n<section class="hospbanner".*?</section>\n\n<section class="columns".*?</section>\n', '', s, flags=re.S)
 s = re.sub(r'\n<footer class="ft">.*?</footer>', '', s, flags=re.S)
-idx = s.index('<script>')
+idx = s.index('<script', s.index('<section class="start"'))
 s = s[:idx] + extra + '\n' + footer() + '\n' + s[idx:]
 if 'js/site.js' not in s: s = s.replace('<script>', '<script src="js/site.js"></script>\n<script>', 1)
 s = s.replace('\n<script src="js/site.js"></script>\n<script src="js/site.js"></script>', '\n<script src="js/site.js"></script>')
