@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261221c" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261221c" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261221d" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261221d" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
         ('hospitals.html', '世田谷区で出産できる病院', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
@@ -30,7 +30,7 @@ def sub_page(title, desc, body, extra_css=''):
     return f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}｜BirthPrep Intelligence</title><meta name="description" content="{desc}"><meta name="theme-color" content="#F5F3EC">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261221c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261221d">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -259,6 +259,15 @@ HOSP_CSS = """
 .hl .facts dt{font-size:12px;color:var(--ink-2)}
 .hl .facts dd{margin:2px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
 .hl .facts dd.no{font-weight:500;color:var(--ink-2)}
+.hl .facts dd small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.5}
+.hl .more{margin-top:12px;border-bottom:1px solid var(--line)}
+.hl .more summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--matcha-900);cursor:pointer;list-style:none}
+.hl .more summary::-webkit-details-marker{display:none}
+.hl .more summary::after{content:"＋";font-weight:400}
+.hl .more[open] summary::after{content:"－"}
+.hl .more dl{display:grid;grid-template-columns:9.5em 1fr;margin:0 0 12px;font-size:13.5px;line-height:1.65}
+.hl .more dt{padding:7px 8px 7px 0;color:var(--ink-2);border-top:1px solid var(--line)}
+.hl .more dd{margin:0;padding:7px 0;border-top:1px solid var(--line);color:var(--ink)}
 .hl .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .hl .acts a,.hl .acts span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border:1px solid var(--matcha-900);border-radius:4px;font-size:14px;font-weight:700;color:var(--matcha-900);text-decoration:none;text-align:center;line-height:1.4}
 .hl .acts a.navi{grid-column:1/-1;background:var(--matcha-900);color:#fff}
@@ -289,26 +298,54 @@ def hospitals_page():
         town = h['addr'].replace('東京都世田谷区', '')
         acc = f'<span>{html.escape(h["access"])}</span>' if h.get('access') else '<span>アクセスは出産なび・公式サイトでご確認ください</span>'
         nicu = h.get('nicu') if kind == 'hospital' else None
-        facts = (f'<div><dt>無痛分娩（JALA掲載）</dt><dd{"" if h["jala"] else " class=no"}>{"掲載あり" if h["jala"] else "掲載なし"}</dd></div>'
-                 f'<div><dt>年間の経腟分娩</dt><dd>{html.escape(h.get("births") or "—")}</dd></div>'
-                 f'<div><dt>産科病床</dt><dd>{html.escape(h.get("beds") or "—")}</dd></div>'
-                 f'<div><dt>NICU</dt><dd{"" if nicu and nicu != "0床" else " class=no"}>{html.escape(nicu) if nicu else "—"}</dd></div>')
+        from hospitals_data import DETAIL
+        x = DETAIL[h['navi']]
+        E = html.escape
+        def cell(dt, dd, sub=None, no=False):
+            s = f'<small>{E(sub)}</small>' if sub else ''
+            return f'<div><dt>{dt}</dt><dd{" class=no" if no else ""}>{E(dd)}{s}</dd></div>'
+        if x['mutsu'] is None:
+            mt = cell('無痛分娩', '記載なし', no=True)
+        else:
+            mt = cell('無痛分娩', '24時間対応' if x['mutsu'][0] else '対応（24時間ではない）' if False else '対応', ('' if x['mutsu'][0] else '24時間対応ではない。') + (('費用 ' + x['mutsu'][1]) if x['mutsu'][1] else '費用は施設のサイトで確認'))
+        facts = (cell('出産費用の総額（中央値）', x['cost'][0], '半数が ' + x['cost'][1])
+                 + mt
+                 + cell('立ち会い出産', x['tachi'] if x['tachi'] != 'あり' else '可（範囲は施設に確認）')
+                 + cell('入院日数の目安', x['stay'])
+                 + cell('年間の経腟分娩', h.get('births') or '—')
+                 + cell('個室の差額', x['room'] or '施設に確認', no=not x['room']))
+        st = x['staff']
+        rows = [('産科医師', st[0]), ('小児科医師', st[1]), ('助産師', st[2]),
+                ('周産期センター指定', x['center'] or ('指定なし' if kind == 'clinic' else '—')),
+                ('産科病床・NICU', f'{h.get("beds") or "—"}・{(nicu or "なし") if kind == "hospital" else "なし"}'),
+                ('無痛分娩の進め方', (x.get('mutsu_style') or '—') + ('（JALA掲載あり）' if h['jala'] else '（JALA掲載なし）')),
+                ('母子同室', 'あり' if x['boshi'] == '母子同室' else x['boshi']),
+                ('里帰り出産の分娩予約', f'妊娠{x["sato"]}まで' if x['sato'] else '施設に確認'),
+                ('妊婦健診14回の総額', (x['kenshin'] + '（区の助成を引く前）') if x['kenshin'] else '施設に確認'),
+                ('産後2週間健診', x['w2']),
+                ('入院費用の支払い', x['pay'] or '施設に確認'),
+                ('駐車場', x['parking'])]
+        if x.get('inhouse'):
+            rows.insert(5, ('院内助産', 'あり'))
+        more = '<details class="more"><summary>体制・健診・支払いなどを見る</summary><dl>' + ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in rows) + '</dl></details>'
+        h24 = '1' if (x['mutsu'] and x['mutsu'][0]) else '0'
         web = (f'<a href="{h["web"]}" target="_blank" rel="noopener" aria-label="{html.escape(h["name"])}の公式サイト（新しいタブ）">公式サイト</a>' if h['web']
                else '<span>公式サイトは施設名で検索</span>')
         tel = f'<a class="tel" href="tel:{h["tel"].replace("-", "")}" aria-label="{html.escape(h["name"])}に電話する">電話 {h["tel"]}</a>'
-        items.append(f'''<li data-kind="{kind}" data-jala="{'1' if h['jala'] else '0'}">
+        items.append(f'''<li data-kind="{kind}" data-jala="{'1' if h['jala'] else '0'}" data-h24="{h24}">
 <h2>{html.escape(h['name'])}</h2>
 <p class="kind">{html.escape(h['kind'])}</p>
 <p class="ad">世田谷区{html.escape(town)}{acc}</p>
 <dl class="facts">{facts}</dl>
+{more}
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/{h['navi']}" target="_blank" rel="noopener" aria-label="{html.escape(h['name'])}の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a>{web}{tel}</div>
 </li>''')
     body = f'''<div class="crumbs"><a href="index.html">トップ</a> ／ 世田谷区で出産できる医療機関</div>
 <div class="hs-top"><h1>世田谷区で出産できる<br>病院・産婦人科の一覧</h1>
-<p>世田谷区内で分娩を扱っている医療機関を、厚生労働省「出産なび」の情報をもとに一覧にしました（{CHECKED}確認、{len(HOSPITALS)}施設）。費用や予約の方法、立ち会い出産などの詳しい情報は、各施設の「出産なび」のページと公式サイトで確認できます。</p></div>
+<p>世田谷区内で分娩を扱っている医療機関を、厚生労働省「出産なび」の情報をもとに一覧にしました（{CHECKED}確認、{len(HOSPITALS)}施設）。出産費用の総額、無痛分娩の対応、立ち会い出産、入院日数、医師・助産師の人数などを、全施設同じ項目で並べています。</p></div>
 <div class="hs-filter" role="group" aria-label="絞り込み">
 <div class="hs-fg"><span>施設の種類</span><button type="button" aria-pressed="true" data-k="all">すべて</button><button type="button" aria-pressed="false" data-k="hospital">病院</button><button type="button" aria-pressed="false" data-k="clinic">診療所</button></div>
-<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button></div>
+<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button><button type="button" class="chk" aria-pressed="false" id="f-h24">24時間対応</button></div>
 </div>
 <p class="hs-count" id="hs-count" aria-live="polite">{len(HOSPITALS)}施設を五十音順に表示しています</p>
 <ul class="hl" id="hl">{''.join(items)}</ul>
@@ -319,8 +356,10 @@ def hospitals_page():
 <p>当社は、掲載している医療機関から掲載料や紹介料を受け取っていません。特定の医療機関の受診をすすめるものではありません。</p>
 <h2>情報の見方</h2>
 <ul>
+<li>「出産費用の総額」は、出産なびが2025年10月〜2026年3月の出産育児一時金（直接支払制度）の請求データから算出した値です。保険診療を行った分娩は含みません。入院料・分娩料・室料差額・産科医療補償制度の掛金・お祝い膳などを含む総額で、中央値と、半数の分娩が収まる幅を示しています。出産育児一時金（50万円）を差し引く前の金額です。無痛分娩の費用や個室の利用で金額は大きく変わるため、施設どうしの単純な比較には向きません。</li>
+<li>「無痛分娩」「立ち会い出産」「入院日数の目安」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
 <li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。東京都の無痛分娩費用助成の対象かどうかは、東京都が公表する対象医療機関の一覧で確認してください。</li>
-<li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号は、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
+<li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号も、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
 <li>一部の施設は、公式サイトのリンクに関する規定に配慮し、公式サイトへのリンクを載せていません。</li>
 <li>分娩の受け入れ状況、費用、診療内容は変わることがあります。最新の情報は各医療機関に直接ご確認ください。出産方法や医療機関の選び方は、担当の医師にご相談ください。</li>
 </ul>
@@ -333,11 +372,11 @@ def hospitals_page():
 <p>あわせて読みたい：<a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
 </div>
 <script>
-(function(){{var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
-function run(){{var n=0;ls.forEach(function(l){{var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1');l.hidden=!ok;if(ok)n++}});
+(function(){{var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),hb=document.getElementById('f-h24'),h=false,ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
+function run(){{var n=0;ls.forEach(function(l){{var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1')&&(!h||l.dataset.h24==='1');l.hidden=!ok;if(ok)n++}});
 c.textContent=n+'施設を五十音順に表示しています';e.hidden=n>0}}
 kb.forEach(function(b){{b.addEventListener('click',function(){{k=b.dataset.k;kb.forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});run()}})}});
-jb.addEventListener('click',function(){{j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()}});}})();
+jb.addEventListener('click',function(){{j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()}});hb.addEventListener('click',function(){{h=!h;hb.setAttribute('aria-pressed',h?'true':'false');run()}});}})();
 </script>'''
     return sub_page('世田谷区で出産できる病院・産婦人科の一覧', '世田谷区内で分娩を扱う医療機関の一覧', body, HOSP_CSS)
 
@@ -366,7 +405,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261221c">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261221d">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>

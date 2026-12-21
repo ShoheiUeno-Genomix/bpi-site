@@ -17,3 +17,21 @@ HOSPITALS = [
     dict(name='東京マザーズクリニック', kana='とうきょうまざーずくりにっく', addr='東京都世田谷区上用賀4-5-1', kind='有床診療所', jala=True, navi=11129, web=None, tel='03-3426-1131', access='東急田園都市線「用賀」駅から徒歩約13分', beds='9床', births='601〜700件', nicu=None),
     dict(name='等々力産婦人科', kana='とどろきさんふじんか', addr='東京都世田谷区等々力7-3-20', kind='有床診療所', jala=True, navi=10931, web='https://todoroki-7.jp/', tel='03-3701-3033', access='東急大井町線「尾山台」駅から徒歩10分', beds='11床', births='201〜300件', nicu=None),
 ]
+
+# 出産なびの「出産」「妊娠」タブと施設の機能（2026-12-21確認）
+# cost: 分娩・出産にかかる費用の総額（中央値, 半数が収まる幅）。2025年10月〜2026年3月、直接支払制度の請求データ、保険診療を行った分娩を除く
+# mutsu: (24時間対応か, 無痛分娩の加算費用の表記)  stay: 入院日数の目安  room: 個室の差額  tachi: 立ち会い  sato: 里帰りの分娩予約期限
+# staff: (産科医師, 小児科医師, 助産師)  kenshin: 妊婦健診14回の総額（施設の費用、助成前）  w2: 2週間健診  pay: 入院費用の支払い方法
+DETAIL = {
+ 10987: dict(cost=('81.6万円','78.4〜85.1万円'), mutsu=None, stay='5〜7日', room='1泊0〜10,000円', tachi='夫（パートナー）', boshi='母子同室', sato='16週', staff=('2人','0.1人','13.7人'), kenshin='149,440円', w2='あり', pay='現金・クレジットカード', parking='あり', center=None),
+ 10173: dict(cost=('66.0万円','57.1〜72.0万円'), mutsu=(False,'15万円を加算'), mutsu_style='計画分娩', stay='7日', room='1日23,000円（税別）', tachi='夫（パートナー）', boshi='母子同室', sato='20週', staff=('5人','4人','13人'), kenshin='143,900円', w2='あり', pay='現金・クレジットカード', parking='あり', center='指定なし'),
+ 10168: dict(cost=('108.5万円','100.6〜117.1万円'), mutsu=(True,None), mutsu_style='自然陣痛がきてから', stay='7〜8日', room=None, tachi='夫（パートナー）', boshi='母子同室', sato='16週', staff=('29人','20人','108人'), kenshin=None, w2='なし', pay='現金・クレジットカード・QRコード決済', parking='あり', center='総合周産期母子医療センター'),
+ 10379: dict(cost=('51.1万円','48.7〜59.6万円'), mutsu=(True,'施設に問い合わせ'), mutsu_style='計画分娩と自然陣痛の両方', stay='6〜7日', room='27,500円', tachi='夫（パートナー）', boshi='母子同室', sato='36週', staff=('8人','6人','20人'), kenshin=None, w2='あり', pay='現金・クレジットカード', parking='あり', center='指定なし'),
+ 10426: dict(cost=('70.4万円','66.8〜73.1万円'), mutsu=(False,'13万円'), mutsu_style='計画分娩', stay='6日前後', room='1日3,000〜10,000円', tachi='夫（パートナー）', boshi='母子同室', sato='32週', staff=('2人','0.6人','7.8人'), kenshin='93,500円', w2='あり', pay='現金・クレジットカード', parking='あり', center='指定なし'),
+ 11187: dict(cost=('104.2万円','94.7〜107.7万円'), mutsu=(False,None), mutsu_style='計画分娩', stay='5〜6日', room=None, tachi='あり', boshi='母子同室', sato=None, staff=('6人','1人','18人'), kenshin=None, w2='なし', pay=None, parking='なし', center=None),
+ 10135: dict(cost=('95.3万円','88.5〜99.4万円'), mutsu=(True,'14万〜17万円'), mutsu_style='自然陣痛がきてから', stay='5〜6日', room='1日14,300〜30,800円', tachi='制限なし', boshi='場合による', sato='12週', staff=('2人','1人','22.7人'), kenshin='211,600円', w2='なし', pay='現金・クレジットカード', parking='あり', center='指定なし'),
+ 10981: dict(cost=('89.5万円','87.3〜93.8万円'), mutsu=(True,None), mutsu_style='計画分娩', stay='6〜7日', room=None, tachi='制限なし', boshi='母子同室', sato=None, staff=('3人','1人','13人'), kenshin=None, w2='なし', pay='現金', parking='あり', center=None),
+ 10851: dict(cost=('76.3万円','74.2〜77.4万円'), mutsu=(False,None), mutsu_style='計画分娩', stay='6〜7日', room=None, tachi='あり', boshi='母子同室', sato=None, staff=('4人','2人','18人'), kenshin=None, w2='あり', pay=None, parking='あり', center='指定なし', inhouse=True),
+ 11129: dict(cost=('138.3万円','134.3〜140.8万円'), mutsu=(True,'21.5万円（麻酔手技・管理料）'), mutsu_style='計画分娩', stay='5〜6日', room=None, tachi='夫（パートナー）', boshi='母子同室', sato='12週', staff=('2人','1人','18人'), kenshin='274,380円', w2='あり', pay='現金・クレジットカード', parking='あり', center=None),
+ 10931: dict(cost=('123.6万円','118.3〜130.3万円'), mutsu=(True,'初産婦 日勤帯15万円・時間外18万円'), mutsu_style='計画分娩と自然陣痛の両方', stay='6〜7日', room=None, tachi='夫（パートナー）', boshi='母子同室', sato=None, staff=('2人','0人','10人'), kenshin='185,310円', w2='あり', pay='現金・クレジットカード', parking='あり', center=None),
+}
