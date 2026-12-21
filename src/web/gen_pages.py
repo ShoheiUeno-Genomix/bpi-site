@@ -232,86 +232,112 @@ def column_redirect():
             '</head><body><p><a href="column-first-week.html">記事はこちらに移動しました</a></p></body></html>')
 
 # ---------------- hospitals ----------------
-HOSP_CSS = '''
+HOSP_CSS = """
 .hs-top{max-width:880px;margin:0 auto;padding:28px 20px 8px;text-align:center}
 .hs-top h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(23px,6.2vw,34px);line-height:1.55;color:var(--matcha-900)}
 .hs-top p{margin:12px auto 0;max-width:640px;font-size:14.5px;line-height:1.9;color:var(--ink-2);text-align:left}
-.hs-filter{max-width:880px;margin:18px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.hs-filter button{min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:500 13.5px var(--sans);cursor:pointer}
-.hs-filter button[aria-pressed=true]{background:var(--matcha-900);border-color:var(--matcha-900);color:#fff}
-.hs-count{max-width:880px;margin:14px auto 0;padding:0 20px;font-size:12.5px;color:var(--ink-2);text-align:center}
-.hl{list-style:none;max-width:880px;margin:10px auto 0;padding:0 20px}
-.hl li{padding:18px 0;border-bottom:1px solid var(--line)}
-.hl li[hidden]{display:none}
-.hl h2{margin:0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.5;color:var(--matcha-900)}
-.hl .ad{margin:6px 0 0;font-size:13.5px;color:var(--ink-2)}
-.hl dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:10px 0 0;font-size:13.5px}
-.hl dt{color:var(--ink-2)}.hl dd{margin:0;color:var(--ink)}
-.hl .lk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px}
-.hl .lk a{color:var(--matcha-900);font-weight:700;text-underline-offset:3px}
-.hl .lk span{color:var(--ink-2)}
+.hs-filter{max-width:880px;margin:20px auto 0;padding:14px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:12px}
+.hs-fg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hs-fg>span{flex:0 0 100%;font-size:12.5px;color:var(--ink-2)}
+.hs-fg button{min-height:44px;padding:0 16px;border:1px solid var(--ink-2);border-radius:4px;background:#fff;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.hs-fg button[aria-pressed=true]{background:var(--matcha-900);border-color:var(--matcha-900);color:#fff}
+.hs-fg .chk{display:inline-flex;align-items:center;gap:10px}
+.hs-fg .chk::before{content:"";width:16px;height:16px;border:1px solid currentColor;border-radius:2px;flex:none}
+.hs-fg .chk[aria-pressed=true]::before{background:#fff;box-shadow:inset 0 0 0 3px var(--matcha-900)}
+.hs-count{max-width:880px;margin:14px auto 0;padding:0 20px;font-size:13px;color:var(--ink-2)}
+.hl{list-style:none;max-width:880px;margin:6px auto 0;padding:0 20px}
+.hl>li{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.hl>li[hidden]{display:none}
+.hl h2{margin:0;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.5;color:var(--matcha-900)}
+.hl .kind{margin:4px 0 0;font-size:13px;color:#7A6235;font-weight:700}
+.hl .ad{margin:8px 0 0;font-size:14px;line-height:1.75;color:var(--ink)}
+.hl .ad span{display:block;color:var(--ink-2);font-size:13.5px}
+.hl .facts{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;border-top:1px solid var(--line)}
+.hl .facts div{padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
+.hl .facts div:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
+.hl .facts div:nth-child(even){padding-left:12px}
+.hl .facts dt{font-size:12px;color:var(--ink-2)}
+.hl .facts dd{margin:2px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
+.hl .facts dd.no{font-weight:500;color:var(--ink-2)}
+.hl .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.hl .acts a,.hl .acts span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border:1px solid var(--matcha-900);border-radius:4px;font-size:14px;font-weight:700;color:var(--matcha-900);text-decoration:none;text-align:center;line-height:1.4}
+.hl .acts a.navi{grid-column:1/-1;background:var(--matcha-900);color:#fff}
+.hl .acts span{border-color:var(--line);color:var(--ink-2);font-weight:500;font-size:12.5px}
+.hl .acts a::after{content:"↗";margin-left:6px;font-weight:400}
+.hl .acts a.tel::after{content:none}
+.hs-empty{max-width:880px;margin:20px auto 0;padding:0 20px;font-size:14px;color:var(--ink-2)}
 .hs-note{max-width:880px;margin:28px auto 0;padding:0 20px 80px}
 .hs-note h2{margin:32px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--matcha-900)}
-.hs-note p,.hs-note li{font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.hs-note p,.hs-note li{font-size:14px;line-height:1.9;color:var(--ink-2)}
 .hs-note ul{padding-left:1.2em}
 .hs-note a{color:var(--matcha-900)}
 @media (min-width:901px){
 .hs-top{padding-top:48px}.hs-top p{text-align:center}
-.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.hl li{padding:22px 0}
+.hs-filter{grid-template-columns:auto auto;justify-content:center;column-gap:40px}
+.hs-fg>span{flex:0 0 auto;margin-right:4px}
+.hs-count{text-align:center}
+.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 }
-'''
+"""
 
 
 def hospitals_page():
     from hospitals_data import HOSPITALS, CHECKED
     items = []
     for h in HOSPITALS:
-        web = (f'<a href="{h["web"]}" target="_blank" rel="noopener">公式サイト</a>' if h['web']
-               else '<span>公式サイトは施設名で検索してください</span>')
         kind = 'hospital' if h['kind'].startswith('病院') else 'clinic'
+        town = h['addr'].replace('東京都世田谷区', '')
+        acc = f'<span>{html.escape(h["access"])}</span>' if h.get('access') else '<span>アクセスは出産なび・公式サイトでご確認ください</span>'
+        nicu = h.get('nicu') if kind == 'hospital' else None
+        facts = (f'<div><dt>無痛分娩（JALA掲載）</dt><dd{"" if h["jala"] else " class=no"}>{"掲載あり" if h["jala"] else "掲載なし"}</dd></div>'
+                 f'<div><dt>年間の経腟分娩</dt><dd>{html.escape(h.get("births") or "—")}</dd></div>'
+                 f'<div><dt>産科病床</dt><dd>{html.escape(h.get("beds") or "—")}</dd></div>'
+                 f'<div><dt>NICU</dt><dd{"" if nicu and nicu != "0床" else " class=no"}>{html.escape(nicu) if nicu else "—"}</dd></div>')
+        web = (f'<a href="{h["web"]}" target="_blank" rel="noopener" aria-label="{html.escape(h["name"])}の公式サイト（新しいタブ）">公式サイト</a>' if h['web']
+               else '<span>公式サイトは施設名で検索</span>')
+        tel = f'<a class="tel" href="tel:{h["tel"].replace("-", "")}" aria-label="{html.escape(h["name"])}に電話する">電話 {h["tel"]}</a>'
         items.append(f'''<li data-kind="{kind}" data-jala="{'1' if h['jala'] else '0'}">
 <h2>{html.escape(h['name'])}</h2>
-<p class="ad">{html.escape(h['addr'])}</p>
-<dl><dt>施設の種類</dt><dd>{html.escape(h['kind'])}</dd><dt>分娩</dt><dd>扱っている（出産なびに出産施設として掲載）</dd><dt>無痛分娩</dt><dd>{'JALAの施設一覧に掲載あり' if h['jala'] else 'JALAの施設一覧に掲載なし'}</dd></dl>
-<p class="lk"><a href="https://birth-navi.mhlw.go.jp/facilities/{h['navi']}" target="_blank" rel="noopener">出産なびで費用・サービスを見る</a>{web}</p>
+<p class="kind">{html.escape(h['kind'])}</p>
+<p class="ad">世田谷区{html.escape(town)}{acc}</p>
+<dl class="facts">{facts}</dl>
+<div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/{h['navi']}" target="_blank" rel="noopener" aria-label="{html.escape(h['name'])}の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a>{web}{tel}</div>
 </li>''')
     body = f'''<div class="crumbs"><a href="index.html">トップ</a> ／ 世田谷区で出産できる医療機関</div>
 <div class="hs-top"><h1>世田谷区で出産できる<br>病院・産婦人科の一覧</h1>
 <p>世田谷区内で分娩を扱っている医療機関を、厚生労働省「出産なび」の情報をもとに一覧にしました（{CHECKED}確認、{len(HOSPITALS)}施設）。費用や予約の方法、立ち会い出産などの詳しい情報は、各施設の「出産なび」のページと公式サイトで確認できます。</p></div>
-<div class="hs-filter" role="toolbar" aria-label="絞り込み">
-<button type="button" aria-pressed="true" data-f="all">すべて</button>
-<button type="button" aria-pressed="false" data-f="hospital">病院</button>
-<button type="button" aria-pressed="false" data-f="clinic">診療所</button>
-<button type="button" aria-pressed="false" data-f="jala">無痛分娩（JALA掲載）</button>
+<div class="hs-filter" role="group" aria-label="絞り込み">
+<div class="hs-fg"><span>施設の種類</span><button type="button" aria-pressed="true" data-k="all">すべて</button><button type="button" aria-pressed="false" data-k="hospital">病院</button><button type="button" aria-pressed="false" data-k="clinic">診療所</button></div>
+<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button></div>
 </div>
-<p class="hs-count" id="hs-count">{len(HOSPITALS)}施設を五十音順に表示しています</p>
+<p class="hs-count" id="hs-count" aria-live="polite">{len(HOSPITALS)}施設を五十音順に表示しています</p>
 <ul class="hl" id="hl">{''.join(items)}</ul>
+<p class="hs-empty" id="hs-empty" hidden>条件に合う施設はありません。</p>
 <div class="hs-note">
 <h2>掲載方針</h2>
 <p>このページは、世田谷区内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。掲載の対象は、厚生労働省「出産なび」で世田谷区内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。並びは五十音順で、評価や順位を表すものではありません。</p>
 <p>当社は、掲載している医療機関から掲載料や紹介料を受け取っていません。特定の医療機関の受診をすすめるものではありません。</p>
 <h2>情報の見方</h2>
 <ul>
-<li>「無痛分娩」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
-<li>東京都の無痛分娩費用助成の対象になるかどうかは、東京都が公表する対象医療機関の一覧で確認してください。</li>
-<li>一部の施設は、公式サイトのリンクに関する規定に配慮し、「出産なび」のページのみを案内しています。</li>
+<li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。東京都の無痛分娩費用助成の対象かどうかは、東京都が公表する対象医療機関の一覧で確認してください。</li>
+<li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号は、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
+<li>一部の施設は、公式サイトのリンクに関する規定に配慮し、公式サイトへのリンクを載せていません。</li>
 <li>分娩の受け入れ状況、費用、診療内容は変わることがあります。最新の情報は各医療機関に直接ご確認ください。出産方法や医療機関の選び方は、担当の医師にご相談ください。</li>
 </ul>
 <h2>出典</h2>
 <ul>
-<li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（世田谷区・出産施設の検索結果、{CHECKED}確認）</li>
+<li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（世田谷区・出産施設の検索結果と各施設のページ、{CHECKED}確認）</li>
 <li><a href="https://www.jalasite.org/area/3_13_13112_0" target="_blank" rel="noopener">無痛分娩関係学会・団体連絡協議会（JALA）「無痛分娩 世田谷区 一覧」</a>（{CHECKED}確認）</li>
 </ul>
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
 <p>あわせて読みたい：<a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
 </div>
 <script>
-(function(){{var bs=document.querySelectorAll('.hs-filter button'),ls=document.querySelectorAll('#hl li'),c=document.getElementById('hs-count');
-function f(k){{var n=0;bs.forEach(function(b){{b.setAttribute('aria-pressed',b.dataset.f===k?'true':'false')}});
-ls.forEach(function(l){{var ok=k==='all'||(k==='jala'?l.dataset.jala==='1':l.dataset.kind===k);l.hidden=!ok;if(ok)n++}});
-c.textContent=n+'施設を五十音順に表示しています'}}
-bs.forEach(function(b){{b.addEventListener('click',function(){{f(b.dataset.f)}})}});}})();
+(function(){{var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
+function run(){{var n=0;ls.forEach(function(l){{var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1');l.hidden=!ok;if(ok)n++}});
+c.textContent=n+'施設を五十音順に表示しています';e.hidden=n>0}}
+kb.forEach(function(b){{b.addEventListener('click',function(){{k=b.dataset.k;kb.forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});run()}})}});
+jb.addEventListener('click',function(){{j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()}});}})();
 </script>'''
     return sub_page('世田谷区で出産できる病院・産婦人科の一覧', '世田谷区内で分娩を扱う医療機関の一覧', body, HOSP_CSS)
 
