@@ -27,60 +27,72 @@
 .art .note{margin-top:48px;font-size:12px;line-height:1.8;color:var(--ink-2)}
 .art .back{margin-top:40px;text-align:center}
 .art .back a{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border:1px solid var(--matcha);border-radius:4px;color:var(--matcha-900);text-decoration:none;font-weight:700;font-size:14px}
-.art h3{margin:36px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.6;color:var(--matcha-900);padding-left:14px;border-left:3px solid var(--gold)}
-.sum{margin-top:28px;padding:20px 22px;border-radius:12px;background:var(--matcha-900);color:var(--ivory)}
-.sum-h{margin:0!important;font-family:var(--serif);font-weight:600;font-size:15px!important;color:var(--gold-l)}
-.sum ul{margin:10px 0 0;padding-left:1.1em}.sum li{margin-top:6px;font-size:14.5px;line-height:1.85}
-.fig{margin:28px 0 0;padding:22px 16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.fig figcaption{margin-top:14px;font-size:12.5px;line-height:1.8;color:var(--ink-2);text-align:center}
-.tree{text-align:center}
-.tree-root{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--matcha-900);color:#fff;font-family:var(--serif);font-weight:600;font-size:15px}
-.tree-eq{margin:6px 0;font-size:20px;color:#806B3E;font-weight:700}
-.tree-row{display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.tree-col{border:1px solid var(--matcha);border-radius:10px;overflow:hidden;text-align:left}
-.tree-f{padding:8px 12px;background:#E7EDE9;font-family:var(--serif);font-weight:600;font-size:15px;color:var(--matcha-900);text-align:center}
-.tree-col ul{margin:0;padding:8px 12px 10px 28px}.tree-col li{font-size:13.5px;line-height:1.8}
-.tree-x{font-size:20px;font-weight:700;color:#806B3E;line-height:1}
-.mx{display:grid;grid-template-columns:20px 1fr 1fr;gap:6px}
-.mx-top{text-align:center;font-size:12px;font-weight:700;color:var(--ink-2)}
-.mx-side{writing-mode:vertical-rl;align-self:center;justify-self:center;font-size:11px;font-weight:700;color:var(--ink-2);letter-spacing:.08em}
-.mx-c{display:flex;flex-direction:column;gap:4px;min-height:128px;padding:10px;border-radius:8px;font-size:12.5px;line-height:1.55}
-.mx-c b{font-size:13px;margin-bottom:2px}
-.mx-c span::before{content:"・"}
-.mx-a{background:var(--matcha-900);color:#fff}.mx-a b{color:var(--gold-l)}
-.mx-b{background:#E7EDE9;color:var(--matcha-900)}
-.mx-c3{background:#F3EFE6;color:var(--ink-2)}
-.mx-d{background:#F7F5EF;color:#6B716D;border:1px dashed var(--line)}.mx-d span{text-decoration:line-through;text-decoration-color:#B5651D}
+.art h3{margin:40px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.6;color:var(--matcha-900)}
+.sum{margin-top:28px;padding:16px 0 18px;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink-2)}
+.sum-h{margin:0!important;font-family:var(--serif);font-weight:600;font-size:15px!important;color:var(--ink)}
+.sum ul{margin:10px 0 0;padding:0;list-style:none}.sum li{position:relative;margin-top:8px;padding-left:18px;font-size:15px;line-height:1.85}
+.sum li::before{content:"";position:absolute;left:2px;top:.78em;width:6px;height:6px;background:var(--matcha-900)}
+.fig{margin:36px 0 0;padding:12px 0 0;border-top:2px solid var(--ink)}
+.fig-t{margin:0 0 18px!important;font-family:var(--serif);font-weight:600;font-size:15.5px!important;line-height:1.6!important;color:var(--ink)}
+.fig figcaption{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.fig-src{margin:4px 0 0!important;font-size:11px!important;line-height:1.6!important;color:#6B716D}
+.tree-root{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--ink);display:inline-block}
+.tree-row{margin:0 0 0 10px;padding:6px 0 0 0;border-left:1px solid var(--ink-2)}
+.tree-col{position:relative;padding:10px 0 6px 22px}
+.tree-col::before{content:"";position:absolute;left:0;top:23px;width:14px;border-top:1px solid var(--ink-2)}
+.tree-f{font-family:var(--serif);font-weight:600;font-size:15.5px;color:var(--matcha-900)}
+.tree-col ul{margin:6px 0 0;padding:0;list-style:none}.tree-col li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.tree-col li::before{content:"–";position:absolute;left:0}
+.tree-x{padding-left:22px;font-family:var(--serif);font-size:15px;color:#806B3E;line-height:1}
+.mx{display:grid;grid-template-columns:20px 1fr 1fr;gap:0}
+.mx-top{padding-bottom:6px;text-align:center;font-family:var(--serif);font-size:12.5px;color:var(--ink-2)}
+.mx-side{writing-mode:vertical-rl;align-self:center;justify-self:center;font-family:var(--serif);font-size:11.5px;color:var(--ink-2);letter-spacing:.1em}
+.mx-c{display:flex;flex-direction:column;gap:3px;min-height:118px;padding:12px 10px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.mx-c b{font-family:var(--serif);font-weight:600;font-size:13.5px;margin-bottom:4px}
+.mx-c span::before{content:"– "}
+.mx-a{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:#EEF0EC}.mx-a b{color:var(--matcha-900)}
+.mx-b{border-bottom:1px solid var(--ink)}
+.mx-c3{border-right:1px solid var(--ink);color:var(--ink-2)}
+.mx-d{color:#7A807C}.mx-d span{text-decoration:line-through;text-decoration-color:var(--ink-2)}
 .gt{font-size:12.5px}
-.gt-head,.gt-row{display:grid;grid-template-columns:1fr;gap:4px}
-.gt-head{display:none}
-.gt-row{padding:10px 0;border-top:1px solid #EFEDE6}.gt-row:first-of-type{border-top:0}
-.gt-l{font-weight:700;color:var(--ink)}
-.gt-t{position:relative;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#F3F1EB 0 calc(33.33% - 1px),#fff calc(33.33% - 1px) 33.33%)}
-.gt-b{position:absolute;top:4px;bottom:4px;border-radius:3px;background:var(--matcha)}
-.gt-soft{background:#B9C9BF}.gt-gold{background:#A87A2A}.gt-line{background:transparent;border:1.5px dashed var(--matcha)}
-.gt-t em{position:absolute;left:61.5%;top:3px;line-height:16px;white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;color:#8A5A0F}
-.gt::before{content:"4〜7週　｜　8〜11週　｜　12〜15週";display:block;margin-bottom:4px;font-size:11px;color:var(--ink-2);text-align:center;letter-spacing:.02em}
+.gt-head{display:grid;grid-template-columns:0 1fr 1fr 1fr;font-family:var(--serif);font-size:11.5px;color:var(--ink-2);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--ink-2)}
+.gt-row{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-top:1px solid #E8E5DD}.gt-row:first-of-type{border-top:0}
+.gt-l{color:var(--ink)}
+.gt-t{position:relative;height:18px;background:linear-gradient(#D6D2C8,#D6D2C8) 33.33% 0/1px 100% no-repeat,linear-gradient(#D6D2C8,#D6D2C8) 66.66% 0/1px 100% no-repeat}
+.gt-t::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #E8E5DD}
+.gt-b{position:absolute;top:6px;height:6px;background:var(--matcha-900);z-index:1}
+.gt-soft{background:#B7BDB8}.gt-gold{background:#806B3E}.gt-line{background:transparent;border-top:2px dotted var(--matcha-900);height:0;top:8px}
+.gt-gold::after{content:"";position:absolute;right:0;top:-6px;height:18px;border-right:1.5px solid #806B3E}
+.gt-t em{position:absolute;z-index:2;left:61%;top:1px;padding:0 4px;background:var(--ivory);line-height:16px;white-space:nowrap;font-style:normal;font-family:var(--serif);font-size:11.5px;color:#806B3E}
+
 .ra{width:100%;border-collapse:collapse;font-size:13px}
-.ra th{padding:6px 4px;font-family:var(--serif);font-size:14px;color:var(--matcha-900);border-bottom:1px solid var(--line)}
-.ra td{padding:10px 4px;border-bottom:1px solid #EFEDE6;text-align:center;vertical-align:middle}
-.ra td:first-child{text-align:left;font-weight:700;width:46%}
-.ra b{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;white-space:nowrap}
-.ra-m{background:var(--matcha-900);color:#fff}.ra-s{border:1px solid var(--matcha);color:var(--matcha-900)}
+.ra th{padding:4px 4px 8px;font-family:var(--serif);font-weight:600;font-size:14px;color:var(--ink);border-bottom:1px solid var(--ink)}
+.ra td{padding:11px 4px;border-bottom:1px solid #E8E5DD;text-align:center;vertical-align:middle;color:var(--ink-2)}
+.ra td:first-child{text-align:left;color:var(--ink);width:46%}
+.ra b{font-weight:500;font-size:12px;white-space:nowrap}
+.ra-m::before{content:"●";display:block;font-size:13px;color:var(--matcha-900);line-height:1.4}
+.ra-s::before{content:"○";display:block;font-size:13px;color:var(--matcha-900);line-height:1.4}
 .kpi{list-style:none;margin:0;padding:0}
-.kpi li{position:relative;padding:11px 0 11px 34px;border-bottom:1px solid #EFEDE6;font-size:14.5px}
-.kpi li:last-child{border-bottom:0}
-.kpi li::before{content:"";position:absolute;left:4px;top:13px;width:18px;height:18px;border:1.5px solid var(--matcha);border-radius:4px}
-.kpi li:first-child{font-weight:700}.kpi li:first-child::after{content:"必須";position:absolute;right:0;top:12px;padding:1px 8px;border-radius:999px;background:#A87A2A;color:#fff;font-size:11px}
+.kpi li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid #E8E5DD;font-size:14.5px}
+.kpi li::before{content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;border:1px solid var(--ink)}
+.kpi li:first-child::after{content:"必須";margin-left:10px;font-family:var(--serif);font-size:12px;color:#806B3E}
 @media (min-width:600px){
-.tree-row{flex-direction:row;align-items:flex-start;gap:8px}.tree-col{flex:1}.tree-x{align-self:center}
-.gt::before{display:none}
-.gt-head{display:grid;grid-template-columns:170px 1fr 1fr 1fr;gap:0;font-size:11.5px;font-weight:700;color:var(--ink-2);text-align:center;padding-bottom:6px}
+.tree{text-align:center}
+.tree-row{display:flex;align-items:flex-start;margin:18px 0 0;padding:0;border-left:0;position:relative}
+.tree-row::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:1px solid var(--ink-2)}
+.tree-row::after{content:"";position:absolute;top:0;left:16.5%;right:16.5%;border-top:1px solid var(--ink-2)}
+.tree-col{flex:1;padding:22px 8px 0;text-align:left}
+.tree-col::before{left:50%;top:0;width:0;height:14px;border-top:0;border-left:1px solid var(--ink-2)}
+.tree-f{text-align:center;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.tree-col ul{padding:0 4px}
+.tree-x{align-self:flex-start;padding:24px 2px 0}
+.gt-head{display:grid;grid-template-columns:170px 1fr 1fr 1fr;font-family:var(--serif);font-size:12px;color:var(--ink-2);text-align:center;padding-bottom:4px;border-bottom:1px solid var(--ink-2)}
 .gt-row{grid-template-columns:170px 1fr;align-items:center;gap:0}
+.gt-row:first-of-type{border-top:0}
 .gt-l{font-size:12.5px;padding-right:10px}
-.fig{padding:28px 26px 20px}
-.mx{grid-template-columns:24px 1fr 1fr}.mx-c{min-height:120px;font-size:13.5px;padding:14px}
+.mx{grid-template-columns:28px 1fr 1fr}.mx-c{min-height:116px;font-size:13.5px;padding:14px 16px}
 .ra{font-size:14px}.ra td:first-child{width:52%}
+.ra-m::before,.ra-s::before{display:inline;margin-right:6px}
 }
 @media (min-width:901px){.art{padding-top:28px}.art p{font-size:17px}.art .lead{font-size:21px}.art h2{font-size:25px}}
 </style></head>
@@ -111,9 +123,9 @@
 <p>「良い夫になる」は、目標としては大きすぎます。測れない目標は、だいたい達成されません。そこで、成果を3つの因子に分けます。</p>
 
 <figure class="fig">
+<p class="fig-t">最初の1週間を、3つの因子に分ける</p>
 <div class="tree">
 <div class="tree-root">最初の1週間がうまくいく</div>
-<div class="tree-eq">＝</div>
 <div class="tree-row">
 <div class="tree-col"><div class="tree-f">妻の安心</div><ul><li>「ありがとう」を言う</li><li>台所とにおいを引き受ける</li></ul></div>
 <div class="tree-x">×</div>
@@ -123,6 +135,7 @@
 </div>
 </div>
 <figcaption>足し算ではなく掛け算。段取りが完璧でも、妻が不安なままなら結果はゼロです。</figcaption>
+<p class="fig-src">出所：編集部作成</p>
 </figure>
 
 <p>ポイントは、足し算ではなく掛け算だということ。病院を完璧に調べ上げても、その間ずっと彼女をひとりにしていたら、評価はゼロです。逆に、気持ちに寄り添うだけで締切を逃しても、やはりゼロ。3つを少しずつ、同時に進めます。</p>
@@ -131,6 +144,7 @@
 <p>やることを並べたら、次は優先順位です。おなじみの4つの箱に入れてみると、意外な結果になります。</p>
 
 <figure class="fig">
+<p class="fig-t">やることを、緊急度と重要度で仕分ける</p>
 <div class="mx">
 <span></span><span class="mx-top">急ぐ</span><span class="mx-top">急がない</span>
 <span class="mx-side">重要度が高い</span>
@@ -141,6 +155,7 @@
 <div class="mx-c mx-d"><b>やらない</b><span>ベビーカーの比較表づくり</span><span>名前の画数の鑑定</span></div>
 </div>
 <figcaption>急ぐかどうかと、重要かどうか。左上から順に手をつけます。</figcaption>
+<p class="fig-src">出所：編集部作成</p>
 </figure>
 
 <p>左下の体験談も要注意です。読めば読むほど不安が増える割に、今日やることは増えません。15分で切り上げましょう。そして右下。ベビーカーの比較表は、作り始めると楽しいのです。重さ、折りたたみの手順、価格の推移、口コミの分布。気づけば深夜2時。その熱量は、来月のあなたに取っておきましょう。</p>
@@ -149,6 +164,7 @@
 <p>妊娠はおよそ40週のプロジェクトですが、最初の締切は序盤に集まっています。妊娠初期の動きを、工程表にするとこうなります。</p>
 
 <figure class="fig">
+<p class="fig-t">妊娠初期の工程表（目安）</p>
 <div class="gt">
 <div class="gt-head"><span></span><span>4〜7週</span><span>8〜11週</span><span>12〜15週</span></div>
 <div class="gt-row"><span class="gt-l">つわり</span><div class="gt-t"><i class="gt-b gt-soft" style="left:30%;right:0"></i></div></div>
@@ -158,6 +174,7 @@
 <div class="gt-row"><span class="gt-l">職場・家族への報告</span><div class="gt-t"><i class="gt-b gt-line" style="left:66%;right:0"></i></div></div>
 </div>
 <figcaption>時期は一般的な目安です。病院・自治体・体調によって変わります。</figcaption>
+<p class="fig-src">出所：一般的な目安をもとに編集部作成</p>
 </figure>
 
 <p>見てのとおり、出産する病院の予約だけが、ほかより早く締め切られることがあります。都市部の人気の産院や、無痛分娩を扱う病院では、妊娠初期のうちに予約が埋まることも珍しくありません。「まだ早いよね」と言っているうちに、選べる病院が減っていく。ここは仕事と同じで、先に動いた人だけが選べます。</p>
@@ -186,6 +203,7 @@
 <p>妊娠初期は、思っている以上に夫の担当が多い時期です。誰が主で、誰が支えるのか。表にしておくと、言わなくても回るようになります。</p>
 
 <figure class="fig">
+<p class="fig-t">妊娠初期の役割分担</p>
 <table class="ra">
 <thead><tr><th></th><th>妻</th><th>夫</th></tr></thead>
 <tbody>
@@ -196,13 +214,15 @@
 <tr><td>報告の解禁日</td><td><b class="ra-m">ふたりで</b></td><td><b class="ra-m">ふたりで</b></td></tr>
 </tbody>
 </table>
-<figcaption>濃い緑が主担当、枠だけが支える側。妻の主担当は「体のことを伝える」と「休む」です。</figcaption>
+<figcaption>●が主担当、○が支える側。妻の主担当は「体のことを伝える」と「休む」です。</figcaption>
+<p class="fig-src">出所：編集部作成</p>
 </figure>
 
 <h2>今週の目標を、5つに絞る</h2>
 <p>最後に、今週の達成目標です。金曜の夜に、ひとりでこっそり振り返ってみてください。</p>
 
 <figure class="fig">
+<p class="fig-t">今週の目標</p>
 <ul class="kpi">
 <li>「ありがとう」を言葉で伝えた</li>
 <li>産院の候補が3つある</li>
@@ -211,6 +231,7 @@
 <li>会社の育休の規程の場所を確かめた</li>
 </ul>
 <figcaption>全部できなくても構いません。ただし、一つめだけは必須です。</figcaption>
+<p class="fig-src">出所：編集部作成</p>
 </figure>
 
 <h2>結び</h2>
