@@ -58,14 +58,15 @@
 .hl .acts a.tel::after{content:none}
 .hs-empty{max-width:880px;margin:20px auto 0;padding:0 20px;font-size:14px;color:var(--ink-2)}
 .hs-note{max-width:880px;margin:28px auto 0;padding:0 20px 80px}
+.hs-pub{margin-top:8px;padding-bottom:0}.hs-note h3{margin:20px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
 .hs-note h2{margin:32px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--matcha-900)}
 .hs-note p,.hs-note li{font-size:14px;line-height:1.9;color:var(--ink-2)}
 .hs-note ul{padding-left:1.2em}
 .hs-note a{color:var(--matcha-900)}
 @media (min-width:901px){
 .hs-top{padding-top:48px}.hs-top p{text-align:center}
-.hs-filter{grid-template-columns:auto auto;justify-content:center;column-gap:40px}
-.hs-fg>span{flex:0 0 auto;margin-right:4px}
+.hs-filter{grid-template-columns:1fr;max-width:760px}
+.hs-fg{flex-wrap:nowrap}.hs-fg>span{flex:0 0 6em;margin-right:4px}
 .hs-count{text-align:center}
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 }
@@ -78,88 +79,99 @@
 <p>世田谷区内で分娩を扱っている医療機関を、厚生労働省「出産なび」の情報をもとに一覧にしました（2026年12月21日確認、11施設）。出産費用の総額、無痛分娩の対応、立ち会い出産、入院日数、医師・助産師の人数などを、全施設同じ項目で並べています。</p></div>
 <div class="hs-filter" role="group" aria-label="絞り込み">
 <div class="hs-fg"><span>施設の種類</span><button type="button" aria-pressed="true" data-k="all">すべて</button><button type="button" aria-pressed="false" data-k="hospital">病院</button><button type="button" aria-pressed="false" data-k="clinic">診療所</button></div>
-<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button><button type="button" class="chk" aria-pressed="false" id="f-h24">24時間対応</button></div>
+<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button><button type="button" class="chk" aria-pressed="false" id="f-h24">24時間対応</button><button type="button" class="chk" aria-pressed="false" id="f-tm">都の助成の対象</button></div>
+<div class="hs-fg"><span>産後</span><button type="button" class="chk" aria-pressed="false" id="f-sg">区の産後ケア（宿泊）を実施</button></div>
 </div>
 <p class="hs-count" id="hs-count" aria-live="polite">11施設を五十音順に表示しています</p>
-<ul class="hl" id="hl"><li data-kind="clinic" data-jala="0" data-h24="0">
+<ul class="hl" id="hl"><li data-kind="clinic" data-jala="0" data-h24="0" data-tm="0" data-sg="0">
 <h2>青木産婦人科医院</h2>
 <p class="kind">有床診療所</p>
 <p class="ad">世田谷区赤堤5-30-15<span>京王線「下高井戸」駅から徒歩3分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>81.6万円<small>半数が 78.4〜85.1万円</small></dd></div><div><dt>無痛分娩</dt><dd class=no>記載なし</dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>5〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>301〜400件</dd></div><div><dt>個室の差額</dt><dd>1泊0〜10,000円</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>81.6万円<small>半数が 78.4〜85.1万円</small></dd></div><div><dt>無痛分娩</dt><dd class=no>記載なし</dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>5〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>301〜400件</dd></div><div><dt>個室の差額</dt><dd>1泊0〜10,000円</dd></div><div><dt>都の無痛分娩費用助成</dt><dd class=no>対象外<small>都の一覧に掲載なし</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>2人</dd><dt>小児科医師</dt><dd>0.1人</dd><dt>助産師</dt><dd>13.7人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>14床・なし</dd><dt>無痛分娩の進め方</dt><dd>—（JALA掲載なし）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠16週まで</dd><dt>妊婦健診14回の総額</dt><dd>149,440円（区の助成を引く前）</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10987" target="_blank" rel="noopener" aria-label="青木産婦人科医院の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://aoki-sanfujinka.jp/" target="_blank" rel="noopener" aria-label="青木産婦人科医院の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0333270702" aria-label="青木産婦人科医院に電話する">電話 03-3327-0702</a></div>
-</li><li data-kind="hospital" data-jala="1" data-h24="0">
+</li><li data-kind="hospital" data-jala="1" data-h24="0" data-tm="1" data-sg="1">
 <h2>久我山病院</h2>
 <p class="kind">病院</p>
 <p class="ad">世田谷区北烏山2-14-20<span>京王井の頭線「久我山」駅から徒歩約10分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>66.0万円<small>半数が 57.1〜72.0万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用 15万円を加算</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>7日</dd></div><div><dt>年間の経腟分娩</dt><dd>301〜400件</dd></div><div><dt>個室の差額</dt><dd>1日23,000円（税別）</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>66.0万円<small>半数が 57.1〜72.0万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用 15万円を加算</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>7日</dd></div><div><dt>年間の経腟分娩</dt><dd>301〜400件</dd></div><div><dt>個室の差額</dt><dd>1日23,000円（税別）</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd>利用できる<small>出産後3か月未満。体重5.0kg以上や寝返りをする赤ちゃんは利用できません</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>5人</dd><dt>小児科医師</dt><dd>4人</dd><dt>助産師</dt><dd>13人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>32床・0床</dd><dt>無痛分娩の進め方</dt><dd>計画分娩（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠20週まで</dd><dt>妊婦健診14回の総額</dt><dd>143,900円（区の助成を引く前）</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10173" target="_blank" rel="noopener" aria-label="久我山病院の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://www.kugayama-hp.org/osan/index.html" target="_blank" rel="noopener" aria-label="久我山病院の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0333091111" aria-label="久我山病院に電話する">電話 03-3309-1111</a></div>
-</li><li data-kind="hospital" data-jala="1" data-h24="1">
+</li><li data-kind="hospital" data-jala="1" data-h24="1" data-tm="1" data-sg="0">
 <h2>国立成育医療研究センター</h2>
 <p class="kind">病院（総合周産期母子医療センター）</p>
 <p class="ad">世田谷区大蔵2-10-1<span>小田急線「祖師ヶ谷大蔵」駅から徒歩20分、「成育医療研究センター前」バス停からすぐ</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>108.5万円<small>半数が 100.6〜117.1万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>7〜8日</dd></div><div><dt>年間の経腟分娩</dt><dd>2001〜2500件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>108.5万円<small>半数が 100.6〜117.1万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>7〜8日</dd></div><div><dt>年間の経腟分娩</dt><dd>2001〜2500件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>29人</dd><dt>小児科医師</dt><dd>20人</dd><dt>助産師</dt><dd>108人</dd><dt>周産期センター指定</dt><dd>総合周産期母子医療センター</dd><dt>産科病床・NICU</dt><dd>90床・21床</dd><dt>無痛分娩の進め方</dt><dd>自然陣痛がきてから（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠16週まで</dd><dt>妊婦健診14回の総額</dt><dd>施設に確認</dd><dt>産後2週間健診</dt><dd>なし</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード・QRコード決済</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10168" target="_blank" rel="noopener" aria-label="国立成育医療研究センターの費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><span>公式サイトは施設名で検索</span><a class="tel" href="tel:0334160181" aria-label="国立成育医療研究センターに電話する">電話 03-3416-0181</a></div>
-</li><li data-kind="hospital" data-jala="1" data-h24="1">
+</li><li data-kind="hospital" data-jala="1" data-h24="1" data-tm="1" data-sg="0">
 <h2>自衛隊中央病院</h2>
 <p class="kind">病院</p>
 <p class="ad">世田谷区池尻1-2-24<span>東急田園都市線「池尻大橋」駅から徒歩10分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>51.1万円<small>半数が 48.7〜59.6万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 施設に問い合わせ</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>201〜300件</dd></div><div><dt>個室の差額</dt><dd>27,500円</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>51.1万円<small>半数が 48.7〜59.6万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 施設に問い合わせ</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>201〜300件</dd></div><div><dt>個室の差額</dt><dd>27,500円</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>8人</dd><dt>小児科医師</dt><dd>6人</dd><dt>助産師</dt><dd>20人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>46床・0床</dd><dt>無痛分娩の進め方</dt><dd>計画分娩と自然陣痛の両方（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠36週まで</dd><dt>妊婦健診14回の総額</dt><dd>施設に確認</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10379" target="_blank" rel="noopener" aria-label="自衛隊中央病院の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://www.mod.go.jp/gsdf/chosp/210-osan.html" target="_blank" rel="noopener" aria-label="自衛隊中央病院の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0334110151" aria-label="自衛隊中央病院に電話する">電話 03-3411-0151</a></div>
-</li><li data-kind="hospital" data-jala="1" data-h24="0">
+</li><li data-kind="hospital" data-jala="1" data-h24="0" data-tm="1" data-sg="1">
 <h2>至誠会第二病院</h2>
 <p class="kind">病院</p>
 <p class="ad">世田谷区上祖師谷5-19-1<span>京王線「仙川」駅前・小田急線「成城学園前」駅前から送迎バス</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>70.4万円<small>半数が 66.8〜73.1万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用 13万円</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>6日前後</dd></div><div><dt>年間の経腟分娩</dt><dd>41〜60件</dd></div><div><dt>個室の差額</dt><dd>1日3,000〜10,000円</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>70.4万円<small>半数が 66.8〜73.1万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用 13万円</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>6日前後</dd></div><div><dt>年間の経腟分娩</dt><dd>41〜60件</dd></div><div><dt>個室の差額</dt><dd>1日3,000〜10,000円</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd>利用できる<small>区の事業として実施</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>2人</dd><dt>小児科医師</dt><dd>0.6人</dd><dt>助産師</dt><dd>7.8人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>10床・0床</dd><dt>無痛分娩の進め方</dt><dd>計画分娩（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠32週まで</dd><dt>妊婦健診14回の総額</dt><dd>93,500円（区の助成を引く前）</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10426" target="_blank" rel="noopener" aria-label="至誠会第二病院の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="http://www.shiseikai-daini-hosp.jp/" target="_blank" rel="noopener" aria-label="至誠会第二病院の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0333000366" aria-label="至誠会第二病院に電話する">電話 03-3300-0366</a></div>
-</li><li data-kind="clinic" data-jala="1" data-h24="0">
+</li><li data-kind="clinic" data-jala="1" data-h24="0" data-tm="1" data-sg="0">
 <h2>杉山産婦人科</h2>
 <p class="kind">有床診療所</p>
 <p class="ad">世田谷区大原1-53-1<span>アクセスは出産なび・公式サイトでご確認ください</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>104.2万円<small>半数が 94.7〜107.7万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>可（範囲は施設に確認）</dd></div><div><dt>入院日数の目安</dt><dd>5〜6日</dd></div><div><dt>年間の経腟分娩</dt><dd>801〜900件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>104.2万円<small>半数が 94.7〜107.7万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>可（範囲は施設に確認）</dd></div><div><dt>入院日数の目安</dt><dd>5〜6日</dd></div><div><dt>年間の経腟分娩</dt><dd>801〜900件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>6人</dd><dt>小児科医師</dt><dd>1人</dd><dt>助産師</dt><dd>18人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>19床・なし</dd><dt>無痛分娩の進め方</dt><dd>計画分娩（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>施設に確認</dd><dt>妊婦健診14回の総額</dt><dd>施設に確認</dd><dt>産後2週間健診</dt><dd>なし</dd><dt>入院費用の支払い</dt><dd>施設に確認</dd><dt>駐車場</dt><dd>なし</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/11187" target="_blank" rel="noopener" aria-label="杉山産婦人科の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://www.sugiyama.or.jp/" target="_blank" rel="noopener" aria-label="杉山産婦人科の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0354548181" aria-label="杉山産婦人科に電話する">電話 03-5454-8181</a></div>
-</li><li data-kind="hospital" data-jala="1" data-h24="1">
+</li><li data-kind="hospital" data-jala="1" data-h24="1" data-tm="1" data-sg="0">
 <h2>成城木下病院</h2>
 <p class="kind">病院</p>
 <p class="ad">世田谷区成城6-13-20<span>小田急線「成城学園前」駅から徒歩3分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>95.3万円<small>半数が 88.5〜99.4万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 14万〜17万円</small></dd></div><div><dt>立ち会い出産</dt><dd>制限なし</dd></div><div><dt>入院日数の目安</dt><dd>5〜6日</dd></div><div><dt>年間の経腟分娩</dt><dd>601〜700件</dd></div><div><dt>個室の差額</dt><dd>1日14,300〜30,800円</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>95.3万円<small>半数が 88.5〜99.4万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 14万〜17万円</small></dd></div><div><dt>立ち会い出産</dt><dd>制限なし</dd></div><div><dt>入院日数の目安</dt><dd>5〜6日</dd></div><div><dt>年間の経腟分娩</dt><dd>601〜700件</dd></div><div><dt>個室の差額</dt><dd>1日14,300〜30,800円</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>2人</dd><dt>小児科医師</dt><dd>1人</dd><dt>助産師</dt><dd>22.7人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>36床・0床</dd><dt>無痛分娩の進め方</dt><dd>自然陣痛がきてから（JALA掲載あり）</dd><dt>母子同室</dt><dd>場合による</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠12週まで</dd><dt>妊婦健診14回の総額</dt><dd>211,600円（区の助成を引く前）</dd><dt>産後2週間健診</dt><dd>なし</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10135" target="_blank" rel="noopener" aria-label="成城木下病院の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://kinohosp.com/" target="_blank" rel="noopener" aria-label="成城木下病院の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0334821702" aria-label="成城木下病院に電話する">電話 03-3482-1702</a></div>
-</li><li data-kind="clinic" data-jala="1" data-h24="1">
+</li><li data-kind="clinic" data-jala="1" data-h24="1" data-tm="1" data-sg="1">
 <h2>成城マタニティクリニック</h2>
 <p class="kind">有床診療所</p>
 <p class="ad">世田谷区成城1-1-2<span>「成城学園前」駅からバス5分・徒歩13分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>89.5万円<small>半数が 87.3〜93.8万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>制限なし</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>301〜400件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>89.5万円<small>半数が 87.3〜93.8万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>制限なし</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>301〜400件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd>利用できる<small>区の事業として実施</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>3人</dd><dt>小児科医師</dt><dd>1人</dd><dt>助産師</dt><dd>13人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>13床・なし</dd><dt>無痛分娩の進め方</dt><dd>計画分娩（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>施設に確認</dd><dt>妊婦健診14回の総額</dt><dd>施設に確認</dd><dt>産後2週間健診</dt><dd>なし</dd><dt>入院費用の支払い</dt><dd>現金</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10981" target="_blank" rel="noopener" aria-label="成城マタニティクリニックの費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://www.seijo-mc.com/" target="_blank" rel="noopener" aria-label="成城マタニティクリニックの公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0357275335" aria-label="成城マタニティクリニックに電話する">電話 03-5727-5335</a></div>
-</li><li data-kind="hospital" data-jala="1" data-h24="0">
+</li><li data-kind="hospital" data-jala="1" data-h24="0" data-tm="1" data-sg="0">
 <h2>玉川病院</h2>
 <p class="kind">病院</p>
 <p class="ad">世田谷区瀬田4-8-1<span>「二子玉川」駅からバス、または徒歩約15分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>76.3万円<small>半数が 74.2〜77.4万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>可（範囲は施設に確認）</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>151〜200件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>76.3万円<small>半数が 74.2〜77.4万円</small></dd></div><div><dt>無痛分娩</dt><dd>対応<small>24時間対応ではない。費用は施設のサイトで確認</small></dd></div><div><dt>立ち会い出産</dt><dd>可（範囲は施設に確認）</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>151〜200件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>4人</dd><dt>小児科医師</dt><dd>2人</dd><dt>助産師</dt><dd>18人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>16床・なし</dd><dt>院内助産</dt><dd>あり</dd><dt>無痛分娩の進め方</dt><dd>計画分娩（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>施設に確認</dd><dt>妊婦健診14回の総額</dt><dd>施設に確認</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>施設に確認</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10851" target="_blank" rel="noopener" aria-label="玉川病院の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://www.tamagawa-hosp-oag.jp/" target="_blank" rel="noopener" aria-label="玉川病院の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0337001151" aria-label="玉川病院に電話する">電話 03-3700-1151</a></div>
-</li><li data-kind="clinic" data-jala="1" data-h24="1">
+</li><li data-kind="clinic" data-jala="1" data-h24="1" data-tm="1" data-sg="0">
 <h2>東京マザーズクリニック</h2>
 <p class="kind">有床診療所</p>
 <p class="ad">世田谷区上用賀4-5-1<span>東急田園都市線「用賀」駅から徒歩約13分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>138.3万円<small>半数が 134.3〜140.8万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 21.5万円（麻酔手技・管理料）</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>5〜6日</dd></div><div><dt>年間の経腟分娩</dt><dd>601〜700件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>138.3万円<small>半数が 134.3〜140.8万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 21.5万円（麻酔手技・管理料）</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>5〜6日</dd></div><div><dt>年間の経腟分娩</dt><dd>601〜700件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>2人</dd><dt>小児科医師</dt><dd>1人</dd><dt>助産師</dt><dd>18人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>9床・なし</dd><dt>無痛分娩の進め方</dt><dd>計画分娩（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>妊娠12週まで</dd><dt>妊婦健診14回の総額</dt><dd>274,380円（区の助成を引く前）</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/11129" target="_blank" rel="noopener" aria-label="東京マザーズクリニックの費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><span>公式サイトは施設名で検索</span><a class="tel" href="tel:0334261131" aria-label="東京マザーズクリニックに電話する">電話 03-3426-1131</a></div>
-</li><li data-kind="clinic" data-jala="1" data-h24="1">
+</li><li data-kind="clinic" data-jala="1" data-h24="1" data-tm="1" data-sg="0">
 <h2>等々力産婦人科</h2>
 <p class="kind">有床診療所</p>
 <p class="ad">世田谷区等々力7-3-20<span>東急大井町線「尾山台」駅から徒歩10分</span></p>
-<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>123.6万円<small>半数が 118.3〜130.3万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 初産婦 日勤帯15万円・時間外18万円</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>201〜300件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div></dl>
+<dl class="facts"><div><dt>出産費用の総額（中央値）</dt><dd>123.6万円<small>半数が 118.3〜130.3万円</small></dd></div><div><dt>無痛分娩</dt><dd>24時間対応<small>費用 初産婦 日勤帯15万円・時間外18万円</small></dd></div><div><dt>立ち会い出産</dt><dd>夫（パートナー）</dd></div><div><dt>入院日数の目安</dt><dd>6〜7日</dd></div><div><dt>年間の経腟分娩</dt><dd>201〜300件</dd></div><div><dt>個室の差額</dt><dd class=no>施設に確認</dd></div><div><dt>都の無痛分娩費用助成</dt><dd>対象<small>最大10万円</small></dd></div><div><dt>区の産後ケア（宿泊）</dt><dd class=no>—<small>この施設では実施なし</small></dd></div></dl>
 <details class="more"><summary>体制・健診・支払いなどを見る</summary><dl><dt>産科医師</dt><dd>2人</dd><dt>小児科医師</dt><dd>0人</dd><dt>助産師</dt><dd>10人</dd><dt>周産期センター指定</dt><dd>指定なし</dd><dt>産科病床・NICU</dt><dd>11床・なし</dd><dt>無痛分娩の進め方</dt><dd>計画分娩と自然陣痛の両方（JALA掲載あり）</dd><dt>母子同室</dt><dd>あり</dd><dt>里帰り出産の分娩予約</dt><dd>施設に確認</dd><dt>妊婦健診14回の総額</dt><dd>185,310円（区の助成を引く前）</dd><dt>産後2週間健診</dt><dd>あり</dd><dt>入院費用の支払い</dt><dd>現金・クレジットカード</dd><dt>駐車場</dt><dd>あり</dd></dl></details>
 <div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/10931" target="_blank" rel="noopener" aria-label="等々力産婦人科の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a><a href="https://todoroki-7.jp/" target="_blank" rel="noopener" aria-label="等々力産婦人科の公式サイト（新しいタブ）">公式サイト</a><a class="tel" href="tel:0337013033" aria-label="等々力産婦人科に電話する">電話 03-3701-3033</a></div>
 </li></ul>
 <p class="hs-empty" id="hs-empty" hidden>条件に合う施設はありません。</p>
+<div class="hs-note hs-pub">
+<h2>この一覧と合わせて知っておきたい公的な支援</h2>
+<h3>東京都の無痛分娩費用助成（最大10万円）</h3>
+<p>東京都が公表する対象医療機関で、硬膜外麻酔などによる無痛分娩をした場合に、無痛分娩にかかった費用を最大10万円まで助成する制度です。都内の区市町村で妊娠届を出して母子健康手帳を受け取り、申請日まで都内に住んでいることが条件です。都外で母子健康手帳を受け取った後に転入した場合は対象になりません。個室料や食事代、保険が適用された費用は対象外です。申請は出産日の翌日から1年以内です。</p>
+<p>上の一覧の「都の無痛分娩費用助成」は、東京都福祉局の「東京都無痛分娩費用助成事業の対象となる医療機関リスト（2026年12月1日時点）」に掲載があるかどうかを示しています。リストは随時更新されるため、出産する施設が対象かどうかは東京都福祉局のホームページで最新の一覧を確認してください。</p>
+<h3>世田谷区の産後ケア（ショートステイ・デイケア・訪問）</h3>
+<p>出産後4か月未満で、心身の不調や育児の不安があり、家族などから十分な支援を受けられない区民が利用できる区の事業です。家族と同居していても、事情により支援を受けられなければ対象になります。区の公式LINEで利用登録と申し込みをします。料金は住民税課税世帯の場合、ショートステイが1泊2日9,000円（以後1日4,500円）、デイケアが1日3,000円、訪問が1回2,000円です（非課税世帯などは減免あり）。</p>
+<p>ショートステイ（宿泊）は、区立産後ケアセンター（桜新町）と、上の一覧のうち「区の産後ケア（宿泊）」が「利用できる」となっている施設で利用できます。デイケア（日帰り）は区立産後ケアセンターとママズルーム（下馬）です（2026年12月1日更新の区ホームページによる）。</p>
+<p><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a></p>
+</div>
 <div class="hs-note">
 <h2>掲載方針</h2>
 <p>このページは、世田谷区内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。掲載の対象は、厚生労働省「出産なび」で世田谷区内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。並びは五十音順で、評価や順位を表すものではありません。</p>
@@ -168,7 +180,8 @@
 <ul>
 <li>「出産費用の総額」は、出産なびが2025年10月〜2026年3月の出産育児一時金（直接支払制度）の請求データから算出した値です。保険診療を行った分娩は含みません。入院料・分娩料・室料差額・産科医療補償制度の掛金・お祝い膳などを含む総額で、中央値と、半数の分娩が収まる幅を示しています。出産育児一時金（50万円）を差し引く前の金額です。無痛分娩の費用や個室の利用で金額は大きく変わるため、施設どうしの単純な比較には向きません。</li>
 <li>「無痛分娩」「立ち会い出産」「入院日数の目安」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
-<li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。東京都の無痛分娩費用助成の対象かどうかは、東京都が公表する対象医療機関の一覧で確認してください。</li>
+<li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
+<li>「都の無痛分娩費用助成」と「区の産後ケア（宿泊）」は、それぞれ東京都福祉局と世田谷区が公表している情報をもとにしています。助成や区の事業の対象であることは、医療の内容や安全性を保証するものではありません。</li>
 <li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号も、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
 <li>一部の施設は、公式サイトのリンクに関する規定に配慮し、公式サイトへのリンクを載せていません。</li>
 <li>分娩の受け入れ状況、費用、診療内容は変わることがあります。最新の情報は各医療機関に直接ご確認ください。出産方法や医療機関の選び方は、担当の医師にご相談ください。</li>
@@ -177,16 +190,18 @@
 <ul>
 <li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（世田谷区・出産施設の検索結果と各施設のページ、2026年12月21日確認）</li>
 <li><a href="https://www.jalasite.org/area/3_13_13112_0" target="_blank" rel="noopener">無痛分娩関係学会・団体連絡協議会（JALA）「無痛分娩 世田谷区 一覧」</a>（2026年12月21日確認）</li>
+<li><a href="https://www.fukushi.metro.tokyo.lg.jp/" target="_blank" rel="noopener">東京都福祉局</a>「東京都無痛分娩費用助成事業の対象となる医療機関リスト（2026年12月1日時点）」「無痛分娩費用の助成」（福祉局トップページから検索）</li>
+<li><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a>（2026年12月1日更新）</li>
 </ul>
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
 <p>あわせて読みたい：<a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
 </div>
 <script>
-(function(){var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),hb=document.getElementById('f-h24'),h=false,ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
-function run(){var n=0;ls.forEach(function(l){var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1')&&(!h||l.dataset.h24==='1');l.hidden=!ok;if(ok)n++});
+(function(){var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),hb=document.getElementById('f-h24'),h=false,tb=document.getElementById('f-tm'),t=false,sb=document.getElementById('f-sg'),s=false,ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
+function run(){var n=0;ls.forEach(function(l){var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1')&&(!h||l.dataset.h24==='1')&&(!t||l.dataset.tm==='1')&&(!s||l.dataset.sg==='1');l.hidden=!ok;if(ok)n++});
 c.textContent=n+'施設を五十音順に表示しています';e.hidden=n>0}
 kb.forEach(function(b){b.addEventListener('click',function(){k=b.dataset.k;kb.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});run()})});
-jb.addEventListener('click',function(){j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()});hb.addEventListener('click',function(){h=!h;hb.setAttribute('aria-pressed',h?'true':'false');run()});})();
+jb.addEventListener('click',function(){j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()});hb.addEventListener('click',function(){h=!h;hb.setAttribute('aria-pressed',h?'true':'false');run()});tb.addEventListener('click',function(){t=!t;tb.setAttribute('aria-pressed',t?'true':'false');run()});sb.addEventListener('click',function(){s=!s;sb.setAttribute('aria-pressed',s?'true':'false');run()});})();
 </script></main>
 <footer class="ft"><div class="wrap"><div class="ft-inner">
   <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>

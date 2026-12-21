@@ -276,14 +276,15 @@ HOSP_CSS = """
 .hl .acts a.tel::after{content:none}
 .hs-empty{max-width:880px;margin:20px auto 0;padding:0 20px;font-size:14px;color:var(--ink-2)}
 .hs-note{max-width:880px;margin:28px auto 0;padding:0 20px 80px}
+.hs-pub{margin-top:8px;padding-bottom:0}.hs-note h3{margin:20px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
 .hs-note h2{margin:32px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--matcha-900)}
 .hs-note p,.hs-note li{font-size:14px;line-height:1.9;color:var(--ink-2)}
 .hs-note ul{padding-left:1.2em}
 .hs-note a{color:var(--matcha-900)}
 @media (min-width:901px){
 .hs-top{padding-top:48px}.hs-top p{text-align:center}
-.hs-filter{grid-template-columns:auto auto;justify-content:center;column-gap:40px}
-.hs-fg>span{flex:0 0 auto;margin-right:4px}
+.hs-filter{grid-template-columns:1fr;max-width:760px}
+.hs-fg{flex-wrap:nowrap}.hs-fg>span{flex:0 0 6em;margin-right:4px}
 .hs-count{text-align:center}
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 }
@@ -291,14 +292,14 @@ HOSP_CSS = """
 
 
 def hospitals_page():
-    from hospitals_data import HOSPITALS, CHECKED
+    from hospitals_data import HOSPITALS, CHECKED, TOKYO_MUTSU_DATE, SANGO_DATE
     items = []
     for h in HOSPITALS:
         kind = 'hospital' if h['kind'].startswith('病院') else 'clinic'
         town = h['addr'].replace('東京都世田谷区', '')
         acc = f'<span>{html.escape(h["access"])}</span>' if h.get('access') else '<span>アクセスは出産なび・公式サイトでご確認ください</span>'
         nicu = h.get('nicu') if kind == 'hospital' else None
-        from hospitals_data import DETAIL
+        from hospitals_data import DETAIL, TOKYO_MUTSU, SANGO
         x = DETAIL[h['navi']]
         E = html.escape
         def cell(dt, dd, sub=None, no=False):
@@ -313,7 +314,9 @@ def hospitals_page():
                  + cell('立ち会い出産', x['tachi'] if x['tachi'] != 'あり' else '可（範囲は施設に確認）')
                  + cell('入院日数の目安', x['stay'])
                  + cell('年間の経腟分娩', h.get('births') or '—')
-                 + cell('個室の差額', x['room'] or '施設に確認', no=not x['room']))
+                 + cell('個室の差額', x['room'] or '施設に確認', no=not x['room'])
+                 + cell('都の無痛分娩費用助成', '対象' if h['navi'] in TOKYO_MUTSU else '対象外', '最大10万円' if h['navi'] in TOKYO_MUTSU else '都の一覧に掲載なし', no=h['navi'] not in TOKYO_MUTSU)
+                 + cell('区の産後ケア（宿泊）', '利用できる' if h['navi'] in SANGO else '—', (SANGO.get(h['navi']) or '区の事業として実施') if h['navi'] in SANGO else 'この施設では実施なし', no=h['navi'] not in SANGO))
         st = x['staff']
         rows = [('産科医師', st[0]), ('小児科医師', st[1]), ('助産師', st[2]),
                 ('周産期センター指定', x['center'] or ('指定なし' if kind == 'clinic' else '—')),
@@ -332,7 +335,7 @@ def hospitals_page():
         web = (f'<a href="{h["web"]}" target="_blank" rel="noopener" aria-label="{html.escape(h["name"])}の公式サイト（新しいタブ）">公式サイト</a>' if h['web']
                else '<span>公式サイトは施設名で検索</span>')
         tel = f'<a class="tel" href="tel:{h["tel"].replace("-", "")}" aria-label="{html.escape(h["name"])}に電話する">電話 {h["tel"]}</a>'
-        items.append(f'''<li data-kind="{kind}" data-jala="{'1' if h['jala'] else '0'}" data-h24="{h24}">
+        items.append(f'''<li data-kind="{kind}" data-jala="{'1' if h['jala'] else '0'}" data-h24="{h24}" data-tm="{'1' if h['navi'] in TOKYO_MUTSU else '0'}" data-sg="{'1' if h['navi'] in SANGO else '0'}">
 <h2>{html.escape(h['name'])}</h2>
 <p class="kind">{html.escape(h['kind'])}</p>
 <p class="ad">世田谷区{html.escape(town)}{acc}</p>
@@ -345,11 +348,22 @@ def hospitals_page():
 <p>世田谷区内で分娩を扱っている医療機関を、厚生労働省「出産なび」の情報をもとに一覧にしました（{CHECKED}確認、{len(HOSPITALS)}施設）。出産費用の総額、無痛分娩の対応、立ち会い出産、入院日数、医師・助産師の人数などを、全施設同じ項目で並べています。</p></div>
 <div class="hs-filter" role="group" aria-label="絞り込み">
 <div class="hs-fg"><span>施設の種類</span><button type="button" aria-pressed="true" data-k="all">すべて</button><button type="button" aria-pressed="false" data-k="hospital">病院</button><button type="button" aria-pressed="false" data-k="clinic">診療所</button></div>
-<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button><button type="button" class="chk" aria-pressed="false" id="f-h24">24時間対応</button></div>
+<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button><button type="button" class="chk" aria-pressed="false" id="f-h24">24時間対応</button><button type="button" class="chk" aria-pressed="false" id="f-tm">都の助成の対象</button></div>
+<div class="hs-fg"><span>産後</span><button type="button" class="chk" aria-pressed="false" id="f-sg">区の産後ケア（宿泊）を実施</button></div>
 </div>
 <p class="hs-count" id="hs-count" aria-live="polite">{len(HOSPITALS)}施設を五十音順に表示しています</p>
 <ul class="hl" id="hl">{''.join(items)}</ul>
 <p class="hs-empty" id="hs-empty" hidden>条件に合う施設はありません。</p>
+<div class="hs-note hs-pub">
+<h2>この一覧と合わせて知っておきたい公的な支援</h2>
+<h3>東京都の無痛分娩費用助成（最大10万円）</h3>
+<p>東京都が公表する対象医療機関で、硬膜外麻酔などによる無痛分娩をした場合に、無痛分娩にかかった費用を最大10万円まで助成する制度です。都内の区市町村で妊娠届を出して母子健康手帳を受け取り、申請日まで都内に住んでいることが条件です。都外で母子健康手帳を受け取った後に転入した場合は対象になりません。個室料や食事代、保険が適用された費用は対象外です。申請は出産日の翌日から1年以内です。</p>
+<p>上の一覧の「都の無痛分娩費用助成」は、東京都福祉局の「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」に掲載があるかどうかを示しています。リストは随時更新されるため、出産する施設が対象かどうかは東京都福祉局のホームページで最新の一覧を確認してください。</p>
+<h3>世田谷区の産後ケア（ショートステイ・デイケア・訪問）</h3>
+<p>出産後4か月未満で、心身の不調や育児の不安があり、家族などから十分な支援を受けられない区民が利用できる区の事業です。家族と同居していても、事情により支援を受けられなければ対象になります。区の公式LINEで利用登録と申し込みをします。料金は住民税課税世帯の場合、ショートステイが1泊2日9,000円（以後1日4,500円）、デイケアが1日3,000円、訪問が1回2,000円です（非課税世帯などは減免あり）。</p>
+<p>ショートステイ（宿泊）は、区立産後ケアセンター（桜新町）と、上の一覧のうち「区の産後ケア（宿泊）」が「利用できる」となっている施設で利用できます。デイケア（日帰り）は区立産後ケアセンターとママズルーム（下馬）です（{SANGO_DATE}更新の区ホームページによる）。</p>
+<p><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a></p>
+</div>
 <div class="hs-note">
 <h2>掲載方針</h2>
 <p>このページは、世田谷区内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。掲載の対象は、厚生労働省「出産なび」で世田谷区内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。並びは五十音順で、評価や順位を表すものではありません。</p>
@@ -358,7 +372,8 @@ def hospitals_page():
 <ul>
 <li>「出産費用の総額」は、出産なびが2025年10月〜2026年3月の出産育児一時金（直接支払制度）の請求データから算出した値です。保険診療を行った分娩は含みません。入院料・分娩料・室料差額・産科医療補償制度の掛金・お祝い膳などを含む総額で、中央値と、半数の分娩が収まる幅を示しています。出産育児一時金（50万円）を差し引く前の金額です。無痛分娩の費用や個室の利用で金額は大きく変わるため、施設どうしの単純な比較には向きません。</li>
 <li>「無痛分娩」「立ち会い出産」「入院日数の目安」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
-<li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。東京都の無痛分娩費用助成の対象かどうかは、東京都が公表する対象医療機関の一覧で確認してください。</li>
+<li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
+<li>「都の無痛分娩費用助成」と「区の産後ケア（宿泊）」は、それぞれ東京都福祉局と世田谷区が公表している情報をもとにしています。助成や区の事業の対象であることは、医療の内容や安全性を保証するものではありません。</li>
 <li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号も、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
 <li>一部の施設は、公式サイトのリンクに関する規定に配慮し、公式サイトへのリンクを載せていません。</li>
 <li>分娩の受け入れ状況、費用、診療内容は変わることがあります。最新の情報は各医療機関に直接ご確認ください。出産方法や医療機関の選び方は、担当の医師にご相談ください。</li>
@@ -367,16 +382,18 @@ def hospitals_page():
 <ul>
 <li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（世田谷区・出産施設の検索結果と各施設のページ、{CHECKED}確認）</li>
 <li><a href="https://www.jalasite.org/area/3_13_13112_0" target="_blank" rel="noopener">無痛分娩関係学会・団体連絡協議会（JALA）「無痛分娩 世田谷区 一覧」</a>（{CHECKED}確認）</li>
+<li><a href="https://www.fukushi.metro.tokyo.lg.jp/" target="_blank" rel="noopener">東京都福祉局</a>「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」「無痛分娩費用の助成」（福祉局トップページから検索）</li>
+<li><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a>（{SANGO_DATE}更新）</li>
 </ul>
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
 <p>あわせて読みたい：<a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
 </div>
 <script>
-(function(){{var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),hb=document.getElementById('f-h24'),h=false,ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
-function run(){{var n=0;ls.forEach(function(l){{var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1')&&(!h||l.dataset.h24==='1');l.hidden=!ok;if(ok)n++}});
+(function(){{var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),hb=document.getElementById('f-h24'),h=false,tb=document.getElementById('f-tm'),t=false,sb=document.getElementById('f-sg'),s=false,ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
+function run(){{var n=0;ls.forEach(function(l){{var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1')&&(!h||l.dataset.h24==='1')&&(!t||l.dataset.tm==='1')&&(!s||l.dataset.sg==='1');l.hidden=!ok;if(ok)n++}});
 c.textContent=n+'施設を五十音順に表示しています';e.hidden=n>0}}
 kb.forEach(function(b){{b.addEventListener('click',function(){{k=b.dataset.k;kb.forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});run()}})}});
-jb.addEventListener('click',function(){{j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()}});hb.addEventListener('click',function(){{h=!h;hb.setAttribute('aria-pressed',h?'true':'false');run()}});}})();
+jb.addEventListener('click',function(){{j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()}});hb.addEventListener('click',function(){{h=!h;hb.setAttribute('aria-pressed',h?'true':'false');run()}});tb.addEventListener('click',function(){{t=!t;tb.setAttribute('aria-pressed',t?'true':'false');run()}});sb.addEventListener('click',function(){{s=!s;sb.setAttribute('aria-pressed',s?'true':'false');run()}});}})();
 </script>'''
     return sub_page('世田谷区で出産できる病院・産婦人科の一覧', '世田谷区内で分娩を扱う医療機関の一覧', body, HOSP_CSS)
 
