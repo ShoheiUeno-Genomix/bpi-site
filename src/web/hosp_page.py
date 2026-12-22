@@ -178,7 +178,7 @@ def card(h):
     return f'''<li class="hcard" id="h{n}" tabindex="-1" data-kind="{'hospital' if hosp else 'clinic'}" data-f="{HAS[n]}{' tm' if n in TOKYO_MUTSU else ''}">
 <div class="hc-h"><h3>{E(h['name'])}</h3><p>{E(h['kind'])}・{E(re.sub(r'[0-9０-９].*$','',town))}</p></div>
 <div class="hc-b">
-<figure class="hc-img"><img src="img/h-{n}.webp?v=1" alt="{ILL_ALT[n]}" width="1280" height="720" loading="lazy"></figure>
+<figure class="hc-img"><img src="img/h-{n}.webp?v=2" alt="{ILL_ALT[n]}" width="1280" height="720" loading="lazy"></figure>
 <div class="hc-t"><p class="hc-c">{E(ct)}</p><ul class="hc-p">{''.join(f'<li>{E(p)}</li>' for p in pts)}</ul></div>
 <div class="hc-s hc-f"><h4>特徴（色つきが該当）</h4><ul class="hf">{feats}</ul></div>
 <div class="hc-s hc-a"><h4>場所</h4><p class="hc-ad">世田谷区{E(town)}{acc}<span class="tm" hidden></span></p><a class="go" href="{go}" target="_blank" rel="noopener" aria-label="{E(h['name'])}までの道順をGoogleマップで見る（新しいタブ）">Googleマップで道順を見る ↗</a></div>
