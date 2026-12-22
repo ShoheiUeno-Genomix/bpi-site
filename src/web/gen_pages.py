@@ -13,7 +13,7 @@ APP = 'https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc'
 def drawer():
     nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, e in MENU)
     sub = ''.join(f'<a href="{h}">{t}</a>' for h, t in SUB)
-    return f'''<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="メインメニュー">{nav}</nav><span class="drawer-cta" aria-disabled="true">BirthPrep Intelligence をはじめる</span><div class="drawer-sub">{sub}</div></div>'''
+    return f'''<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="メインメニュー">{nav}</nav><a class="drawer-cta" href="https://app.bpi.genomix.co.jp/#signup">BirthPrep Intelligence をはじめる</a><div class="drawer-sub">{sub}</div></div>'''
 
 def menu_btn():
     return '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span></button>'

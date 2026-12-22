@@ -52,6 +52,10 @@ from private_repl import REPL, ANON, FORBID, scrub  # 個人情報を含むた�
 tpl = tpl.replace('パートナーと同じ画面を見て、一緒に進めます', 'スマホでもパソコンでも、同じ内容を見られます')
 
 # 公開するコードに、持ち主の家族の情報を残さない（全体で同じ置き換えをするので、名前の差し替え処理はそのまま動く）
+import re as _re
+_n0 = len(tpl)
+tpl = _re.sub(r'スマホへの通知：毎晩20時ごろ.*?とき届きます）。', '予定日と締切が近づくと、このお知らせに表示されます。', tpl, flags=_re.S)
+assert len(tpl) < _n0  # ブラウザ版にスマホ通知はない
 for a, b in REPL:
     assert a in js, a
     js = js.replace(a, b)
