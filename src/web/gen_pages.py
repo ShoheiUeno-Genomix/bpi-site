@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261222e" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261222e" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261222f" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261222f" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
         ('hospitals.html', '世田谷区で出産できる病院', ''), ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
@@ -33,7 +33,7 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261222e">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261222f">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -373,7 +373,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261222e">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261222f">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>

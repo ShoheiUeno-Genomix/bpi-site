@@ -1,10 +1,10 @@
 import re,os; os.chdir('/home/claude/promo')
 src=open('edit40.py').read()
-a=src.index("fa=sorted("); b=src.index("class V:"); src=src[:a]+"R={n:sorted(glob.glob('hs/'+('x' if n in('1','2d','3','4b','5b') else 'r')+n+'/*.png')) for n in('1','2d','3','4b','5b','6a')}\n"+src[b:]
-src=src.replace("V('appscene2.mp4')","V('appscene3.mp4')")
-src=src.replace("T1=txt('ひとりで、全部を抱えなくていい。',74,640)","T1=txt('頼って、いいんだ。',74,640)")
+a=src.index("fa=sorted("); b=src.index("class V:"); src=src[:a]+"R={n:sorted(glob.glob('hs/'+('y' if n in('3','4b') else 'x' if n in('1','2d','5b') else 'r')+n+'/*.png')) for n in('1','2d','3','4b','5b','6a')}\n"+src[b:]
+src=src.replace("V('appscene2.mp4')","V('appscene4.mp4')")
+src=src.replace("T1=txt('ひとりで、全部を抱えなくていい。',74,640)","T1=txt('「任せて」が、うれしかった。',74,640)")
 a=src.index("SC=[(0,9.35"); b=src.index("def frame(t):")
-src=src[:a]+'''SEG={'1':[(.5,5.5,1),(5.5,5.51,.02)],'2d':[(.2,7.8,1.15)],'3':[(.3,8.8,1),(8.8,11.6,2)],'4b':[(.2,11.4,1.45)],'5b':[(.4,3.68,1),(4.42,7.5,1)],'6a':[(.9,7.6,1)]}
+src=src[:a]+'''SEG={'1':[(.5,5.5,1),(5.5,5.51,.02)],'2d':[(.2,7.8,1.15)],'3':[(.3,8.8,1),(8.8,11.6,2)],'4b':[(.2,7.35,.93)],'5b':[(.4,3.68,1),(4.42,7.5,1)],'6a':[(.9,7.6,1)]}
 def remap(n,t):
     for a,b,v in SEG[n]:
         L=(b-a)/v
@@ -16,9 +16,9 @@ def scene(n,crop=None):
     def f(t):
         s=remap(n,t); return fit(cv2.imread(R[n][max(0,min(len(R[n])-1,int(round(s*24))))]),crop)
     return f
-X=.5; S1=0; S2=S1+length('1')-X; S3=S2+length('2d')-X; S4=S3+length('3')-X; A2=S4+length('4b')-X; A2L=2.7; S5=A2+A2L-X; S6=S5+length('5b')-X; LO=S6+length('6a')-.4; DUR=LO+3.7
+X=.5; S1=0; S2=S1+length('1')-X; S3=S2+length('2d')-X; S4=S3+length('3')-X; A2=S4+length('4b')-X; A2L=12.2; S5=A2+A2L-X; S6=S5+length('5b')-X; LO=S6+length('6a')-.4; DUR=LO+3.7
 print('times',[round(x,2) for x in(S1,S2,S3,S4,A2,S5,S6,LO,DUR)])
-SC=[(S1,S2+X,scene('1',(135,40,1080))),(S2,S3+X,scene('2d')),(S3,S4+X,scene('3',(50,15,1200))),(S4,A2+X,scene('4b',(52,8,1240))),(A2,S5+X,lambda t:v2(int(round((.1+t*1.65)*24)))),(S5,S6+X,lambda t:scene('5b',None if remap('5b',t)<4 else (105,14,1070))(t)),(S6,LO+.5,scene('6a',(52,8,1240))),(LO,DUR+1,logo)]
+SC=[(S1,S2+X,scene('1',(135,40,1080))),(S2,S3+X,scene('2d')),(S3,S4+X,scene('3',(50,15,1200))),(S4,A2+X,scene('4b',(52,8,1240))),(A2,S5+X,lambda t:v2(int(round((.05+t)*24)))),(S5,S6+X,lambda t:scene('5b',None if remap('5b',t)<4 else (105,14,1070))(t)),(S6,LO+.5,scene('6a',(52,8,1240))),(LO,DUR+1,logo)]
 '''+src[b:]
 src=src.replace("ease((t-a)/.4)","ease((t-a)/.5)")
 a=src.index("            f=g if f is None"); b=src.index("    if t<.4:")
