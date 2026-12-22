@@ -23,7 +23,7 @@
     "NOTIFY_TO": "s.ueno@genomix.co.jp",
     "FROM_ADDRESS": "noreply@form.genomix.co.jp",
     "FROM_NAME": "BPI お問い合わせフォーム",
-    "APP_FROM": "noreply@form.genomix.co.jp"
+    "MAIL_FROM": "noreply@mail.bpi.genomix.co.jp"
   },
   "observability": { "enabled": true, "logs": { "invocation_logs": true } },
   "previews": {}

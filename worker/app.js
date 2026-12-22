@@ -18,7 +18,7 @@ const MAX_FILE_BYTES = 3 * 1024 * 1024;
 const KEYS = new Set(['done', 'weights', 'meals', 'ate', 'baths', 'wishes', 'prof', 'aiTool', 'visits', 'labs', 'qDone', 'age', 'pal', 'receipts', 'onboarded', 'ownerData', 'sampleMode', 'feed']);
 const IMG_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const EMAIL_RE = /^[^\s@<>,;"()\[\]\\]+@[^\s@<>,;"()\[\]\\]+\.[A-Za-z]{2,}$/;
-const CONSENT_VERSION = '2026-12-22b';
+const CONSENT_VERSION = '2026-12-22c';
 // パートナー（妊娠している本人）の健康・生活の記録。本人の同意を当社が確認するまで中身のある保存を受け付けない
 const PARTNER_KEYS = new Set(['visits', 'labs', 'receipts', 'weights', 'meals', 'ate', 'baths']);
 const NEED_CONSENT = 'パートナーご本人の同意を確認するまで、健診・体重・食事・医療費などの記録は保存できません（右上のアカウントから手続きを確認できます）。';
