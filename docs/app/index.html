@@ -9,7 +9,7 @@
 <title>BirthPrep Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/app/app.css?v=09ebc95c87">
+<link rel="stylesheet" href="/app/app.css?v=f9fbeb0606">
 </head>
 <body>
 <main id="auth" class="au" hidden>
@@ -274,7 +274,7 @@
 <sc-if value="{{niptUrgent}}" hint-placeholder-val="{{ true }}">
 <button x-onClick="{{goNipt}}" style="width:100%;margin-top:14px;border-radius:18px;padding:14px;box-sizing:border-box;background:#FFFFFF;border:0;display:flex;gap:12px;align-items:center">
 <span style="width:28px;height:44px;flex:none;color:#4F6A2E;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span>
-<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:700">NIPTの予約</span><span style="display:block;font-size:13px;color:#3A3A3C">予約締切 12/25（あと{{niptBookDays}}日）・採血 {{niptEnd}}まで</span></span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:700">NIPTの予約</span><span style="display:block;font-size:13px;color:#3A3A3C">採血 {{niptEnd}}まで（あと{{niptBookDays}}日）</span></span>
 </button>
 </sc-if>
 <sc-if value="{{nv.show}}" hint-placeholder-val="{{ true }}">
@@ -475,7 +475,7 @@
 </sc-if>
 
 <sc-if value="{{lossAlert}}" hint-placeholder-val="{{ false }}">
-<div style="border-radius:20px;background:#FFFFFF;padding:16px 18px;font-size:14px;margin-bottom:12px"><b style="color:#4F6A2E">妊娠前から {{lossKg}} kg（{{lossPct}}%）減っています。</b><br>12/15の健診では順調との判断。先生から言われた「すぐ電話」の目安：1週間で元の体重の10%減る／水を飲んでも吐く／尿が出ない。<a href="tel:0334160181" class="num" style="display:inline-block;margin-top:6px;font-weight:700;color:#9B1C1C">代表（24時間）03-3416-0181</a></div>
+<div style="border-radius:20px;background:#FFFFFF;padding:16px 18px;font-size:14px;margin-bottom:12px"><b style="color:#4F6A2E">妊娠前から {{lossKg}} kg（{{lossPct}}%）減っています。</b><br>急に体重が減る、水を飲んでも吐く、尿がほとんど出ないときは、次の健診を待たずに病院へ電話してください。<sc-if value="{{isSeiikuHosp}}"><a href="tel:0334160181" class="num" style="display:inline-block;margin-top:6px;font-weight:700;color:#9B1C1C">代表（24時間）03-3416-0181</a></sc-if></div>
 </sc-if>
 
 <sc-if value="{{isFoodView}}" hint-placeholder-val="{{ false }}">
@@ -513,7 +513,7 @@
 
 <div style="display:flex;gap:8px;margin-top:12px">
 <label style="flex:1;height:52px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>写真で記録<input type="file" accept="image/*" capture="environment" x-onChange="{{onPhoto}}" style="display:none"></label>
-<button x-onClick="{{trySample}}" style="height:52px;padding:0 14px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:13px;font-weight:500">例で試す</button>
+<button x-onClick="{{trySample}}" style="height:52px;padding:0 14px;border-radius:14px;border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;font-size:13px;font-weight:500">メニューから記録</button>
 </div>
 
 <sc-for list="{{meals}}" as="ml" hint-placeholder-count="3">
@@ -531,7 +531,7 @@
 <div style="font-weight:700;color:#1D1D1F;margin-bottom:6px">計算の前提</div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span>年齢</span><span style="display:flex;align-items:center;gap:10px"><button aria-label="1歳減らす" x-onClick="{{ageDec}}" style="width:30px;height:30px;border-radius:15px;background:#fff;text-align:center">−</button><b class="num" style="color:#1D1D1F">{{age}}歳</b><button aria-label="1歳増やす" x-onClick="{{ageInc}}" style="width:30px;height:30px;border-radius:15px;background:#fff;text-align:center">＋</button></span></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span>ふだんの活動量</span><span style="display:flex;gap:6px"><sc-for list="{{palOpts}}" as="po" hint-placeholder-count="2"><button x-onClick="{{po.pick}}" style="{{po.style}}">{{po.l}}</button></sc-for></span></div>
-<p style="margin:10px 0 0;line-height:1.7">妊娠前の体重を47kgとした計算例です。基礎代謝量＝基礎代謝基準値 {{bmrStd}} kcal/kg × 47kg。1日の目安＝基礎代謝量 × 活動量 {{pal}} ＋ 妊娠{{tri}}の付加量 {{add}} kcal（日本人の食事摂取基準2025年版）。写真からの推定は目安です。つわりの間は量を気にしすぎず、食べられる物を食べられる時に。</p>
+<p style="margin:10px 0 0;line-height:1.7">{{calcNote}}基礎代謝量＝基礎代謝基準値 {{bmrStd}} kcal/kg × {{calcW}}kg。1日の目安＝基礎代謝量 × 活動量 {{pal}} ＋ 妊娠{{tri}}の付加量 {{add}} kcal（日本人の食事摂取基準2025年版）。カロリーは目安です。つわりの間は量を気にしすぎず、食べられる物を食べられる時に。</p>
 </div>
 </sc-if>
 
@@ -539,7 +539,7 @@
 <div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px">
 <div style="display:flex;justify-content:space-between;align-items:flex-end">
 <div><div style="font-size:13px;color:#3A3A3C">最新の体重</div><div class="num" style="font-size:30px;font-weight:700;line-height:1.2">{{latestW}}<span style="font-size:14px;font-weight:500"> kg</span></div></div>
-<div style="text-align:right;font-size:13px;color:#3A3A3C">妊娠前 47.0 kg<br>出産時の目安 <b style="color:#1D1D1F">57〜60 kg</b></div>
+<div style="text-align:right;font-size:13px;color:#3A3A3C"><label style="display:flex;align-items:center;justify-content:flex-end;gap:6px">妊娠前<input type="number" inputmode="decimal" step="0.1" min="25" max="200" value="{{preV}}" placeholder="入力" x-onChange="{{setPreW}}" aria-label="妊娠前の体重（kg）" style="width:72px;height:34px;box-sizing:border-box;border:1px solid #D0D4C4;border-radius:8px;padding:0 8px;font-size:16px;text-align:right;background:#fff">kg</label><div style="margin-top:4px">出産時の目安 <b style="color:#1D1D1F">{{preGoal}}</b></div></div>
 </div>
 <div style="position:relative;width:308px;height:170px;margin-top:14px">
 <svg width="308" height="170" viewBox="0 0 308 170" aria-hidden="true" style="position:absolute;left:0;top:0">
@@ -551,7 +551,7 @@
 <sc-for list="{{yTicks}}" as="y" hint-placeholder-count="3"><span class="num" style="{{y.style}}">{{y.l}}</span></sc-for>
 <sc-for list="{{xTicks}}" as="x" hint-placeholder-count="5"><span class="num" style="{{x.style}}">{{x.l}}</span></sc-for>
 </div>
-<div style="display:flex;gap:14px;font-size:13px;color:#3A3A3C;margin-top:8px"><span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#EEF2E4;vertical-align:-1px"></span> 増え方の目安（+10〜13kg）</span><span><span style="display:inline-block;width:10px;height:2px;background:#4F6A2E;vertical-align:3px"></span> 記録</span></div>
+<div style="display:flex;gap:14px;font-size:13px;color:#3A3A3C;margin-top:8px"><span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#EEF2E4;vertical-align:-1px"></span> 増え方の目安（+10〜13kg。妊娠前のBMIが18.5以上25未満の場合）</span><span><span style="display:inline-block;width:10px;height:2px;background:#4F6A2E;vertical-align:3px"></span> 記録</span></div>
 </div>
 
 <div style="border:0;background:#FFFFFF;border-radius:18px;padding:16px;margin-top:12px">
@@ -581,8 +581,8 @@
 <sc-if value="{{niptUrgent}}" hint-placeholder-val="{{ true }}">
 <div style="border-radius:18px;padding:16px;color:#fff;background:#26301B">
 <div style="font-size:12px;opacity:.9">NIPT</div>
-<div style="font-size:17px;font-weight:700;margin-top:2px">予約の締切まであと {{niptBookDays}}日</div>
-<div style="font-size:12px;opacity:.9;margin-top:4px">締切 12/25・採血は 1/15（16週）まで。動画2本（PW ptest7239;）→ 電話</div>
+<div style="font-size:17px;font-weight:700;margin-top:2px">採血できる時期の終わりまであと {{niptBookDays}}日</div>
+<div style="font-size:12px;opacity:.9;margin-top:4px">説明動画を見てから電話</div>
 <div style="display:flex;gap:8px;margin-top:12px">
 <a href="tel:0354948141" style="flex:1;height:44px;border-radius:12px;background:#fff;color:#26301B;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>予約センターに電話</a>
 <button x-onClick="{{markNipt}}" style="height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-weight:700">予約完了</button>
@@ -708,7 +708,7 @@
 <span style="font-size:17px;font-weight:700">全体ロードマップ</span>
 <span class="num" style="font-size:13px;color:#3A3A3C">{{gaText}}</span>
 </div>
-<div style="position:sticky;top:-16px;z-index:3;background:#F2F2EF;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:6px 0 6px;border-bottom:1px solid #EEF0E8">
+<div style="position:sticky;top:-16px;z-index:3;background:#F2F2EF;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));padding:6px 0 6px;border-bottom:1px solid #EEF0E8">
 <sc-for list="{{roadMonths}}" as="rm" hint-placeholder-count="9"><span class="num" style="{{rm.style}}">{{rm.l}}</span></sc-for>
 </div>
 <div style="position:relative;background-image:linear-gradient(to right,#F0F2EA 1px,transparent 1px);background-size:calc(100% / 9) 100%;padding-bottom:8px">
@@ -1013,9 +1013,9 @@
 <div style="font-size:16px;font-weight:700;margin-top:20px">写真で残す</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px">
 <label style="height:72px;border-radius:14px;border:1.5px dashed #C3CDA5;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4F6A2E;font-size:13px;font-weight:700;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>エコー写真<input type="file" accept="image/*" capture="environment" x-onChange="{{vf.onEcho}}" style="display:none"></label>
-<label style="height:72px;border-radius:14px;border:1.5px dashed #A9B78A;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3A4A24;font-size:13px;font-weight:700;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg>検査結果を読み取る<input type="file" accept="image/*" capture="environment" x-onChange="{{vf.onLab}}" style="display:none"></label>
+<label style="height:72px;border-radius:14px;border:1.5px dashed #A9B78A;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3A4A24;font-size:13px;font-weight:700;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></svg>検査結果の写真<input type="file" accept="image/*" capture="environment" x-onChange="{{vf.onLab}}" style="display:none"></label>
 </div>
-<button x-onClick="{{vf.tryLab}}" style="margin-top:8px;font-size:12px;color:#3A4A24;font-weight:700">検査結果の読み取りを例で試す ›</button>
+
 <sc-if value="{{vf.reading}}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6;padding:12px;font-size:13px;color:#3A4A24;font-weight:700">検査結果の数字を読み取っています…</div></sc-if>
 <sc-if value="{{vf.hasImgs}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:6px;margin-top:8px"><sc-for list="{{vf.imgs}}" as="im" hint-placeholder-count="2"><img src="{{im.u}}" alt="{{im.k}}" style="width:64px;height:64px;object-fit:cover;border-radius:10px"></sc-for></div></sc-if>
 <sc-if value="{{vf.hasLab}}" hint-placeholder-val="{{ false }}">
@@ -1036,13 +1036,13 @@
 <div class="scroll sh" style="position:relative;width:100%;max-height:86%;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 24px;box-sizing:border-box">
 <div style="width:40px;height:4px;border-radius:2px;background:#E0E0E0;margin:0 auto 14px"></div>
 <sc-if value="{{fd.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{fd.img}}" alt="撮影した食事" style="width:100%;height:180px;object-fit:cover;border-radius:16px"></sc-if>
-<sc-if value="{{fd.noImg}}" hint-placeholder-val="{{ true }}"><div style="height:120px;border-radius:16px;background:#F4F4F5;display:flex;align-items:center;justify-content:center;font-size:14px;color:#3A3A3C">例：鮭の塩焼き定食</div></sc-if>
+
 <sc-if value="{{fd.analyzing}}" hint-placeholder-val="{{ false }}">
 <div style="padding:28px 0;text-align:center"><div style="height:4px;border-radius:2px;background:#EEF2E4;overflow:hidden"><div style="width:60%;height:100%;background:linear-gradient(90deg,#4F6A2E,#3A4A24)"></div></div><div style="font-size:14px;font-weight:700;margin-top:14px">写真から食材を見分けています</div><div style="font-size:13px;color:#3A3A3C;margin-top:2px">食材ごとの量とカロリーを推定中</div></div>
 </sc-if>
 <sc-if value="{{fd.done}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px"><h2 style="font-size:18px;margin:0">{{fd.title}}</h2><span class="num" style="font-size:22px;font-weight:700">{{fd.total}}<span style="font-size:12px;font-weight:500"> kcal</span></span></div>
-<div style="font-size:13px;color:#3A3A3C">量が違えばタップで直せます（推定値）</div>
+<div style="font-size:13px;color:#3A3A3C">下から選ぶと追加されます。カロリーはおおよその目安です。</div>
 <sc-for list="{{fd.items}}" as="fi" hint-placeholder-count="4">
 <div style="display:flex;align-items:center;gap:10px;padding:10px 0">
 <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{fi.n}}</div><div class="num" style="font-size:13px;color:#3A3A3C">{{fi.g}}</div></div>
@@ -1050,7 +1050,7 @@
 <span class="num" style="width:58px;text-align:right;font-weight:700">{{fi.kcal}}</span>
 </div>
 </sc-for>
-<div style="font-size:16px;font-weight:700;margin-top:20px">いつの食事？</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><sc-for list="{{fd.picks}}" as="pk" hint-placeholder-count="4"><button x-onClick="{{pk.pick}}" style="height:34px;padding:0 12px;border-radius:17px;border:0;background:#F1F2EC;font-size:13px;font-weight:600;color:#1D1D1F">＋ {{pk.l}}</button></sc-for></div><div style="font-size:16px;font-weight:700;margin-top:20px">いつの食事？</div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px"><sc-for list="{{fd.slots}}" as="sl" hint-placeholder-count="4"><button x-onClick="{{sl.pick}}" style="{{sl.style}}">{{sl.l}}</button></sc-for></div>
 <button x-onClick="{{foodSave}}" style="width:100%;height:50px;margin-top:18px;border-radius:14px;background:#26301B;color:#fff;font-weight:700;text-align:center">{{fd.dayLabel}}の{{fd.slot}}として記録</button>
 </sc-if>
@@ -1110,8 +1110,8 @@
 </div>
 </template>
 </div>
-<script src="/app/bpi.js?v=09ebc95c87"></script>
-<script src="/app/qrcode.js?v=09ebc95c87"></script>
-<script src="/app/auth.js?v=09ebc95c87"></script>
+<script src="/app/bpi.js?v=f9fbeb0606"></script>
+<script src="/app/qrcode.js?v=f9fbeb0606"></script>
+<script src="/app/auth.js?v=f9fbeb0606"></script>
 </body>
 </html>

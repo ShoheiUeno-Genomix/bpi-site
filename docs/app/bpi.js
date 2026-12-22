@@ -332,16 +332,11 @@ class Component extends DCLogic {
       bodyView:'w', age:30, pal:'low', selDay:null, food:null, fcount:0,
       meals:[],
       ate:[], ateText:'', baths:[], bathKind:'シャワー', bathOff:0, bathSaved:false,
-      wishes:[], wishTab:'eat', wishText:'', aiOpen:false, aiMode:null, copied:null, aiTool:'claude', aiFilter:'all', ntOpen:false, prof:{name:'',age:'',town:this.towns()[0][0],office:'',partner:'',work:'kaisha',hosp:this.hosps()[0].id,edd:new Date(Date.now()+200*864e5).toISOString().slice(0,10)},
+      wishes:[], wishTab:'eat', wishText:'', aiOpen:false, aiMode:null, copied:null, aiTool:'claude', aiFilter:'all', ntOpen:false, prof:{name:'',age:'',town:this.towns()[0][0],office:'',partner:'',work:'kaisha',hosp:'other',edd:new Date(Date.now()+200*864e5).toISOString().slice(0,10)},
       kView:'rec', obReady:false, onboarded:false, ownerData:false, sampleMode:false, obStep:0, obErr:'', qDone:{}, receipts:[], rf:null, rfErr:'', rfOpen:false, vSheet:null, vf:null, labs:[],
       visits:[] };
   }
-  labDemo(){return [
-    {k:'血液型',v:'O型 Rh(+)',m:'blood'},{k:'不規則抗体',v:'陰性',m:'blood'},
-    {k:'ヘモグロビン',v:'11.8 g/dL',num:11.8,hb:true,ref:'11.0未満で貧血の目安',m:'cbc1'},{k:'血小板',v:'23.1 万/µL',m:'cbc1'},{k:'随時血糖',v:'88 mg/dL',m:'cbc1'},
-    {k:'HBs抗原',v:'陰性',m:'inf'},{k:'HCV抗体',v:'陰性',m:'inf'},{k:'HIV抗体',v:'陰性',m:'inf'},{k:'梅毒',v:'陰性',m:'inf'},
-    {k:'風疹HI抗体',v:'32倍',ref:'16倍以下なら産後のワクチンを相談',m:'rub'}
-  ];}
+  
   icons(){return {
     shirt:'M8 4l-4 3 2 3 2-1v11h8V9l2 1 2-3-4-3c-1 1.5-2.5 2-4 2s-3-.5-4-2z',
     bottle:'M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8zM8 12h8',
@@ -403,9 +398,9 @@ class Component extends DCLogic {
   hosps(){return [{id:'seiiku',n:'国立成育医療研究センター',sh:'成育',a:'大蔵2-10-1'},{id:'shiseikai',n:'至誠会第二病院',sh:'至誠会第二病院',a:'上祖師谷5-19-1'},{id:'sugiyama',n:'杉山産婦人科 世田谷',sh:'杉山産婦人科',a:'大原1-53-1'},{id:'todoroki',n:'等々力産婦人科',sh:'等々力産婦人科',a:'等々力7-3-20'},{id:'other',n:'その他の病院（区外など）',sh:'病院',a:''}];}
   procExt(){return {
     p2:{ol:1,ai:2,aiText:'申請案内の写真を読み取り、入力する項目と必要書類を一覧にします。電子申請の案内なら、フォームの本人確認以外の欄まで入力します。',steps:['ネウボラ面接でもらった申請案内を確認する','案内のとおりに申請する（わからない時は給付事務局 03-6705-0258）','振込を確認する'],need:['申請案内','マイナンバーカード','〈パートナー〉名義の口座']},
-    p12:{ol:0,ai:1,aiText:'電話で伝えること・聞くことのメモを作り、予約日をカレンダーに入れます。電話はご本人から。',steps:['説明動画2本（前編・後編）を二人で見る：ncchd.go.jp/hospital/pregnancy/saniden/saniden_movie.html（パスワード ptest7239; 2027年3月末まで）','産科予約センター 03-5494-8141（平日9〜17時）に電話','「周産期遺伝外来でNIPTを希望。カウンセリング当日の採血まで」と伝える','12〜13週の、ふたりで行ける日で予約（外来：火・金13:00〜16:30、水9:00〜11:30／13:00〜16:30）','結果は採血から約2週間。陽性なら確定検査（羊水検査、16週以降）を相談'],need:['出産予定日','母子手帳','診察券']},
-    p4:{ol:0,ai:1,aiText:'受け取り忘れがないよう、初診の前日にお知らせします。',steps:['かかりつけ医で成育産科宛ての紹介状を受け取る','封を開けずに12/15の初診へ持っていく']},
-    p5:{ol:0,ai:1,aiText:'前日に持ち物チェックと、経堂からの経路・所要時間をお知らせします。聞くことリストは健診タブに用意済み。',steps:['問診票を成育のHPからダウンロードして記入（5〜7枚）','10:30の予約に合わせて1階1番窓口へ','健診タブの「聞くこと」を見ながら質問'],need:['マイナンバーカード','母子手帳','区の助成金チケット','紹介状','問診票']},
+    p12:{ol:0,ai:1,aiText:'電話で伝えること・聞くことのメモを作り、予約日をカレンダーに入れます。電話はご本人から。',steps:['説明動画2本（前編・後編）を二人で見る：ncchd.go.jp/hospital/pregnancy/saniden/saniden_movie.html（視聴用のパスワードは病院の案内で確認）','産科予約センター 03-5494-8141（平日9〜17時）に電話','「周産期遺伝外来でNIPTを希望。カウンセリング当日の採血まで」と伝える','12〜13週の、ふたりで行ける日で予約（外来：火・金13:00〜16:30、水9:00〜11:30／13:00〜16:30）','結果は採血から約2週間。陽性なら確定検査（羊水検査、16週以降）を相談'],need:['出産予定日','母子手帳','診察券']},
+    p4:{ol:0,ai:1,aiText:'受け取り忘れがないよう、初診の前日にお知らせします。',steps:['かかりつけ医で成育産科宛ての紹介状を受け取る','封を開けずに初診へ持っていく']},
+    p5:{ol:0,ai:1,aiText:'前日に持ち物チェックと、経堂からの経路・所要時間をお知らせします。聞くことリストは健診タブに用意済み。',steps:['問診票を成育のHPからダウンロードして記入（5〜7枚）','予約時刻に合わせて1階1番窓口へ','健診タブの「聞くこと」を見ながら質問'],need:['マイナンバーカード','母子手帳','区の助成金チケット','紹介状','問診票']},
     p6:{ol:0,ai:1,aiText:'書類が渡されたら、記入例と提出日をリマインドします。',steps:['直接支払制度を使う（預り金20万円。使わない場合は70万円）','20万円を現金で用意する（現金のみ）','入院までに1階3番窓口で手続き','もらった預り証を保管し、退院時に必ず持参（精算に使う）'],need:['現金20万円']},
     p14:{ol:0,ai:1,aiText:'予約日が決まったら、30分前の到着時刻でカレンダーに入れます。',steps:['健診のときに先生と予約する（20週・30週ごろ）','当日は予約時刻の30分前に着くように出る','遅れると受けられない検査なので、交通機関の遅れも見込む']},
     p13:{ol:0,ai:1,aiText:'次の健診の聞くことに「動画を見た・無痛分娩を希望」を入れておきます。',steps:['自宅で麻酔（無痛分娩）の説明動画を見る','次の健診で、動画を見たことと無痛分娩の希望を自分から先生に伝える（先生からは言ってこないことがある）','麻酔科の予約につながる','麻酔科外来は34〜35週ごろ（予約は産科の担当医が健診のときに取る）'],need:['動画を見たこと']},
@@ -423,7 +418,7 @@ class Component extends DCLogic {
     a7:{ol:0,ai:1,aiText:'予約日をカレンダーに入れ、聞きたいことを記録からまとめます。',steps:['退院時に予約','母子手帳と保険証・医療証を持って受診']},
     a8:{ol:1,ai:2,aiText:'明細書を読み取り、差額があるか計算して申請書を下書きします。',steps:['出産費用の明細を確認','一時金より安ければ差額を健康保険に申請','医療保険の対象か保険会社に確認']},
     s1:{ol:0,ai:2,aiText:'区公式LINEでの予約手順を案内し、面接で聞くことをメモにまとめます。',steps:['区公式LINE（@setagayacity）を友だち追加','子育てメニューから妊娠期面接を予約','母子手帳を持って面接へ（約40分）','利用券（1万円分）を受け取る'],need:['母子手帳']},
-    s2:{ol:1,ai:2,aiText:'申込期間（2/1〜2/15）に申込フォームを開き、3月の休日開催で希望日を入力して、送信の直前で止めます。',steps:['2/1〜2/15に welcomebaby-setagaya.net の申込フォームから3月分を申込（休日なら3/7・13・21・27）','2/22に決定通知のメールを確認','オンラインなら30cm以上の手足つきぬいぐるみを用意'],need:['母子手帳']},
+    s2:{ol:1,ai:2,aiText:'申込期間（受講したい月の前月1〜15日）に申込フォームを開き、希望日を入力して、送信の直前で止めます。',steps:['受講したい月の前月1〜15日に welcomebaby-setagaya.net の申込フォームから申込（対面は妊娠20〜35週が対象）','抽選結果のメールを確認','オンラインなら30cm以上の手足つきぬいぐるみを用意'],need:['母子手帳']},
     s3:{ol:0,ai:1,aiText:'面談の希望を伝える電話用のメモを作ります。',steps:['健康づくり課（03-5432-2896）に希望を伝える','面談で産後の支援プランを相談']},
     s4:{ol:0,ai:1,aiText:'近くの指定歯科医療機関を探して候補を出します。',steps:['母と子の保健バッグの受診券を確認','指定歯科医療機関を予約','受診券を持って受診（無料）'],need:['受診券','母子手帳']},
     s5:{ol:0,ai:1,aiText:'登録説明会の日程を調べてお知らせします。',steps:['区のファミリー・サポート・センターのページで登録方法を確認','説明会・登録に参加']},
@@ -504,10 +499,10 @@ class Component extends DCLogic {
     const procs=[
       {id:'p1',ph:1,n:'妊娠届・母子手帳の受け取り',where:'世田谷総合支所',who:'〈パートナー〉',due:'済',w:'受け取り済み。母子と子の保健バッグの妊婦健診受診票は、毎回の健診に持参。'},
       {id:'p2',ph:1,n:'妊婦支援給付金（1回目・5万円）',where:'世田谷区',who:'〈パートナー〉',due:'早めに',w:'妊婦1人につき現金5万円。ネウボラ面接でもらう案内から申請（心拍確認が条件）。給付事務局 03-6705-0258（平日9〜18時）。',ref:[{l:'世田谷区 妊婦のための支援給付',u:'https://www.city.setagaya.lg.jp/02244/20413.html'}]},
-      {id:'p12',ph:1,n:'NIPT（周産期遺伝外来）を予約',where:'成育 産科予約センター',who:'ふたり',due:'1/8 14:30 採血',w:'成育のNIPTは妊娠10〜16週に採血。希望すれば受けられる（ふたりで受診を推奨）。13・18・21番の染色体が対象。自費：カウンセリング当日に採血すると15,000円（結果説明を含む）＋NIPT約10万円。結果まで約2週間。産科予約センター 03-5494-8141、平日9〜17時。',ref:[{l:'成育 周産期遺伝外来',u:'https://www.ncchd.go.jp/hospital/pregnancy/saniden/saniden.html'},{l:'成育 NIPT',u:'https://www.ncchd.go.jp/hospital/pregnancy/saniden/nipt.html'}]},
-      {id:'p3',ph:1,n:'成育へ初診予約の電話',where:'成育 産科予約センター',who:'〈本人〉',due:'済',w:'11/16に電話済み。12/15（火）10:30の初診が決定。'},
-      {id:'p4',ph:1,n:'紹介状を受け取る',where:'かかりつけの産婦人科',who:'〈パートナー〉',due:'12/15まで',w:'成育の初診当日に必ず必要。前日に手元にあるか確認。'},
-      {id:'p5',ph:1,n:'成育 産科初診（12/15 10:30）',where:'成育 1階1番窓口',who:'ふたり',due:'12/15',w:'持ち物：マイナンバーカード、母子手帳、区の助成金チケット（受診票）、紹介状、問診票（成育のHPからダウンロード、5〜7枚）。'},
+      {id:'p12',ph:1,n:'NIPT（周産期遺伝外来）を予約',where:'成育 産科予約センター',who:'ふたり',due:'10〜16週に採血',w:'成育のNIPTは妊娠10〜16週に採血。希望すれば受けられる（ふたりで受診を推奨）。13・18・21番の染色体が対象。自費：カウンセリング当日に採血すると15,000円（結果説明を含む）＋NIPT約10万円。結果まで約2週間。産科予約センター 03-5494-8141、平日9〜17時。',ref:[{l:'成育 周産期遺伝外来',u:'https://www.ncchd.go.jp/hospital/pregnancy/saniden/saniden.html'},{l:'成育 NIPT',u:'https://www.ncchd.go.jp/hospital/pregnancy/saniden/nipt.html'}]},
+      {id:'p3',ph:1,n:'成育へ初診予約の電話',where:'成育 産科予約センター',who:'〈本人〉',due:'済',w:'初診の日時を決める。'},
+      {id:'p4',ph:1,n:'紹介状を受け取る',where:'かかりつけの産婦人科',who:'〈パートナー〉',due:'初診まで',w:'成育の初診当日に必ず必要。前日に手元にあるか確認。'},
+      {id:'p5',ph:1,n:'成育 産科初診',where:'成育 1階1番窓口',who:'ふたり',due:'予約日',w:'持ち物：マイナンバーカード、母子手帳、区の助成金チケット（受診票）、紹介状、問診票（成育のHPからダウンロード、5〜7枚）。'},
       {id:'p6',ph:1,n:'預り金20万円（直接支払制度）',where:'成育 1階3番窓口',who:'〈本人〉',due:'入院まで',w:'合意すると預り金が20万円になる（しない場合70万円）。20万円は入院までに現金で、1階3番窓口へ。預り証は退院時に必ず持参。'},
       {id:'p14',ph:1,n:'胎児超音波スクリーニングの予約（20週・30週）',where:'成育 健診で先生と',who:'〈パートナー〉',due:'2月の健診',w:'NIPTでは分からない心臓・脳などの形を調べる。20週（2月中旬）と30週（4月下旬）ごろ。予約時刻を過ぎると受けられないので、当日は30分前に来院。'},
       {id:'p13',ph:1,n:'無痛分娩の申込み（麻酔科の予約）',where:'成育 産科→麻酔科',who:'〈パートナー〉',due:'次の健診で',w:'説明動画を見てから、健診で先生に「動画を見た・無痛分娩をしたい」と伝えると、麻酔科の予約を取ってもらえる。成育の説明書（2025/4/1）では、動画の視聴が必須で、麻酔科外来は妊娠34〜35週ごろの受診が推奨。',ref:[{l:'成育 無痛分娩をお考えの方へ（麻酔科）',u:'https://www.ncchd.go.jp/hospital/pregnancy/bunben/mutsuu_setsumei.pdf'}]},
@@ -525,7 +520,7 @@ class Component extends DCLogic {
       {id:'a7',ph:3,n:'1ヶ月健診の予約・受診',where:'成育',who:'ふたり',due:'生後1ヶ月',w:'健診でOKが出たら沐浴を卒業して大人と同じお風呂へ。'},
       {id:'a8',ph:3,n:'出産育児一時金の差額・医療保険の請求',where:'健康保険・保険会社',who:'〈本人〉',due:'該当時',w:'出産費用が一時金より少なければ差額を申請。帝王切開などは医療保険の対象になることがある。'},
       {id:'s1',ph:1,n:'ネウボラ面接（妊娠期面接）＋せたがや子育て利用券',where:'世田谷総合支所 健康づくり課（経堂の担当）',who:'〈パートナー〉',due:'未実施・LINEで予約',w:'まだ受けていない。妊婦支援給付金（1回目・5万円）の申請案内はこの面接で渡されるので、給付金の入口でもある。区の保健師・助産師との約40分の面接。受けると、区の産前・産後サービスに使える「せたがや子育て利用券」額面1万円（500円券14枚＋100円券30枚、2歳の誕生日まで）がもらえる。母子手帳の受け取り時に済ませていれば完了。予約は区公式LINE、電話は03-5432-2896。',ref:[{l:'ネウボラ面接',u:'https://www.city.setagaya.lg.jp/02244/online_tetsuzuki/1182.html'},{l:'せたがや子育て利用券',u:'https://www.city.setagaya.lg.jp/02244/1188.html'}]},
-      {id:'s2',ph:1,n:'両親学級（区・無料）',where:'区内会場／オンライン',who:'ふたり',due:'2/1〜2/15に申込',w:'申込は開催の前月1〜15日、welcomebaby-setagaya.net のフォームから。先着ではなく出産が近い人を優先して抽選。〈パートナー〉は2/12に20週なので、3月開催分（2/1〜2/15申込、23〜26週で受講）が本命。休日は三茶しゃれなあどホールなど、午前・午後・オンラインあり。対面は開催日に妊娠20〜35週の区民が対象。沐浴・抱っこの練習、地域の子育て情報。無料。車での来場は不可。',ref:[{l:'両親学級へのおさそい',u:'https://www.city.setagaya.lg.jp/02244/1191.html'}]},
+      {id:'s2',ph:1,n:'両親学級（区・無料）',where:'区内会場／オンライン',who:'ふたり',due:'受講したい月の前月1〜15日に申込',w:'申込は開催の前月1〜15日、welcomebaby-setagaya.net のフォームから。先着ではなく出産が近い人を優先して抽選。休日は三茶しゃれなあどホールなど、午前・午後・オンラインあり。対面は開催日に妊娠20〜35週の区民が対象。沐浴・抱っこの練習、地域の子育て情報。無料。車での来場は不可。',ref:[{l:'両親学級へのおさそい',u:'https://www.city.setagaya.lg.jp/02244/1191.html'}]},
       {id:'s3',ph:1,n:'妊娠8か月時面談（希望者）',where:'世田谷総合支所 健康づくり課',who:'〈パートナー〉',due:'4月ごろ',w:'妊娠8か月ごろに希望者が受けられる面談。産後の段取りや不安を相談できる。電話 03-5432-2896。'},
       {id:'s4',ph:1,n:'産前歯科健診（無料）',where:'区の指定歯科医療機関',who:'〈パートナー〉',due:'安定期に',w:'妊娠中と産後に各1回、無料。受診券は「母と子の保健バッグ」に2回分入っている。'},
       {id:'s5',ph:1,n:'ファミリー・サポート・センターに登録',where:'世田谷区',who:'〈本人〉',due:'妊娠中に',w:'地域の援助会員に子どもの預かりなどを頼める仕組み。妊娠中から登録できるので、産後に慌てないよう先に登録しておく。'},
@@ -540,7 +535,7 @@ class Component extends DCLogic {
       {id:'s12',ph:4,n:'保育園（0〜2歳の第1子も保育料無料）',where:'世田谷区',who:'ふたり',due:'復職の半年前から',w:'都の制度により、認可保育所等の0〜2歳児クラスは課税世帯の第1子も保育料が無料。認可外の利用者には無償化相当として上限8万円の補助。入園の申込時期は復職時期から逆算する。'},
       {id:'s13',ph:4,n:'産後面接（ネウボラ）＋利用券の活用',where:'世田谷総合支所 健康づくり課',who:'〈パートナー〉',due:'産後〜2歳',w:'産後の面接。妊娠中に利用券をもらっていなければここでもらえる。利用券は区が承認した産前・産後サービス（家事代行、産後ドゥーラ、授乳相談など）に使える。',ref:[{l:'利用券が使えるサービス',u:'https://www.city.setagaya.lg.jp/02244/1188.html'}]},
       {id:'a9',ph:3,n:'世田谷区 出産費助成金（1人5万円）',where:'世田谷区',who:'〈本人〉',due:'1年以内',w:'区独自の助成で、生まれた子1人につき5万円。出産の日から1年以内に、郵送・窓口・電子申請で申請。',ref:[{l:'世田谷区 出産費助成',u:'https://www.city.setagaya.lg.jp/02413/1206.html'}]},
-      {id:'s15',ph:3,n:'確定申告（医療費控除）',where:'税務署（e-Tax）',who:'〈本人〉',due:'翌年2/16〜3/15',w:'1/1〜12/31の家族全員分の医療費が10万円（所得200万円未満なら所得の5%）を超えたら申告。出産育児一時金や保険金で補われた分は差し引く。出産が2027年なので、2027年分は2028年の確定申告で。',ref:[{l:'国税庁 医療費控除',u:'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm'}]}
+      {id:'s15',ph:3,n:'確定申告（医療費控除）',where:'税務署（e-Tax）',who:'〈本人〉',due:'翌年2/16〜3/15',w:'1/1〜12/31の家族全員分の医療費が10万円（所得200万円未満なら所得の5%）を超えたら申告。出産育児一時金や保険金で補われた分は差し引く。支払った年の翌年に申告する。',ref:[{l:'国税庁 医療費控除',u:'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm'}]}
     ];
     const ext=this.procExt();
     procs.forEach(p=>{const e=ext[p.id]||{ol:0,ai:0};Object.assign(p,{...e,ref:[...(p.ref||[]),...(e.ref||[])]});});
@@ -591,9 +586,7 @@ class Component extends DCLogic {
     const procItems=procs.map(p=>({...mkItem({...p,t:''}),open:open('proc',p.id),g:pg[p.ph],dueStyle:'font-size:12px;font-weight:600;max-width:96px;text-align:right;line-height:1.4;flex:none;'+(s.done[p.id]?'color:#3A3A3C':'color:#4F6A2E')}));
     const procGroups=group(procItems,'g').map(g=>({...g,items:[...g.items.filter(x=>!x.done),...g.items.filter(x=>x.done)]}));
 
-    const NV=!OWN?[]:[[new Date(2026,11,21,14,15),'成育 受診','1F 1番窓口で受付',['診察券（12/15発行）','マイナンバーカード','母子手帳','区の助成チケット','紹介状']],
-      [new Date(2027,0,8,14,30),'NIPT 採血','成育 周産期遺伝外来（結果は1/19ごろ）',['診察券','マイナ保険証','母子手帳','遺伝外来の資料','説明動画は視聴済みに']],
-      [new Date(2027,0,12,14,30),'健診','成育 産科（13:30に出発）',['母子手帳','診察券','マイナ保険証','受診票','無痛分娩の動画を見た旨を伝える']]];
+    const NV=[];
     const nvI=P.hosp!=='seiiku'?null:NV.find(v=>v[0]>=new Date(now.getFullYear(),now.getMonth(),now.getDate()));
     const nv=nvI?(()=>{const [d,t,w,b]=nvI;const dl=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);const wd='日月火水木金土'[d.getDay()];
       return {show:true,t,where:w,when:(d.getMonth()+1)+'/'+d.getDate()+'（'+wd+'）'+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),left:dl===0?'今日':dl===1?'明日':'あと'+dl+'日',bring:b.map(x=>({t:x}))};})():{show:false,bring:[]};
@@ -618,7 +611,7 @@ class Component extends DCLogic {
       const reset={done:{},weights:[],meals:[],visits:[],receipts:[],labs:[],qDone:{},ate:[],baths:[],wishes:[]};
       return {show:!!s.obReady&&!s.onboarded,s0:st===0,inStep:st>0,s1:st===1,s2:st===2,s3:st===3,stepL:st+' / 3',bar:'height:100%;background:#4F6A2E;width:'+(st/3*100).toFixed(0)+'%',err:s.obErr,
         nextL:st===3?'はじめる':'次へ',
-        start:()=>{const e=new Date(now.getTime()+200*DAY);const iso3=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0');set({...reset,ownerData:false,sampleMode:false,onboarded:false,obStep:1,obErr:'',prof:{name:'',age:'',town:ts[0][0],office:'',partner:'',work:'kaisha',hosp:hs[0].id,edd:iso3}});},
+        start:()=>{const e=new Date(now.getTime()+200*DAY);const iso3=e.getFullYear()+'-'+String(e.getMonth()+1).padStart(2,'0')+'-'+String(e.getDate()).padStart(2,'0');set({...reset,ownerData:false,sampleMode:false,onboarded:false,obStep:1,obErr:'',prof:{name:'',age:'',town:ts[0][0],office:'',partner:'',work:'kaisha',hosp:'other',edd:iso3}});},
         sample:()=>set({onboarded:true,sampleMode:true,obStep:0,prof:{...P,name:'山田 太郎',partner:'あやさん',town:'三軒茶屋'}}),
         back:()=>set({obStep:Math.max(0,st-1),obErr:''}),
         next:()=>{if(st===1&&!String(P.name||'').trim()){set({obErr:'あなたの名前を入れてください'});return;}
@@ -632,7 +625,7 @@ class Component extends DCLogic {
 
     const WK=(w,d)=>new Date(lmp.getTime()+(w*7+(d||0))*DAY), YMD=x=>[x.getFullYear(),x.getMonth(),x.getDate()];
     const isSeiiku=P.hosp==='seiiku';
-    const ms=[...(isSeiiku&&OWN?[[2027,0,12,'健診 14:30 @成育'],[2026,11,21,'成育 受診 14:15（1F 1番窓口）'],[2027,0,8,'NIPT 採血 14:30 @成育'],[2027,0,19,'NIPT 結果の目安']]:[]),[...YMD(WK(28)),'後期に入る・両親学級'],[...YMD(WK(34)),'入院バッグの準備完了'],[...YMD(WK(37)),'正期産に入る'],[...YMD(new Date(due.getTime()-14*DAY)),'産後パパ育休の申出期限（会社へ）'],[...YMD(due),'出産予定日']];
+    const ms=[[...YMD(WK(28)),'後期に入る・両親学級'],[...YMD(WK(34)),'入院バッグの準備完了'],[...YMD(WK(37)),'正期産に入る'],[...YMD(new Date(due.getTime()-14*DAY)),'産後パパ育休の申出期限（会社へ）'],[...YMD(due),'出産予定日']];
     const phaseStrip=(()=>{const P=[['初期',lmp,WK(16)],['中期',WK(16),WK(28)],['後期',WK(28),WK(37)],['正期産',WK(37),due],['産後',due,new Date(due.getTime()+61*DAY)]];
       return P.map(([l,a,b],i)=>{const st=now>=b?'past':now>=a?'cur':'fut';const bg=st==='cur'?'#26301B':st==='past'?'#E7EBDD':'#EEF2E4';const fg=st==='cur'?'#fff':st==='past'?'#A9AD9F':'#4F6A2E';
         const cp=i===0?'polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)':i===P.length-1?'polygon(0 0,100% 0,100% 100%,0 100%,9px 50%)':'polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,9px 50%)';
@@ -642,13 +635,15 @@ class Component extends DCLogic {
     const W=s.weights.slice().sort((a,b)=>a.d<b.d?-1:1);
     const last=W[W.length-1];
     const parse=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd);};
-    const X=wk=>28+wk/40*276, Y=kg=>150-(kg-42)/20*140;
+    const isoOf=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+    const preE=W.find(x=>x.pre), BW=preE?preE.w:(W[0]?W[0].w:50), YB=Math.round(BW)-5;
+    const X=wk=>28+wk/40*276, Y=kg=>150-(Math.max(YB,Math.min(YB+20,kg))-YB)/20*140;
     const pts=W.map(e=>({x:X(gaDays(parse(e.d))/7),y:Y(e.w)}));
     const linePts=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
-    const lo=wk=>wk<12?46+wk/12:47+(wk-12)/28*10, hi=wk=>wk<12?48+wk/24:48.5+(wk-12)/28*11.5;
-    let band='M'+X(0)+','+Y(hi(0));for(let w=2;w<=40;w+=2)band+=' L'+X(w).toFixed(1)+','+Y(hi(w)).toFixed(1);for(let w=40;w>=0;w-=2)band+=' L'+X(w).toFixed(1)+','+Y(lo(w)).toFixed(1);band+=' Z';
+    const lo=wk=>wk<12?BW-1+wk/12:BW+(wk-12)/28*10, hi=wk=>wk<12?BW+1+wk/24:BW+1.5+(wk-12)/28*11.5;
+    let band='M'+X(0)+','+Y(hi(0));for(let w=2;w<=40;w+=2)band+=' L'+X(w).toFixed(1)+','+Y(hi(w)).toFixed(1);for(let w=40;w>=0;w-=2)band+=' L'+X(w).toFixed(1)+','+Y(lo(w)).toFixed(1);band+=' Z';if(!preE)band='';
     const dots=pts.map(p=>({style:'position:absolute;width:8px;height:8px;border-radius:4px;background:#fff;border:2px solid #4F6A2E;left:'+(p.x-5).toFixed(1)+'px;top:'+(p.y-5).toFixed(1)+'px'}));
-    const yTicks=[45,50,55,60].map(k=>({l:k,style:'position:absolute;left:0;font-size:13px;color:#3A3A3C;top:'+(Y(k)-7)+'px'}));
+    const yTicks=[0,1,2,3].map(i=>Math.ceil(YB/5)*5+i*5).map(k=>({l:k,style:'position:absolute;left:0;font-size:13px;color:#3A3A3C;top:'+(Y(k)-7)+'px'}));
     const xTicks=[0,10,20,30,40].map(w=>({l:w+'週',style:'position:absolute;top:154px;font-size:13px;color:#3A3A3C;left:'+(X(w)-10)+'px'}));
     const md=d=>{const x=parse(d);return (x.getMonth()+1)+'/'+x.getDate();};
     const logRows=W.slice().reverse().map(e=>({date:e.pre?'妊娠前':md(e.d),wk:e.pre?'':gaStr(parse(e.d)),w:e.w.toFixed(1)}));
@@ -685,7 +680,7 @@ class Component extends DCLogic {
     const tri=gaDays(now)<98?'初期':gaDays(now)<196?'中期':'後期';
     const add={初期:50,中期:250,後期:450}[tri];
     const bmrStd=s.age<30?22.1:21.9, palV=s.pal==='low'?1.5:1.75;
-    const bmr=Math.round(bmrStd*47), need=Math.round(bmr*palV+add);
+    const bmr=Math.round(bmrStd*(preE?preE.w:50)), need=Math.round(bmr*palV+add);
     const sumDay=d=>s.meals.filter(m=>m.date===d).reduce((a,m)=>a+m.items.reduce((b,x)=>b+x.kcal,0),0);
     const intake=sumDay(selDay), todayIntake=sumDay(todayIso);
     const wds=['日','月','火','水','木','金','土'];
@@ -702,15 +697,14 @@ class Component extends DCLogic {
     const meals=s.meals.filter(m=>m.date===selDay).sort((a,b)=>order.indexOf(a.slot)-order.indexOf(b.slot)).map(m=>({slot:m.slot,title:m.title,img:m.img||'',hasImg:!!m.img,total:m.items.reduce((a,x)=>a+x.kcal,0),detail:m.items.map(x=>x.n+' '+x.g+' '+x.kcal+'kcal').join('　')}));
     const hr=new Date().getHours(), defSlot=hr<10?'朝':hr<15?'昼':hr<18?'間食':'夕';
     const D=this.dishes();
-    const results=[{title:'鮭の塩焼き定食',ks:['rice','sake','miso','hou']},{title:'うどんといなり',ks:['udon','egg','negi','inari']}];
-    const startFood=img=>{const r=results[s.fcount%results.length];this.setState({food:{stage:'analyzing',img,slot:defSlot},fcount:s.fcount+1});setTimeout(()=>this.setState(st=>({food:st.food?{...st.food,stage:'done',title:r.title,items:r.ks.map(k=>({...D[k],m:1}))}:null})),1500);};
+    const startFood=img=>set({food:{stage:'done',img,slot:defSlot,title:'',items:[]}});
     const onPhoto=e=>{const f=e&&e.target&&e.target.files&&e.target.files[0];startFood(f?URL.createObjectURL(f):null);};
     let fd={items:[],slots:[]};
-    if(s.food){const F=s.food;const mult=[['少',0.7],['普通',1],['多',1.3]];
-      const items=(F.items||[]).map((x,i)=>({n:x.n,g:x.g,kcal:Math.round(x.kcal*x.m),opts:mult.map(([l,m])=>({l,pick:()=>set({food:{...F,items:F.items.map((y,j)=>j===i?{...y,m}:y)}}),style:'height:28px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:700;'+(x.m===m?'background:#4F6A2E;color:#fff':'background:#F4F4F5;color:#3A3A3C')}))}));
-      fd={img:F.img||'',hasImg:!!F.img,noImg:!F.img,analyzing:F.stage==='analyzing',done:F.stage==='done',title:F.title||'',items,total:items.reduce((a,x)=>a+x.kcal,0),slot:F.slot,dayLabel:selDay===todayIso?'今日':md(selDay),
+    if(s.food){const F=s.food;const mult=[['少',0.7],['普通',1],['多',1.3],['消す',0]];
+      const items=(F.items||[]).map((x,i)=>({n:x.n,g:x.g,kcal:Math.round(x.kcal*x.m),opts:mult.map(([l,m])=>({l,pick:()=>set({food:{...F,items:F.items.map((y,j)=>j===i?{...y,m}:y).filter(y=>y.m)}}),style:'height:28px;padding:0 8px;border-radius:8px;font-size:12px;font-weight:700;'+(x.m===m?'background:#4F6A2E;color:#fff':'background:#F4F4F5;color:#3A3A3C')}))}));
+      fd={img:F.img||'',hasImg:!!F.img,noImg:!F.img,analyzing:F.stage==='analyzing',done:F.stage==='done',title:items.length?'食べたもの':'食べたものを選ぶ',picks:Object.keys(D).filter(k=>!(F.items||[]).some(x=>x.n===D[k].n)).map(k=>({l:D[k].n,pick:()=>set({food:{...F,items:[...(F.items||[]),{...D[k],m:1}]}})})),items,total:items.reduce((a,x)=>a+x.kcal,0),slot:F.slot,dayLabel:selDay===todayIso?'今日':md(selDay),
         slots:order.map(l=>({l,pick:()=>set({food:{...F,slot:l}}),style:'height:38px;border-radius:10px;text-align:center;font-size:13px;font-weight:700;'+(F.slot===l?'background:#26301B;color:#fff':'border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6')}))};}
-    const foodSave=()=>{const F=s.food;if(!F||F.stage!=='done')return;set({meals:[...s.meals,{date:selDay,slot:F.slot,title:F.title,img:F.img,items:F.items.map(x=>({n:x.n,g:x.g,kcal:Math.round(x.kcal*x.m)}))}],food:null,bodyView:'f'});};
+    const foodSave=()=>{const F=s.food;if(!F||F.stage!=='done'||(!(F.items||[]).length&&!F.img))return;set({meals:[...s.meals,{date:selDay,slot:F.slot,title:F.items.length?F.items.map(x=>x.n).join('・'):'写真だけの記録',img:F.img,items:F.items.map(x=>({n:x.n,g:x.g,kcal:Math.round(x.kcal*x.m)}))}],food:null,bodyView:'f'});};
     const preW=W.find(x=>x.pre), lossKg=(preW&&last&&!last.pre)?preW.w-last.w:0, lossPct=preW?lossKg/preW.w*100:0;
     const segStyle=on=>'border-radius:8px;padding:7px 4px;text-align:center;font-size:13px;font-weight:600;'+(on?'background:#fff;color:#1D1D1F;box-shadow:0 1px 2px rgba(0,0,0,.12)':'color:#1D1D1F;font-weight:500');
     const palOpts=[['low','低い'],['mid','ふつう']].map(([k,l])=>({l,pick:()=>set({pal:k}),style:'height:30px;padding:0 10px;border-radius:15px;font-size:12px;font-weight:700;'+(s.pal===k?'background:#26301B;color:#fff':'background:#fff;color:#1D1D1F')}));
@@ -787,32 +781,32 @@ class Component extends DCLogic {
 
     const aiVals={aiTasks,aiq,isAi:s.tab==='ai',goAi:()=>set({tab:'ai'}),aiNavColor:s.tab==='ai'?'#4F6A2E':'#3A3A3C',aiNoMode:!s.aiMode,aiHealth:s.aiMode==='memo',aiTitle:{memo:'健診前日のメモ',cart:'未購入品をまとめてカートへ',cal:'締切をカレンダーへ一括登録',weekly:'毎週月曜のまとめ'}[s.aiMode]||'AIに任せる',aiTlClaude:tl('claude'),aiTlGpt:tl('chatgpt'),aiSetClaude:()=>set({aiTool:'claude',copied:null}),aiSetGpt:()=>set({aiTool:'chatgpt',copied:null}),openAi:()=>set({aiOpen:true,aiMode:null}),closeAi:()=>set({aiOpen:false}),aiOpen:s.aiOpen,aiMemo:!!s.aiMode,aiPrompt,
       aiCopy:()=>{try{navigator.clipboard&&navigator.clipboard.writeText(aiPrompt);}catch(e){}set({copied:'ai'});},aiCopyLabel:s.copied==='ai'?'コピーしました':TN+'用の依頼文をコピー',
-      fruit:fr[1],fsize:fr[2],brief:(wk<12?'つわりのピークです。体調を最優先に、食事と家事を引き受けましょう。':wk<16?(OWN?'NIPTは1/8に採血。今週はネウボラ面接をLINEで予約しましょう。給付金5万円の申請に必要です。':'ネウボラ面接を予約しましょう。給付金5万円の申請に必要です。'):wk<20?'安定期に入ります。旅行は先生に相談してから決めましょう。':wk<28?'胎動を感じ始める時期です。':wk<36?'後期です。入院バッグとチャイルドシートを早めに用意しましょう。':'いつ生まれてもおかしくない時期です。夜の予定は控えめに。'),fimg:IMG['fr-'+({'いちご':'strawberry','ライム':'lime','アボカド':'avocado','バナナ':'banana','メロン':'melon'}[fr[1]]||(wk<10?'strawberry':wk<16?'lime':wk<20?'avocado':wk<32?'banana':'melon'))]};
+      fruit:fr[1],fsize:fr[2],brief:(wk<12?'つわりのピークです。体調を最優先に、食事と家事を引き受けましょう。':wk<16?(OWN?'ネウボラ面接をLINEで予約しましょう。給付金5万円の申請に必要です。':'ネウボラ面接を予約しましょう。給付金5万円の申請に必要です。'):wk<20?'安定期に入ります。旅行は先生に相談してから決めましょう。':wk<28?'胎動を感じ始める時期です。':wk<36?'後期です。入院バッグとチャイルドシートを早めに用意しましょう。':'いつ生まれてもおかしくない時期です。夜の予定は控えめに。'),fimg:IMG['fr-'+({'いちご':'strawberry','ライム':'lime','アボカド':'avocado','バナナ':'banana','メロン':'melon'}[fr[1]]||(wk<10?'strawberry':wk<16?'lime':wk<20?'avocado':wk<32?'banana':'melon'))]};
 
     // ---- ロードマップ（線表） ----
-    const R0=new Date(2026,11,1),R1=new Date(new Date(2027,8,1).getTime()+Math.max(0,Math.round((due-new Date(2027,6,2))/86400000))*86400000),PX=4.2,dY=d=>Math.round((d-R0)/DAY*PX);
+    const RS=new Date(2026,11,1+Math.round((due-new Date(2027,6,1))/864e5)),R0=new Date(RS.getFullYear(),RS.getMonth(),1),R1=new Date(R0.getFullYear(),R0.getMonth()+10,1),PX=4.2,dY=d=>Math.round((d-R0)/DAY*PX);
     const rLanes=[['医療','#26301B'],['買い物','#4F6A2E'],['申請・お金','#6E8650'],['仕事・家','#8C9A70']];
-    const SHIFT=Math.round((due-new Date(2027,6,2))/DAY)*DAY;
-    const RD=(m,d)=>{const x=new Date(m>=11?2026:2027,m,d);return x>=new Date(2027,1,1)?new Date(x.getTime()+SHIFT):x;};
+    const SHIFT=Math.round((due-new Date(2027,6,1))/DAY)*DAY;
+    const RD=(m,d)=>{return new Date(new Date(m>=11?2026:2027,m,d).getTime()+SHIFT);};
     const rItemsAll=[
-      [0,RD(11,15),RD(11,15),'成育 初診'],[0,RD(11,21),RD(11,21),'成育 受診 12/21'],[0,RD(0,8),RD(0,19),'NIPT 採血 1/8 → 結果 1/19ごろ'],[0,RD(0,12),RD(0,12),'健診 1/12'],[0,RD(1,9),RD(1,16),'胎児スクリーニング①'],
+      [0,RD(1,9),RD(1,16),'胎児スクリーニング①'],
       [0,RD(3,20),RD(3,27),'スクリーニング② / 無痛判断'],[0,RD(5,4),RD(6,1),'毎週の健診'],[0,RD(6,2),RD(6,9),'出産・入院'],[0,RD(7,1),RD(7,6),'1ヶ月健診'],
       [1,RD(11,7),RD(2,31),'妊娠中の買い物'],[1,RD(3,1),RD(3,30),'入院バッグ（35週までに）'],[1,RD(4,1),RD(4,31),'産後ストック'],[1,RD(5,1),RD(5,11),'チャイルドシート取付'],
       [2,RD(11,1),RD(11,12),'妊婦支援給付金'],[2,RD(3,15),RD(4,12),'限度額認定証'],[2,RD(4,15),RD(5,30),'預り金20万（現金）'],[2,RD(6,2),RD(6,15),'出生届・児童手当・医療証'],[2,RD(6,18),RD(7,31),'給付金回収（区・都・一時金差額）'],
-      [3,RD(11,1),RD(2,15),'車・駐車場'],[3,RD(1,1),RD(2,27),'両親学級（2/1〜申込→3月受講）'],[3,RD(4,1),RD(5,8),'育休の申出（会社）'],[3,RD(5,11),RD(6,1),'夜の予定は控えめに'],[3,RD(6,2),RD(7,31),'産後パパ育休']
+      [3,RD(11,1),RD(2,15),'車・駐車場'],[3,RD(1,1),RD(2,27),'両親学級（20〜35週）'],[3,RD(4,1),RD(5,8),'育休の申出（会社）'],[3,RD(5,11),RD(6,1),'夜の予定は控えめに'],[3,RD(6,2),RD(7,31),'産後パパ育休']
     ];
-    const rItems=OWN?rItemsAll:rItemsAll.filter(r=>!/^成育 初診|^成育 受診|^NIPT 採血|^健診 1\/12/.test(r[3]));
+    const HOSP_ONLY=['預り金20万（現金）','限度額認定証'];const rItems=P.hosp==='seiiku'?rItemsAll:rItemsAll.filter(r=>r[3]!==HOSP_ONLY[0]);
     const span=R1-R0,RX=d=>Math.max(0,Math.min(100,(d-R0)/span*100)),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),nX=RX(now);
-    const rNotes={'NIPT 採血 1/8 → 結果 1/19ごろ':'予約済み。1/8（金）14:30 成育。持ち物：診察券・マイナ保険証・母子手帳・遺伝外来の資料。事前に説明動画を見ておく（PW ptest7239;）。結果は1/19ごろ。','健診 1/12':'14:30 成育。母子手帳・保険証・受診票を持参。','胎児スクリーニング①':'30分前に来院。2Dエコー室は3Fからエスカレーターで下りて病棟を抜けた先。','スクリーニング② / 無痛判断':'無痛分娩の動画視聴を済ませ、先生に希望を伝えると麻酔科の予約に回る。','出産・入院':'緊急時は代表（24時間）03-3416-0181へ「産科救急です」。','預り金20万（現金）':'入院までに1F 3番窓口へ現金で。','出生届・児童手当・医療証':'出生後14日以内。法定期限あり。','給付金回収（区・都・一時金差額）':'区の出産費助成5万円、都の無痛分娩助成（最大10万円）、妊婦支援給付金2回目など。','育休の申出（会社）':'産後パパ育休は原則2週間前までに申出。','両親学級（2/1〜申込→3月受講）':'申込は開催の前月1〜15日（3月分は2/1〜2/15）。welcomebaby-setagaya.net のフォームから。先着ではなく出産が近い人が優先なので、20週になったばかりの2月分より3月分が通りやすい。3月の休日開催は3/7・3/13・3/21・3/27。','入院バッグ（35週までに）':'35週ごろまでに入院バッグを玄関に。','チャイルドシート取付':'退院の日に必要。取付は事前に一度練習。'};
+    const rNotes={...(P.hosp!=='seiiku'?{}:{'胎児スクリーニング①':'30分前に来院。2Dエコー室は3Fからエスカレーターで下りて病棟を抜けた先。','スクリーニング② / 無痛判断':'無痛分娩の動画視聴を済ませ、先生に希望を伝えると麻酔科の予約に回る。','出産・入院':'緊急時は代表（24時間）03-3416-0181へ「産科救急です」。','預り金20万（現金）':'入院までに1F 3番窓口へ現金で。'}),'出生届・児童手当・医療証':'出生後14日以内。法定期限あり。','給付金回収（区・都・一時金差額）':'区の出産費助成5万円、都の無痛分娩助成（最大10万円）、妊婦支援給付金2回目など。','育休の申出（会社）':'産後パパ育休は原則2週間前までに申出。','両親学級（20〜35週）':'申込は開催の前月1〜15日。welcomebaby-setagaya.net のフォームから。先着ではなく、出産が近い人が優先。対面は妊娠20〜35週が対象。','入院バッグ（35週までに）':'35週ごろまでに入院バッグを玄関に。','チャイルドシート取付':'退院の日に必要。取付は事前に一度練習。'};
     const rGo=[['健診を開く','ken'],['買い物を開く','prep'],['申請タブを開く','proc'],['',null]];
     const rdItem=s.roadSel!=null?rItems[s.roadSel]:null;
     const rd=rdItem?(()=>{const [li,a,b,t]=rdItem;const f=d=>(d.getMonth()+1)+'/'+d.getDate();const ms=+a===+b;const days=Math.round((b-a)/864e5)+1;
       let big,unit;if(b<today0){big='完了';unit='';}else if(a<=now){big=String(Math.max(0,Math.ceil((b-today0)/864e5)));unit='日で締切（進行中）';}else{big=String(Math.ceil((a-today0)/864e5));unit='日後に開始';}
-      const ov={'NIPT 採血 1/8 → 結果 1/19ごろ':['健診を開く','ken'],'両親学級（2/1〜申込→3月受講）':['申請タブで予約を進める','proc'],'預り金20万（現金）':['申請タブを開く','proc']}[t];const [gl,gt]=ov||rGo[li];return {lane:rLanes[li][0],laneStyle:'display:inline-block;font-size:12px;font-weight:700;color:#fff;background:'+rLanes[li][1]+';border-radius:6px;padding:2px 8px',t,
+      const ov={'両親学級（20〜35週）':['申請タブで予約を進める','proc'],'預り金20万（現金）':['申請タブを開く','proc']}[t];const [gl,gt]=ov||rGo[li];return {lane:rLanes[li][0],laneStyle:'display:inline-block;font-size:12px;font-weight:700;color:#fff;background:'+rLanes[li][1]+';border-radius:6px;padding:2px 8px',t,
         period:ms?f(a)+'（'+gaStr(a)+'）':f(a)+' → '+f(b)+'（'+days+'日間）',big,unit,note:rNotes[t]||'',hasNote:!!rNotes[t],hasGo:!!gt,goLabel:gl,go:()=>set({roadSel:null,tab:gt})};})():{laneStyle:'',hasNote:false,hasGo:false};
     const roadVals={
       rdOpen:!!rdItem,rd,rdClose:()=>set({roadSel:null}),
-      roadMonths:Array.from({length:9},(_,i)=>{const d=new Date(2026,11+i,1);const past=d<new Date(now.getFullYear(),now.getMonth(),1);return {l:(d.getMonth()+1)+'月',style:'font-size:12px;font-weight:700;text-align:center;color:'+(past?'#3A3A3C;font-weight:500':'#1D1D1F')};}),
+      roadMonths:Array.from({length:10},(_,i)=>{const d=new Date(R0.getFullYear(),R0.getMonth()+i,1);const past=d<new Date(now.getFullYear(),now.getMonth(),1);return {l:(d.getMonth()+1)+'月',style:'font-size:12px;font-weight:700;text-align:center;color:'+(past?'#3A3A3C;font-weight:500':'#1D1D1F')};}),
       roadPast:'position:absolute;left:0;top:0;bottom:0;width:'+nX+'%;background:rgba(245,247,240,.75);z-index:0',
       roadToday:'position:absolute;top:0;bottom:0;left:'+nX+'%;width:2px;margin-left:-1px;background:#26301B;z-index:2',
       roadLanes:rLanes.map(([l,c],li)=>({l,style:'display:inline-block;font-size:12px;font-weight:700;color:#fff;background:'+c+';border-radius:6px;padding:2px 8px',
@@ -824,14 +818,14 @@ class Component extends DCLogic {
             lStyle:'position:absolute;top:2px;font-size:12px;font-weight:'+(cur?'700':'500')+';white-space:nowrap;color:'+(past?'#3A3A3C':'#1D1D1F')+';'+(right?'right:'+(100-x1)+'%':'left:'+x0+'%')};})}))
     };
     // ---- 健診 ----
-    const niptBooked=!!s.done.p12, niptEndD=new Date(2027,0,15);
+    const niptBooked=!!s.done.p12, niptEndD=new Date(lmp.getTime()+112*DAY);
     const niptDays=Math.max(0,Math.round((niptEndD-now)/DAY));
     const kTabs=[['rec','メモ'],['test','検査'],['ask','聞くこと'],['money','医療費']].map(([k,l])=>({l,pick:()=>set({kView:k}),style:segStyle(s.kView===k)}));
     const wdN=['日','月','火','水','木','金','土'];
     const askDefs=[
-      {id:'nipt',when:'1/8（金）14:30 · 予約済み',t:'NIPT：周産期遺伝外来（採血）',ic:IC.doc,qs:['カウンセリング当日に採血まで受けたい','年末年始をはさんだ空き枠（12〜13週で、夫婦で行ける日）','初期コンバインド検査も一緒に相談できるか（13週まで）','結果が出る日と、結果を聞く方法（来院か）','陽性・判定保留だった場合の流れ（羊水検査の時期と費用）']},
-      {id:'first',when:'12/15（火）10:30 · 11週4日',t:'成育 産科初診',ic:IC.heart,qs:['NIPTを希望していること・予約の状況を伝える','つわりで妊娠前から3kg減った。吐き気止めや点滴の治療はできるか','分娩の予約と、無痛分娩の希望・申込みの時期','今日の血液検査の項目（血液型・感染症・風疹抗体など）と結果が出る日','次回からの健診の間隔と予約の取り方','胎児の超音波スクリーニングはいつ受けるか']},
-      {id:'w12',when:'12〜16週',t:'初期の結果を聞く健診',ic:IC.doc,qs:['無痛分娩の動画を見たこと・無痛分娩をしたいことを伝える（麻酔科の予約）','葉酸はいつまで飲めばよいか（12/15は「34週まで」と聞こえた）','NIPTの結果の説明（遺伝外来）','初期の血液検査・子宮頸がん検診の結果','風疹の抗体が低かった場合の対応（産後のワクチン）','体重がまだ増えていなくても大丈夫か','仕事・運動・遠出の目安']},
+      {id:'nipt',when:'10〜16週',t:'NIPT：周産期遺伝外来（採血）',ic:IC.doc,qs:['カウンセリング当日に採血まで受けたい','空いている予約枠（夫婦で行ける日）','初期コンバインド検査も一緒に相談できるか（13週まで）','結果が出る日と、結果を聞く方法（来院か）','陽性・判定保留だった場合の流れ（羊水検査の時期と費用）']},
+      {id:'first',when:'初診',t:'成育 産科初診',ic:IC.heart,qs:['NIPTを希望していること・予約の状況を伝える','つわりがつらいとき、吐き気止めや点滴の治療はできるか','分娩の予約と、無痛分娩の希望・申込みの時期','今日の血液検査の項目（血液型・感染症・風疹抗体など）と結果が出る日','次回からの健診の間隔と予約の取り方','胎児の超音波スクリーニングはいつ受けるか']},
+      {id:'w12',when:'12〜16週',t:'初期の結果を聞く健診',ic:IC.doc,qs:['無痛分娩の動画を見たこと・無痛分娩をしたいことを伝える（麻酔科の予約）','葉酸はいつまで飲めばよいか','NIPTの結果の説明（遺伝外来）','初期の血液検査・子宮頸がん検診の結果','風疹の抗体が低かった場合の対応（産後のワクチン）','体重がまだ増えていなくても大丈夫か','仕事・運動・遠出の目安']},
       {id:'w20',when:'18〜22週',t:'中期の健診',ic:IC.baby,qs:['胎児の超音波スクリーニングで見ること','性別を知りたいかを伝える','両親学級の申込み方法','区の産前歯科健診をいつ受けるか']},
       {id:'w24',when:'24〜28週',t:'血糖・貧血の検査',ic:IC.drop,qs:['血糖検査（妊娠糖尿病）の結果','貧血の結果と、鉄剤が必要か','無痛分娩の説明会・クラスの時期','入院時に自分のパジャマを着られるか・延長コードは使えるか']},
       {id:'w30',when:'30〜35週',t:'後期の健診',ic:IC.bag,qs:['HTLV-1・クラミジアの結果','GBS検査の時期','逆子や帝王切開の可能性','立ち会い・面会のルール','夜間に入院した時の預り金の払い方']},
@@ -843,8 +837,7 @@ class Component extends DCLogic {
     const askPlans=askDefs.map((a,i)=>{const qs=a.qs.map((t,j)=>{const key=a.id+':'+j,d=!!s.qDone[key];return {t,done:d,box:qBox(d),txt:qTxt(d),toggle:()=>set({qDone:{...s.qDone,[key]:!d}})};});
       return {...a,qs,cnt:qs.filter(q=>q.done).length+'/'+qs.length,icBg:icBox(i<2?'〈パートナー〉':'家'),box:'margin-top:12px;border-radius:20px;padding:18px;background:#FFFFFF',ai:()=>set({aiOpen:true,aiMode:'ask:'+a.id,copied:null})};});
     const firstPlan=askPlans.find(a=>a.id==='w12');
-    const nextVisits=!OWN?[]:[{m:'1月',d:12,wd:'火',wk:gaStr(new Date(2027,0,12)),left:Math.max(0,Math.round((new Date(2027,0,12)-now)/DAY)),t:'成育 妊婦健診（2回目）',time:'14:30予約（14:00までに来院）',place:'2階2Dで採尿→3階で血圧・体重→EFカウンターに提出',
-      bring:['母子手帳','診察券（ママ・赤ちゃん）','区の受診票','マイナ保険証（または資格確認書）'].map(t=>({t})),bringN:4,qn:firstPlan.qs.length+'件',ask:()=>set({kView:'ask'})}];
+    const nextVisits=[];
     const allLabs=s.visits.flatMap(v=>(v.labs||[]).map(l=>({...l,date:v.date})));
     const hbL=allLabs.filter(l=>l.hb);
     const hbBars=hbL.map(l=>({v:l.num,d:md(l.date),style:'width:28px;border-radius:6px 6px 2px 2px;margin:3px 0;height:'+Math.round((l.num-8)/6*60)+'px;background:'+(l.num<11?'#C3CDA5':'linear-gradient(180deg,#4F6A2E,#26301B)')}));
@@ -871,19 +864,19 @@ class Component extends DCLogic {
     const upd=o=>set({vf:{...F,...o}});
     const chip=on=>'height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:700;'+(on?'background:#26301B;color:#fff':'border:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #DCDCD6');
     const fileUrl=e=>{const f=e&&e.target&&e.target.files&&e.target.files[0];if(!f)return null;const u=URL.createObjectURL(f);try{(window.__dzFiles=window.__dzFiles||{})[u]=f;}catch(x){}return u;};
-    const runOcr=u=>{set({vf:{...F,reading:true,imgs:u?[...(F.imgs||[]),{u,k:'検査結果'}]:(F.imgs||[])}});setTimeout(()=>this.setState(st=>({vf:st.vf?{...st.vf,reading:false,labs:this.labDemo()}:null})),1400);};
+    const addLab=u=>{if(u)upd({imgs:[...(F.imgs||[]),{u,k:'検査結果'}]});};
     const vf={dateLabel:'今日（'+md(todayIso)+'）· '+gaStr(now),
       hosps:(OWN?['成育','かかりつけの産婦人科']:[LOC.hosp.sh||LOC.hosp.n,'ほかの病院']).map(l=>({l,pick:()=>upd({hosp:l}),style:chip(F.hosp===l)})),
       hbs:[['確認','心拍あり'],['未確認','未確認']].map(([k,l])=>({l,pick:()=>upd({hb:k}),style:chip(F.hb===k)})),
       size:F.size||'',w:F.w||'',bp:F.bp||'',doc:F.doc||'',memo:F.memo||'',
       onSize:e=>upd({size:e.target.value}),onW:e=>upd({w:e.target.value}),onBp:e=>upd({bp:e.target.value}),onDoc:e=>upd({doc:e.target.value}),onMemo:e=>upd({memo:e.target.value}),
-      onEcho:e=>{const u=fileUrl(e);if(u)upd({imgs:[...(F.imgs||[]),{u,k:'エコー'}]});},onLab:e=>runOcr(fileUrl(e)),tryLab:()=>runOcr(null),
-      reading:!!F.reading,imgs:F.imgs||[],hasImgs:!!(F.imgs&&F.imgs.length),labs:(F.labs||[]).map(l=>({k:l.k,v:l.v,ref:l.ref||'',style:labStyle(l)})),hasLab:!!(F.labs&&F.labs.length),labCount:(F.labs||[]).length,labNote:'読み取り例・保存前に確認',
+      onEcho:e=>{const u=fileUrl(e);if(u)upd({imgs:[...(F.imgs||[]),{u,k:'エコー'}]});},onLab:e=>addLab(fileUrl(e)),
+      reading:!!F.reading,imgs:F.imgs||[],hasImgs:!!(F.imgs&&F.imgs.length),labs:(F.labs||[]).map(l=>({k:l.k,v:l.v,ref:l.ref||'',style:labStyle(l)})),hasLab:!!(F.labs&&F.labs.length),labCount:(F.labs||[]).length,labNote:'',
       save:()=>{const id='v'+Date.now();const todos=(F.memo||'').split('\n').map(t=>t.trim()).filter(Boolean).map(t=>({t,done:false}));
         const nv={id,date:todayIso,hosp:F.hosp||(LOC.hosp.sh||'病院'),hb:F.hb||'確認',size:F.size||'',w:F.w||'',bp:F.bp||'',doc:F.doc||'',memo:F.memo||'',todos,imgs:F.imgs||[],labs:F.labs||[]};
         const wNum=parseFloat(F.w);set({visits:[...s.visits,nv],vSheet:null,vf:null,kView:'rec',...(wNum?{weights:[...s.weights.filter(e=>e.d!==todayIso),{d:todayIso,w:wNum}]}:{})});}};
     const plan=s.aiMode&&s.aiMode.indexOf('ask:')===0?askDefs.find(a=>'ask:'+a.id===s.aiMode):null;
-    const askPrompt=plan?('「'+plan.t+'」（'+plan.when+'）で先生に聞く質問メモを、優先順に短く整えてください。答えを書き込める空欄も付けて。\n\n聞きたいこと：\n'+plan.qs.map(q=>'・'+q).join('\n')+'\n\nいまの状況：\n・週数 '+gaStr(now)+'、予定日 2027/7/2、成育で分娩予定\n・体重 妊娠前47.0kg → '+last.w.toFixed(1)+'kg\n・直近7日の平均摂取 約'+avg7+'kcal\n・食べられた物：'+okL):'';
+    const askPrompt=plan?('「'+plan.t+'」（'+plan.when+'）で先生に聞く質問メモを、優先順に短く整えてください。答えを書き込める空欄も付けて。\n\n聞きたいこと：\n'+plan.qs.map(q=>'・'+q).join('\n')+'\n\nいまの状況：\n・週数 '+gaStr(now)+'、予定日 '+due.getFullYear()+'/'+(due.getMonth()+1)+'/'+due.getDate()+'\n・体重 '+(last?(preE&&!last.pre?'妊娠前'+preE.w.toFixed(1)+'kg → ':'')+last.w.toFixed(1)+'kg':'記録なし')+'\n・直近7日の平均摂取 約'+avg7+'kcal\n・食べられた物：'+okL):'';
     const ntVals=(()=>{const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());const isoD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
       const feed=[];
       if(P.hosp==='seiiku')NV.forEach(([d,t,w,b])=>feed.push({d:isoD(d),time:d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'),t:t+'（'+w+'）',kind:'visit',bring:b}));
@@ -911,7 +904,7 @@ class Component extends DCLogic {
         list:s.receipts.slice().sort((x,y)=>(y.d||'').localeCompare(x.d||'')).map(r=>({...r,date:(r.d||'').slice(5).replace('-','/'),amt:fmt(r.amt),img:r.img||'',del:()=>set({receipts:s.receipts.filter(x=>x.id!==r.id)})})),
         aiLabel:s.copied==='rc'?'コピーしました':'医療費控除の明細をAIに作らせる（依頼文をコピー）',ai:()=>{try{navigator.clipboard&&navigator.clipboard.writeText(prompt);}catch(e){}set({copied:'rc'});}};})();
     const kenVals={ob:obVals,sampleOn:!!s.sampleMode,isSeiikuHosp:P.hosp==='seiiku',noVisits:!s.visits.length&&!nextVisits.length,...ntVals,kBanner:s.kView!=='money',isKen:s.tab==='ken',goKen:()=>set({tab:'ken'}),navKen:'',kTabs,kMoney:s.kView==='money',rc:rcVals,kRec:s.kView==='rec',kTest:s.kView==='test',kAsk:s.kView==='ask',
-      niptUrgent:OWN&&!niptBooked&&wk<16,niptDays,niptBookDays:Math.max(0,Math.ceil((new Date(2026,11,25)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/DAY)),niptEnd:'1/15',markNipt:()=>set({done:{...s.done,p12:true}}),goNipt:()=>set({tab:'ken',kView:'rec'}),
+      niptUrgent:OWN&&!niptBooked&&wk<16,niptDays,niptBookDays:Math.max(0,Math.ceil((niptEndD-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/DAY)),niptEnd:md(isoOf(niptEndD)),markNipt:()=>set({done:{...s.done,p12:true}}),goNipt:()=>set({tab:'ken',kView:'rec'}),
       nextVisits,askPlans,testRows,hbHas:hbL.length>0,hbNone:hbL.length===0,hbBars,visitCards,
       vOpen:!!s.vSheet,vView:!!(s.vSheet&&s.vSheet.mode==='view'),vForm:!!(s.vSheet&&s.vSheet.mode==='form'),vd,vf,vClose:()=>set({vSheet:null,vf:null}),
       newVisit:()=>set({vSheet:{mode:'form'},vf:{hosp:OWN?'成育':(LOC.hosp.sh||LOC.hosp.n),hb:'確認'}}),
@@ -925,7 +918,9 @@ class Component extends DCLogic {
       goHome:()=>set({tab:'home'}),goPrep:()=>set({tab:'prep'}),goProc:()=>set({tab:'proc'}),goBody:()=>set({tab:'body'}),goGuide:()=>set({tab:'guide'}),
       navHome:nav('home'),navPrep:nav('prep'),navProc:nav('proc'),navBody:nav('body'),navGuide:nav('guide'),
       daysLeft,dueShort:(due.getMonth()+1)+'/'+due.getDate(),gaText:gaStr(now),progStyle:'height:100%;background:#4F6A2E;width:'+pct.toFixed(1)+'%',
-      todo,progress,timeline:timeline.filter((m,i,a)=>{const [mm,dd]=m.date.split('/').map(Number);const dt=new Date(mm>=10?2026:2027,mm-1,dd);return dt>=new Date(now.getFullYear(),now.getMonth(),now.getDate());}).slice(0,3),phases,filters,prepGroups,isBagPhase:s.phase==='bag',procGroups,guides,
+      todo,progress,timeline:timeline.filter((m,i,a)=>{const [mm,dd]=m.date.split('/').map(Number);let dt=new Date(now.getFullYear(),mm-1,dd);if(dt<new Date(now.getTime()-120*864e5))dt=new Date(now.getFullYear()+1,mm-1,dd);return dt>=new Date(now.getFullYear(),now.getMonth(),now.getDate());}).slice(0,3),phases,filters,prepGroups,isBagPhase:s.phase==='bag',procGroups,guides,
+      preV:preE?preE.w:'',preGoal:preE?(preE.w+10).toFixed(0)+'〜'+(preE.w+13).toFixed(0)+' kg':'—',calcW:preE?preE.w.toFixed(1):'50',calcNote:preE?'':'妊娠前の体重が未入力のため、50kgとして計算しています（体重の画面で入力できます）。',
+      setPreW:e=>{const v=parseFloat(e.target.value);const rest=s.weights.filter(x=>!x.pre);if(!v){set({weights:rest});return;}if(v<25||v>200)return;set({weights:[{d:isoOf(lmp),w:Math.round(v*10)/10,pre:true},...rest]});},
       latestW:last?last.w.toFixed(1):'—',latestDate:!last?'記録なし':last.pre?'妊娠前':md(last.d),diffW:(last&&preW)?((last.w-preW.w>=0?'+':'')+(last.w-preW.w).toFixed(1)):'—',
       bandPath:band,linePts,dots,yTicks,xTicks,logRows,
       inputW:s.inputW.toFixed(1),

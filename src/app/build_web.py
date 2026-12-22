@@ -40,45 +40,29 @@ init2 = re.sub(r"done:\{[^}]*\},", "done:{},", init2, count=1)
 init2 = re.sub(r"weights:\[[^\]]*\],", "weights:[],", init2, count=1)
 init2 = init2.replace("inputW:44.0", "inputW:50.0")
 init2 = init2.replace("meals:this.sampleMeals(),", "meals:[],")
-init2 = re.sub(r"prof:\{name:'上野 翔平'[^}]*\}", "prof:{name:'',age:'',town:this.towns()[0][0],office:'',partner:'',work:'kaisha',hosp:this.hosps()[0].id,edd:new Date(Date.now()+200*864e5).toISOString().slice(0,10)}", init2, count=1)
+init2 = re.sub(r"prof:\{name:'[^}]*\}", "prof:{name:'',age:'',town:this.towns()[0][0],office:'',partner:'',work:'kaisha',hosp:'other',edd:new Date(Date.now()+200*864e5).toISOString().slice(0,10)}", init2, count=1)
 init2 = init2.replace("ownerData:true", "ownerData:false")
 k = init2.index('visits:[')
 init2 = init2[:k] + 'visits:[] };'
-assert '翔平' not in init2 and 'もも' not in init2 and '恵比寿' not in init2, init2
+assert "name:''" in init2
 js = js[:i] + init2 + js[j:]
 
 # Personal details written into fixed texts of the owner's version.
-REPL = [
-    ('サイズ（ももちゃん：身長155cm）と、', 'サイズ（必要なら身長などを書き足してください）と、'),
-    ('担当は翔平さん。', ''),
-    ("due:'1/12の健診'", "due:'次の健診で'"),
-    ("due:'6/18まで'", "due:'開始の2週間前まで'"),
-    ("w:'正期産に入る6/11までに。'", "w:'正期産（37週）に入るまでに取り付けておく。'"),
-    ("'入院バッグ（5/21までに）'", "'入院バッグ（35週までに）'"),
-    ("'5/21までに入院バッグを玄関に。'", "'35週ごろまでに入院バッグを玄関に。'"),
-    ("need:['出産予定日（7/2）'", "need:['出産予定日'"),
-    ("n:'駐車場の契約 → 車庫証明 → 納車',where:'経堂・ガリバー世田谷'", "n:'（車を用意する場合）駐車場の契約 → 車庫証明 → 納車',where:'自宅近く'"),
-    ("'車庫証明（ガリバーの代行も可）'", "'車庫証明（販売店の代行も可）'"),
-    ("aiText:'経堂の月極駐車場を検索して", "aiText:'自宅近くの月極駐車場を検索して"),
-]
+from private_repl import REPL, ANON, FORBID, scrub  # 個人情報を含むため、公開リポジトリには置かない
 tpl = tpl.replace('パートナーと同じ画面を見て、一緒に進めます', 'スマホでもパソコンでも、同じ内容を見られます')
 
 # 公開するコードに、持ち主の家族の情報を残さない（全体で同じ置き換えをするので、名前の差し替え処理はそのまま動く）
-ANON = [
-    ('例：上野 翔平', '例：山田 太郎'), ('例：ももちゃん', '例：はなこさん'),
-    ('上野 翔平', '山田 太郎'),
-    ('ももちゃん', '〈パートナー〉'), ("'もも'", "'〈パートナー〉'"), ('/ママ|もも/', '/ママ|〈パートナー〉/'),
-    ('翔平', '〈本人〉'),
-    ('恵比寿ウィメンズクリニック', 'かかりつけの産婦人科'), ('恵比寿で', 'かかりつけ医で'), ('|恵比寿/', '|かかりつけ/'), ('恵比寿の紹介状', '紹介状'),
-    ('身長155cm・妊娠前47kg。', '妊娠前の体重を47kgとした計算例です。'),
-]
 for a, b in REPL:
     assert a in js, a
     js = js.replace(a, b)
 for a, b in ANON:
     js = js.replace(a, b); tpl = tpl.replace(a, b)
-for w in ['翔平', 'ももちゃん', '恵比寿', '155cm', '上野 ']:
-    assert w not in js and w not in tpl, w
+js, tpl = scrub(js, tpl)
+for w in FORBID:
+    for x in (js, tpl):
+        y = re.sub(r'base64,[A-Za-z0-9+/=]+|https?://[^\s\'"]+', '', x)
+        m = re.search(r'(?<![\d/])' + re.escape(w) + r'(?!\d)', y)
+        assert not m, (w, y[max(0, m.start() - 80):m.end() + 60])
 
 # ---- runtime: server storage, nothing in localStorage ----
 rt = open(os.path.join(HERE, 'runtime.js'), encoding='utf-8').read()
