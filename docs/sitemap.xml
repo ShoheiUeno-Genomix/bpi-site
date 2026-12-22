@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bpi.genomix.co.jp/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://bpi.genomix.co.jp/hospitals</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://bpi.genomix.co.jp/junbi</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://bpi.genomix.co.jp/columns</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://bpi.genomix.co.jp/info</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://bpi.genomix.co.jp/column-first-week</loc><lastmod>2026-12-21</lastmod></url>
@@ -19,4 +20,5 @@
   <url><loc>https://bpi.genomix.co.jp/column-ninshin-todoke-otto</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://bpi.genomix.co.jp/column-ryoshin-gakkyu</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://bpi.genomix.co.jp/column-hokatsu-setagaya</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://bpi.genomix.co.jp/column-otto-dairi-setagaya</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

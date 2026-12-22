@@ -5,7 +5,7 @@ import re, html
 
 FONTS = '<link rel="preload" href="css/serif.woff2?v=20261221d" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261221d" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
-        ('hospitals.html', '世田谷区で出産できる病院', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
+        ('hospitals.html', '世田谷区で出産できる病院', ''), ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
 SUB = [('info.html#company', '運営会社'), ('info.html#privacy', 'プライバシーポリシー'), ('info.html#medical', '医療に関するご注意')]
 APP = 'https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc'
@@ -482,6 +482,8 @@ def legal_app_page():
     from legal_app import LEGAL_CSS, LEGAL_BODY
     return sub_page('ブラウザ版 利用規約・プライバシーポリシー', 'BirthPrep Intelligence ブラウザ版アプリの利用規約とプライバシーポリシー。お預かりする情報、利用目的、安全管理、削除の方法。', LEGAL_BODY, LEGAL_CSS).replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
 
+from planner import planner_page
+open('junbi.html', 'w').write(planner_page(sub_page))
 for name, fn in [('legal-app.html', legal_app_page), ('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
     open(name, 'w').write(fn())
 for a in ARTICLES:
