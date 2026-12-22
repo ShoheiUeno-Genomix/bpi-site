@@ -120,6 +120,10 @@ page = f'''<!DOCTYPE html>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>BirthPrep Intelligence</title>
+<link rel="icon" href="/app/icon/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/app/icon/apple-touch-icon.png">
+<link rel="manifest" href="/app/icon/manifest.json">
+<meta name="apple-mobile-web-app-title" content="BPI">
 {links}
 <link rel="stylesheet" href="/app/app.css?v={ver}">
 </head>
@@ -157,4 +161,5 @@ open(os.path.join(OUT, 'auth.js'), 'w', encoding='utf-8').write(auth_js)
 shutil.copy(os.path.join(HERE, 'web', 'qrcode.js'), os.path.join(OUT, 'qrcode.js'))  # MIT, Kazuhiko Arase
 for f in sorted(set(re.findall(r'src="(img/[^"]+)"', tpl))):
     shutil.copy(os.path.join(os.path.dirname(SRC), f), os.path.join(OUT, f))
+os.system('python3 /tmp/bpi-pub/src/icon/make_icons.py')  # ホーム画面用アイコン
 print('built', OUT, 'selects', nsel, 'ver', ver, 'bundle', len(bundle))

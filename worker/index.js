@@ -118,7 +118,8 @@ async function appHost(request, env, url, ctx) {
   if (path.startsWith("/api/")) return handleApp(request, env, url, ctx);
   if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain" } });
   if (path.startsWith("/legal/")) return Response.redirect("https://bpi.genomix.co.jp" + path, 302);
-  const isAsset = path.startsWith("/app/") && /\.(js|css|webp|jpg|png|svg|woff2|ico)$/.test(path);
+  if (/^\/apple-touch-icon.*\.png$/.test(path)) return env.ASSETS.fetch(new Request(new URL("/app/icon/apple-touch-icon.png", url)));
+  const isAsset = path === "/app/icon/manifest.json" || path.startsWith("/app/") && /\.(js|css|webp|jpg|png|svg|woff2|ico)$/.test(path);
   if (!isAsset && request.method !== "GET" && request.method !== "HEAD") return new Response("Method Not Allowed", { status: 405 });
   const r = await env.ASSETS.fetch(new Request(new URL(isAsset ? path : "/app/", url), { method: "GET", headers: request.headers }));
   const res = new Response(r.body, r);
