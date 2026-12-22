@@ -152,10 +152,11 @@
 .arel .back{text-align:center;margin-top:36px}
 .arel .back a{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border:1px solid var(--matcha);border-radius:4px;color:var(--matcha-900);text-decoration:none;font-weight:700;font-size:14px}
 .ccard{display:block;text-decoration:none;color:var(--ink)}
-.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.ccat{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
-.ct{display:block;margin-top:4px;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}
-.cm{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.ccard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #D3DACF;border-radius:8px;transition:border-color .2s}.ccard:hover{border-color:var(--matcha-900)}.ccard:hover .ct{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #D3DACF}
+.ccat{display:block;margin:14px 16px 0;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
+.ct{text-wrap:pretty;display:block;margin:4px 16px 0;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}
+.cm{display:block;margin:auto 16px 0;padding:10px 0 16px;font-size:12px;color:var(--ink-2)}
 .ccard[hidden]{display:none}
 @media (min-width:700px){.arel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:901px){.art{padding-top:28px}.art p{font-size:17px}.art .lead{font-size:21px}.art h2{font-size:25px}}
@@ -168,7 +169,7 @@
 <span class="acat">準備・段取り</span>
 <h1>妊娠がわかったら、夫が最初の1週間でやること5つ</h1>
 <p class="ameta"><time datetime="2026-12-22">2026.12.22</time> 更新 ・ 8分で読める ・ BPI編集部</p>
-<img class="ahero" src="img/art-first-week.webp" alt="カレンダーの前で予定を相談する夫婦" width="1280" height="720" fetchpriority="high">
+<img class="ahero" src="img/art-first-week.webp?v=2" alt="カレンダーの前で予定を相談する夫婦" width="1280" height="720" fetchpriority="high">
 <div class="sum">
 <p class="sum-h">この記事の要点</p>
 <ul>
@@ -263,7 +264,7 @@
 <section class="afaq"><h2 id="faq">よくある質問</h2><details><summary>妊娠届はいつ出せばいいですか？</summary><p>医療機関の受診で妊娠が確認されたら提出します。世田谷区では総合支所の健康づくり課のほか、くみん窓口、出張所、一部のまちづくりセンターで受け付けています。</p></details><details><summary>妊娠届は夫が代わりに出せますか？</summary><p>妊婦本人が窓口に来られない場合は、家族が代理で出せます。代理で出した場合は、妊婦本人が別にネウボラ面接を予約して受けます。詳しくは「世田谷区の妊娠届は、夫が代わりに出せる？」の記事で解説しています。</p></details><details><summary>産院の予約はいつまでにすればいいですか？</summary><p>施設によって違います。都市部の人気の産院や無痛分娩を扱う病院では、妊娠初期のうちに予約が埋まることがあります。候補が決まったら早めに各施設へ確認しましょう。</p></details></section>
 <section class="arefs"><h2>参考にした資料</h2><ul><li><a href="https://www.city.setagaya.lg.jp/02244/1185.html" target="_blank" rel="noopener">世田谷区「妊娠したら（妊娠届から出産まで）」</a></li><li><a href="https://www.city.setagaya.lg.jp/02244/20413.html" target="_blank" rel="noopener">世田谷区「妊婦のための支援給付について」</a></li><li><a href="https://www.city.setagaya.lg.jp/02244/1188.html" target="_blank" rel="noopener">世田谷区「せたがや子育て利用券」</a></li><li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a></li><li><a href="https://ryouritsu.mhlw.go.jp/qa01_10.html" target="_blank" rel="noopener">厚生労働省「産後パパ育休（出生時育児休業）とは？」</a></li></ul><p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>
 </article>
-<section class="arel"><h2>関連する記事</h2><div class="arel-grid"><a class="ccard" href="column-ninshin-todoke-otto.html" data-cat="money"><img src="img/art-ninshin-todoke-otto.webp" alt="" width="640" height="360" loading="lazy"><span class="ccat">お金・手続き</span><span class="ct">世田谷区の妊娠届は、夫が代わりに出せる？</span><span class="cm">2026.12.22 ・ 6分で読める</span></a><a class="ccard" href="column-birth-money-setagaya.html" data-cat="money"><img src="img/art-birth-money-setagaya.webp" alt="" width="640" height="360" loading="lazy"><span class="ccat">お金・手続き</span><span class="ct">出産でもらえるお金、全部でいくら？ 世田谷区と国の給付を一覧に</span><span class="cm">2026.12.22 ・ 9分で読める</span></a><a class="ccard" href="column-tsuwari.html" data-cat="partner"><img src="img/art-tsuwari.webp" alt="" width="640" height="360" loading="lazy"><span class="ccat">パートナー</span><span class="ct">つわりの時期、夫が「言われる前に」できること</span><span class="cm">2026.12.22 ・ 6分で読める</span></a></div><p class="back"><a href="columns.html">コラム一覧へ</a></p></section></main>
+<section class="arel"><h2>関連する記事</h2><div class="arel-grid"><a class="ccard" href="column-ninshin-todoke-otto.html" data-cat="money"><img src="img/art-ninshin-todoke-otto.webp?v=2" alt="" width="640" height="360" loading="lazy"><span class="ccat">お金・手続き</span><span class="ct">世田谷区の妊娠届は、夫が代わりに出せる？</span><span class="cm">2026.12.22 ・ 6分で読める</span></a><a class="ccard" href="column-birth-money-setagaya.html" data-cat="money"><img src="img/art-birth-money-setagaya.webp?v=2" alt="" width="640" height="360" loading="lazy"><span class="ccat">お金・手続き</span><span class="ct">出産でもらえるお金、全部でいくら？ 世田谷区と国の給付を一覧に</span><span class="cm">2026.12.22 ・ 9分で読める</span></a><a class="ccard" href="column-tsuwari.html" data-cat="partner"><img src="img/art-tsuwari.webp?v=2" alt="" width="640" height="360" loading="lazy"><span class="ccat">パートナー</span><span class="ct">つわりの時期、夫が「言われる前に」できること</span><span class="cm">2026.12.22 ・ 6分で読める</span></a></div><p class="back"><a href="columns.html">コラム一覧へ</a></p></section></main>
 <footer class="ft"><div class="wrap"><div class="ft-inner">
   <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
   <div><ul class="ft-nav"><li><a href="index.html">トップ</a></li><li><a href="index.html#features">サービス詳細</a></li><li><a href="index.html#ai">AIに任せる</a></li><li><a href="hospitals.html">世田谷区で出産できる病院</a></li><li><a href="junbi.html">予定日から逆算する準備カレンダー</a></li><li><a href="columns.html">コラム</a></li><li><a href="index.html#start">はじめ方</a></li><li><a href="info.html#faq">よくある質問</a></li><li><a href="info.html#contact">お問い合わせ</a></li></ul><div class="ft-sub"><a href="info.html#company">運営会社</a><a href="info.html#privacy">プライバシーポリシー</a><a href="info.html#medical">医療に関するご注意</a></div></div>

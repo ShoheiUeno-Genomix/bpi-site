@@ -52,7 +52,7 @@ DATE = '2026.12.22'
 
 
 def col_card(a, i=0):
-    return (f'<a class="ccard" href="{a["slug"]}.html" data-cat="{a["cat"]}"><img src="img/{a["img"]}" alt="" width="640" height="360" loading="lazy">'
+    return (f'<a class="ccard" href="{a["slug"]}.html" data-cat="{a["cat"]}"><img src="img/{a["img"]}?v=2" alt="" width="640" height="360" loading="lazy">'
             f'<span class="ccat">{CATN[a["cat"]]}</span><span class="ct">{html.escape(a["h1"])}</span>'
             f'<span class="cm">{DATE} ・ {a["min"]}分で読める</span></a>')
 
@@ -65,10 +65,11 @@ COL_CSS = '''
 .tabs button[aria-pressed=true]{background:var(--matcha-900);border-color:var(--matcha-900);color:#fff}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:24px 20px 72px}
 .ccard{display:block;text-decoration:none;color:var(--ink)}
-.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.ccat{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
-.ct{display:block;margin-top:4px;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}
-.cm{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.ccard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #D3DACF;border-radius:8px;transition:border-color .2s}.ccard:hover{border-color:var(--matcha-900)}.ccard:hover .ct{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #D3DACF}
+.ccat{display:block;margin:14px 16px 0;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
+.ct{text-wrap:pretty;display:block;margin:4px 16px 0;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}
+.cm{display:block;margin:auto 16px 0;padding:10px 0 16px;font-size:12px;color:var(--ink-2)}
 .ccard[hidden]{display:none}
 .soon-card{cursor:default}.soon-card img{opacity:.78}.soon-card .cm{color:#7A6235;font-weight:700}
 @media (min-width:700px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -225,10 +226,11 @@ ART_CSS = '''
 .arel .back{text-align:center;margin-top:36px}
 .arel .back a{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border:1px solid var(--matcha);border-radius:4px;color:var(--matcha-900);text-decoration:none;font-weight:700;font-size:14px}
 .ccard{display:block;text-decoration:none;color:var(--ink)}
-.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.ccat{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
-.ct{display:block;margin-top:4px;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}
-.cm{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.ccard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #D3DACF;border-radius:8px;transition:border-color .2s}.ccard:hover{border-color:var(--matcha-900)}.ccard:hover .ct{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #D3DACF}
+.ccat{display:block;margin:14px 16px 0;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
+.ct{text-wrap:pretty;display:block;margin:4px 16px 0;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}
+.cm{display:block;margin:auto 16px 0;padding:10px 0 16px;font-size:12px;color:var(--ink-2)}
 .ccard[hidden]{display:none}
 @media (min-width:700px){.arel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:901px){.art{padding-top:28px}.art p{font-size:17px}.art .lead{font-size:21px}.art h2{font-size:25px}}
@@ -278,7 +280,7 @@ def article_page(a):
     body = (f'<div class="crumbs" style="max-width:680px"><a href="index.html">トップ</a> ／ <a href="columns.html">コラム</a> ／ <a href="columns.html?cat={a["cat"]}">{cat}</a></div>\n'
             f'<article class="art">\n<span class="acat">{cat}</span>\n<h1>{html.escape(a["h1"])}</h1>\n'
             f'<p class="ameta"><time datetime="{DATE.replace('.', '-')}">{DATE}</time> 更新 ・ {a["min"]}分で読める ・ BPI編集部</p>\n'
-            f'<img class="ahero" src="img/{a["img"]}" alt="{html.escape(a["alt"])}" width="1280" height="720" fetchpriority="high">\n{text}\n'
+            f'<img class="ahero" src="img/{a["img"]}?v=2" alt="{html.escape(a["alt"])}" width="1280" height="720" fetchpriority="high">\n{text}\n'
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
             '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
@@ -415,10 +417,11 @@ CSS = '''
 .crow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;padding:30px 22px 8px;scrollbar-width:none}
 .crow::-webkit-scrollbar{display:none}
 .crow .ccard{flex:0 0 76%;max-width:320px;scroll-snap-align:start;text-decoration:none;color:var(--ink)}
-.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
-.ccat{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
-.ct{display:block;margin-top:4px;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.6;color:var(--matcha-900)}
-.cm{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
+.ccard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #D3DACF;border-radius:8px;transition:border-color .2s}.ccard:hover{border-color:var(--matcha-900)}.ccard:hover .ct{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.ccard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid #D3DACF}
+.ccat{display:block;margin:14px 16px 0;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7A6235}
+.ct{text-wrap:pretty;display:block;margin:4px 16px 0;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.6;color:var(--matcha-900)}
+.cm{display:block;margin:auto 16px 0;padding:10px 0 16px;font-size:12px;color:var(--ink-2)}
 .cmore{margin-top:26px;text-align:center}
 .cmore a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border:1px solid var(--matcha);border-radius:4px;color:var(--matcha-900);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em}
 @media (min-width:901px){
