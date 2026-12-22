@@ -10,17 +10,30 @@
   const auth = $('#auth');
   // ---- Turnstile（ロボット対策）。サイトキーは公開用の値 ----
   const TS_KEY = '0x4AAAAAAG7gs4omeesIQKGw';
-  const tsIds = {};
+  const tsIds = {}, tsReady = {};
+  // いま表示している画面の分だけ動かす
+  function tsShow() {
+    if (!window.turnstile) return;
+    const el = document.querySelector('.au-s:not([hidden]) .ts'); if (!el) return;
+    const k = el.dataset.k || el.dataset.action;
+    if (tsIds[k] == null) tsIds[k] = window.turnstile.render(el, { sitekey: TS_KEY, action: el.dataset.action, appearance: 'interaction-only', language: 'ja' });
+  }
   function tsInit() {
     if (!TS_KEY || window.turnstile) return;
-    window.__tsReady = () => document.querySelectorAll('.ts').forEach((el) => {
-      tsIds[el.dataset.k || el.dataset.action] = window.turnstile.render(el, { sitekey: TS_KEY, action: el.dataset.action, appearance: 'interaction-only', language: 'ja' });
-    });
+    window.__tsReady = tsShow;
     const sc = document.createElement('script');
     sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';
-    sc.async = true; document.head.appendChild(sc);
+    sc.async = true; sc.onerror = () => { tsReady.failed = true; }; document.head.appendChild(sc);
   }
-  const tsToken = (a) => { try { return window.turnstile && tsIds[a] != null ? window.turnstile.getResponse(tsIds[a]) : undefined; } catch (e) { return undefined; } };
+  // 確認が終わるまで待ってから送る（終わる前に押されても失敗にしない）。人の操作が必要なときのため長めに待つ
+  async function tsToken(k) {
+    for (let i = 0; i < 150 && !tsReady.failed; i++) {
+      tsShow();
+      try { const t = window.turnstile && tsIds[k] != null && window.turnstile.getResponse(tsIds[k]); if (t) return t; } catch (e) {}
+      await new Promise((ok) => setTimeout(ok, 200));
+    }
+    return undefined;
+  }
   const tsReset = (a) => { try { if (window.turnstile && tsIds[a] != null) window.turnstile.reset(tsIds[a]); } catch (e) {} };
   let mail = false; // メール確認あり（サーバーの設定で決まる）
   let ticket = null;
@@ -32,6 +45,7 @@
     document.querySelectorAll('.au-err,.au-ok').forEach(e => { e.textContent = ''; });
     const f = $('#' + id + ' input'); if (f && matchMedia('(pointer:fine)').matches) setTimeout(() => f.focus(), 50);
     window.scrollTo(0, 0);
+    tsShow();
   }
   function route() {
     const h = location.hash.replace('#', '');
@@ -54,7 +68,7 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim(), password = f.password.value;
     if (!email || !password) { er.textContent = 'メールアドレスとパスワードを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/login', { email, password, turnstile: tsToken('login') }); busy(f, false); tsReset('login');
+    busy(f, true); const r = await api('POST', '/api/auth/login', { email, password, turnstile: await tsToken('login') }); busy(f, false); tsReset('login');
     if (r.ok) { f.reset(); startApp(); return; }
     if (r.j && r.j.need2fa) { ticket = r.j.ticket; f.reset(); show('s-2fa'); return; }
     if (r.unverified) { lastEmail = email; $('.sent-to').textContent = email; show('s-sent'); $('#s-sent .au-ok').textContent = 'メールアドレスの確認がまだです。届いたメールのURLを開いてください。'; return; }
@@ -68,7 +82,7 @@
     if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, password: f.password.value, agreeTerms: true, agreeHealth: true, turnstile: tsToken('signup') }); busy(f, false); tsReset('signup');
+    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, password: f.password.value, agreeTerms: true, agreeHealth: true, turnstile: await tsToken('signup') }); busy(f, false); tsReset('signup');
     if (!r.ok) { er.textContent = errOf(r); return; }
     f.reset(); showRec(r.j.recovery, '登録が完了しました', true);
   });
@@ -91,7 +105,7 @@
     const email = f.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
     if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true, turnstile: tsToken('signup-m') }); busy(f, false); tsReset('signup-m');
+    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true, turnstile: await tsToken('signup-m') }); busy(f, false); tsReset('signup-m');
     if (!r.ok) { er.textContent = errOf(r); return; }
     lastEmail = email; f.reset(); $('.sent-to').textContent = email; show('s-sent');
   });
@@ -100,7 +114,7 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim();
     if (!email) { er.textContent = 'メールアドレスを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email, turnstile: tsToken('forgot-m') }); busy(f, false); tsReset('forgot-m');
+    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email, turnstile: await tsToken('forgot-m') }); busy(f, false); tsReset('forgot-m');
     if (!r.ok) { er.textContent = errOf(r); return; }
     $('#s-forgot-m .au-ok').textContent = '登録があるアドレスであれば、再設定のメールをお送りしました。メールのURLを開いてください。';
   });
@@ -128,7 +142,7 @@
     if (!email || !code) { er.textContent = 'メールアドレスと復旧コードを入れてください。'; return; }
     if ([...f.password.value].length < 15) { er.textContent = '新しいパスワードは15文字以上にしてください。'; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/recover', { email, code, password: f.password.value, turnstile: tsToken('forgot') }); busy(f, false); tsReset('forgot');
+    busy(f, true); const r = await api('POST', '/api/auth/recover', { email, code, password: f.password.value, turnstile: await tsToken('forgot') }); busy(f, false); tsReset('forgot');
     if (!r.ok) { er.textContent = errOf(r); return; }
     f.reset(); showRec(r.j.recovery, 'パスワードを再設定しました', false);
     $('#s-rec .au-lead').innerHTML = '使った復旧コードは無効になりました。<strong>新しい復旧コード</strong>を保存してください。<strong>この画面を閉じると二度と表示されません。</strong>';
