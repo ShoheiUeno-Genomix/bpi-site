@@ -1,4 +1,4 @@
-// BPI ブラウザ版：ログイン・新規登録・メール確認・パスワード再設定・アカウント
+// BPI ブラウザ版：ログイン・新規登録・復旧コードでの再設定・アカウント（2026-12-22 確認メールをやめた）
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const call = window.BPI_API;
@@ -63,11 +63,26 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
+    if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
+    if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true, turnstile: tsToken('signup') }); busy(f, false); tsReset('signup');
+    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, password: f.password.value, agreeTerms: true, agreeHealth: true, turnstile: tsToken('signup') }); busy(f, false); tsReset('signup');
     if (!r.ok) { er.textContent = errOf(r); return; }
-    lastEmail = email; f.reset(); $('.sent-to').textContent = email; show('s-sent');
+    f.reset(); showRec(r.j.recovery, '登録が完了しました', true);
   });
+
+  // 復旧コードの表示（登録直後・再設定直後）
+  let recThen = null;
+  function showRec(code, title, thenApp) {
+    show('s-rec'); $('.rec-h').textContent = title; $('.rec-code').textContent = code;
+    $('#c-rec').checked = false; $('#b-rec-go').disabled = true; $('#b-rec-copy').textContent = 'コードをコピー';
+    $('#b-rec-go').textContent = thenApp ? 'はじめる' : 'ログイン画面へ'; recThen = thenApp;
+  }
+  $('#c-rec').addEventListener('change', (e) => { $('#b-rec-go').disabled = !e.target.checked; });
+  $('#b-rec-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('.rec-code').textContent); $('#b-rec-copy').textContent = 'コピーしました'; } catch (e) { $('#b-rec-copy').textContent = 'コピーできませんでした。書き写してください'; }
+  });
+  $('#b-rec-go').addEventListener('click', () => { $('.rec-code').textContent = ''; if (recThen) startApp(); else { location.hash = 'login'; show('s-login'); } });
 
   $('#f-2fa').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
@@ -88,11 +103,14 @@
 
   $('#f-forgot').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
-    const email = f.email.value.trim();
-    if (!email) { er.textContent = 'メールアドレスを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email, turnstile: tsToken('forgot') }); busy(f, false); tsReset('forgot');
+    const email = f.email.value.trim(), code = f.code.value.trim();
+    if (!email || !code) { er.textContent = 'メールアドレスと復旧コードを入れてください。'; return; }
+    if ([...f.password.value].length < 15) { er.textContent = '新しいパスワードは15文字以上にしてください。'; return; }
+    if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/recover', { email, code, password: f.password.value, turnstile: tsToken('forgot') }); busy(f, false); tsReset('forgot');
     if (!r.ok) { er.textContent = errOf(r); return; }
-    $('#s-forgot .au-ok').textContent = '登録があるアドレスであれば、再設定のメールをお送りしました。メールのURLを開いてください。';
+    f.reset(); showRec(r.j.recovery, 'パスワードを再設定しました', false);
+    $('#s-rec .au-lead').innerHTML = '使った復旧コードは無効になりました。<strong>新しい復旧コード</strong>を保存してください。<strong>この画面を閉じると二度と表示されません。</strong>';
   });
 
   $('#f-reset').addEventListener('submit', async (e) => {
@@ -136,6 +154,8 @@
     $('.ac-pc-how').hidden = pc;
     $('.pc-code').textContent = me.j.partnerCode || '';
     tfState(me.j.twofa, me.j.recoveryLeft);
+    $('#rec-badge').textContent = me.j.hasPwRecovery ? '発行済み' : '未発行';
+    if (!me.j.hasPwRecovery) $('#d-rec').open = true;
     const body = 'BPI（BirthPrep Intelligence）の個人情報の取扱いについて\n\n私は、BPIのプライバシーポリシーを読み、次のことに同意します。\n・パートナー（会員）が、私の妊娠・出産や健康に関する情報（出産予定日、出産予定の医療機関、働き方、体重、食事、妊婦健診の結果、医師の説明、医療費、写真など）をBPIに記録し、会員のアカウントで閲覧すること\n・GENOMIX合同会社が、BPIの提供と安全な運営のためにこれらの情報を取り扱うこと\n・保存と処理に米国のCloudflare, Inc.のサービスが使われ、日本国外で保存または処理されることがあること\n\n同意用コード：' + (me.j.partnerCode || '') + '\nお名前：\n会員の呼び方（例：夫）：\n\n同意はいつでも撤回できることを理解しています。';
     $('.pc-mail').setAttribute('href', 'mailto:info@genomix.co.jp?subject=' + encodeURIComponent('【BPI】パートナー本人の同意（' + (me.j.partnerCode || '') + '）') + '&body=' + encodeURIComponent(body));
     if (!started) { started = true; FT.start(Component); }
@@ -185,6 +205,14 @@
   });
   // 予備コードを表示した状態でシートを閉じたら、画面から消す
   ac.addEventListener('click', (e) => { if (e.target === ac || e.target.closest('.ac-x')) { if (!$('#tf-codes').hidden) { $('.tf-list').textContent = ''; $('#tf-codes').hidden = true; startApp(); } } });
+
+  $('#f-recnew').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f); er.textContent = '';
+    busy(f, true); const r = await api('POST', '/api/auth/recovery/new', { password: f.password.value }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    f.reset(); $('.recnew-code').textContent = r.j.recovery; $('#recnew-out').hidden = false; $('#rec-badge').textContent = '発行済み';
+  });
+  ac.addEventListener('click', (e) => { if (e.target === ac || e.target.closest('.ac-x')) { $('.recnew-code').textContent = ''; $('#recnew-out').hidden = true; } });
 
   $('#f-pw').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f), ok = $('.au-ok', f); er.textContent = ''; ok.textContent = '';

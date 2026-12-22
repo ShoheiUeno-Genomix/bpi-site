@@ -28,16 +28,29 @@
 
 <section id="s-signup" class="au-s" hidden>
 <h1>新規登録</h1>
-<p class="au-lead">メールアドレスを入れてください。確認のためのURLをお送りします。URLを開いたら、パスワードを決めて登録が完了します。</p>
+<p class="au-lead">メールアドレスとパスワードを決めるだけで、すぐに使いはじめられます。</p>
 <form id="f-signup" novalidate>
-<label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+<label>パスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-hint">単語を3〜4つつなげた長めのフレーズがおすすめです。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
 <label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
 <label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナーご本人の同意を当社が確認してから入力します</span></label>
 <div class="ts" data-action="signup"></div>
 <p class="au-err" role="alert"></p>
-<button class="au-btn" type="submit">確認メールを送る</button>
+<button class="au-btn" type="submit">登録してはじめる</button>
 </form>
 <p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
+</section>
+
+<section id="s-rec" class="au-s" hidden>
+<h1 class="rec-h">登録が完了しました</h1>
+<p class="au-lead">最後に、<strong>復旧コード</strong>を保存してください。パスワードを忘れたとき、このコードがあれば自分で再設定できます。<strong>この画面を閉じると二度と表示されません。</strong>メールでのお知らせはありません。</p>
+<pre class="rec-code"></pre>
+<button type="button" class="au-btn au-btn-o" id="b-rec-copy">コードをコピー</button>
+<p class="au-hint">パスワード管理アプリやメモ帳に保存するか、紙に書いて保管してください。なくした場合は、ログイン後の「アカウント」から作り直せます。</p>
+<label class="au-chk"><input type="checkbox" id="c-rec"><span>復旧コードを保存しました</span></label>
+<button type="button" class="au-btn" id="b-rec-go" disabled>はじめる</button>
 </section>
 
 <section id="s-sent" class="au-s" hidden>
@@ -64,14 +77,17 @@
 
 <section id="s-forgot" class="au-s" hidden>
 <h1>パスワードの再設定</h1>
-<p class="au-lead">登録したメールアドレスを入れてください。再設定用のURLをお送りします（30分有効）。</p>
+<p class="au-lead">登録のときに保存した<strong>復旧コード</strong>（例：ABCDE-FGHJK-…）を使って、新しいパスワードを決めます。</p>
 <form id="f-forgot" novalidate>
-<label>メールアドレス<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<label>メールアドレス<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
+<label>復旧コード<input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required></label>
+<label>新しいパスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
 <div class="ts" data-action="forgot"></div>
 <p class="au-err" role="alert"></p>
-<button class="au-btn" type="submit">再設定のメールを送る</button>
+<button class="au-btn" type="submit">パスワードを再設定する</button>
 </form>
-<p class="au-ok" role="status"></p>
+<p class="au-hint">復旧コードをなくし、パスワードも分からない場合は、<a href="https://bpi.genomix.co.jp/info#contact" target="_blank" rel="noopener">お問い合わせ</a>からご連絡ください。本人確認のうえ対応します。</p>
 <p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
 
@@ -124,6 +140,11 @@
 <p class="au-hint tf-left"></p>
 <form id="f-tf-off" novalidate><label>パスワード<input type="password" name="password" autocomplete="current-password"></label><label>6桁のコード、または予備コード<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="11"></label><p class="au-err" role="alert"></p><button class="au-btn au-btn-o" type="submit">2段階認証を解除する</button></form>
 </div>
+</details>
+<details class="ac-d" id="d-rec"><summary>復旧コード（パスワードを忘れたとき用）<span class="ac-badge" id="rec-badge"></span></summary>
+<p class="au-hint">パスワードを忘れたときに、自分で再設定するためのコードです。作り直すと、前のコードは使えなくなります。</p>
+<form id="f-recnew" novalidate><label>今のパスワード<input type="password" name="password" autocomplete="current-password"></label><p class="au-err" role="alert"></p><button class="au-btn au-btn-o" type="submit">復旧コードを作り直す</button></form>
+<div id="recnew-out" hidden><p class="au-hint"><strong>新しい復旧コード</strong>：この画面を閉じると二度と表示されません。保存してください。</p><pre class="tf-list recnew-code"></pre></div>
 </details>
 <details class="ac-d"><summary>記録を書き出す</summary>
 <p class="au-hint">保存しているすべての記録と写真を、1つのファイル（JSON形式）でダウンロードします。健康に関する情報が含まれるので、保存先に注意してください。</p>

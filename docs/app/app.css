@@ -86,3 +86,5 @@ html,body{height:100%;background:#F3F4EF}
 .tf-secret{text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em;word-break:break-all;margin:0 0 12px}
 .tf-list{margin:6px 0 10px;padding:12px;background:#F7F8F3;border:1px solid #DADDD2;border-radius:10px;font-family:ui-monospace,Menlo,monospace;font-size:15px;line-height:1.8;text-align:center}
 .ac-d .au-btn{margin-bottom:14px}
+.rec-code{margin:14px 0 10px;padding:16px 12px;background:#F7F8F3;border:2px solid #2F4A3A;border-radius:12px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(15px,4.6vw,19px);font-weight:700;letter-spacing:.04em;line-height:1.6;text-align:center;white-space:pre-wrap;word-break:break-all}
+#b-rec-copy{margin-bottom:12px}

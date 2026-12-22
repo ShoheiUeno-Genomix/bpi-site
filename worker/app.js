@@ -1,4 +1,4 @@
-// BPI ブラウザ版アプリのサーバー側（会員登録・ログイン・メール確認・データ保存）
+// BPI ブラウザ版アプリのサーバー側（会員登録・ログイン・データ保存）。2026-12-22 確認メールをやめ、復旧コード方式に
 // - パスワード：ペッパー付き PBKDF2-SHA256（Workers の上限 100,000 回）
 // - セッション：__Host- クッキー（HttpOnly・Secure・SameSite=Lax）。DB にはトークンの SHA-256 だけ
 // - 利用者のデータ：利用者ごとのデータ鍵（AES-256-GCM）で暗号化。データ鍵はマスター鍵で包んで保存
@@ -144,7 +144,7 @@ async function schema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`),
   ]);
   // 追加の列（既存のDBにも足す）
-  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_pending_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_enabled_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_last_step INTEGER', 'ALTER TABLE users ADD COLUMN recovery_json TEXT']) {
+  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_pending_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_enabled_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_last_step INTEGER', 'ALTER TABLE users ADD COLUMN recovery_json TEXT', 'ALTER TABLE users ADD COLUMN pw_recovery TEXT']) {
     try { await db.prepare(sql).run(); } catch (e) { /* すでにある */ }
   }
   schemaReady = true;
@@ -210,6 +210,8 @@ async function turnstileOk(env, token, ip, action) {
 
 // ---------- メール ----------
 async function sendMail(env, to, subject, text) {
+  // 2026-12-22：メール送信は使わない（無料プランのまま運用するため）。MAIL_ON=1 を設定したときだけ送る
+  if (env.MAIL_ON !== '1') return false;
   const from = env.APP_FROM || 'noreply@form.genomix.co.jp';
   try {
     await env.EMAIL.send({ to, from: { email: from, name: 'BirthPrep Intelligence' }, subject, text });
@@ -282,6 +284,7 @@ export async function handleApp(request, env, url) {
     if (p === '/api/auth/peek' && m === 'POST') return await peek(request, env, ip);
     if (p === '/api/auth/2fa/login' && m === 'POST') return await twofaLogin(request, env, ip);
     if (p === '/api/auth/login' && m === 'POST') return await login(request, env, ip);
+    if (p === '/api/auth/recover' && m === 'POST') return await recover(request, env, ip);
     if (p === '/api/auth/forgot' && m === 'POST') return await forgot(request, env, ip);
     if (p === '/api/auth/reset' && m === 'POST') return await reset(request, env, ip);
 
@@ -290,7 +293,7 @@ export async function handleApp(request, env, url) {
       if (!cur) return err('ログインしてください。', 401);
       let code = cur.user.partner_code;
       if (!code) { code = newPartnerCode(); await env.DB.prepare('UPDATE users SET partner_code = ? WHERE id = ? AND partner_code IS NULL').bind(code, cur.user.id).run(); }
-      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code, twofa: !!cur.user.totp_enabled_at, recoveryLeft: cur.user.totp_enabled_at ? JSON.parse(cur.user.recovery_json || '[]').length : 0 });
+      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code, twofa: !!cur.user.totp_enabled_at, recoveryLeft: cur.user.totp_enabled_at ? JSON.parse(cur.user.recovery_json || '[]').length : 0, hasPwRecovery: !!cur.user.pw_recovery });
     }
     if (!cur) return err('ログインしてください。', 401);
     const u = cur.user;
@@ -304,6 +307,7 @@ export async function handleApp(request, env, url) {
       return json({ ok: true }, 200, { 'Set-Cookie': setCookie('x', 0) });
     }
     if (p === '/api/auth/password' && m === 'POST') return await changePassword(request, env, u);
+    if (p === '/api/auth/recovery/new' && m === 'POST') return await newRecovery(request, env, u);
     if (p === '/api/auth/delete' && m === 'POST') return await deleteAccount(request, env, u);
     if (p === '/api/auth/2fa/setup' && m === 'POST') return await twofaSetup(request, env, u);
     if (p === '/api/auth/2fa/enable' && m === 'POST') return await twofaEnable(request, env, u);
@@ -325,35 +329,83 @@ export async function handleApp(request, env, url) {
   }
 }
 
+function newPwRecovery() {
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  return Array.from(rand(20), (x) => A[x % A.length]).join('').replace(/(.{5})(?=.)/g, '$1-');
+}
+const normRecovery = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+async function setPwRecovery(env, userId) {
+  const code = newPwRecovery();
+  await env.DB.prepare('UPDATE users SET pw_recovery = ? WHERE id = ?').bind(await hmac(env, 'pwrec:' + userId + ':' + normRecovery(code)), userId).run();
+  return code;
+}
+
 async function signup(req, env, ip) {
-  // 1段目：メールアドレスと同意だけを受け取り、確認メールを送る（パスワードは確認後に決める＝他人の先回り登録を防ぐ）
+  // 2026-12-22：確認メールなし。メールアドレス＋パスワード＋同意で登録し、そのまま使い始める。
+  // パスワードを忘れたときのために「復旧コード」を1回だけ表示する
   if (await limited(env, 'signup:' + ip, 10, 3600)) return err('短時間に操作が続いたため、しばらくお待ちください。', 429);
   const b = await readJson(req);
   if (!(await turnstileOk(env, b.turnstile, ip, 'signup'))) return err('確認に失敗しました。もう一度お試しください。');
   const email = String(b.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) return err('メールアドレスの形式を確認してください。');
   if (!b.agreeTerms || !b.agreeHealth) return err('利用規約・プライバシーポリシーと、健康に関する情報の取り扱いへの同意が必要です。');
+  const prob = passwordProblem(b.password, email);
+  if (prob) return err(prob);
+  if (await pwned(b.password)) return err('このパスワードは過去に流出したパスワードの一覧に含まれています。別のパスワードにしてください。');
   const eh = await hmac(env, 'email:' + email);
-  if (await limited(env, 'signup-mail:' + eh, 5, 3600)) return json({ ok: true });
-  const exist = await env.DB.prepare('SELECT id, verified_at FROM users WHERE email_hmac = ?').bind(eh).first();
-  if (exist) {
-    // 登録済みでも同じ応答を返す（登録の有無を外から分からないようにする）
-    if (exist.verified_at) {
-      await sendMail(env, email, '【BPI】このメールアドレスはすでに登録されています',
-        `このメールアドレスで新規登録の操作がありましたが、すでに登録済みです。\n\nログインはこちら：${ORIGIN}/\nパスワードを忘れた場合：${ORIGIN}/#forgot` + FOOT);
-    } else {
-      await env.DB.prepare('UPDATE users SET consent_ver = ?, consent_at = ? WHERE id = ?').bind(CONSENT_VERSION, now(), exist.id).run();
-      await sendVerify(env, exist.id, email);
-    }
-    return json({ ok: true });
-  }
-  const id = b64url(rand(16));
+  const exist = await env.DB.prepare('SELECT id, pw_hash FROM users WHERE email_hmac = ?').bind(eh).first();
+  if (exist && exist.pw_hash) return err('このメールアドレスはすでに登録されています。ログインしてください。');
   const t = now();
-  const dek = await newDek(env, id);
-  await env.DB.prepare(`INSERT INTO users (id, email_hmac, email_enc, dek_wrapped, dek_iv, created_at, consent_ver, consent_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, eh, await encryptEmail(env, email), dek.wrapped, dek.iv, t, CONSENT_VERSION, t).run();
-  await sendVerify(env, id, email);
-  return json({ ok: true });
+  const salt = b64(rand(16));
+  const ph = await hashPassword(env, b.password, salt, PBKDF2_ITER);
+  let id;
+  if (exist) {
+    // 旧方式（確認メール）の途中で止まっていた登録を完了させる
+    id = exist.id;
+    await env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ?, pw_iter = ?, pw_changed_at = ?, verified_at = ?, consent_ver = ?, consent_at = ? WHERE id = ?')
+      .bind(ph, salt, PBKDF2_ITER, t, t, CONSENT_VERSION, t, id).run();
+  } else {
+    id = b64url(rand(16));
+    const dek = await newDek(env, id);
+    await env.DB.prepare(`INSERT INTO users (id, email_hmac, email_enc, pw_hash, pw_salt, pw_iter, pw_changed_at, dek_wrapped, dek_iv, verified_at, created_at, consent_ver, consent_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, eh, await encryptEmail(env, email), ph, salt, PBKDF2_ITER, t, dek.wrapped, dek.iv, t, t, CONSENT_VERSION, t).run();
+  }
+  const recovery = await setPwRecovery(env, id);
+  return json({ ok: true, recovery }, 200, { 'Set-Cookie': await startSession(env, id) });
+}
+
+// 復旧コードでパスワードを再設定する（メールを使わない）
+async function recover(req, env, ip) {
+  if (await limited(env, 'recover:' + ip, 10, 3600)) return err('しばらくお待ちください。', 429);
+  const b = await readJson(req);
+  if (!(await turnstileOk(env, b.turnstile, ip, 'forgot'))) return err('確認に失敗しました。もう一度お試しください。');
+  const email = String(b.email || '').trim().toLowerCase();
+  const BAD = 'メールアドレスか復旧コードが違います。';
+  if (!EMAIL_RE.test(email)) return err(BAD);
+  const eh = await hmac(env, 'email:' + email);
+  if (await limited(env, 'recover-mail:' + eh, 5, 3600)) return err('しばらくお待ちください。', 429);
+  const u = await env.DB.prepare('SELECT id, pw_recovery FROM users WHERE email_hmac = ?').bind(eh).first();
+  const code = normRecovery(b.code);
+  if (!u || !u.pw_recovery || code.length !== 20 || !timingSafeEqual(await hmac(env, 'pwrec:' + u.id + ':' + code), u.pw_recovery)) return err(BAD);
+  const prob = passwordProblem(b.password, email);
+  if (prob) return err(prob);
+  if (await pwned(b.password)) return err('このパスワードは過去に流出したパスワードの一覧に含まれています。別のパスワードにしてください。');
+  const salt = b64(rand(16));
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ?, pw_iter = ?, failed = 0, locked_until = 0, pw_changed_at = ? WHERE id = ?')
+      .bind(await hashPassword(env, b.password, salt, PBKDF2_ITER), salt, PBKDF2_ITER, now(), u.id),
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id),
+  ]);
+  const recovery = await setPwRecovery(env, u.id); // 使った復旧コードは無効にして、新しいものを出す
+  return json({ ok: true, recovery });
+}
+
+// ログイン中に、パスワードを確かめて復旧コードを作り直す
+async function newRecovery(req, env, u) {
+  if (await limited(env, 'recnew:' + u.id, 10, 3600)) return err('しばらくお待ちください。', 429);
+  const b = await readJson(req);
+  if (!timingSafeEqual(await hashPassword(env, String(b.password || ''), u.pw_salt, u.pw_iter), u.pw_hash)) return err('パスワードが違います。');
+  return json({ ok: true, recovery: await setPwRecovery(env, u.id) });
 }
 
 // URL が有効かだけを確かめる（使用済みにはしない）
