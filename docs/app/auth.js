@@ -37,6 +37,8 @@
   const tsReset = (a) => { try { if (window.turnstile && tsIds[a] != null) window.turnstile.reset(tsIds[a]); } catch (e) {} };
   let mail = false; // メール確認あり（サーバーの設定で決まる）
   let ticket = null;
+  const PW_RULE = 'パスワードは8文字以上で、英字の大文字と小文字を両方入れてください。';
+  const pwBad = (v) => [...v].length < 8 || !/[A-Z]/.test(v) || !/[a-z]/.test(v);
   let token = null, lastEmail = '';
 
   function show(id) {
@@ -79,7 +81,7 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
-    if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
+    if (pwBad(f.password.value)) { er.textContent = PW_RULE; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/signup', { email, password: f.password.value, agreeTerms: true, agreeHealth: true, turnstile: await tsToken('signup') }); busy(f, false); tsReset('signup');
@@ -140,7 +142,7 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim(), code = f.code.value.trim();
     if (!email || !code) { er.textContent = 'メールアドレスと復旧コードを入れてください。'; return; }
-    if ([...f.password.value].length < 15) { er.textContent = '新しいパスワードは15文字以上にしてください。'; return; }
+    if (pwBad(f.password.value)) { er.textContent = PW_RULE; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/recover', { email, code, password: f.password.value, turnstile: await tsToken('forgot') }); busy(f, false); tsReset('forgot');
     if (!r.ok) { er.textContent = errOf(r); return; }
@@ -150,7 +152,7 @@
 
   $('#f-reset').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
-    if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
+    if (pwBad(f.password.value)) { er.textContent = PW_RULE; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/reset', { token, password: f.password.value }); busy(f, false);
     if (!r.ok) { er.textContent = errOf(r); return; }
@@ -165,7 +167,7 @@
   }
   $('#f-verify').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
-    if ([...f.password.value].length < 15) { er.textContent = 'パスワードは15文字以上にしてください。'; return; }
+    if (pwBad(f.password.value)) { er.textContent = PW_RULE; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/verify', { token, password: f.password.value }); busy(f, false);
     if (!r.ok) { er.textContent = errOf(r); return; }
@@ -251,7 +253,7 @@
 
   $('#f-pw').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f), ok = $('.au-ok', f); er.textContent = ''; ok.textContent = '';
-    if ([...f.password.value].length < 15) { er.textContent = '新しいパスワードは15文字以上にしてください。'; return; }
+    if (pwBad(f.password.value)) { er.textContent = PW_RULE; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/password', { current: f.current.value, password: f.password.value }); busy(f, false);
     if (!r.ok) { er.textContent = errOf(r); return; }

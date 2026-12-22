@@ -112,7 +112,7 @@ async function pwned(password) {
   } catch { return false; }
 }
 function passwordProblem(pw, email) {
-  if (typeof pw !== 'string' || [...pw].length < 15) return 'パスワードは15文字以上にしてください。';
+  if (typeof pw !== 'string' || [...pw].length < 8 || !/[A-Z]/.test(pw) || !/[a-z]/.test(pw)) return 'パスワードは8文字以上で、英字の大文字と小文字を両方入れてください。';
   if (pw.length > 128) return 'パスワードは128文字以内にしてください。';
   if (email && pw.toLowerCase().includes(email.split('@')[0].toLowerCase()) && email.split('@')[0].length >= 4) return 'パスワードにメールアドレスの一部を含めないでください。';
   if (/^(.)\1+$/.test(pw)) return '同じ文字だけのパスワードは使えません。';

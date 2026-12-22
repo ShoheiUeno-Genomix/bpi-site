@@ -45,8 +45,8 @@
 <p class="au-lead">メールアドレスとパスワードを決めるだけで、すぐに使いはじめられます。</p>
 <form id="f-signup" novalidate>
 <label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
-<label>パスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
-<p class="au-hint">単語を3〜4つつなげた長めのフレーズがおすすめです。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
+<label>パスワード（8文字以上、大文字と小文字を両方）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-hint">英字の大文字と小文字を、それぞれ1文字以上入れてください。長いほど安全です。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
 <label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
 <label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナーご本人の同意を当社が確認してから入力します</span></label>
@@ -80,8 +80,8 @@
 <h1>パスワードを決める</h1>
 <p class="au-lead v-msg">メールアドレスの確認ができました。ログインに使うパスワードを決めてください。</p>
 <form id="f-verify" novalidate>
-<label>パスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
-<p class="au-hint">単語を3〜4つつなげた長めのフレーズがおすすめです。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
+<label>パスワード（8文字以上、大文字と小文字を両方）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<p class="au-hint">英字の大文字と小文字を、それぞれ1文字以上入れてください。長いほど安全です。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">登録を完了する</button>
@@ -109,7 +109,7 @@
 <form id="f-forgot" novalidate>
 <label>メールアドレス<input type="email" name="email" autocomplete="username" inputmode="email" required></label>
 <label>復旧コード<input type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required></label>
-<label>新しいパスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<label>新しいパスワード（8文字以上、大文字と小文字を両方）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
 <div class="ts" data-action="forgot"></div>
 <p class="au-err" role="alert"></p>
@@ -122,7 +122,7 @@
 <section id="s-reset" class="au-s" hidden>
 <h1>新しいパスワード</h1>
 <form id="f-reset" novalidate>
-<label>新しいパスワード（15文字以上）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="15" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
+<label>新しいパスワード（8文字以上、大文字と小文字を両方）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">パスワードを変更する</button>
@@ -181,7 +181,7 @@
 <details class="ac-d"><summary>パスワードを変更する</summary>
 <form id="f-pw" novalidate>
 <label>今のパスワード<input type="password" name="current" autocomplete="current-password"></label>
-<label>新しいパスワード（15文字以上）<input type="password" name="password" autocomplete="new-password"></label>
+<label>新しいパスワード（8文字以上、大文字と小文字を両方）<input type="password" name="password" autocomplete="new-password"></label>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password"></label>
 <p class="au-err" role="alert"></p><p class="au-ok" role="status"></p>
 <button class="au-btn" type="submit">変更する</button>
