@@ -14,7 +14,7 @@
   function tsInit() {
     if (!TS_KEY || window.turnstile) return;
     window.__tsReady = () => document.querySelectorAll('.ts').forEach((el) => {
-      tsIds[el.dataset.action] = window.turnstile.render(el, { sitekey: TS_KEY, action: el.dataset.action, appearance: 'interaction-only', language: 'ja' });
+      tsIds[el.dataset.k || el.dataset.action] = window.turnstile.render(el, { sitekey: TS_KEY, action: el.dataset.action, appearance: 'interaction-only', language: 'ja' });
     });
     const sc = document.createElement('script');
     sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';
@@ -22,6 +22,7 @@
   }
   const tsToken = (a) => { try { return window.turnstile && tsIds[a] != null ? window.turnstile.getResponse(tsIds[a]) : undefined; } catch (e) { return undefined; } };
   const tsReset = (a) => { try { if (window.turnstile && tsIds[a] != null) window.turnstile.reset(tsIds[a]); } catch (e) {} };
+  let mail = false; // メール確認あり（サーバーの設定で決まる）
   let ticket = null;
   let token = null, lastEmail = '';
 
@@ -34,8 +35,9 @@
   }
   function route() {
     const h = location.hash.replace('#', '');
-    if (h === 'signup') show('s-signup');
-    else if (h === 'forgot') show('s-forgot');
+    if (h === 'signup') show(mail ? 's-signup-m' : 's-signup');
+    else if (h === 'forgot') show(mail ? 's-forgot-m' : 's-forgot');
+    else if (h === 'recover') show('s-forgot');
     else show('s-login');
   }
   const busy = (form, on) => { const b = form.querySelector('[type=submit]'); if (b) b.disabled = on; };
@@ -84,6 +86,25 @@
   });
   $('#b-rec-go').addEventListener('click', () => { $('.rec-code').textContent = ''; if (recThen) startApp(); else { location.hash = 'login'; show('s-login'); } });
 
+  $('#f-signup-m').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    const email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
+    if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true, turnstile: tsToken('signup-m') }); busy(f, false); tsReset('signup-m');
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    lastEmail = email; f.reset(); $('.sent-to').textContent = email; show('s-sent');
+  });
+
+  $('#f-forgot-m').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    const email = f.email.value.trim();
+    if (!email) { er.textContent = 'メールアドレスを入れてください。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email, turnstile: tsToken('forgot-m') }); busy(f, false); tsReset('forgot-m');
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    $('#s-forgot-m .au-ok').textContent = '登録があるアドレスであれば、再設定のメールをお送りしました。メールのURLを開いてください。';
+  });
+
   $('#f-2fa').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const code = f.code.value.trim();
@@ -96,8 +117,8 @@
 
   $('#b-resend').addEventListener('click', async (e) => {
     const b = e.target; b.disabled = true;
-    await api('POST', '/api/auth/resend', { email: lastEmail });
-    $('#s-sent .au-ok').textContent = '送り直しました（未確認のアドレスの場合）。';
+    const r = await api('POST', '/api/auth/resend', { email: lastEmail });
+    $('#s-sent .au-ok').textContent = r.ok ? '送り直しました（未確認のアドレスの場合）。' : errOf(r);
     setTimeout(() => { b.disabled = false; }, 30000);
   });
 
@@ -155,7 +176,7 @@
     $('.pc-code').textContent = me.j.partnerCode || '';
     tfState(me.j.twofa, me.j.recoveryLeft);
     $('#rec-badge').textContent = me.j.hasPwRecovery ? '発行済み' : '未発行';
-    if (!me.j.hasPwRecovery) $('#d-rec').open = true;
+    if (!me.j.hasPwRecovery && !me.j.emailOk) $('#d-rec').open = true;
     const body = 'BPI（BirthPrep Intelligence）の個人情報の取扱いについて\n\n私は、BPIのプライバシーポリシーを読み、次のことに同意します。\n・パートナー（会員）が、私の妊娠・出産や健康に関する情報（出産予定日、出産予定の医療機関、働き方、体重、食事、妊婦健診の結果、医師の説明、医療費、写真など）をBPIに記録し、会員のアカウントで閲覧すること\n・GENOMIX合同会社が、BPIの提供と安全な運営のためにこれらの情報を取り扱うこと\n・保存と処理に米国のCloudflare, Inc.のサービスが使われ、日本国外で保存または処理されることがあること\n\n同意用コード：' + (me.j.partnerCode || '') + '\nお名前：\n会員の呼び方（例：夫）：\n\n同意はいつでも撤回できることを理解しています。';
     $('.pc-mail').setAttribute('href', 'mailto:info@genomix.co.jp?subject=' + encodeURIComponent('【BPI】パートナー本人の同意（' + (me.j.partnerCode || '') + '）') + '&body=' + encodeURIComponent(body));
     if (!started) { started = true; FT.start(Component); }
@@ -231,12 +252,15 @@
   });
 
   // ---- 入口 ----
+  (async () => {
+  const cf = await api('GET', '/api/auth/config'); mail = !!cf.j.mail;
   tsInit();
   const m = location.hash.match(/^#t=([A-Za-z0-9_-]{30,60})$/);
   if (m) { token = m[1]; history.replaceState(null, '', location.pathname); }
   if (token && location.pathname.startsWith('/verify')) doVerify();
   else if (token && location.pathname.startsWith('/reset')) { show('s-reset'); api('POST', '/api/auth/peek', { token, kind: 'reset' }).then(r => { if (!r.ok) { $('#f-reset').hidden = true; $('#s-reset .au-ok').innerHTML = 'このURLは無効か、有効期限が切れています。<a href="/#forgot">もう一度再設定のメールを送る</a>'; } }); }
   else startApp();
+  })();
   window.addEventListener('hashchange', () => { if (auth.hidden) return; route(); });
   void call;
 })();

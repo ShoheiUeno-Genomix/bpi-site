@@ -12,7 +12,7 @@ const NAME_KEY = "お名前";
 const EMAIL_KEY = "メールアドレス";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/contact") {
       if (request.method !== "POST") {
@@ -21,7 +21,7 @@ export default {
       return handleContact(request, env, url);
     }
     const isAppHost = url.hostname === APP_HOST || (env.DEV_APP_HOST && url.hostname === env.DEV_APP_HOST);
-    if (isAppHost) return appHost(request, env, url);
+    if (isAppHost) return appHost(request, env, url, ctx);
     // 紹介サイト側では会員用のAPIを受け付けない。/app はアプリのドメインへ
     if (url.pathname.startsWith("/api/auth/") || url.pathname.startsWith("/api/app/")) {
       return new Response("Not Found", { status: 404 });
@@ -113,9 +113,9 @@ const APP_CSP = [
   "form-action 'self'",
   "object-src 'none'",
 ].join("; ");
-async function appHost(request, env, url) {
+async function appHost(request, env, url, ctx) {
   const path = url.pathname;
-  if (path.startsWith("/api/")) return handleApp(request, env, url);
+  if (path.startsWith("/api/")) return handleApp(request, env, url, ctx);
   if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain" } });
   if (path.startsWith("/legal/")) return Response.redirect("https://bpi.genomix.co.jp" + path, 302);
   const isAsset = path.startsWith("/app/") && /\.(js|css|webp|jpg|png|svg|woff2|ico)$/.test(path);

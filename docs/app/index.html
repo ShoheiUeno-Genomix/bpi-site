@@ -9,7 +9,7 @@
 <title>BirthPrep Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/app/app.css?v=21afe9d8fb">
+<link rel="stylesheet" href="/app/app.css?v=86da9237f9">
 </head>
 <body>
 <main id="auth" class="au" hidden>
@@ -38,6 +38,20 @@
 <button class="au-btn" type="submit">ログイン</button>
 </form>
 <p class="au-links"><a href="#login">最初からやり直す</a></p>
+</section>
+
+<section id="s-signup-m" class="au-s" hidden>
+<h1>新規登録</h1>
+<p class="au-lead">メールアドレスを入れてください。確認のためのURLをお送りします。URLを開いたら、パスワードを決めて登録が完了します。</p>
+<form id="f-signup-m" novalidate>
+<label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
+<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナーご本人の同意を当社が確認してから入力します</span></label>
+<div class="ts" data-action="signup" data-k="signup-m"></div>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">確認メールを送る</button>
+</form>
+<p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
 
 <section id="s-signup" class="au-s" hidden>
@@ -70,7 +84,7 @@
 <section id="s-sent" class="au-s" hidden>
 <h1>確認メールを送りました</h1>
 <p class="au-lead"><strong class="sent-to"></strong> 宛てに、確認のURLをお送りしました。メールのURLを開いて、パスワードを決めると登録が完了します（24時間有効）。</p>
-<p class="au-hint">数分たっても届かない場合は、迷惑メールのフォルダと、アドレスの入力ミスがないかをご確認ください。送信元は noreply@form.genomix.co.jp です。</p>
+<p class="au-hint">数分たっても届かない場合は、迷惑メールのフォルダと、アドレスの入力ミスがないかをご確認ください。送信元は noreply@mail.bpi.genomix.co.jp です。</p>
 <button class="au-btn au-btn-o" type="button" id="b-resend">確認メールをもう一度送る</button>
 <p class="au-ok" role="status"></p>
 <p class="au-links"><a href="#login">ログイン画面へ</a></p>
@@ -87,6 +101,20 @@
 <button class="au-btn" type="submit">登録を完了する</button>
 </form>
 <p class="au-links v-bad" hidden><a href="#signup">新規登録の画面へ</a></p>
+</section>
+
+<section id="s-forgot-m" class="au-s" hidden>
+<h1>パスワードの再設定</h1>
+<p class="au-lead">登録したメールアドレスを入れてください。再設定用のURLをお送りします（30分有効）。</p>
+<form id="f-forgot-m" novalidate>
+<label>メールアドレス<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<div class="ts" data-action="forgot" data-k="forgot-m"></div>
+<p class="au-err" role="alert"></p>
+<button class="au-btn" type="submit">再設定のメールを送る</button>
+</form>
+<p class="au-ok" role="status"></p>
+<p class="au-links"><a href="#recover">復旧コードで再設定する</a></p>
+<p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
 
 <section id="s-forgot" class="au-s" hidden>
@@ -1082,8 +1110,8 @@
 </div>
 </template>
 </div>
-<script src="/app/bpi.js?v=21afe9d8fb"></script>
-<script src="/app/qrcode.js?v=21afe9d8fb"></script>
-<script src="/app/auth.js?v=21afe9d8fb"></script>
+<script src="/app/bpi.js?v=86da9237f9"></script>
+<script src="/app/qrcode.js?v=86da9237f9"></script>
+<script src="/app/auth.js?v=86da9237f9"></script>
 </body>
 </html>

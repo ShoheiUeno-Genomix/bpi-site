@@ -144,7 +144,7 @@ async function schema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`),
   ]);
   // 追加の列（既存のDBにも足す）
-  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_pending_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_enabled_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_last_step INTEGER', 'ALTER TABLE users ADD COLUMN recovery_json TEXT', 'ALTER TABLE users ADD COLUMN pw_recovery TEXT']) {
+  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_pending_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_enabled_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_last_step INTEGER', 'ALTER TABLE users ADD COLUMN recovery_json TEXT', 'ALTER TABLE users ADD COLUMN pw_recovery TEXT', 'ALTER TABLE users ADD COLUMN email_ok_at INTEGER']) {
     try { await db.prepare(sql).run(); } catch (e) { /* すでにある */ }
   }
   schemaReady = true;
@@ -209,17 +209,40 @@ async function turnstileOk(env, token, ip, action) {
 }
 
 // ---------- メール ----------
+// メール送信（Resend の無料枠：1日100通・月3,000通）。
+// RESEND_API_KEY（Secret）と MAIL_FROM（変数）がそろったときだけ「メール確認あり」になる。
+// そろっていない間は、確認メールなし＋復旧コードの方式で動く。
+const MAIL_DAY_MAX = 95;     // 全体の1日の上限（UTCの日付で数える。Resend 側の上限は100）
+const MAIL_SIGNUP_MAX = 80;  // 新規登録はここで止め、残りをパスワード再設定とお知らせに残す
+const mailOn = (env) => !!(env.RESEND_API_KEY && env.MAIL_FROM);
+const mailDay = () => 'mailday:' + new Date().toISOString().slice(0, 10);
+async function mailCount(env) {
+  const r = await env.DB.prepare('SELECT n FROM rl WHERE k = ?').bind(mailDay()).first();
+  return r ? r.n : 0;
+}
+const MAIL_FULL = '本日お送りできるメールの上限に達しました。日本時間の午前9時を過ぎてから、もう一度お試しください。';
 async function sendMail(env, to, subject, text) {
-  // 2026-12-22：メール送信は使わない（無料プランのまま運用するため）。MAIL_ON=1 を設定したときだけ送る
-  if (env.MAIL_ON !== '1') return false;
-  const from = env.APP_FROM || 'noreply@form.genomix.co.jp';
-  try {
-    await env.EMAIL.send({ to, from: { email: from, name: 'BirthPrep Intelligence' }, subject, text });
-    return true;
-  } catch (e) {
-    console.log('mail failed', e && (e.code || e.message));
-    return false;
+  if (!mailOn(env)) return false;
+  const c = await env.DB.prepare('INSERT INTO rl (k, n, reset_at) VALUES (?, 1, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n').bind(mailDay(), now() + 2 * 86400000).first();
+  if (c.n > MAIL_DAY_MAX) { console.log('mail skipped: daily limit'); return false; }
+  const api = (env.DEV_ORIGIN && env.DEV_MAIL_API) || 'https://api.resend.com/emails';
+  const idem = b64url(rand(18)); // 再試行しても二重に届かないようにする
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(api, {
+        method: 'POST', signal: AbortSignal.timeout(8000),
+        headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': idem },
+        body: JSON.stringify({ from: `BirthPrep Intelligence <${env.MAIL_FROM}>`, to: [to], subject, text }),
+      });
+      if (r.ok) return true;
+      let name = ''; try { name = (await r.json()).name || ''; } catch { /* 本文なし */ }
+      console.log('mail failed', r.status, name); // 宛先や本文は記録しない
+      if (/quota/.test(name)) { await env.DB.prepare('UPDATE rl SET n = ? WHERE k = ?').bind(MAIL_DAY_MAX, mailDay()).run(); return false; }
+      if (r.status < 500 && r.status !== 429) return false;
+    } catch (e) { console.log('mail failed', e && e.name); }
+    if (i === 0) await new Promise((ok) => setTimeout(ok, 700));
   }
+  return false;
 }
 const FOOT = '\n\n――――――――――\nBirthPrep Intelligence（BPI）\n運営：GENOMIX合同会社\nhttps://bpi.genomix.co.jp/\nこのメールは送信専用です。お問い合わせは https://bpi.genomix.co.jp/info#contact から。\nお心当たりのない場合は、このメールを破棄してください。';
 
@@ -260,7 +283,7 @@ async function startSession(env, userId) {
 }
 
 // ---------- ルート ----------
-export async function handleApp(request, env, url) {
+export async function handleApp(request, env, url, ctx) {
   if (!env.DB) return err('準備中です。', 503);
   try { await keys(env); } catch { return err('準備中です。', 503); }
   await schema(env.DB);
@@ -278,14 +301,15 @@ export async function handleApp(request, env, url) {
   const ip = clientIp(request);
 
   try {
-    if (p === '/api/auth/signup' && m === 'POST') return await signup(request, env, ip);
+    if (p === '/api/auth/config' && m === 'GET') return json({ ok: true, mail: mailOn(env) });
+    if (p === '/api/auth/signup' && m === 'POST') return mailOn(env) ? await signupMail(request, env, ip) : await signup(request, env, ip);
     if (p === '/api/auth/verify' && m === 'POST') return await verify(request, env, ip);
-    if (p === '/api/auth/resend' && m === 'POST') return await resend(request, env, ip);
+    if (p === '/api/auth/resend' && m === 'POST') return await resend(request, env, ip, ctx);
     if (p === '/api/auth/peek' && m === 'POST') return await peek(request, env, ip);
     if (p === '/api/auth/2fa/login' && m === 'POST') return await twofaLogin(request, env, ip);
     if (p === '/api/auth/login' && m === 'POST') return await login(request, env, ip);
     if (p === '/api/auth/recover' && m === 'POST') return await recover(request, env, ip);
-    if (p === '/api/auth/forgot' && m === 'POST') return await forgot(request, env, ip);
+    if (p === '/api/auth/forgot' && m === 'POST') return await forgot(request, env, ip, ctx);
     if (p === '/api/auth/reset' && m === 'POST') return await reset(request, env, ip);
 
     const cur = await currentUser(request, env);
@@ -293,7 +317,7 @@ export async function handleApp(request, env, url) {
       if (!cur) return err('ログインしてください。', 401);
       let code = cur.user.partner_code;
       if (!code) { code = newPartnerCode(); await env.DB.prepare('UPDATE users SET partner_code = ? WHERE id = ? AND partner_code IS NULL').bind(code, cur.user.id).run(); }
-      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code, twofa: !!cur.user.totp_enabled_at, recoveryLeft: cur.user.totp_enabled_at ? JSON.parse(cur.user.recovery_json || '[]').length : 0, hasPwRecovery: !!cur.user.pw_recovery });
+      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code, twofa: !!cur.user.totp_enabled_at, recoveryLeft: cur.user.totp_enabled_at ? JSON.parse(cur.user.recovery_json || '[]').length : 0, hasPwRecovery: !!cur.user.pw_recovery, emailOk: !!cur.user.email_ok_at });
     }
     if (!cur) return err('ログインしてください。', 401);
     const u = cur.user;
@@ -338,6 +362,41 @@ async function setPwRecovery(env, userId) {
   const code = newPwRecovery();
   await env.DB.prepare('UPDATE users SET pw_recovery = ? WHERE id = ?').bind(await hmac(env, 'pwrec:' + userId + ':' + normRecovery(code)), userId).run();
   return code;
+}
+
+// メール確認あり：メールアドレスと同意だけを受け取り、確認URLを送る。パスワードはURLを開いた人が決める
+async function signupMail(req, env, ip) {
+  if (await limited(env, 'signup:' + ip, 10, 3600)) return err('短時間に操作が続いたため、しばらくお待ちください。', 429);
+  const b = await readJson(req);
+  if (!(await turnstileOk(env, b.turnstile, ip, 'signup'))) return err('確認に失敗しました。もう一度お試しください。');
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 254) return err('メールアドレスの形式を確認してください。');
+  if (!b.agreeTerms || !b.agreeHealth) return err('利用規約・プライバシーポリシーと、健康に関する情報の取り扱いへの同意が必要です。');
+  if ((await mailCount(env)) >= MAIL_SIGNUP_MAX) return err(MAIL_FULL, 503);
+  const eh = await hmac(env, 'email:' + email);
+  if (await limited(env, 'signup-mail:' + eh, 3, 3600)) return json({ ok: true });
+  const t = now();
+  // 確認しないまま7日たった登録は消す
+  await env.DB.prepare('DELETE FROM users WHERE verified_at IS NULL AND pw_hash IS NULL AND created_at < ?').bind(t - 7 * 86400000).run();
+  const exist = await env.DB.prepare('SELECT id, verified_at FROM users WHERE email_hmac = ?').bind(eh).first();
+  let sent;
+  if (exist && exist.verified_at) {
+    // 登録済みでも同じ応答を返す（登録の有無を外から分からないようにする）
+    sent = await sendMail(env, email, '【BPI】このメールアドレスはすでに登録されています',
+      `このメールアドレスで新規登録の操作がありましたが、すでに登録済みです。\n\nログインはこちら：${ORIGIN}/\nパスワードを忘れた場合：${ORIGIN}/#forgot` + FOOT);
+  } else {
+    let id = exist && exist.id;
+    if (id) await env.DB.prepare('UPDATE users SET consent_ver = ?, consent_at = ?, created_at = ? WHERE id = ?').bind(CONSENT_VERSION, t, t, id).run();
+    else {
+      id = b64url(rand(16));
+      const dek = await newDek(env, id);
+      await env.DB.prepare('INSERT INTO users (id, email_hmac, email_enc, dek_wrapped, dek_iv, created_at, consent_ver, consent_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, eh, await encryptEmail(env, email), dek.wrapped, dek.iv, t, CONSENT_VERSION, t).run();
+    }
+    sent = await sendVerify(env, id, email);
+  }
+  if (!sent) return err('確認メールを送れませんでした。しばらくしてから、もう一度お試しください。', 503);
+  return json({ ok: true });
 }
 
 async function signup(req, env, ip) {
@@ -443,21 +502,23 @@ async function verify(req, env, ip) {
   if (!row) return err('このURLは無効か、有効期限が切れています。新規登録の画面からもう一度メールを送ってください。');
   const salt = b64(rand(16));
   const t = now();
-  await env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ?, pw_iter = ?, pw_changed_at = ?, verified_at = COALESCE(verified_at, ?), failed = 0, locked_until = 0 WHERE id = ?')
-    .bind(await hashPassword(env, b.password, salt, PBKDF2_ITER), salt, PBKDF2_ITER, t, t, row.user_id).run();
+  await env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ?, pw_iter = ?, pw_changed_at = ?, verified_at = COALESCE(verified_at, ?), email_ok_at = ?, failed = 0, locked_until = 0 WHERE id = ?')
+    .bind(await hashPassword(env, b.password, salt, PBKDF2_ITER), salt, PBKDF2_ITER, t, t, t, row.user_id).run();
   await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.user_id).run();
   return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, row.user_id) });
 }
 
-async function resend(req, env, ip) {
+const later = (ctx, pr) => { const q = pr.catch((e) => console.log('later failed', e && e.name)); if (ctx && ctx.waitUntil) { ctx.waitUntil(q); return null; } return q; };
+async function resend(req, env, ip, ctx) {
   if (await limited(env, 'resend:' + ip, 5, 3600)) return err('しばらくお待ちください。', 429);
   const b = await readJson(req);
   const email = String(b.email || '').trim().toLowerCase();
+  if (mailOn(env) && (await mailCount(env)) >= MAIL_SIGNUP_MAX) return err(MAIL_FULL, 503);
   if (EMAIL_RE.test(email)) {
     const eh = await hmac(env, 'email:' + email);
     if (!(await limited(env, 'resend-mail:' + eh, 3, 3600))) {
       const u = await env.DB.prepare('SELECT id, verified_at FROM users WHERE email_hmac = ?').bind(eh).first();
-      if (u && !u.verified_at) await sendVerify(env, u.id, email);
+      if (u && !u.verified_at) await later(ctx, sendVerify(env, u.id, email));
     }
   }
   return json({ ok: true });
@@ -641,19 +702,20 @@ async function exportData(env, u) {
   return new Response(JSON.stringify(out, null, 1), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="bpi-export-' + new Date().toISOString().slice(0, 10) + '.json"', ...SEC_HEADERS } });
 }
 
-async function forgot(req, env, ip) {
+async function forgot(req, env, ip, ctx) {
+  if (!mailOn(env)) return err('復旧コードで再設定してください。');
   if (await limited(env, 'forgot:' + ip, 5, 3600)) return err('しばらくお待ちください。', 429);
   const b = await readJson(req);
   if (!(await turnstileOk(env, b.turnstile, ip, 'forgot'))) return err('確認に失敗しました。もう一度お試しください。');
   const email = String(b.email || '').trim().toLowerCase();
+  if ((await mailCount(env)) >= MAIL_DAY_MAX) return err(MAIL_FULL, 503);
   if (EMAIL_RE.test(email)) {
     const eh = await hmac(env, 'email:' + email);
     if (!(await limited(env, 'forgot-mail:' + eh, 3, 3600))) {
-      const u = await env.DB.prepare('SELECT id, verified_at FROM users WHERE email_hmac = ?').bind(eh).first();
-      if (u && u.verified_at) {
-        const t = await issueToken(env, u.id, 'reset', RESET_MIN);
-        await sendMail(env, email, '【BPI】パスワードの再設定',
-          `パスワード再設定のご依頼を受け付けました。\n\n下のURLを開いて、新しいパスワードを設定してください（${RESET_MIN}分有効・1回限り）。\n\n${ORIGIN}/reset#t=${t}\n\nご依頼に心当たりがない場合は、このメールを破棄してください。パスワードは変わりません。` + FOOT);
+      const u = await env.DB.prepare('SELECT id, email_ok_at FROM users WHERE email_hmac = ?').bind(eh).first();
+      if (u && u.email_ok_at) { // メールで本人確認が済んだ会員だけ（未確認の登録を他人が引き継げないようにする）
+        await later(ctx, issueToken(env, u.id, 'reset', RESET_MIN).then((t) => sendMail(env, email, '【BPI】パスワードの再設定',
+          `パスワード再設定のご依頼を受け付けました。\n\n下のURLを開いて、新しいパスワードを設定してください（${RESET_MIN}分有効・1回限り）。\n\n${ORIGIN}/reset#t=${t}\n\nご依頼に心当たりがない場合は、このメールを破棄してください。パスワードは変わりません。` + FOOT)));
       }
     }
   }
