@@ -136,6 +136,9 @@ CSS='''
 }
 @media (max-width:900px){.hc-b{padding:0 0 16px}.hc-t{padding:16px 16px 0}.hc-s,.more,.acts{margin-left:16px;margin-right:16px}.hc-s{padding-left:0}}
 '''
+def leaflet_css():  # 地図の装飾はページに組み込む（公開直後に404が端末へ残る事故を防ぐ）
+    s=open('css/leaflet.css').read(); s=re.sub(r'/\*.*?\*/','',s,flags=re.S); s=re.sub(r'\.leaflet-(?:control-layers-toggle|retina|default-icon-path)[^{]*\{[^}]*\}','',s)
+    return re.sub(r'\s*([{};,:])\s*',r'\1',re.sub(r'\s+',' ',s)).replace(';}','}')
 def card(h):
     n=h['navi']; x=DETAIL[n]; hosp=h['kind'].startswith('病院'); has=HAS[n].split(); ct,pts=ABOUT[n]
     town=h['addr'].replace('東京都世田谷区','')
@@ -189,8 +192,7 @@ def page(sub_page,old_notes):
     th='<th scope="col">医療機関</th>'+''.join(f'<th scope="col">{svg(p)}{E(s)}</th>' for _,s,_,p in FEATS)
     tr=''.join(f'<tr><th scope="row"><a href="#h{h["navi"]}">{E(h["name"])}</a></th>'+''.join('<td><i role="img" aria-label="あり"></i></td>' if k in HAS[h['navi']].split() else '<td><span aria-label="記載を確認できず">－</span></td>' for k,*_ in FEATS)+'</tr>' for h in HOSPITALS)
     fb=''.join(f'<button type="button" aria-pressed="false" data-f="{k}">{svg(p)}{E(s.replace(chr(10),""))}</button>' for k,s,_,p in FEATS)
-    body=f'''<link rel="stylesheet" href="css/leaflet.css?v=1.9.4">
-<div class="crumbs"><a href="index.html">トップ</a> ／ 世田谷区で出産できる医療機関</div>
+    body=f'''<div class="crumbs"><a href="index.html">トップ</a> ／ 世田谷区で出産できる医療機関</div>
 <div class="hs-top"><h1>世田谷区で出産できる<br>病院・産婦人科の一覧</h1>
 <p>世田谷区内で分娩を扱う{N}の医療機関を、地図と特徴で見比べられるページです。各施設の公式サイトと厚生労働省「出産なび」で確かめた事実だけを、同じ項目でまとめました（<span style="white-space:nowrap">{SITE_CHECKED}</span>確認）。</p></div>
 <section class="hsec" id="map"><h2>世田谷区の産婦人科マップ</h2><p class="sub">ピンを押すと、その施設の情報と道順が開きます。陣痛が来てから向かう場所なので、家からの近さも確かめておきましょう。</p>
@@ -219,4 +221,4 @@ window.hospReset=function(){{k='all';K.forEach(function(x){{on(x,x.dataset.k==='
 document.querySelectorAll('.hq a').forEach(function(a){{a.addEventListener('click',function(){{window.hospReset()}})}});}})();
 </script>
 <script src="js/leaflet.js?v=1.9.4" defer></script><script src="js/hospmap.js?v=1" defer></script>'''
-    return sub_page('世田谷区で出産できる病院・産婦人科の一覧と地図','世田谷区内で分娩を扱う医療機関を地図と特徴で比較',body,CSS+'.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hf li{position:relative}')
+    return sub_page('世田谷区で出産できる病院・産婦人科の一覧と地図','世田谷区内で分娩を扱う医療機関を地図と特徴で比較',body,leaflet_css()+CSS+'.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hf li{position:relative}')
