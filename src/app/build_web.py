@@ -56,6 +56,7 @@ import re as _re
 _n0 = len(tpl)
 tpl = _re.sub(r'スマホへの通知：毎晩20時ごろ.*?とき届きます）。', '予定日と締切が近づくと、このお知らせに表示されます。', tpl, flags=_re.S)
 assert len(tpl) < _n0  # ブラウザ版にスマホ通知はない
+tpl = tpl.replace('例：成育 / 経堂→成城学園前', '例：産婦人科 / 三軒茶屋→渋谷')
 for a, b in REPL:
     assert a in js, a
     js = js.replace(a, b)

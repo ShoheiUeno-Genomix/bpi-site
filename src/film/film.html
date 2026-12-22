@@ -1,0 +1,135 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:SJ;src:url(NotoSerifJP.ttf);font-weight:200 900}
+@font-face{font-family:GJ;src:url(NotoSansJP.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#122A22;font-family:GJ}
+#st{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0}
+#w{position:absolute;inset:0;perspective:2400px;transform-style:preserve-3d}
+.o{position:absolute;left:960px;top:540px;transform-style:flat}
+#ph{width:426px;height:880px;margin:-440px 0 0 -213px;border-radius:66px;background:#0B1411;padding:18px;box-shadow:0 0 0 2px #3d4a44 inset,0 60px 120px rgba(6,20,14,.38),0 18px 40px rgba(6,20,14,.25)}
+#scr{width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F3F4EF}
+#scr iframe{border:0;width:390px;height:844px;display:block;position:absolute;left:0;top:0}
+#fin{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(200,160,84,.55);border:3px solid rgba(255,255,255,.95);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.rip{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #C8A054}
+.cap{position:absolute;font-family:SJ;font-weight:800;line-height:1.3;letter-spacing:.01em;white-space:nowrap}
+.cap .l{display:block;overflow:hidden;padding:.02em .06em .1em 0}
+.cap .c{display:inline-block;will-change:transform}
+.card{position:absolute;background:#fff;border-radius:26px;box-shadow:0 26px 60px rgba(6,20,14,.28);font-weight:700;color:#1F3D33;white-space:nowrap;padding:22px 38px;font-size:44px}
+.big{position:absolute;font-weight:900;font-family:GJ;font-feature-settings:"tnum","palt";line-height:1;white-space:nowrap}
+#pc{width:1180px;height:738px;margin:-369px 0 0 -590px;border-radius:18px;overflow:hidden;box-shadow:0 60px 130px rgba(6,20,14,.45);background:#fff}
+#pc img{position:absolute;inset:0;width:100%;height:100%}
+#end{position:absolute;inset:0;background:#fff;overflow:hidden}
+</style>
+<div id="st"><div id="bgs"></div><div id="bk" style="position:absolute;inset:0"></div>
+<div id="w"><div class="o" id="pc"><img src="pc-chat.jpg"><img src="pc-form.jpg"><img src="pc-confirm.jpg"></div>
+<div class="o" id="ph"><div id="scr"><iframe id="f" src="/app"></iframe><div id="rips"></div><div id="fin"></div></div></div></div>
+<div id="fr" style="position:absolute;inset:0;perspective:1600px"></div><div id="cp"></div>
+<div id="end"><img id="hero" src="hero.png" style="position:absolute;left:0;top:0;width:1920px;transform-origin:78% 40%"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.75) 0,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 68%)"></div><div id="ec"></div><img id="logo" src="logo.png" style="position:absolute;left:190px"><div id="url" style="position:absolute;left:190px;font-weight:700;color:#fff;background:#1F3D33;border-radius:60px;padding:24px 56px;font-size:40px">ブラウザから、今すぐ。</div></div></div>
+<script>
+const $=q=>document.querySelector(q),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const E={o:x=>1-Math.pow(1-x,4),io:x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,b:x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2),l:x=>x,i:x=>x*x*x};
+const P=(t,a,b,e='o')=>E[e](cl((t-a)/(b-a)));
+function kf(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const a=k[i-1],b=k[i],p=E[b[2]||'io']((t-a[0])/(b[0]-a[0]));return Array.isArray(a[1])?a[1].map((v,j)=>v+(b[1][j]-v)*p):a[1]+(b[1]-a[1])*p}return k[k.length-1][1]}
+// 背景（円で広がる）
+const BG=[[-1,'#143027',960,540],[4.4,'#F4EFE3',960,560],[11,'#DCE5D3',1300,600],[17,'#1F3D33',620,640],[22,'#EAD9B0',960,900],[28.5,'#143027',900,300],[33,'#F4EFE3',1300,500],[40.5,'#C9D8BF',700,950]];
+$('#bgs').innerHTML=BG.map(b=>`<div class="bg" style="background:${b[1]}"></div>`).join('');
+// 文字
+function cap(host,a,b,x,y,sz,col,lines,al){const d=document.createElement('div');d.className='cap';d.style.cssText=`left:${x}px;top:${y}px;font-size:${sz}px;color:${col};text-align:${al||'left'}`;
+ d.innerHTML=lines.map(l=>`<span class="l">${[...l].map(c=>c=='['?'<b style="color:#B98A35;font-weight:900">':c==']'?'</b>':`<span class="c">${c}</span>`).join('')}</span>`).join('');host.append(d);return{a,b,d,c:[...d.querySelectorAll('.c')]}}
+const C=$('#cp'),G='#1F3D33',W='#fff';
+const CAPS=[cap(C,.25,2.05,0,450,120,W,['妊娠が、わかった。'],'center'),cap(C,2.15,3.5,0,390,120,W,['やることが、','いっせいに始まる。'],'center'),
+ cap(C,5.0,8.3,90,370,106,G,['予定日を','入れるだけ。']),cap(C,8.6,10.9,90,340,86,G,['[40週]ぶんの','段取りが、もう','組まれている。']),
+ cap(C,11.3,14.4,1050,340,104,G,['今日やることは、','[3つ]だけ。']),cap(C,14.6,16.9,1050,380,112,G,['まとめて、','AIに頼む。']),cap(C,17.6,21.8,560,60,92,W,['貼るだけで、AIが入力。']),
+ cap(C,22.4,28.3,130,250,104,G,['もらえるお金が、','ひと目で。']),
+ cap(C,28.9,32.8,1130,360,104,W,['出産までの','道のりが、','一枚に。']),
+ cap(C,33.4,40.3,130,250,104,G,['入れるたびに、','自動で合計。']),
+ cap(C,40.9,43.8,1090,360,112,G,['用意できたら、','チェック。'])];
+CAPS[0].d.style.width=CAPS[1].d.style.width='1920px';
+const EC=[cap($('#ec'),44.5,99,190,170,104,G,['ひとりで、','ぜんぶを','抱えなくていい。'])];
+function doCap(c,t){const on=t>c.a-.05&&t<c.b+.5;c.d.style.display=on?'':'none';if(!on)return;c.c.forEach((e,i)=>{const p=P(t,c.a+i*.035,c.a+i*.035+.6),q=P(t,c.b+i*.012,c.b+i*.012+.35,'i');e.style.transform=`translateY(${(1-p)*115-q*115}%) rotate(${(1-p)*8}deg)`})}
+// 飛び交うやること
+const TD=['妊娠届','給付金の申請','両親学級','妊婦健診','ネウボラ面接','入院バッグ','育休の届け出','医療費の領収書','保育園さがし','出生届','児童手当','チャイルドシート','ベビーベッド','限度額認定証','名づけ','検査の予約','里帰りの相談','内祝い'];
+const tds=TD.map((s,i)=>{const e=document.createElement('div');e.className='card';e.textContent=s;$('#bk').append(e);return e});$('#bk').style.perspective='1500px';
+// 前面の飛び出し
+function fr(html,css){const e=document.createElement('div');e.style.cssText='position:absolute;'+css;e.innerHTML=html;$('#fr').append(e);return e}
+const yen=n=>Math.round(n).toLocaleString('ja-JP');
+const F={d:fr('<div class="big" style="font-size:300px;color:#1F3D33;letter-spacing:-.04em"><span id="n1"></span><span style="font-size:110px;letter-spacing:0">日</span></div>','left:1240px;top:390px'),
+ m:fr('<div class="big" style="font-size:250px;color:#1F3D33;letter-spacing:-.05em"><span style="font-size:100px">約</span><span id="n2"></span><span style="font-size:110px;letter-spacing:0">万円</span></div>','left:120px;top:590px'),
+ y:fr('<div class="big" style="font-size:190px;color:#1F3D33;letter-spacing:-.04em">¥<span id="n3"></span></div>','left:120px;top:610px'),
+ chip:fr('<div class="card" style="font-size:34px;background:#C8A054;color:#fff">依頼文</div>','left:0;top:0')};
+const TI=[['ネウボラ面接',11.5],['領収書を記録',11.75],['両親学級',12.0]].map(([s,a],i)=>({a,e:fr(`<div class="card" style="position:relative;font-size:46px;padding:26px 44px"><span style="display:inline-block;width:38px;height:38px;border:4px solid #1F3D33;border-radius:50%;margin-right:24px;vertical-align:-5px"></span>${s}</div>`,`left:1090px;top:${690+i*0}px`),i}));
+const CK=['マタニティパジャマ','前開きの羽織り','産褥ショーツ'].map((s,i)=>fr(`<div class="card" style="position:relative;font-size:44px;padding:24px 44px"><svg width="46" height="46" viewBox="0 0 46 46" style="vertical-align:-10px;margin-right:20px"><circle cx="23" cy="23" r="23" fill="#4C7A2E"/><path d="M12 24l8 8 15-17" fill="none" stroke="#fff" stroke-width="5"/></svg>${s}</div>`,`left:1100px;top:${680+i*124}px`));
+// アプリ操作
+let D,B;const q=(s,n=0)=>D.querySelectorAll(s)[n];
+const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+const byT=(x,last)=>{const a=[...D.querySelectorAll('button,a,span,div,p')].filter(e=>vis(e)&&e.textContent.replace(/\s/g,'')===x);return last?a[a.length-1]:a[0]};
+const setV=(e,v)=>{const p=e.tagName=='SELECT'?B.HTMLSelectElement:B.HTMLInputElement;Object.getOwnPropertyDescriptor(p.prototype,'value').set.call(e,v);e.dispatchEvent(new B.Event('input',{bubbles:true}));e.dispatchEvent(new B.Event('change',{bubbles:true}))};
+const inp=s=>[...D.querySelectorAll(s)].filter(vis).pop();
+const main=()=>q('main.scroll'),sh=()=>[...D.querySelectorAll('.sh')].filter(vis).pop();
+const tab=n=>()=>[...D.querySelectorAll('nav button')][n];
+const has=x=>()=>{const a=[...D.querySelectorAll('button,summary,a')].filter(vis),n=e=>e.textContent.replace(/\s/g,'');return a.find(e=>n(e)===x)||a.filter(e=>n(e).includes(x)).pop()};
+const TAP=[ // [時刻, 対象, 押した時の動き(省略時はクリック)]
+ [6.0,()=>inp('input[type=date]'),e=>setV(e,'2027-07-10')],[7.1,has('次へ')],[8.2,has('はじめる')],
+ [13.4,()=>[...D.querySelectorAll('button')].filter(e=>vis(e)&&/両親学級（区・無料）/.test(e.textContent)).pop()],[16.6,has('依頼文をコピー')],
+ [22.6,tab(3)],[24.6,has('内訳')],
+ [33.5,tab(4)],[34.4,has('医療費')],[35.2,has('領収書を追加')],[36.0,()=>inp('input[placeholder*="渋谷"]'),e=>0],[37.1,()=>inp('input[placeholder*="5000"]'),e=>0],[38.4,has('追加する')],
+ [40.7,tab(1)],...[0,1,2].map(i=>[41.7+i*.6,()=>[...D.querySelectorAll('main button[aria-label="用意した"]')].filter(vis)[0]])];
+const ACT=[[21.9,()=>{__c().setState({sheet:null,aiOpen:null})}],[22.0,()=>{__c().setState({receipts:[{id:'r1',d:'2026-12-10',kind:'医療費',place:'産婦人科（健診）',amt:7200,img:''},{id:'r2',d:'2026-12-10',kind:'交通費',place:'三軒茶屋→渋谷',amt:580,img:''}]})}],
+ [28.7,()=>{__c().setState({tab:'road'});const m=SCR[8][2]();if(m)m.scrollTop=0}],[33.0,()=>0],
+ ...typ(36.1,()=>inp('input[placeholder*="渋谷"]'),'産婦人科',.16),...typ(37.2,()=>inp('input[placeholder*="5000"]'),'6500',.15)];
+function typ(t,f,s,d){return [...s].map((c,i)=>[t+i*d,()=>setV(f(),s.slice(0,i+1))])}
+const __c=()=>B.__bpi;
+const SCR=[[9.4,10.7,main,520],[11.0,11.8,main,0],[14.1,15.4,sh,470],[15.5,16.2,sh,150],[23.2,24.2,main,170],[25.2,26.6,main,430],[26.8,28.0,main,980],[29.6,32.4,()=>{const a=[...D.querySelectorAll('.scroll,main,main *')].filter(e=>vis(e)&&e.scrollHeight>e.clientHeight+40&&/auto|scroll/.test(B.getComputedStyle(e).overflowY));return a[0]},420],[38.6,39.4,main,0]];
+const mem=new Map(),done=new Set(),anim=new Map();
+let lastTab=null;
+window.setup=async()=>{D=$('#f').contentDocument;B=$('#f').contentWindow;const s=D.createElement('style');s.textContent='#sync{display:none!important}*{scrollbar-width:none!important}*:focus{outline:none!important}';D.head.append(s);
+ Object.defineProperty(B.navigator,'clipboard',{value:{writeText:async()=>{}},configurable:true});
+ const w=ms=>new Promise(r=>setTimeout(r,ms));has('はじめる')().click();await w(300);const I=()=>[...D.querySelectorAll('input')].filter(vis);setV(I()[0],'山田 太郎');await w(200);setV(I()[1],'あやさん');await w(200);has('次へ')().click();await w(600);setV(inp('input[type=date]'),'2027-08-20');await document.fonts.ready;await w(300)};
+let fp=[195,900];
+window.R=t=>{
+ // アプリ
+ ACT.forEach((a,i)=>{if(t>=a[0]&&!done.has('a'+i)){done.add('a'+i);a[1]()}});
+ TAP.forEach((a,i)=>{if(t>=a[0]&&!done.has('t'+i)){const e=a[1]();if(!e){console.log('NOTFOUND',a[0]);done.add('t'+i);return}const r=e.getBoundingClientRect();mem.set('r'+i,[r.x+Math.min(r.width/2,r.width-20),r.y+r.height/2]);done.add('t'+i);a[2]?a[2](e):e.click()}});
+ SCR.forEach((s,i)=>{if(t>=s[0]&&t<s[1]+.05){const e=s[2]();if(!e){console.log('NOSCR',s[0]);return}if(!mem.has('s'+i))mem.set('s'+i,e.scrollTop);const f=mem.get('s'+i);e.scrollTop=f+(s[3]-f)*P(t,s[0],s[1],'io')}});
+ B.getComputedStyle(D.body).opacity;
+ D.getAnimations().forEach(a=>{if(!anim.has(a)){anim.set(a,t);a.pause()}const ms=(t-anim.get(a))*1000,ee=a.effect.getComputedTiming().endTime;if(ms>=ee&&isFinite(ee))a.finish();else a.currentTime=ms});
+ // 指
+ let vi=0,pos=null,sc=1;const rp=[];
+ TAP.forEach((a,i)=>{const T=a[0];if(t>T-.55&&t<T+.4){let p=mem.get('r'+i);if(t<T){const e=a[1]();if(e){const r=e.getBoundingClientRect();p=[r.x+Math.min(r.width/2,r.width-20),r.y+r.height/2]}}if(!p)return;const k=P(t,T-.55,T-.12,'io');
+  const pr=TAP[i-1]&&T-TAP[i-1][0]<1.3&&mem.get('r'+(i-1))||[p[0]+90,p[1]+170];if(t<T){pos=[pr[0]+(p[0]-pr[0])*k,pr[1]+(p[1]-pr[1])*k];vi=cl((t-T+.55)/.15)}else if(!pos){pos=p;vi=1-cl((t-T-.2)/.2)}
+  sc=t<T?1-.28*P(t,T-.12,T,'l'):.72+.28*P(t,T,T+.2)}
+  const p=mem.get('r'+i);if(p&&t>=T&&t<T+.6)rp.push([p,(t-T)/.6])});
+ // スクロール中の指
+ SCR.forEach(s=>{if(!pos&&t>s[0]-.1&&t<s[1]&&s[0]>12){const up=s[3]>150,k=P(t,s[0],s[1],'io');pos=[300,up?620-260*k:360+260*k];vi=Math.min(cl((t-s[0]+.1)/.2),cl((s[1]-t)/.2))*.85}});
+ const f=$('#fin');f.style.opacity=vi;if(pos){f.style.left=pos[0]+'px';f.style.top=pos[1]+'px';f.style.transform=`scale(${sc})`}
+ $('#rips').innerHTML=rp.map(([p,k])=>`<div class="rip" style="left:${p[0]}px;top:${p[1]}px;opacity:${1-k};transform:scale(${.6+2.4*E.o(k)})"></div>`).join('');
+ // 背景
+ document.querySelectorAll('.bg').forEach((e,i)=>{const b=BG[i],p=P(t,b[0]-.05,b[0]+.75,'io');e.style.display=p>0?'':'none';e.style.clipPath=p<1?`circle(${p*2100}px at ${b[2]}px ${b[3]}px)`:''});
+ // スマホ [x,y,z,rx,ry,rz,scale]
+ const o=kf(t,[[3.7,[0,1100,-900,30,-200,20,1]],[5.0,[190,10,0,4,-16,3,1.1],'o'],[5.6,[190,0,0,3,-12,2,1.14]],[6.1,[200,-10,0,0,-5,0,1.42]],[7.4,[200,-150,0,0,5,0,1.32]],[8.3,[150,-60,0,2,10,-1,1.2]],[8.9,[30,0,0,5,16,-3,1.08]],[10.8,[0,0,0,4,-14,2,1.1]],
+  [11.5,[-420,0,0,3,18,-2,1.1]],[13.0,[-400,-30,0,2,8,0,1.3]],[14.0,[-400,-20,0,1,4,0,1.24]],[16.2,[-400,20,0,1,10,-1,1.3]],[16.8,[-400,-40,0,0,4,0,1.36]],[17.8,[-690,80,-60,6,26,-3,.96]],[21.7,[-690,60,-60,5,20,-2,.98]],
+  [22.7,[380,-60,0,2,-10,1,1.16]],[24.0,[400,20,0,2,-14,2,1.28]],[25.0,[400,-10,0,1,-6,0,1.34]],[28.3,[380,0,0,3,-18,3,1.2]],
+  [29.4,[-330,0,0,18,20,-7,1.18]],[31.0,[-330,0,40,8,14,-3,1.4]],[32.8,[-350,0,0,12,24,-5,1.22]],
+  [33.7,[400,-60,0,2,-12,1,1.16]],[34.6,[400,90,0,1,-6,0,1.34]],[36.2,[400,-10,0,1,-8,0,1.4]],[38.3,[400,-40,0,1,-4,0,1.42]],[39.4,[400,60,0,2,-16,2,1.26]],
+  [40.8,[-400,-40,0,2,12,-1,1.14]],[41.8,[-400,0,0,1,6,0,1.32]],[43.4,[-400,0,0,3,16,-2,1.24]],[44.4,[-500,1300,0,30,40,-20,1.1],'i']]);
+ const fl=Math.sin(t*1.7);$('#ph').style.transform=`translate3d(${o[0]}px,${o[1]+fl*7}px,${o[2]}px) rotateX(${o[3]}deg) rotateY(${o[4]+fl}deg) rotateZ(${o[5]}deg) scale(${o[6]})`;$('#ph').style.display=t>3.7&&t<44.5?'':'none';
+ // PC
+ const a=P(t,17.0,18.1),z=P(t,21.6,22.3,'i');$('#pc').style.display=t>17&&t<22.3?'':'none';$('#pc').style.transform=`translate3d(${270+(1-a)*1500+z*1700}px,110px,-80px) rotateY(${-14-(1-a)*50+4*P(t,18,21.6,'l')}deg) rotateX(3deg) scale(${1.0+.05*P(t,18,21.6,'l')})`;
+ [...$('#pc').children].forEach((e,i)=>{const s=[17,18.9,20.4][i];const p=P(t,s,s+.35);e.style.clipPath=i?`inset(0 ${100-100*p}% 0 0)`:'';const zs=1+(i==1?.42*P(t,18.9,20.3,'io'):i==2?.42:.3*P(t,17.9,18.9,'io'));e.style.transformOrigin=i?'8% 12%':'48% 14%';e.style.transform=`scale(${zs})`});
+ const k=P(t,17.05,18.0,'io');F.chip.style.display=t>17.0&&t<18.25?'':'none';F.chip.style.transform=`translate(${480+k*700}px,${420-Math.sin(k*Math.PI)*260+k*60}px) rotate(${-10+k*18}deg) scale(${1-.3*P(t,18,18.25)})`;F.chip.style.opacity=1-P(t,18.0,18.25);
+ // やること
+ tds.forEach((e,i)=>{const s=.55+i*.12,p=P(t,s,s+.7,'b'),an=i*2.4+t*.5,r=1-P(t,3.4+i*.018,4.25+i*.018,'i');e.style.display=t>s&&r>.01?'':'none';const x=960+Math.cos(an)*(770+(i%3)*70)*r,y=540+Math.sin(an)*(370+(i%3)*50)*r,zz=Math.sin(an*1.3)*170-30;e.style.transform=`translate(-50%,-50%) translate3d(${x}px,${y}px,${zz}px) rotateZ(${Math.sin(i*7)*9+(1-r)*200}deg) scale(${p*(.35+.65*r)})`;e.style.opacity=zz<-130?.75:1});
+ // 数字
+ const pop=(e,a,b,ex='')=>{const p=P(t,a,a+.6,'b'),u=P(t,b,b+.3,'i');e.style.display=t>a&&t<b+.3?'':'none';e.style.transform=`${ex} translateY(${(1-p)*160-u*120}px) scale(${.5+.5*p})`;e.style.opacity=cl((t-a)/.12)*(1-u);e.style.transformOrigin='30% 60%'};
+ pop(F.d,8.9,10.6);$('#n1').textContent=Math.round(280-80*P(t,8.9,9.9));
+ pop(F.m,23.1,28.1);$('#n2').textContent=Math.round(26*P(t,23.2,24.5));
+ pop(F.y,34.8,40.2);$('#n3').textContent=yen(7780+6500*P(t,38.45,39.4));if(t>38.4&&t<39.1)F.y.style.transform+=` scale(${1+.12*Math.sin(Math.PI*(t-38.4)/.7)})`;
+ TI.forEach(({a,e,i})=>{const p=P(t,a,a+.6,'b'),u=P(t,13.2+i*.05,13.6+i*.05,'i');e.style.display=t>a&&u<1?'':'none';e.style.transform=`translate(${(1-p)*-520-u*600}px,${i*126-40}px) rotateY(${(1-p)*60}deg) scale(${.4+.6*p})`;e.style.opacity=1-u});
+ CK.forEach((e,i)=>pop(e,41.8+i*.6,43.8));
+ [...CAPS,...EC].forEach(c=>doCap(c,t));
+ // 終わり
+ const en=P(t,43.9,44.9,'io');$('#end').style.display=en>0?'':'none';$('#end').style.clipPath=en<1?`circle(${en*2300}px at 1450px 500px)`:'';$('#hero').style.transform=`translateY(-60px) scale(${1.12-.1*P(t,43.9,50,'o')})`;
+ const lp=P(t,46.0,46.8);$('#logo').style.cssText+=`;top:655px;height:180px;opacity:${lp};transform:translateY(${(1-lp)*40}px)`;const up=P(t,46.6,47.3,'b');$('#url').style.cssText+=`;top:890px;opacity:${cl(up*2)};transform:scale(${.6+.4*up});transform-origin:0 50%`;
+};
+</script>
