@@ -38,7 +38,7 @@ R = dict(
 )
 
 ARTICLES = [
- dict(slug='column-first-week', cat='prep', img='col-still.webp', min=8,
+ dict(slug='column-first-week', cat='prep', img='art-first-week.webp', alt='カレンダーの前で予定を相談する夫婦', min=8,
   title='妊娠がわかったら夫が最初の1週間でやること5つ｜世田谷区の手続きも解説',
   h1='妊娠がわかったら、夫が最初の1週間でやること5つ',
   desc='妊娠がわかった直後に夫がやることを5つに整理。産院の予約は早めに、つわりの時期は家事を引き受ける。世田谷区の妊娠届・ネウボラ面接・妊婦支援給付の流れも一覧にしました。',
@@ -47,7 +47,7 @@ ARTICLES = [
        ('産院の予約はいつまでにすればいいですか？', '施設によって違います。都市部の人気の産院や無痛分娩を扱う病院では、妊娠初期のうちに予約が埋まることがあります。候補が決まったら早めに各施設へ確認しましょう。')],
   refs=['ninshin', 'shienkyufu', 'riyouken', 'navi', 'papa_qa'], rel=['column-ninshin-todoke-otto', 'column-birth-money-setagaya', 'column-tsuwari']),
 
- dict(slug='column-babycar-childseat', cat='prep', img='col-street.webp', min=7,
+ dict(slug='column-babycar-childseat', cat='prep', img='art-babycar-childseat.webp', alt='ベビーカーとチャイルドシートを見比べる男性', min=7,
   title='ベビーカーとチャイルドシートはいつ買う？ 退院日から逆算する選び方',
   h1='ベビーカーとチャイルドシート、いつ・何を買うか',
   desc='車で退院するならチャイルドシートは出産前に用意が必要です。6歳未満の使用義務、ISOFIXとR129、ベビーカーのA型とB型の違いを整理し、買う時期を工程表にしました。',
@@ -56,7 +56,7 @@ ARTICLES = [
        ('中古のチャイルドシートでも大丈夫ですか？', '事故歴や劣化が分からないものは避けたほうが安全です。取扱説明書がそろっていて、車に合うかを確認できるものを選んでください。')],
   refs=['seat', 'seat_caa'], rel=['column-first-week', 'column-couple-10', 'column-birth-money-setagaya']),
 
- dict(slug='column-birth-money-setagaya', cat='money', img='col-board.webp', min=9,
+ dict(slug='column-birth-money-setagaya', cat='money', img='art-birth-money-setagaya.webp', alt='封筒、通帳、電卓、硬貨', min=9,
   title='出産でもらえるお金はいくら？ 世田谷区・東京都・国の給付と助成の一覧【2026年版】',
   h1='出産でもらえるお金、全部でいくら？ 世田谷区と国の給付を一覧に',
   desc='世田谷区で出産する場合にもらえるお金を一覧に。出産育児一時金50万円、妊婦支援給付金、世田谷区出産費助成5万円、東京都の赤ちゃんファースト、無痛分娩助成まで、申請先と時期を整理しました。',
@@ -65,7 +65,7 @@ ARTICLES = [
        ('申請を忘れるとどうなりますか？', '多くの給付には申請期限があります。たとえば世田谷区出産費助成は出産の日から1年以内、東京都の無痛分娩費用助成は出産日の翌日から1年以内です。期限を過ぎると受け取れないことがあります。')],
   refs=['shienkyufu', 'shussanhi', 'riyouken', 'akachan', 's018', 'mutsu_to', 'heikin', 'jiji', 'mushoka'], rel=['column-medical-deduction', 'column-mutsu-bunben', 'column-papa-ikukyu']),
 
- dict(slug='column-medical-deduction', cat='money', img='col-board.webp', min=6,
+ dict(slug='column-medical-deduction', cat='money', img='art-medical-deduction.webp', alt='領収書をファイルに整理する男性', min=6,
   title='出産費用は医療費控除の対象？ 対象になるもの・ならないものと領収書の残し方',
   h1='医療費控除は出産でも使える？ 領収書の残し方',
   desc='妊婦健診や出産の入院費、陣痛時のタクシー代は医療費控除の対象になります。出産育児一時金は差し引いて計算します。対象・対象外の一覧と、夫婦でまとめて申告するコツを整理しました。',
@@ -74,7 +74,7 @@ ARTICLES = [
        ('夫の確定申告でまとめて申告できますか？', '生計を一にする家族の医療費は、まとめて1人が申告できます。一般に、所得税率の高い人が申告すると還付が大きくなりやすいとされます。')],
   refs=['nta', 'shussanhi', 'mutsu_to'], rel=['column-birth-money-setagaya', 'column-ai-paperwork', 'column-checkup-questions']),
 
- dict(slug='column-checkup-questions', cat='ken', img='col-hosp.webp', min=7,
+ dict(slug='column-checkup-questions', cat='ken', img='art-checkup-questions.webp', alt='診察室で医師の話を聞き、メモを取る夫婦', min=7,
   title='妊婦健診に夫が付き添うとき聞いておきたい7つの質問｜世田谷区の受診票も解説',
   h1='妊婦健診に付き添うとき、夫が聞いておきたい7つの質問',
   desc='妊婦健診は妊娠初期から出産まで14回ほど。夫が付き添うときに医師や助産師へ聞いておきたい7つの質問と、世田谷区の妊婦健康診査受診票（14回分）の使い方をまとめました。',
@@ -83,7 +83,7 @@ ARTICLES = [
        ('里帰り先の病院でも受診票は使えますか？', '世田谷区の受診票は都内の委託医療機関でしか使えません。都外で自費で受診した場合は、区の費用助成制度で一部が戻ります。申請は出産した日から1年以内です。')],
   refs=['kenshin', 'ninshin', 'ryoshin'], rel=['column-mutsu-bunben', 'column-first-week', 'column-couple-10']),
 
- dict(slug='column-mutsu-bunben', cat='ken', img='col-hold.webp', min=8,
+ dict(slug='column-mutsu-bunben', cat='ken', img='art-mutsu-bunben.webp', alt='病室のベッドで休む妻の手を握る夫', min=8,
   title='無痛分娩を選ぶなら何週までに何を決める？ 世田谷区の対応施設と東京都の助成',
   h1='無痛分娩を選ぶなら、何週までに何を決めるか',
   desc='無痛分娩は施設選びと予約の時期がカギです。世田谷区で無痛分娩を行う施設の調べ方、計画分娩と24時間対応の違い、東京都の無痛分娩費用助成（最大10万円）の条件を整理しました。',
@@ -92,7 +92,7 @@ ARTICLES = [
        ('無痛分娩はいつまでに決めればいいですか？', '施設によって違いますが、予約や事前の説明会への参加が必要な場合があり、早めに決めるほど選べる施設が多くなります。初診の段階で希望を伝え、施設の方針を確認しましょう。')],
   refs=['jala', 'navi', 'mutsu_to'], rel=['column-birth-money-setagaya', 'column-checkup-questions', 'column-first-week']),
 
- dict(slug='column-ikukyu-boss', cat='work', img='col-night.webp', min=7,
+ dict(slug='column-ikukyu-boss', cat='work', img='art-ikukyu-boss.webp', alt='会議机で上司に相談する男性', min=7,
   title='育休を上司に切り出すタイミングと伝え方｜申出期限と会社の義務も解説',
   h1='育休を上司に切り出すタイミングと、角が立たない伝え方',
   desc='育休は法律上、育児休業は1か月前、産後パパ育休は原則2週間前までに申し出ます。上司に伝える時期の目安、伝える内容の組み立て方、言い方の例を、会社側の義務とあわせて整理しました。',
@@ -101,7 +101,7 @@ ARTICLES = [
        ('男性が育休を取ると不利になりませんか？', '育児休業の申出や取得を理由とする不利益な取扱いは、法律で禁止されています。')],
   refs=['papa', 'papa_qa', 'tomoiku'], rel=['column-papa-ikukyu', 'column-couple-10', 'column-first-week']),
 
- dict(slug='column-papa-ikukyu', cat='work', img='col-night.webp', min=8,
+ dict(slug='column-papa-ikukyu', cat='work', img='art-papa-ikukyu.webp', alt='小さなベビー服をたたむ男性', min=8,
   title='産後パパ育休と育児休業の組み合わせ方｜給付率80%（手取り10割相当）の条件',
   h1='産後パパ育休と育児休業、どう組み合わせる？',
   desc='産後パパ育休は出生後8週間以内に最大4週間、2回まで分けて取れます。育児休業と組み合わせると最大4回に分割可能。出生後休業支援給付で給付率80%になる条件も整理しました。',
@@ -110,7 +110,7 @@ ARTICLES = [
        ('育休中の社会保険料はどうなりますか？', '育児休業中は、一定の条件を満たすと健康保険と厚生年金の保険料が免除されます。')],
   refs=['papa', 'papa_qa', 'shussei', 'tomoiku'], rel=['column-ikukyu-boss', 'column-birth-money-setagaya', 'column-couple-10']),
 
- dict(slug='column-tsuwari', cat='partner', img='col-after.webp', min=6,
+ dict(slug='column-tsuwari', cat='partner', img='art-tsuwari.webp', alt='ソファで休む妻に水を差し出す夫', min=6,
   title='つわりの時期に夫ができること｜言われる前にやる家事と、受診の目安',
   h1='つわりの時期、夫が「言われる前に」できること',
   desc='つわりは妊娠5〜6週ごろに始まり、12〜16週ごろに落ち着く人が多いと言われます。においと台所、食事、休息の3つに分けて夫ができることを整理し、受診を考える目安もまとめました。',
@@ -119,7 +119,7 @@ ARTICLES = [
        ('世田谷区に相談できる窓口はありますか？', '各総合支所の健康づくり課で、保健師などの「ネウボラ・チーム」が妊娠中の相談を受け付けています。')],
   refs=['ninshin'], rel=['column-first-week', 'column-couple-10', 'column-checkup-questions']),
 
- dict(slug='column-couple-10', cat='partner', img='col-after.webp', min=8,
+ dict(slug='column-couple-10', cat='partner', img='art-couple-10.webp', alt='お茶を飲みながら話し合う夫婦', min=8,
   title='出産前に夫婦で決めておきたい10のこと｜世田谷区の保活スケジュールも',
   h1='出産前に夫婦で決めておきたい10のこと',
   desc='立ち会い、入院中の連絡、育休の時期、保活、産後のサポートまで、出産前に夫婦で決めておきたい10項目を締切順に整理。世田谷区の4月入園の申込時期や産後ケアの使い方もまとめました。',
@@ -128,7 +128,7 @@ ARTICLES = [
        ('両親学級には夫だけでも参加できますか？', '世田谷区の両親学級は、妊婦とパートナーが対象で、ひとりでの参加もできます。開催日に区民であることが条件です。')],
   refs=['hoiku', 'sango', 'ryoshin', 'papa'], rel=['column-hokatsu-setagaya', 'column-papa-ikukyu', 'column-ryoshin-gakkyu']),
 
- dict(slug='column-ai-paperwork', cat='ai', img='col-before.webp', min=8,
+ dict(slug='column-ai-paperwork', cat='ai', img='art-ai-paperwork.webp', alt='パソコンの前で書類を整理する男性', min=8,
   title='ChatGPTとClaudeで出産の手続きを効率化する方法｜任せていいこと・ダメなこと',
   h1='ChatGPTとClaudeで、出産の手続きを半分にする方法',
   desc='出産前後の手続きは「調べる・書く・出す」に分けるとAIが得意な部分が見えてきます。ChatGPTやClaudeに任せていい作業、人が必ずやる作業、入力してはいけない情報を、世田谷区の手続きを例に整理しました。',
@@ -137,7 +137,7 @@ ARTICLES = [
        ('AIの答えが間違っていることはありますか？', 'あります。制度は年度ごとに変わることがあり、AIが古い情報を答えることもあります。答えには必ず出典を求め、公式ページで確かめましょう。')],
   refs=['ninshin', 'shienkyufu', 'sango'], rel=['column-ai-form-agent', 'column-birth-money-setagaya', 'column-medical-deduction']),
 
- dict(slug='column-ai-form-agent', cat='ai', img='col-before.webp', min=7,
+ dict(slug='column-ai-form-agent', cat='ai', img='art-ai-form-agent.webp', alt='スマートフォンと、チェックの付いた申請書', min=7,
   title='ブラウザを操作するAIに役所の申請フォームを入力させるときの注意点',
   h1='PCのAIに役所の申請フォームを入力させるときの注意点',
   desc='ブラウザを操作するAIは、申請フォームの入力を手伝えます。ただし送信は人が行う、公式サイトか確かめる、マイナンバーや口座情報は入力させないなど、守るべきルールがあります。具体的な手順と役割分担を整理しました。',
@@ -145,7 +145,7 @@ ARTICLES = [
        ('AIにログインさせても大丈夫ですか？', 'パスワードや認証コードはAIに渡さず、ログインは自分で行ってください。'),
        ('偽の申請サイトに注意する方法はありますか？', 'アドレスが自治体の公式ドメインか、区のページからリンクされているかを確かめます。メールやSNSで届いたリンクからは開かないようにしましょう。')],
   refs=['shienkyufu', 'sango', 'hoiku'], rel=['column-ai-paperwork', 'column-birth-money-setagaya', 'column-first-week']),
- dict(slug='column-ninshin-todoke-otto', cat='money', img='col-board.webp', min=6,
+ dict(slug='column-ninshin-todoke-otto', cat='money', img='art-ninshin-todoke-otto.webp', alt='役所の窓口で書類を渡し、手帳を受け取る男性', min=6,
   title='世田谷区の妊娠届は夫が代わりに出せる？ 窓口・持ち物・ネウボラ面接の注意点',
   h1='世田谷区の妊娠届は、夫が代わりに出せる？',
   desc='世田谷区では、妊婦本人が窓口に行けない場合、家族が代理で妊娠届を出せます。ただし代理の場合はネウボラ面接を別に予約し、妊婦本人が受ける必要があります。オンライン届出は本人のみ。窓口と持ち物を整理しました。',
@@ -154,7 +154,7 @@ ARTICLES = [
        ('妊娠届に必要なものは何ですか？', '妊娠届には、マイナンバー、妊娠週数、出産予定日、診断を受けた医療機関名と医師名を書く欄があります。本人の番号確認と本人確認ができる書類を持っていきます。代理の場合は代理人の本人確認書類も必要で、世帯が別なら委任状も求められます。事前に区へ確認してください。')],
   refs=['ninshin', 'techo', 'pittari', 'riyouken'], rel=['column-first-week', 'column-birth-money-setagaya', 'column-ai-paperwork']),
 
- dict(slug='column-ryoshin-gakkyu', cat='prep', img='col-hold.webp', min=6,
+ dict(slug='column-ryoshin-gakkyu', cat='prep', img='art-ryoshin-gakkyu.webp', alt='人形で沐浴の練習をする男性と、隣で見る妻', min=6,
   title='世田谷区の両親学級｜夫の参加・土日の対面講座・オンライン・申込方法',
   h1='世田谷区の両親学級、夫は何を学べる？ 申込みと参加のコツ',
   desc='世田谷区の両親学級は無料で、平日・休日の対面講座と月1回のオンライン講座があります。対面は妊娠20〜35週が対象。沐浴や抱っこの練習ができ、ひとりでの参加も可能です。申込みと当日の準備をまとめました。',
@@ -163,7 +163,7 @@ ARTICLES = [
        ('いつ申し込めばいいですか？', '対面講座は開催日に妊娠20〜35週の方が対象です。応募が多いと抽選になるため、区の日程表で申込期間を確認し、早めに申し込みましょう。')],
   refs=['ryoshin', 'ninshin'], rel=['column-checkup-questions', 'column-couple-10', 'column-babycar-childseat']),
 
- dict(slug='column-hokatsu-setagaya', cat='work', img='col-street.webp', min=8,
+ dict(slug='column-hokatsu-setagaya', cat='work', img='art-hokatsu-setagaya.webp', alt='保育園を見に行く夫婦', min=8,
   title='世田谷区の保活はいつから？ 出生前の仮申込みと4月入園のスケジュール',
   h1='世田谷区の保活はいつから？ 出生前の仮申込みと4月入園の流れ',
   desc='世田谷区の認可保育園の4月入園は、前年11月上旬が第一次の締切です。4月入園に限り出生前でも仮申込みができ、育休中は復職する月から選考の対象になります。育休の長さと入園月の決め方を整理しました。',
@@ -171,7 +171,7 @@ ARTICLES = [
        ('育休中でも保育園に申し込めますか？', '育休中は保育が必要な状態とはみなされないため、選考の対象になりません。復職する月から選考の対象になります。育休を短くして復職する場合は申し込めます。'),
        ('0歳の何か月から保育園に入れますか？', '園によって0歳児の受け入れ開始の月齢が違います。生後57日以上、43日以上など園ごとの条件があるため、区の保育園一覧で確認してください。出生が遅れると受け入れ月齢に満たず、内定が取り消しになることもあります。')],
   refs=['hoiku', 'hoiku_annai', 'hoiku_ikukyu', 'hoiku_class'], rel=['column-couple-10', 'column-papa-ikukyu', 'column-ikukyu-boss']),
- dict(slug='column-otto-dairi-setagaya', cat='money', img='col-board.webp', min=7,
+ dict(slug='column-otto-dairi-setagaya', cat='money', img='art-otto-dairi-setagaya.webp', alt='書類の入った鞄を持って役所へ向かう男性', min=7,
   title='出産後の手続き、夫が代わりにできること一覧｜世田谷区の出生届・児童手当・医療証',
   h1='出産後の手続き、夫が代わりにできることは？ 世田谷区の一覧',
   desc='世田谷区で出産したとき、夫が進められる手続きを一覧に。出生届は14日以内、児童手当は出生日の翌日から15日以内に申請すると申請月から支給。医療証・出産費助成・赤ちゃん訪問の連絡の出し方と持ち物も整理しました。',

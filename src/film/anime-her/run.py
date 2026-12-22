@@ -1,7 +1,7 @@
 import sys,os,glob,cv2,time,numpy as np; sys.path.insert(0,'/home/claude/promo'); sys.path.insert(0,'/home/claude/promo/hs')
 from keys0 import tri
 from interp import I
-P={'1':dict(lo=62,hi=160,olmax=175,gb=(16,24)),'2c':dict(lo=46,hi=165,olmax=150,gb=(16,24)),'3':dict(lo=60,hi=165,olmax=150,gb=(16,24)),'4b':dict(lo=60,hi=145,olmax=150,gb=(16,24)),'5b':dict(lo=62,hi=150,olmax=150,gb=(16,24))}
+P={'6a':dict(lo=62,hi=150,olmax=150,gb=(16,24)),'2d':dict(lo=62,hi=135,olmax=135,gb=(24,34)),'1':dict(lo=62,hi=160,olmax=175,gb=(16,24)),'2c':dict(lo=46,hi=165,olmax=150,gb=(16,24)),'3':dict(lo=60,hi=165,olmax=150,gb=(16,24)),'4b':dict(lo=60,hi=145,olmax=150,gb=(16,24)),'5b':dict(lo=62,hi=150,olmax=150,gb=(16,24))}
 tri0=tri
 def tri(i,**k):
     return tri0(np.clip(i.astype(np.float32)*1.28,0,255) if k['lo']==46 else i,**k)

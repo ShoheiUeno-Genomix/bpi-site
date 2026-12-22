@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261221d" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261221d" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261222e" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261222e" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
         ('hospitals.html', '世田谷区で出産できる病院', ''), ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
@@ -33,7 +33,7 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261221d">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261222e">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -48,7 +48,7 @@ CATS = [('prep', '準備・段取り'), ('money', 'お金・手続き'), ('ken',
 CATN = dict(CATS)
 from articles import ARTICLES, R as REFS
 ART = {x['slug']: x for x in ARTICLES}
-DATE = '2026.12.21'
+DATE = '2026.12.22'
 
 
 def col_card(a, i=0):
@@ -99,6 +99,24 @@ ART_CSS = '''
 .art p{margin:1.2em 0 0;font-size:16px;line-height:2.05}
 .art .lead{margin-top:32px;font-size:16.5px;line-height:2;color:var(--ink);font-weight:500}
 .art h2{margin:56px 0 0;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.6;color:var(--matcha-900)}
+.art .key{font-weight:700;color:var(--ink)}
+.art h2{scroll-margin-top:72px}
+.ovl{list-style:none;margin:0;padding:0}
+.ovl li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:0 14px;padding:12px 0 14px}
+.ovl li+li{border-top:1px solid #E1DED4}
+.ovl li+li::before{content:"";position:absolute;left:14px;top:-7px;width:12px;height:12px;border-right:1.5px solid var(--matcha-900);border-bottom:1.5px solid var(--matcha-900);transform:rotate(45deg);background:var(--ivory);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.ovl.flat li+li::before{content:none}
+.ovl svg{grid-row:1/3;width:40px;height:40px;fill:none;stroke:var(--matcha-900);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ovl b{font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.6;color:var(--matcha-900)}
+.ovl span{font-size:13.5px;line-height:1.75;color:var(--ink)}
+.toc{margin:32px 0 0;padding:16px 18px 18px;background:#ECEEE8}
+.toc p{margin:0;font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.6;color:var(--ink)}
+.toc ol{margin:6px 0 0;padding:0;list-style:none}
+.toc a{display:block;padding:7px 0;font-size:14.5px;line-height:1.65;text-decoration:none;border-bottom:1px solid #D9DCD3}.toc li:last-child a{border-bottom:0;padding-bottom:0}
+.toc a:hover{text-decoration:underline}
+.nx{margin:56px 0 0}.art .nx a{color:#fff;display:block;padding:18px 44px 18px 18px;position:relative;background:var(--matcha-900);color:#fff;text-decoration:none;border-radius:6px}
+.art .nx a::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px}
+.nx b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6}.nx span{display:block;margin-top:4px;font-size:13px;line-height:1.75;color:#DDE6DE}
 .art .last{margin-top:40px;font-family:var(--serif);font-size:20px;line-height:2;text-align:center;color:var(--matcha-900)}
 .art .note{margin-top:48px;font-size:12px;line-height:1.8;color:var(--ink-2)}
 .art .back{margin-top:40px;text-align:center}
@@ -151,8 +169,13 @@ ART_CSS = '''
 .kpi{list-style:none;margin:0;padding:0}
 .kpi li{position:relative;padding:12px 0 12px 30px;border-bottom:1px solid #E8E5DD;font-size:14.5px}
 .kpi li::before{content:"";position:absolute;left:2px;top:16px;width:14px;height:14px;border:1px solid var(--ink)}
-.kpi li:first-child::after{content:"必須";margin-left:10px;font-family:var(--serif);font-size:12px;color:#806B3E}
+.kpi.plain li::before{left:4px;top:21px;width:6px;height:6px;border:0;background:var(--matcha-900)}.kpi.plain li{padding-left:20px}
+.kpi:not(.plain):not(.nomust) li:first-child::after{content:"必須";margin-left:10px;font-family:var(--serif);font-size:12px;color:#806B3E}
 @media (min-width:600px){
+.ovl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ovl li{display:block;padding:2px 14px 4px;text-align:center}.ovl li+li{border-top:0;border-left:1px solid #D9D6CC}
+.ovl li+li::before{left:-7px;top:24px;transform:rotate(-45deg)}
+.ovl svg{width:52px;height:52px;margin:0 auto 6px}.ovl b{display:block;font-size:15.5px}.ovl span{display:block;margin-top:4px;font-size:13px;text-align:left}
 .tree{text-align:center}
 .tree-row{display:flex;align-items:flex-start;margin:18px 0 0;padding:0;border-left:0;position:relative}
 .tree-row::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:1px solid var(--ink-2)}
@@ -211,20 +234,54 @@ ART_CSS = '''
 @media (min-width:901px){.art{padding-top:28px}.art p{font-size:17px}.art .lead{font-size:21px}.art h2{font-size:25px}}
 '''
 
+def overview(slug):
+    from column_overview import I, O
+    t, steps, cap = O[slug]
+    li = ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{I[k]}</svg><b>{html.escape(h)}</b><span>{html.escape(x)}</span></li>' for k, h, x in steps)
+    return f'<figure class="fig ov"><p class="fig-t">{html.escape(t)}</p><ol class="ovl{' flat' if slug in ('column-birth-money-setagaya', 'column-papa-ikukyu') else ''}">{li}</ol><figcaption>{html.escape(cap)}</figcaption></figure>'
+
+
+def enrich(text, slug):
+    """本文に、1枚の図・目次・見出しの行き先を足し、各見出しの最初の一文（答え）を太字にする"""
+    import re
+    n = [0]; toc = []
+    def h2(m):
+        n[0] += 1; toc.append((n[0], re.sub('<[^>]+>', '', m[1]))); return f'<h2 id="s{n[0]}">{m[1]}</h2>'
+    text = re.sub(r'<h2>(.*?)</h2>', h2, text)
+    def key(m):
+        body = m[3]; k = re.match(r'(?:[^。<]|<a [^>]*>[^<]*</a>)+。', body)
+        if not k or len(k[0]) > 90 or re.search('次の|このとおり', k[0]): return m[0]
+        return m[1] + m[2] + '<p><strong class="key">' + k[0] + '</strong>' + body[k.end():] + '</p>'
+    text = re.sub(r'(<h[23][^>]*>.*?</h[23]>)(\s*)<p>(.*?)</p>', key, text, flags=re.S)
+    def kpi(m):  # 「必須」の印は今週の目標だけ。症状や禁止事項の一覧はチェック欄にしない
+        head = re.sub('<[^>]+>', '', re.findall(r'<h2[^>]*>(.*?)</h2>', text[:m.start()])[-1])
+        return m[0] if '目標' in head else m[0].replace('class="kpi"', 'class="kpi plain"' if re.search('受診|いけない', head) else 'class="kpi nomust"')
+    text = re.sub(r'<ul class="kpi">', kpi, text)
+    nav = '<nav class="toc" aria-label="目次"><p>目次</p><ol>' + ''.join(f'<li><a href="#s{i}">{t}</a></li>' for i, t in toc) + '<li><a href="#faq">よくある質問</a></li></ol></nav>'
+    return re.sub(r'(<p class="lead">.*?</p>)', lambda m: m[1] + '\n' + overview(slug) + '\n' + nav, text, count=1, flags=re.S)
+
+
+NEXT = {'ken': ('hospitals.html', '世田谷区の産婦人科を、地図と特徴で見比べる', '無痛分娩の24時間対応、全室個室、産後ケア入院など、10の項目を同じ基準でまとめています。'),
+        'any': ('junbi.html', '予定日を入れて、締切を日付で見る', '妊娠届、病院の予約、育休の申出、出生届、児童手当まで。世田谷区の制度に合わせて並べます。')}
+
+
 def article_page(a):
     here = os.path.dirname(os.path.abspath(__file__))
     text = open(os.path.join(here, '..', 'content', a['slug'] + '.html'), encoding='utf-8').read()
+    text = enrich(text, a['slug'])
     faq = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(x)}</p></details>' for q, x in a['faq'])
     refs = ''.join(f'<li><a href="{REFS[k][1]}" target="_blank" rel="noopener">{html.escape(REFS[k][0])}</a></li>' for k in a['refs'])
     rel = ''.join(col_card(ART[s]) for s in a['rel'])
     cat = CATN[a['cat']]
+    nh, nt, nd = NEXT['ken' if a['cat'] == 'ken' or a['slug'] == 'column-first-week' else 'any']
+    nx = f'<aside class="nx"><a href="{nh}"><b>{nt}</b><span>{nd}</span></a></aside>'
     body = (f'<div class="crumbs" style="max-width:680px"><a href="index.html">トップ</a> ／ <a href="columns.html">コラム</a> ／ <a href="columns.html?cat={a["cat"]}">{cat}</a></div>\n'
             f'<article class="art">\n<span class="acat">{cat}</span>\n<h1>{html.escape(a["h1"])}</h1>\n'
-            f'<p class="ameta"><time datetime="2026-12-21">{DATE}</time> 更新 ・ {a["min"]}分で読める ・ BPI編集部</p>\n'
-            f'<img class="ahero" src="img/{a["img"]}" alt="" width="1280" height="720">\n{text}\n'
-            f'<section class="afaq"><h2>よくある質問</h2>{faq}</section>\n'
+            f'<p class="ameta"><time datetime="{DATE.replace('.', '-')}">{DATE}</time> 更新 ・ {a["min"]}分で読める ・ BPI編集部</p>\n'
+            f'<img class="ahero" src="img/{a["img"]}" alt="{html.escape(a["alt"])}" width="1280" height="720" fetchpriority="high">\n{text}\n'
+            f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
-            '<p class="note">この記事は2026年12月21日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
+            '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
             f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><p class="back"><a href="columns.html">コラム一覧へ</a></p></section>')
     return sub_page(a['h1'], a['desc'], body, ART_CSS)
 
@@ -235,199 +292,19 @@ def column_redirect():
             '</head><body><p><a href="column-first-week.html">記事はこちらに移動しました</a></p></body></html>')
 
 # ---------------- hospitals ----------------
-HOSP_CSS = """
-.hs-top{max-width:880px;margin:0 auto;padding:28px 20px 8px;text-align:center}
-.hs-top h1{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(23px,6.2vw,34px);line-height:1.55;color:var(--matcha-900)}
-.hs-top p{margin:12px auto 0;max-width:640px;font-size:14.5px;line-height:1.9;color:var(--ink-2);text-align:left}
-.hs-filter{max-width:880px;margin:20px auto 0;padding:14px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:12px}
-.hs-fg{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.hs-fg>span{flex:0 0 100%;font-size:12.5px;color:var(--ink-2)}
-.hs-fg button{min-height:44px;padding:0 16px;border:1px solid var(--ink-2);border-radius:4px;background:#fff;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
-.hs-fg button[aria-pressed=true]{background:var(--matcha-900);border-color:var(--matcha-900);color:#fff}
-.hs-fg .chk{display:inline-flex;align-items:center;gap:10px}
-.hs-fg .chk::before{content:"";width:16px;height:16px;border:1px solid currentColor;border-radius:2px;flex:none}
-.hs-fg .chk[aria-pressed=true]::before{background:#fff;box-shadow:inset 0 0 0 3px var(--matcha-900)}
-.hs-count{max-width:880px;margin:14px auto 0;padding:0 20px;font-size:13px;color:var(--ink-2)}
-.hl{list-style:none;max-width:880px;margin:6px auto 0;padding:0 20px}
-.hl>li{padding:22px 0 24px;border-bottom:1px solid var(--line)}
-.hl>li[hidden]{display:none}
-.hl h2{margin:0;font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.5;color:var(--matcha-900)}
-.hl .kind{margin:4px 0 0;font-size:13px;color:#7A6235;font-weight:700}
-.hl .ad{margin:8px 0 0;font-size:14px;line-height:1.75;color:var(--ink)}
-.hl .ad span{display:block;color:var(--ink-2);font-size:13.5px}
-.hl .facts{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;border-top:1px solid var(--line)}
-.hl .facts div{padding:9px 10px 9px 0;border-bottom:1px solid var(--line)}
-.hl .facts div:nth-child(odd){padding-right:12px;border-right:1px solid var(--line)}
-.hl .facts div:nth-child(even){padding-left:12px}
-.hl .facts dt{font-size:12px;color:var(--ink-2)}
-.hl .facts dd{margin:2px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
-.hl .facts dd.no{font-weight:500;color:var(--ink-2)}
-.hl .facts dd small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.5}
-.hl .mets{margin-top:16px;border-top:2px solid var(--matcha-900)}
-.hl .met{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.hl .ic{width:24px;height:24px;fill:none;stroke:var(--matcha-900);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
-.hl .ml{margin:0;font-size:12.5px;color:var(--ink-2)}
-.hl .mv{margin:2px 0 0;font-size:22px;font-weight:700;line-height:1.3;color:var(--ink);font-feature-settings:"palt"}
-.hl .mv span{margin-left:2px;font-size:13px;font-weight:700}
-.hl .met small,.hl .feat small{display:block;font-size:12px;font-weight:400;color:var(--ink-2);line-height:1.5}
-.hl .scale{position:relative;height:10px;margin:8px 0 0;background:#E6E1D6}
-.hl .scale .band{position:absolute;top:0;bottom:0;background:#8FA596}
-.hl .scale .med{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--matcha-900)}
-.hl .scale .ref{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1px dashed #7A6235}
-.hl .ticks{position:relative;height:16px;margin-top:4px;font-size:10.5px;color:var(--ink-2)}
-.hl .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
-.hl .ticks span:nth-child(1){left:9.1%;transform:translateX(-2px);color:#7A6235}.hl .ticks span:nth-child(2){left:54.5%}.hl .ticks span:nth-child(3){right:0;left:auto;transform:none}
-.hl .ticks.t3 span:nth-child(1){left:28.8%;transform:translateX(-50%);color:var(--ink-2)}.hl .ticks.t3 span:nth-child(2){left:57.5%}.hl .ticks.t3 span:nth-child(3){left:86.3%;right:auto;transform:translateX(-50%)}
-.hl .days{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}
-.hl .days i{height:10px;background:#E6E1D6}.hl .days i.on{background:var(--matcha-900)}.hl .days i.mid{background:#8FA596}
-.hl .bar{height:10px;margin-top:8px;background:#E6E1D6}.hl .bar span{display:block;height:100%;background:var(--matcha-900)}
-.hl .feat{list-style:none;margin:0;padding:0}
-.hl .feat li{display:grid;grid-template-columns:28px 8.6em 1fr;gap:0 10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
-.hl .feat .fl{font-size:13px;color:var(--ink-2);padding-top:3px}
-.hl .feat .fv{font-size:14.5px;font-weight:700;color:var(--ink);padding-top:2px}
-.hl .feat li.off .ic{stroke:#B5AEA0}.hl .feat li.off .fv{font-weight:400;color:var(--ink-2)}
-.hl .more{margin-top:12px;border-bottom:1px solid var(--line)}
-.hl .more summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--matcha-900);cursor:pointer;list-style:none}
-.hl .more summary::-webkit-details-marker{display:none}
-.hl .more summary::after{content:"＋";font-weight:400}
-.hl .more[open] summary::after{content:"－"}
-.hl .more dl{display:grid;grid-template-columns:9.5em 1fr;margin:0 0 12px;font-size:13.5px;line-height:1.65}
-.hl .more dt{padding:7px 8px 7px 0;color:var(--ink-2);border-top:1px solid var(--line)}
-.hl .more dd{margin:0;padding:7px 0;border-top:1px solid var(--line);color:var(--ink)}
-.hl .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.hl .acts a,.hl .acts span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border:1px solid var(--matcha-900);border-radius:4px;font-size:14px;font-weight:700;color:var(--matcha-900);text-decoration:none;text-align:center;line-height:1.4}
-.hl .acts a.navi{grid-column:1/-1;background:var(--matcha-900);color:#fff}
-.hl .acts span{border-color:var(--line);color:var(--ink-2);font-weight:500;font-size:12.5px}
-.hl .acts a::after{content:"↗";margin-left:6px;font-weight:400}
-.hl .acts a.tel::after{content:none}
-.hs-empty{max-width:880px;margin:20px auto 0;padding:0 20px;font-size:14px;color:var(--ink-2)}
-.hs-note{max-width:880px;margin:28px auto 0;padding:0 20px 80px}
-.hs-pub{margin-top:8px;padding-bottom:0}.hs-note h3{margin:20px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
-.hs-note h2{margin:32px 0 0;font-family:var(--serif);font-weight:600;font-size:18px;color:var(--matcha-900)}
-.hs-note p,.hs-note li{font-size:14px;line-height:1.9;color:var(--ink-2)}
-.hs-note ul{padding-left:1.2em}
-.hs-note a{color:var(--matcha-900)}
-@media (min-width:901px){
-.hs-top{padding-top:48px}.hs-top p{text-align:center}
-.hs-filter{grid-template-columns:1fr;max-width:760px}
-.hs-fg{flex-wrap:nowrap}.hs-fg>span{flex:0 0 6em;margin-right:4px}
-.hs-count{text-align:center}
-.hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-}
-"""
-
-
 def hospitals_page():
-    from hospitals_data import HOSPITALS, CHECKED, TOKYO_MUTSU_DATE, SANGO_DATE
-    items = []
-    for h in HOSPITALS:
-        kind = 'hospital' if h['kind'].startswith('病院') else 'clinic'
-        town = h['addr'].replace('東京都世田谷区', '')
-        acc = f'<span>{html.escape(h["access"])}</span>' if h.get('access') else '<span>アクセスは出産なび・公式サイトでご確認ください</span>'
-        nicu = h.get('nicu') if kind == 'hospital' else None
-        from hospitals_data import DETAIL, TOKYO_MUTSU, SANGO
-        x = DETAIL[h['navi']]
-        E = html.escape
-        def cell(dt, dd, sub=None, no=False):
-            s = f'<small>{E(sub)}</small>' if sub else ''
-            return f'<div><dt>{dt}</dt><dd{" class=no" if no else ""}>{E(dd)}{s}</dd></div>'
-        import math, re as _re
-        def ico(p):
-            return f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
-        I = dict(
-            yen='<circle cx="12" cy="12" r="9"/><path d="M8.5 7.5 12 12l3.5-4.5M12 12v5.5M9 12.5h6M9 15.2h6"/>',
-            bed='<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-8v6"/><circle cx="6.5" cy="11.5" r="1.8"/>',
-            baby='<circle cx="12" cy="8" r="3.2"/><path d="M6 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5"/>',
-            clock='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
-            pair='<circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5M11.5 19c0-3 2-5 4.5-5s4.5 2 4.5 5"/>',
-            doc='<path d="M7 3h7l4 4v14H7z"/><path d="M10 13.5l2 2 4-4"/>',
-            home='<path d="M4 11 12 4l8 7v9H4z"/><path d="M12 17.2s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z"/>',
-            door='<path d="M6 21V4h10v17M4 21h16"/><circle cx="13" cy="12.5" r=".9"/>')
-        def man(s):
-            return float(s.replace('万円', ''))
-        lo, hi = [man(v) for v in x['cost'][1].split('〜')]
-        med = man(x['cost'][0])
-        S0, S1 = 40, 150
-        pct = lambda v: max(0, min(100, (v - S0) / (S1 - S0) * 100))
-        cost_vis = (f'<div class="scale" aria-hidden="true"><span class="band" style="left:{pct(lo):.1f}%;width:{pct(hi)-pct(lo):.1f}%"></span>'
-                    f'<span class="med" style="left:{pct(med):.1f}%"></span><span class="ref" style="left:{pct(50):.1f}%"></span></div>'
-                    f'<div class="ticks" aria-hidden="true"><span>出産育児一時金50万</span><span>100万</span><span>150万</span></div>')
-        nums = [float(n) for n in _re.findall(r'\d+(?:\.\d+)?', x['stay'])]
-        d1, d2 = (nums[0], nums[-1])
-        day_vis = '<div class="days" aria-hidden="true">' + ''.join(
-            f'<i class="{"on" if i <= d1 else "mid" if i <= d2 else ""}"></i>' for i in range(1, 11)) + '</div>'
-        bn = [int(n) for n in _re.findall(r'\d+', (h.get('births') or '0').replace(',', ''))]
-        bmid = sum(bn) / len(bn) if bn else 0
-        bw = math.log10(max(bmid, 10)) / math.log10(3000) * 100
-        birth_vis = f'<div class="bar" aria-hidden="true"><span style="width:{bw:.0f}%"></span></div><div class="ticks t3" aria-hidden="true"><span>10件</span><span>100件</span><span>1000件</span></div>'
-        def met(icon, label, val, unit, vis, sub=''):
-            s = f'<small>{E(sub)}</small>' if sub else ''
-            return f'<div class="met">{ico(I[icon])}<div class="mt"><p class="ml">{label}</p><p class="mv">{E(val)}<span>{unit}</span></p>{s}{vis}</div></div>'
-        metrics = (met('yen', '出産費用の総額（中央値）', x['cost'][0].replace('万円', ''), '万円', cost_vis, '半数が ' + x['cost'][1] + '・帯がその幅')
-                   + met('bed', '入院日数の目安', x['stay'].replace('日', '').replace('前後', ''), '日' + ('前後' if '前後' in x['stay'] else ''), day_vis)
-                   + met('baby', '年間の経腟分娩', (h.get('births') or '—').replace('件', ''), '件', birth_vis))
-        def feat(icon, label, val, sub='', on=True):
-            s = f'<small>{E(sub)}</small>' if sub else ''
-            return f'<li class="{"" if on else "off"}">{ico(I[icon])}<span class="fl">{label}</span><span class="fv">{E(val)}{s}</span></li>'
-        if x['mutsu'] is None:
-            mf = feat('clock', '無痛分娩', '記載なし', on=False)
-        else:
-            mf = feat('clock', '無痛分娩', '24時間対応' if x['mutsu'][0] else '対応（24時間ではない）', x['mutsu'][1] or '費用は施設のサイトで確認')
-        tm = h['navi'] in TOKYO_MUTSU
-        sg = h['navi'] in SANGO
-        feats = ('<ul class="feat">' + mf
-                 + feat('pair', '立ち会い出産', x['tachi'] if x['tachi'] != 'あり' else '可（範囲は施設に確認）')
-                 + feat('doc', '都の無痛分娩費用助成', '対象（最大10万円）' if tm else '対象外', '' if tm else '都の一覧に掲載なし', on=tm)
-                 + feat('home', '区の産後ケア（宿泊）', '利用できる' if sg else 'この施設ではなし', SANGO.get(h['navi'], ''), on=sg)
-                 + feat('door', '個室の差額', x['room'] or '施設に確認', on=bool(x['room']))
-                 + '</ul>')
-        facts = metrics
-        st = x['staff']
-        rows = [('産科医師', st[0]), ('小児科医師', st[1]), ('助産師', st[2]),
-                ('周産期センター指定', x['center'] or ('指定なし' if kind == 'clinic' else '—')),
-                ('産科病床・NICU', f'{h.get("beds") or "—"}・{(nicu or "なし") if kind == "hospital" else "なし"}'),
-                ('無痛分娩の進め方', (x.get('mutsu_style') or '—') + ('（JALA掲載あり）' if h['jala'] else '（JALA掲載なし）')),
-                ('母子同室', 'あり' if x['boshi'] == '母子同室' else x['boshi']),
-                ('里帰り出産の分娩予約', f'妊娠{x["sato"]}まで' if x['sato'] else '施設に確認'),
-                ('妊婦健診14回の総額', (x['kenshin'] + '（区の助成を引く前）') if x['kenshin'] else '施設に確認'),
-                ('産後2週間健診', x['w2']),
-                ('入院費用の支払い', x['pay'] or '施設に確認'),
-                ('駐車場', x['parking'])]
-        if x.get('inhouse'):
-            rows.insert(5, ('院内助産', 'あり'))
-        more = '<details class="more"><summary>体制・健診・支払いなどを見る</summary><dl>' + ''.join(f'<dt>{a}</dt><dd>{E(b)}</dd>' for a, b in rows) + '</dl></details>'
-        h24 = '1' if (x['mutsu'] and x['mutsu'][0]) else '0'
-        web = (f'<a href="{h["web"]}" target="_blank" rel="noopener" aria-label="{html.escape(h["name"])}の公式サイト（新しいタブ）">公式サイト</a>' if h['web']
-               else '<span>公式サイトは施設名で検索</span>')
-        tel = f'<a class="tel" href="tel:{h["tel"].replace("-", "")}" aria-label="{html.escape(h["name"])}に電話する">電話 {h["tel"]}</a>'
-        items.append(f'''<li data-kind="{kind}" data-jala="{'1' if h['jala'] else '0'}" data-h24="{h24}" data-tm="{'1' if h['navi'] in TOKYO_MUTSU else '0'}" data-sg="{'1' if h['navi'] in SANGO else '0'}">
-<h2>{html.escape(h['name'])}</h2>
-<p class="kind">{html.escape(h['kind'])}</p>
-<p class="ad">世田谷区{html.escape(town)}{acc}</p>
-<div class="mets">{facts}</div>
-{feats}
-{more}
-<div class="acts"><a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/{h['navi']}" target="_blank" rel="noopener" aria-label="{html.escape(h['name'])}の費用とサービスを出産なびで見る（新しいタブ）">費用・サービスを出産なびで見る</a>{web}{tel}</div>
-</li>''')
-    body = f'''<div class="crumbs"><a href="index.html">トップ</a> ／ 世田谷区で出産できる医療機関</div>
-<div class="hs-top"><h1>世田谷区で出産できる<br>病院・産婦人科の一覧</h1>
-<p>世田谷区内で分娩を扱っている医療機関を、厚生労働省「出産なび」の情報をもとに一覧にしました（{CHECKED}確認、{len(HOSPITALS)}施設）。出産費用の総額、無痛分娩の対応、立ち会い出産、入院日数、医師・助産師の人数などを、全施設同じ項目で並べています。</p></div>
-<div class="hs-filter" role="group" aria-label="絞り込み">
-<div class="hs-fg"><span>施設の種類</span><button type="button" aria-pressed="true" data-k="all">すべて</button><button type="button" aria-pressed="false" data-k="hospital">病院</button><button type="button" aria-pressed="false" data-k="clinic">診療所</button></div>
-<div class="hs-fg"><span>無痛分娩</span><button type="button" class="chk" aria-pressed="false" id="f-jala">JALAの一覧に掲載あり</button><button type="button" class="chk" aria-pressed="false" id="f-h24">24時間対応</button><button type="button" class="chk" aria-pressed="false" id="f-tm">都の助成の対象</button></div>
-<div class="hs-fg"><span>産後</span><button type="button" class="chk" aria-pressed="false" id="f-sg">区の産後ケア（宿泊）を実施</button></div>
-</div>
-<p class="hs-count" id="hs-count" aria-live="polite">{len(HOSPITALS)}施設を五十音順に表示しています</p>
-<ul class="hl" id="hl">{''.join(items)}</ul>
-<p class="hs-empty" id="hs-empty" hidden>条件に合う施設はありません。</p>
-<div class="hs-note hs-pub">
+    from hospitals_data import CHECKED, TOKYO_MUTSU_DATE, SANGO_DATE
+    from hospitals_extra import SITE_CHECKED
+    import hosp_map, hosp_page
+    hosp_map.build()
+    notes = f'''<div class="hs-note hs-pub">
 <h2>この一覧と合わせて知っておきたい公的な支援</h2>
 <h3>東京都の無痛分娩費用助成（最大10万円）</h3>
 <p>東京都が公表する対象医療機関で、硬膜外麻酔などによる無痛分娩をした場合に、無痛分娩にかかった費用を最大10万円まで助成する制度です。都内の区市町村で妊娠届を出して母子健康手帳を受け取り、申請日まで都内に住んでいることが条件です。都外で母子健康手帳を受け取った後に転入した場合は対象になりません。個室料や食事代、保険が適用された費用は対象外です。申請は出産日の翌日から1年以内です。</p>
-<p>上の一覧の「都の無痛分娩費用助成」は、東京都福祉局の「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」に掲載があるかどうかを示しています。リストは随時更新されるため、出産する施設が対象かどうかは東京都福祉局のホームページで最新の一覧を確認してください。</p>
+<p>各施設の「都の無痛分娩費用助成」は、東京都福祉局の「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」に掲載があるかどうかを示しています。リストは随時更新されるため、出産する施設が対象かどうかは東京都福祉局のホームページで最新の一覧を確認してください。</p>
 <h3>世田谷区の産後ケア（ショートステイ・デイケア・訪問）</h3>
 <p>出産後4か月未満で、心身の不調や育児の不安があり、家族などから十分な支援を受けられない区民が利用できる区の事業です。家族と同居していても、事情により支援を受けられなければ対象になります。区の公式LINEで利用登録と申し込みをします。料金は住民税課税世帯の場合、ショートステイが1泊2日9,000円（以後1日4,500円）、デイケアが1日3,000円、訪問が1回2,000円です（非課税世帯などは減免あり）。</p>
-<p>ショートステイ（宿泊）は、区立産後ケアセンター（桜新町）と、上の一覧のうち「区の産後ケア（宿泊）」が「利用できる」となっている施設で利用できます。デイケア（日帰り）は区立産後ケアセンターとママズルーム（下馬）です（{SANGO_DATE}更新の区ホームページによる）。</p>
+<p>ショートステイ（宿泊）は、区立産後ケアセンター（桜新町）と、各施設の情報で「区の産後ケア（宿泊）」が「利用できる」となっている施設で利用できます。デイケア（日帰り）は区立産後ケアセンターとママズルーム（下馬）です（{SANGO_DATE}更新の区ホームページによる）。</p>
 <p><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a></p>
 </div>
 <div class="hs-note">
@@ -436,10 +313,13 @@ def hospitals_page():
 <p>当社は、掲載している医療機関から掲載料や紹介料を受け取っていません。特定の医療機関の受診をすすめるものではありません。</p>
 <h2>情報の見方</h2>
 <ul>
-<li>各施設の帯グラフは、全施設で同じ目盛りにそろえています。出産費用は40万〜150万円の目盛りで、濃い縦線が中央値、帯が半数の分娩が収まる幅、点線が出産育児一時金（50万円）の位置です。入院日数は1マス1日（濃い色が最短、薄い色が最長までの幅）、年間の経腟分娩は件数の差が大きいため10倍ごとに等間隔の目盛りにしています。</li>
+<li>各施設の帯グラフは、全施設で同じ目盛りにそろえています。出産費用は40万〜150万円の目盛りで、濃い縦線が中央値、帯が半数の分娩が収まる幅、点線が出産育児一時金（50万円）の位置です。年間の経腟分娩は件数の差が大きいため10倍ごとに等間隔の目盛りにしています。</li>
 <li>「出産費用の総額」は、出産なびが2025年10月〜2026年3月の出産育児一時金（直接支払制度）の請求データから算出した値です。保険診療を行った分娩は含みません。入院料・分娩料・室料差額・産科医療補償制度の掛金・お祝い膳などを含む総額で、中央値と、半数の分娩が収まる幅を示しています。出産育児一時金（50万円）を差し引く前の金額です。無痛分娩の費用や個室の利用で金額は大きく変わるため、施設どうしの単純な比較には向きません。</li>
-<li>「無痛分娩」「立ち会い出産」「入院日数の目安」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
-<li>「無痛分娩（JALA掲載）」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
+<li>「無痛分娩」「立ち会い出産」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
+<li>「特徴」の10項目と、各施設の紹介文は、公式サイトの記載（{SITE_CHECKED}確認）と出産なびの登録内容をもとに、当社が同じ基準でまとめたものです。医療機関から依頼や原稿の提供は受けていません。色がついていない項目は、記載を確認できなかったもので、対応していないという意味ではありません。対象の部屋、時間帯、費用などの条件は施設に確認してください。「産後ケア入院」には、その施設で出産した方に限るものを含みます。</li>
+<li>各施設の絵は、特徴をもとに描いたイメージイラストです。実際の建物・部屋・食事を写したものではありません。</li>
+<li>地図の「車で約◯分」は、選んだ町の中心（または現在地）から施設までの直線距離を1.35倍し、時速18kmで走った場合の計算です。渋滞、信号、一方通行は含みません。</li>
+<li>「JALAの無痛分娩施設一覧」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
 <li>「都の無痛分娩費用助成」と「区の産後ケア（宿泊）」は、それぞれ東京都福祉局と世田谷区が公表している情報をもとにしています。助成や区の事業の対象であることは、医療の内容や安全性を保証するものではありません。</li>
 <li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号も、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
 <li>一部の施設は、公式サイトのリンクに関する規定に配慮し、公式サイトへのリンクを載せていません。</li>
@@ -447,6 +327,8 @@ def hospitals_page():
 </ul>
 <h2>出典</h2>
 <ul>
+<li>各医療機関の公式サイト（{SITE_CHECKED}確認）</li>
+<li>地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院「地理院タイル」</a>、区の境界：国土交通省「国土数値情報（行政区域データ）」を加工、町の位置：<a href="https://geolonia.github.io/japanese-addresses/" target="_blank" rel="noopener">Geolonia 住所データ</a>（CC BY 4.0）を加工</li>
 <li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（世田谷区・出産施設の検索結果と各施設のページ、{CHECKED}確認）</li>
 <li><a href="https://www.jalasite.org/area/3_13_13112_0" target="_blank" rel="noopener">無痛分娩関係学会・団体連絡協議会（JALA）「無痛分娩 世田谷区 一覧」</a>（{CHECKED}確認）</li>
 <li><a href="https://www.fukushi.metro.tokyo.lg.jp/" target="_blank" rel="noopener">東京都福祉局</a>「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」「無痛分娩費用の助成」（福祉局トップページから検索）</li>
@@ -455,14 +337,8 @@ def hospitals_page():
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
 <p>あわせて読みたい：<a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
 </div>
-<script>
-(function(){{var kb=document.querySelectorAll('.hs-fg button[data-k]'),jb=document.getElementById('f-jala'),hb=document.getElementById('f-h24'),h=false,tb=document.getElementById('f-tm'),t=false,sb=document.getElementById('f-sg'),s=false,ls=document.querySelectorAll('#hl>li'),c=document.getElementById('hs-count'),e=document.getElementById('hs-empty'),k='all',j=false;
-function run(){{var n=0;ls.forEach(function(l){{var ok=(k==='all'||l.dataset.kind===k)&&(!j||l.dataset.jala==='1')&&(!h||l.dataset.h24==='1')&&(!t||l.dataset.tm==='1')&&(!s||l.dataset.sg==='1');l.hidden=!ok;if(ok)n++}});
-c.textContent=n+'施設を五十音順に表示しています';e.hidden=n>0}}
-kb.forEach(function(b){{b.addEventListener('click',function(){{k=b.dataset.k;kb.forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});run()}})}});
-jb.addEventListener('click',function(){{j=!j;jb.setAttribute('aria-pressed',j?'true':'false');run()}});hb.addEventListener('click',function(){{h=!h;hb.setAttribute('aria-pressed',h?'true':'false');run()}});tb.addEventListener('click',function(){{t=!t;tb.setAttribute('aria-pressed',t?'true':'false');run()}});sb.addEventListener('click',function(){{s=!s;sb.setAttribute('aria-pressed',s?'true':'false');run()}});}})();
-</script>'''
-    return sub_page('世田谷区で出産できる病院・産婦人科の一覧', '世田谷区内で分娩を扱う医療機関の一覧', body, HOSP_CSS)
+'''
+    return hosp_page.page(sub_page, notes)
 
 
 def hospital_page():
@@ -495,7 +371,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261221d">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261222e">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>

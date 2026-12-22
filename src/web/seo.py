@@ -22,6 +22,12 @@ def crumbs(*items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 
+from hospitals_data import HOSPITALS as _H
+from hospitals_extra import POS as _P
+HOSP_LD = {"@type": "ItemList", "name": "世田谷区で出産できる医療機関（五十音順）", "numberOfItems": len(_H), "itemListElement": [
+    {"@type": "ListItem", "position": i + 1, "item": {"@type": "Hospital" if h['kind'].startswith('病院') else "MedicalClinic", "name": h['name'], "telephone": h['tel'],
+     "address": {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": "東京都", "addressLocality": "世田谷区", "streetAddress": h['addr'].replace('東京都世田谷区', '')},
+     "geo": {"@type": "GeoCoordinates", "latitude": _P[h['navi']][0], "longitude": _P[h['navi']][1]}, "url": BASE + f"/hospitals#h{h['navi']}"}} for i, h in enumerate(_H)]}
 PAGES = {
     'index.html': dict(path='/', index=True,
         title='BirthPrep Intelligence｜AIによる伴走型バース支援サービス',
@@ -30,9 +36,9 @@ PAGES = {
              "description": "妊娠・出産の準備を、AIと一緒に段取りする男性向けのサービス。",
              "provider": {"@id": "https://www.genomix.co.jp/#org"}, "areaServed": "JP", "url": BASE + "/"}]),
     'hospitals.html': dict(path='/hospitals', index=True,
-        title='世田谷区で出産できる病院・産婦人科の一覧（分娩取扱施設）｜BPI',
-        desc='世田谷区内で分娩を扱う病院・産婦人科11施設を、厚生労働省「出産なび」の情報をもとに五十音順で一覧にしました。無痛分娩の掲載状況、出産なび・公式サイトへのリンク付き。2026年12月確認。',
-        ld=[crumbs(('トップ', '/'), ('世田谷区で出産できる病院', '/hospitals'))]),
+        title='世田谷区で出産できる病院・産婦人科11施設の地図と比較【無痛分娩・個室・産後ケア】｜BPI',
+        desc='世田谷区内で分娩を扱う病院・産婦人科11施設を地図で表示。無痛分娩の24時間対応、初産婦の無痛、NICU、全室個室、上の子の立ち会い、産後ケア入院など10項目で比べられます。町を選ぶと車での時間の目安も。2026年12月確認。',
+        ld=[crumbs(('トップ', '/'), ('世田谷区で出産できる病院', '/hospitals')), HOSP_LD]),
     'junbi.html': dict(path='/junbi', index=True,
         title='出産予定日から逆算する準備カレンダー【世田谷区版】やることと締切が日付でわかる｜BPI',
         desc='出産予定日を入れると、妊娠届、病院の予約、両親学級、産後パパ育休の申出、出生届（14日以内）、児童手当（15日以内）、出産費助成まで、やることの時期を日付で表示。世田谷区の制度に対応。',
@@ -59,13 +65,15 @@ PAGES = {
 
 CATN = {'prep': '準備・段取り', 'money': 'お金・手続き', 'ken': '健診・病院', 'work': '仕事と育休', 'partner': 'パートナー', 'ai': 'AI活用'}
 EDITOR = {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}
+def WC(a):
+    t = open('../content/' + a['slug'] + '.html').read(); return len(re.sub(r'<[^>]+>|\s', '', t))
 for a in ARTICLES:
     url = BASE + '/' + a['slug']
     img = BASE + '/img/' + a['img'].replace('.webp', '.jpg')
     PAGES[a['slug'] + '.html'] = dict(path='/' + a['slug'], index=True, title=a['title'] + '｜BPI', desc=a['desc'], og=img,
         ld=[crumbs(('トップ', '/'), ('コラム', '/columns'), (a['h1'], '/' + a['slug'])),
-            {"@type": "BlogPosting", "headline": a['h1'], "description": a['desc'], "datePublished": "2026-12-21", "dateModified": "2026-12-21",
-             "inLanguage": "ja", "image": img, "articleSection": CATN[a['cat']], "author": EDITOR,
+            {"@type": "BlogPosting", "headline": a['h1'], "description": a['desc'], "datePublished": "2026-12-21", "dateModified": "2026-12-22", "wordCount": WC(a),
+             "inLanguage": "ja", "image": {"@type": "ImageObject", "url": img, "width": 1280, "height": 720}, "articleSection": CATN[a['cat']], "author": EDITOR,
              "publisher": {"@id": "https://www.genomix.co.jp/#org"}, "mainEntityOfPage": url,
              "isAccessibleForFree": True, "spatialCoverage": {"@type": "Place", "name": "東京都世田谷区"}},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in a['faq']]},
@@ -110,7 +118,7 @@ for f, p in PAGES.items():
 # sitemap / robots / llms
 idx = [(BASE + p['path']) for f, p in PAGES.items() if p['index']]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{u}</loc><lastmod>2026-12-21</lastmod></url>\n' for u in idx) + '</urlset>\n')
+    ''.join(f'  <url><loc>{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in idx) + '</urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n')
 print('ok', idx)
 
