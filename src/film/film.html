@@ -38,9 +38,9 @@ $('#bgs').innerHTML=BG.map(b=>`<div class="bg" style="background:${b[1]}"></div>
 function cap(host,a,b,x,y,sz,col,lines,al){const d=document.createElement('div');d.className='cap';d.style.cssText=`left:${x}px;top:${y}px;font-size:${sz}px;color:${col};text-align:${al||'left'}`;
  d.innerHTML=lines.map(l=>`<span class="l">${[...l].map(c=>c=='['?'<b style="color:#B98A35;font-weight:900">':c==']'?'</b>':`<span class="c">${c}</span>`).join('')}</span>`).join('');host.append(d);return{a,b,d,c:[...d.querySelectorAll('.c')]}}
 const C=$('#cp'),G='#1F3D33',W='#fff';
-const CAPS=[cap(C,.25,2.05,0,450,120,W,['妊娠が、わかった。'],'center'),cap(C,2.15,3.5,0,390,120,W,['やることが、','いっせいに始まる。'],'center'),
- cap(C,5.0,8.3,90,370,106,G,['予定日を','入れるだけ。']),cap(C,8.6,10.9,90,340,86,G,['[40週]ぶんの','段取りが、もう','組まれている。']),
- cap(C,11.3,14.4,1050,340,104,G,['今日やることは、','[3つ]だけ。']),cap(C,14.6,16.9,1050,380,112,G,['まとめて、','AIに頼む。']),cap(C,17.6,21.8,560,60,92,W,['貼るだけで、AIが入力。']),
+const CAPS=[cap(C,.25,1.7,0,450,120,W,['妊娠が、わかった。'],'center'),cap(C,2.15,3.5,0,390,120,W,['やることが、','いっせいに始まる。'],'center'),
+ cap(C,5.0,8.05,90,370,106,G,['予定日を','入れるだけ。']),cap(C,8.6,10.9,90,340,86,G,['[40週]ぶんの','段取りが、もう','組まれている。']),
+ cap(C,11.3,14.0,1050,340,104,G,['今日やることは、','[3つ]だけ。']),cap(C,14.6,16.9,1050,380,112,G,['まとめて、','AIに頼む。']),cap(C,17.6,21.8,560,60,92,W,['貼るだけで、AIが入力。']),
  cap(C,22.4,28.3,130,250,104,G,['もらえるお金が、','ひと目で。']),
  cap(C,28.9,32.8,1130,360,104,W,['出産までの','道のりが、','一枚に。']),
  cap(C,33.4,40.3,130,250,104,G,['入れるたびに、','自動で合計。']),
