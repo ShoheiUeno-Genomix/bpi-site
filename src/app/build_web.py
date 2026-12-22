@@ -158,6 +158,9 @@ html,body{height:100%;background:#F3F4EF}
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, 'img'))
+# 画面は / で表示されるので、写真は絶対パス（/app/img/）で指定する
+page = page.replace('src="img/', 'src="/app/img/')
+assert 'src="img/' not in page and 'url(img/' not in page + css and '"img/' not in bundle
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 open(os.path.join(OUT, 'app.css'), 'w', encoding='utf-8').write(css)
 open(os.path.join(OUT, 'bpi.js'), 'w', encoding='utf-8').write(bundle)
