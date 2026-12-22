@@ -142,6 +142,7 @@ page = f'''<!DOCTYPE html>
 <template id="tpl">{tpl}</template>
 </div>
 <script src="/app/bpi.js?v={ver}"></script>
+<script src="/app/qrcode.js?v={ver}"></script>
 <script src="/app/auth.js?v={ver}"></script>
 </body>
 </html>
@@ -161,6 +162,7 @@ open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 open(os.path.join(OUT, 'app.css'), 'w', encoding='utf-8').write(css)
 open(os.path.join(OUT, 'bpi.js'), 'w', encoding='utf-8').write(bundle)
 open(os.path.join(OUT, 'auth.js'), 'w', encoding='utf-8').write(auth_js)
+shutil.copy(os.path.join(HERE, 'web', 'qrcode.js'), os.path.join(OUT, 'qrcode.js'))  # MIT, Kazuhiko Arase
 for f in sorted(set(re.findall(r'src="(img/[^"]+)"', tpl))):
     shutil.copy(os.path.join(os.path.dirname(SRC), f), os.path.join(OUT, f))
 print('built', OUT, 'selects', nsel, 'ver', ver, 'bundle', len(bundle))

@@ -144,7 +144,7 @@ async function schema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER NOT NULL, reset_at INTEGER NOT NULL)`),
   ]);
   // 追加の列（既存のDBにも足す）
-  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER']) {
+  for (const sql of ['ALTER TABLE users ADD COLUMN partner_code TEXT', 'ALTER TABLE users ADD COLUMN partner_consent_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_pending_enc TEXT', 'ALTER TABLE users ADD COLUMN totp_enabled_at INTEGER', 'ALTER TABLE users ADD COLUMN totp_last_step INTEGER', 'ALTER TABLE users ADD COLUMN recovery_json TEXT']) {
     try { await db.prepare(sql).run(); } catch (e) { /* すでにある */ }
   }
   schemaReady = true;
@@ -191,9 +191,9 @@ async function readJson(req) {
   return JSON.parse(t);
 }
 
-async function turnstileOk(env, token, ip) {
+async function turnstileOk(env, token, ip, action) {
   if (!env.TURNSTILE_SECRET) return true;
-  if (!token) return false;
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
   const body = new FormData();
   body.append('secret', env.TURNSTILE_SECRET);
   body.append('response', token);
@@ -201,7 +201,10 @@ async function turnstileOk(env, token, ip) {
   try {
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
     const j = await r.json();
-    return !!j.success;
+    if (!j.success) return false;
+    if (j.hostname && j.hostname !== new URL(ORIGIN).hostname && !env.DEV_ORIGIN) return false;
+    if (action && j.action && j.action !== action) return false;
+    return true;
   } catch { return false; }
 }
 
@@ -277,6 +280,7 @@ export async function handleApp(request, env, url) {
     if (p === '/api/auth/verify' && m === 'POST') return await verify(request, env, ip);
     if (p === '/api/auth/resend' && m === 'POST') return await resend(request, env, ip);
     if (p === '/api/auth/peek' && m === 'POST') return await peek(request, env, ip);
+    if (p === '/api/auth/2fa/login' && m === 'POST') return await twofaLogin(request, env, ip);
     if (p === '/api/auth/login' && m === 'POST') return await login(request, env, ip);
     if (p === '/api/auth/forgot' && m === 'POST') return await forgot(request, env, ip);
     if (p === '/api/auth/reset' && m === 'POST') return await reset(request, env, ip);
@@ -286,7 +290,7 @@ export async function handleApp(request, env, url) {
       if (!cur) return err('ログインしてください。', 401);
       let code = cur.user.partner_code;
       if (!code) { code = newPartnerCode(); await env.DB.prepare('UPDATE users SET partner_code = ? WHERE id = ? AND partner_code IS NULL').bind(code, cur.user.id).run(); }
-      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code });
+      return json({ ok: true, email: await decryptEmail(env, cur.user.email_enc), since: cur.user.created_at, partnerConsent: !!cur.user.partner_consent_at, partnerCode: code, twofa: !!cur.user.totp_enabled_at, recoveryLeft: cur.user.totp_enabled_at ? JSON.parse(cur.user.recovery_json || '[]').length : 0 });
     }
     if (!cur) return err('ログインしてください。', 401);
     const u = cur.user;
@@ -301,6 +305,10 @@ export async function handleApp(request, env, url) {
     }
     if (p === '/api/auth/password' && m === 'POST') return await changePassword(request, env, u);
     if (p === '/api/auth/delete' && m === 'POST') return await deleteAccount(request, env, u);
+    if (p === '/api/auth/2fa/setup' && m === 'POST') return await twofaSetup(request, env, u);
+    if (p === '/api/auth/2fa/enable' && m === 'POST') return await twofaEnable(request, env, u);
+    if (p === '/api/auth/2fa/disable' && m === 'POST') return await twofaDisable(request, env, u);
+    if (p === '/api/app/export' && m === 'GET') return await exportData(env, u);
 
     if (p === '/api/app/state' && m === 'GET') return await getState(env, u);
     const sk = p.match(/^\/api\/app\/state\/([A-Za-z]{1,32})$/);
@@ -321,7 +329,7 @@ async function signup(req, env, ip) {
   // 1段目：メールアドレスと同意だけを受け取り、確認メールを送る（パスワードは確認後に決める＝他人の先回り登録を防ぐ）
   if (await limited(env, 'signup:' + ip, 10, 3600)) return err('短時間に操作が続いたため、しばらくお待ちください。', 429);
   const b = await readJson(req);
-  if (!(await turnstileOk(env, b.turnstile, ip))) return err('確認に失敗しました。もう一度お試しください。');
+  if (!(await turnstileOk(env, b.turnstile, ip, 'signup'))) return err('確認に失敗しました。もう一度お試しください。');
   const email = String(b.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email) || email.length > 254) return err('メールアドレスの形式を確認してください。');
   if (!b.agreeTerms || !b.agreeHealth) return err('利用規約・プライバシーポリシーと、健康に関する情報の取り扱いへの同意が必要です。');
@@ -407,7 +415,7 @@ const LOGIN_FAIL = 'メールアドレスかパスワードが違います。';
 async function login(req, env, ip) {
   if (await limited(env, 'login:' + ip, 30, 900)) return err('ログインの試行が続いたため、15分ほどお待ちください。', 429);
   const b = await readJson(req);
-  if (!(await turnstileOk(env, b.turnstile, ip))) return err('確認に失敗しました。もう一度お試しください。');
+  if (!(await turnstileOk(env, b.turnstile, ip, 'login'))) return err('確認に失敗しました。もう一度お試しください。');
   const email = String(b.email || '').trim().toLowerCase();
   const pw = String(b.password || '');
   if (!EMAIL_RE.test(email) || !pw || pw.length > 128) return err(LOGIN_FAIL, 401);
@@ -429,13 +437,162 @@ async function login(req, env, ip) {
   }
   if (!u.verified_at) return err('メールアドレスの確認が済んでいません。届いたメールのURLを開いてください。', 403, { 'X-BPI-Unverified': '1' });
   await env.DB.prepare('UPDATE users SET failed = 0, locked_until = 0 WHERE id = ?').bind(u.id).run();
+  if (u.totp_enabled_at) {
+    const ticket = await issueToken(env, u.id, '2fa', 5);
+    return json({ ok: false, need2fa: true, ticket, error: '認証アプリの6桁のコードを入れてください。' }, 200);
+  }
   return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, u.id) });
+}
+
+// ---------- 2段階認証（認証アプリ・TOTP） ----------
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function b32enc(bytes) {
+  let bits = 0, val = 0, out = '';
+  for (const x of bytes) { val = (val << 8) | x; bits += 8; while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; } }
+  if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+  return out;
+}
+function b32dec(s) {
+  let bits = 0, val = 0; const out = [];
+  for (const c of s.replace(/=+$/, '').toUpperCase()) { const i = B32.indexOf(c); if (i < 0) continue; val = (val << 5) | i; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } }
+  return new Uint8Array(out);
+}
+async function totpAt(secret, step) {
+  const key = await crypto.subtle.importKey('raw', secret, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const msg = new Uint8Array(8); let x = step;
+  for (let i = 7; i >= 0; i--) { msg[i] = x & 255; x = Math.floor(x / 256); }
+  const h = new Uint8Array(await crypto.subtle.sign('HMAC', key, msg));
+  const o = h[19] & 15;
+  const n = ((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3];
+  return String(n % 1000000).padStart(6, '0');
+}
+// 合っていれば使った時間枠を返す（前後1枠まで許容・同じ枠の再利用は不可）
+async function totpCheck(secret, code, lastStep) {
+  if (!/^\d{6}$/.test(code)) return null;
+  const cur = Math.floor(now() / 30000);
+  for (const d of [0, -1, 1]) {
+    const st = cur + d;
+    if (lastStep && st <= lastStep) continue;
+    if (timingSafeEqual(await totpAt(secret, st), code)) return st;
+  }
+  return null;
+}
+async function encSecret(env, userId, raw) { const { master } = await keys(env); const w = await aesEncrypt(master, raw, 'totp:' + userId); return w.iv + '.' + b64(w.ct); }
+async function decSecret(env, userId, s) { const { master } = await keys(env); const [iv, ct] = s.split('.'); return aesDecrypt(master, iv, unb64(ct), 'totp:' + userId); }
+function newRecoveryCodes() {
+  const A = 'abcdefghjkmnpqrstuvwxyz23456789';
+  return Array.from({ length: 10 }, () => Array.from(rand(10), (x) => A[x % A.length]).join('').replace(/^(.{5})/, '$1-'));
+}
+// コード（6桁）または予備コードを確かめる。合えば true（予備コードは使い切り）
+async function secondFactor(env, u, input) {
+  const code = String(input || '').trim().replace(/\s/g, '');
+  if (/^\d{6}$/.test(code)) {
+    const st = await totpCheck(await decSecret(env, u.id, u.totp_enc), code, u.totp_last_step);
+    if (st == null) return false;
+    const r = await env.DB.prepare('UPDATE users SET totp_last_step = ? WHERE id = ? AND (totp_last_step IS NULL OR totp_last_step < ?)').bind(st, u.id, st).run();
+    return !!(r.meta && r.meta.changes === 1);
+  }
+  const norm = code.toLowerCase();
+  if (!/^[a-z0-9]{5}-?[a-z0-9]{5}$/.test(norm)) return false;
+  const h = await hmac(env, 'rc:' + u.id + ':' + norm.replace('-', ''));
+  const list = JSON.parse(u.recovery_json || '[]');
+  const i = list.indexOf(h);
+  if (i < 0) return false;
+  list.splice(i, 1);
+  await env.DB.prepare('UPDATE users SET recovery_json = ? WHERE id = ?').bind(JSON.stringify(list), u.id).run();
+  const email = await decryptEmail(env, u.email_enc);
+  await sendMail(env, email, '【BPI】予備コードでログインしました', `予備コードを1つ使ってログインしました（残り${list.length}個）。\n\n心当たりがない場合は、すぐにパスワードを再設定し、お問い合わせください。` + FOOT);
+  return true;
+}
+
+async function twofaLogin(req, env, ip) {
+  if (await limited(env, '2fa:' + ip, 30, 900)) return err('しばらくお待ちください。', 429);
+  const b = await readJson(req);
+  if (typeof b.ticket !== 'string' || b.ticket.length < 30 || b.ticket.length > 60) return err('最初からログインし直してください。', 401);
+  const th = await sha256(b.ticket);
+  if (await limited(env, '2fa-t:' + th, 5, 600)) return err('コードの入力が続いたため、最初からログインし直してください。', 429);
+  const row = await env.DB.prepare('SELECT * FROM tokens WHERE hash = ? AND kind = ?').bind(th, '2fa').first();
+  if (!row || row.used_at || row.expires_at < now()) return err('時間切れです。最初からログインし直してください。', 401);
+  const u = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(row.user_id).first();
+  if (!u || !u.totp_enabled_at) return err('最初からログインし直してください。', 401);
+  if (!(await secondFactor(env, u, b.code))) return err('コードが違います。');
+  if (!(await useToken(env, b.ticket, '2fa'))) return err('最初からログインし直してください。', 401);
+  return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, u.id) });
+}
+
+async function twofaSetup(req, env, u) {
+  const b = await readJson(req);
+  const h = await hashPassword(env, String(b.password || ''), u.pw_salt, u.pw_iter);
+  if (!timingSafeEqual(h, u.pw_hash)) return err('パスワードが違います。');
+  if (u.totp_enabled_at) return err('すでに設定されています。');
+  const raw = rand(20);
+  await env.DB.prepare('UPDATE users SET totp_pending_enc = ? WHERE id = ?').bind(await encSecret(env, u.id, raw), u.id).run();
+  const secret = b32enc(raw);
+  const email = await decryptEmail(env, u.email_enc);
+  const uri = 'otpauth://totp/' + encodeURIComponent('BPI:' + email) + '?secret=' + secret + '&issuer=BPI&algorithm=SHA1&digits=6&period=30';
+  return json({ ok: true, secret, uri });
+}
+async function twofaEnable(req, env, u) {
+  if (await limited(env, '2fa-en:' + u.id, 10, 600)) return err('しばらくお待ちください。', 429);
+  const b = await readJson(req);
+  if (!u.totp_pending_enc) return err('最初からやり直してください。');
+  const raw = await decSecret(env, u.id, u.totp_pending_enc);
+  const st = await totpCheck(raw, String(b.code || '').trim(), null);
+  if (st == null) return err('コードが違います。認証アプリに表示されている6桁を入れてください。');
+  const codes = newRecoveryCodes();
+  const hashes = [];
+  for (const c of codes) hashes.push(await hmac(env, 'rc:' + u.id + ':' + c.replace('-', '')));
+  await env.DB.prepare('UPDATE users SET totp_enc = ?, totp_pending_enc = NULL, totp_enabled_at = ?, totp_last_step = ?, recovery_json = ? WHERE id = ?')
+    .bind(await encSecret(env, u.id, raw), now(), st, JSON.stringify(hashes), u.id).run();
+  await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(u.id).run();
+  const email = await decryptEmail(env, u.email_enc);
+  await sendMail(env, email, '【BPI】2段階認証を設定しました', 'ログインのときに、パスワードに加えて認証アプリのコードが必要になりました。\n\n心当たりがない場合は、すぐにパスワードを再設定し、お問い合わせください。' + FOOT);
+  return json({ ok: true, recovery: codes }, 200, { 'Set-Cookie': await startSession(env, u.id) });
+}
+async function twofaDisable(req, env, u) {
+  const b = await readJson(req);
+  const h = await hashPassword(env, String(b.password || ''), u.pw_salt, u.pw_iter);
+  if (!timingSafeEqual(h, u.pw_hash)) return err('パスワードが違います。');
+  if (!u.totp_enabled_at) return err('設定されていません。');
+  if (!(await secondFactor(env, u, b.code))) return err('コードが違います。');
+  await env.DB.prepare('UPDATE users SET totp_enc = NULL, totp_pending_enc = NULL, totp_enabled_at = NULL, totp_last_step = NULL, recovery_json = NULL WHERE id = ?').bind(u.id).run();
+  const email = await decryptEmail(env, u.email_enc);
+  await sendMail(env, email, '【BPI】2段階認証を解除しました', '2段階認証を解除しました。ログインはパスワードだけになります。\n\n心当たりがない場合は、すぐにパスワードを再設定し、お問い合わせください。' + FOOT);
+  return json({ ok: true });
+}
+
+// ---------- 書き出し ----------
+async function exportData(env, u) {
+  const dek = await userDek(env, u);
+  const rows = await env.DB.prepare('SELECT k, at, iv, ct FROM kv WHERE user_id = ?').bind(u.id).all();
+  const records = {};
+  for (const r of rows.results || []) {
+    try { records[r.k] = JSON.parse(dec.decode(await aesDecrypt(dek, r.iv, new Uint8Array(r.ct), u.id + '|' + r.k))); } catch (e) {}
+  }
+  const fr = await env.DB.prepare('SELECT id, mime, iv, ct, created_at FROM files WHERE user_id = ? ORDER BY created_at').bind(u.id).all();
+  const files = []; let total = 0;
+  for (const f of fr.results || []) {
+    const item = { id: f.id, type: f.mime, savedAt: new Date(f.created_at).toISOString() };
+    if (total < 40 * 1024 * 1024) {
+      const plain = await aesDecrypt(dek, f.iv, new Uint8Array(f.ct), u.id + '|file|' + f.id);
+      total += plain.byteLength;
+      let bin = ''; for (let i = 0; i < plain.length; i += 32768) bin += String.fromCharCode(...plain.subarray(i, i + 32768));
+      item.base64 = btoa(bin);
+    } else item.note = '容量が大きいため、この写真は含めていません。お問い合わせください。';
+    files.push(item);
+  }
+  const out = {
+    service: 'BirthPrep Intelligence（BPI）', exportedAt: new Date().toISOString(),
+    account: { email: await decryptEmail(env, u.email_enc), registeredAt: new Date(u.created_at).toISOString(), consentVersion: u.consent_ver, partnerConsentConfirmedAt: u.partner_consent_at ? new Date(u.partner_consent_at).toISOString() : null },
+    records, files,
+  };
+  return new Response(JSON.stringify(out, null, 1), { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': 'attachment; filename="bpi-export-' + new Date().toISOString().slice(0, 10) + '.json"', ...SEC_HEADERS } });
 }
 
 async function forgot(req, env, ip) {
   if (await limited(env, 'forgot:' + ip, 5, 3600)) return err('しばらくお待ちください。', 429);
   const b = await readJson(req);
-  if (!(await turnstileOk(env, b.turnstile, ip))) return err('確認に失敗しました。もう一度お試しください。');
+  if (!(await turnstileOk(env, b.turnstile, ip, 'forgot'))) return err('確認に失敗しました。もう一度お試しください。');
   const email = String(b.email || '').trim().toLowerCase();
   if (EMAIL_RE.test(email)) {
     const eh = await hmac(env, 'email:' + email);

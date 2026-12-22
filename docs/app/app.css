@@ -79,3 +79,10 @@ html,body{height:100%;background:#F3F4EF}
 .ac-code{font-size:14px!important}.ac-code strong{font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:.08em}
 .ac-pc .au-btn{margin-top:12px}
 .ac-pc a{color:#2E5547}
+
+.ts{margin:4px 0 8px;min-height:0}
+.ac-badge{margin-left:auto;font-size:12px;font-weight:700;color:#2E5547}
+.tf-qr{width:180px;margin:6px auto 4px}.tf-qr svg{width:100%;height:auto;display:block}
+.tf-secret{text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em;word-break:break-all;margin:0 0 12px}
+.tf-list{margin:6px 0 10px;padding:12px;background:#F7F8F3;border:1px solid #DADDD2;border-radius:10px;font-family:ui-monospace,Menlo,monospace;font-size:15px;line-height:1.8;text-align:center}
+.ac-d .au-btn{margin-bottom:14px}

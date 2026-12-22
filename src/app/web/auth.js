@@ -8,6 +8,21 @@
     return { ok: r.ok && j.ok !== false, status: r.status, j, unverified: r.headers.get('X-BPI-Unverified') === '1' };
   };
   const auth = $('#auth');
+  // ---- Turnstile（ロボット対策）。サイトキーは公開用の値 ----
+  const TS_KEY = '0x4AAAAAAG7gs4omeesIQKGw';
+  const tsIds = {};
+  function tsInit() {
+    if (!TS_KEY || window.turnstile) return;
+    window.__tsReady = () => document.querySelectorAll('.ts').forEach((el) => {
+      tsIds[el.dataset.action] = window.turnstile.render(el, { sitekey: TS_KEY, action: el.dataset.action, appearance: 'interaction-only', language: 'ja' });
+    });
+    const sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';
+    sc.async = true; document.head.appendChild(sc);
+  }
+  const tsToken = (a) => { try { return window.turnstile && tsIds[a] != null ? window.turnstile.getResponse(tsIds[a]) : undefined; } catch (e) { return undefined; } };
+  const tsReset = (a) => { try { if (window.turnstile && tsIds[a] != null) window.turnstile.reset(tsIds[a]); } catch (e) {} };
+  let ticket = null;
   let token = null, lastEmail = '';
 
   function show(id) {
@@ -37,8 +52,9 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim(), password = f.password.value;
     if (!email || !password) { er.textContent = 'メールアドレスとパスワードを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/login', { email, password }); busy(f, false);
+    busy(f, true); const r = await api('POST', '/api/auth/login', { email, password, turnstile: tsToken('login') }); busy(f, false); tsReset('login');
     if (r.ok) { f.reset(); startApp(); return; }
+    if (r.j && r.j.need2fa) { ticket = r.j.ticket; f.reset(); show('s-2fa'); return; }
     if (r.unverified) { lastEmail = email; $('.sent-to').textContent = email; show('s-sent'); $('#s-sent .au-ok').textContent = 'メールアドレスの確認がまだです。届いたメールのURLを開いてください。'; return; }
     er.textContent = errOf(r);
   });
@@ -48,9 +64,19 @@
     const email = f.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
     if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true }); busy(f, false);
+    busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true, turnstile: tsToken('signup') }); busy(f, false); tsReset('signup');
     if (!r.ok) { er.textContent = errOf(r); return; }
     lastEmail = email; f.reset(); $('.sent-to').textContent = email; show('s-sent');
+  });
+
+  $('#f-2fa').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f);
+    const code = f.code.value.trim();
+    if (!code) { er.textContent = 'コードを入れてください。'; return; }
+    busy(f, true); const r = await api('POST', '/api/auth/2fa/login', { ticket, code }); busy(f, false);
+    if (r.ok) { ticket = null; f.reset(); startApp(); return; }
+    er.textContent = errOf(r);
+    if (r.status === 401 || r.status === 429) { ticket = null; setTimeout(() => show('s-login'), 2500); }
   });
 
   $('#b-resend').addEventListener('click', async (e) => {
@@ -64,7 +90,7 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim();
     if (!email) { er.textContent = 'メールアドレスを入れてください。'; return; }
-    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email }); busy(f, false);
+    busy(f, true); const r = await api('POST', '/api/auth/forgot', { email, turnstile: tsToken('forgot') }); busy(f, false); tsReset('forgot');
     if (!r.ok) { er.textContent = errOf(r); return; }
     $('#s-forgot .au-ok').textContent = '登録があるアドレスであれば、再設定のメールをお送りしました。メールのURLを開いてください。';
   });
@@ -109,6 +135,7 @@
     $('.ac-pc-st').textContent = pc ? '確認済みです。パートナーの記録を保存できます。' : 'まだ確認できていません。確認できるまで、パートナーの記録は保存されません。';
     $('.ac-pc-how').hidden = pc;
     $('.pc-code').textContent = me.j.partnerCode || '';
+    tfState(me.j.twofa, me.j.recoveryLeft);
     const body = 'BPI（BirthPrep Intelligence）の個人情報の取扱いについて\n\n私は、BPIのプライバシーポリシーを読み、次のことに同意します。\n・パートナー（会員）が、私の妊娠・出産や健康に関する情報（出産予定日、出産予定の医療機関、働き方、体重、食事、妊婦健診の結果、医師の説明、医療費、写真など）をBPIに記録し、会員のアカウントで閲覧すること\n・GENOMIX合同会社が、BPIの提供と安全な運営のためにこれらの情報を取り扱うこと\n・保存と処理に米国のCloudflare, Inc.のサービスが使われ、日本国外で保存または処理されることがあること\n\n同意用コード：' + (me.j.partnerCode || '') + '\nお名前：\n会員の呼び方（例：夫）：\n\n同意はいつでも撤回できることを理解しています。';
     $('.pc-mail').setAttribute('href', 'mailto:info@genomix.co.jp?subject=' + encodeURIComponent('【BPI】パートナー本人の同意（' + (me.j.partnerCode || '') + '）') + '&body=' + encodeURIComponent(body));
     if (!started) { started = true; FT.start(Component); }
@@ -124,6 +151,41 @@
     if (!confirm('ほかの端末も含めて、すべてログアウトしますか？')) return;
     await api('POST', '/api/auth/logout-all'); location.replace('/');
   });
+  function tfState(on, left) {
+    $('#tf-badge').textContent = on ? '設定済み' : '未設定';
+    $('#tf-off').hidden = !!on; $('#tf-on').hidden = !on;
+    $('.tf-left').textContent = on ? '設定済みです。ログインのときに認証アプリのコードが必要です（予備コードの残り：' + left + '個）。' : '';
+  }
+  $('#f-tf1').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f); er.textContent = '';
+    busy(f, true); const r = await api('POST', '/api/auth/2fa/setup', { password: f.password.value }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    f.reset(); f.hidden = true;
+    const qr = window.qrcode(0, 'M'); qr.addData(r.j.uri); qr.make();
+    $('.tf-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    $('.tf-secret').textContent = r.j.secret.replace(/(.{4})/g, '$1 ').trim();
+    $('#f-tf2').hidden = false;
+  });
+  $('#f-tf2').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f); er.textContent = '';
+    busy(f, true); const r = await api('POST', '/api/auth/2fa/enable', { code: f.code.value.trim() }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    f.reset(); f.hidden = true; $('.tf-qr').innerHTML = ''; $('.tf-secret').textContent = '';
+    $('.tf-list').textContent = r.j.recovery.join('\n'); $('#tf-codes').hidden = false;
+    $('#tf-badge').textContent = '設定済み';
+  });
+  $('#b-tf-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('.tf-list').textContent); $('#b-tf-copy').textContent = 'コピーしました'; } catch (e) { $('#b-tf-copy').textContent = 'コピーできませんでした。手で書き写してください'; }
+  });
+  $('#f-tf-off').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const er = $('.au-err', f); er.textContent = '';
+    busy(f, true); const r = await api('POST', '/api/auth/2fa/disable', { password: f.password.value, code: f.code.value.trim() }); busy(f, false);
+    if (!r.ok) { er.textContent = errOf(r); return; }
+    f.reset(); tfState(false, 0); $('#f-tf1').hidden = false; $('#tf-codes').hidden = true;
+  });
+  // 予備コードを表示した状態でシートを閉じたら、画面から消す
+  ac.addEventListener('click', (e) => { if (e.target === ac || e.target.closest('.ac-x')) { if (!$('#tf-codes').hidden) { $('.tf-list').textContent = ''; $('#tf-codes').hidden = true; startApp(); } } });
+
   $('#f-pw').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const er = $('.au-err', f), ok = $('.au-ok', f); er.textContent = ''; ok.textContent = '';
     if ([...f.password.value].length < 15) { er.textContent = '新しいパスワードは15文字以上にしてください。'; return; }
@@ -141,6 +203,7 @@
   });
 
   // ---- 入口 ----
+  tsInit();
   const m = location.hash.match(/^#t=([A-Za-z0-9_-]{30,60})$/);
   if (m) { token = m[1]; history.replaceState(null, '', location.pathname); }
   if (token && location.pathname.startsWith('/verify')) doVerify();
