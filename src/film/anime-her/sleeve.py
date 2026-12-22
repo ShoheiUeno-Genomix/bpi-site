@@ -42,7 +42,7 @@ def trim(i,K,k,side):
     def snap(x,y,w):
         x0=int(x)-w; row=G[int(y),x0:x0+2*w]; d=np.where(row<75)[0]
         return x if not len(d) else x0+float(d[-1] if side>0 else d[0])-side*1.5
-    ax=snap(ax,ay,14); bx=snap(bx,by,9); b2=snap(bx,by+20,9); c=((ax+bx)/2+side*5,(ay+by)/2-6)
+    ax=snap(ax,ay,14); bx=snap(bx,by,4 if side<0 and k>=88 else 9); b2=snap(bx,by+20,9); c=((ax+bx)/2+side*5,(ay+by)/2-6)
     cv=bez((ax,ay),c,(bx,by)); m=np.zeros(G.shape,np.uint8); lim=1085
     out=np.vstack([cv,[[bx+side*3.5,by+4],[bx+side*4,by+13],[bx+side*12,max(ty,by)+17],[(tx+bx)/2+side*8,max(ty,by)+16],[tx+side*7,ty+9],[tx+side*7,ty-9],[ax+side*7,ay-3]]]); out[:,0]=np.minimum(out[:,0],lim)
     cv2.fillPoly(m,[np.round(out).astype(np.int32)],1); i[m>0]=PA
@@ -55,6 +55,7 @@ if __name__=='__main__':
     os.makedirs('y'+w,exist_ok=True)
     for f in sorted(glob.glob(f'x{w}/*.png')):
         k=int(f[-8:-4])
+        if w=='3' and k==139: f=f.replace('0139','0138')  # 紙と腕の線がつながり塗りがはみ出すコマ
         if only and k not in only: continue
         i=cv2.imread(f)
         if w=='3':
@@ -77,4 +78,4 @@ if __name__=='__main__':
             for j in range(1,nn):
                 if st[j,4]<160 and st[j,0]>0 and st[j,1]>0: q[lb==j]=OL
             if only: print(k,a,b)
-        cv2.imwrite(f.replace('x'+w,'y'+w),i,[16,1])
+        cv2.imwrite(f'y{w}/{k:04d}.png',i,[16,1])
