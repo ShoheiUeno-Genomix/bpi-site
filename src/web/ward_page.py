@@ -52,6 +52,7 @@ CSS = r'''
 .i3 strong{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.35;color:var(--matcha-900);font-variant-numeric:tabular-nums}.i3 strong small{margin-left:2px;font-size:13px}
 .ck{list-style:none;margin:0;padding:0}.ck li{position:relative;padding:9px 0 9px 32px;border-top:1px solid #E1DED4;font-size:15px;line-height:1.7}.ck li:first-child{border-top:0}
 .ck li::before{content:"";position:absolute;left:2px;top:14px;width:15px;height:15px;border:1.5px solid var(--matcha-900);border-radius:2px}
+.ck.x li::before{border:0;width:14px;height:1.5px;top:22px;background:var(--matcha-900)}
 .wd .fig h3{margin:0;padding:0 0 8px;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.6;color:var(--matcha-900);border-bottom:1.5px solid var(--matcha-900)}
 .wd .fig h3 small{font-size:12.5px;font-weight:400}
 .rg section+section,.rg>div{margin-top:28px}
