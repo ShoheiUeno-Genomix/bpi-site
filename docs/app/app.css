@@ -27,6 +27,23 @@ html,body{height:100%;background:#F3F4EF}
 .boot-logo{font-family:Georgia,serif;font-weight:600;font-size:22px;color:#2E5547;letter-spacing:.02em}
 #sync{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:#26301B;color:#fff;font-size:12px;padding:6px 12px;border-radius:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;font-family:'Noto Sans JP',sans-serif}
 #sync.on{opacity:.92}
+/* パソコン：メニューを左に置き、読む幅を広げる */
+@media (min-width:1000px){
+.rt{max-width:940px!important;display:grid!important;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.rt>header{grid-column:1/-1}
+.rt>main{grid-column:2;grid-row:2;padding:16px 28px 60px!important}
+.rt>nav{grid-column:1;grid-row:2;height:auto!important;align-self:start;display:flex!important;flex-direction:column;gap:4px;padding:18px 12px!important;border-top:0!important;background:transparent!important}
+.rt>nav>button{flex-direction:row!important;justify-content:flex-start!important;gap:12px!important;height:48px;padding:0 14px!important;font-size:15px!important;border-radius:12px}
+.rt>nav>button:hover{background:#E6E8DF}
+.rt>nav>button>span{width:26px!important;height:26px!important;margin:0 -2px!important;box-shadow:none!important}
+.rt>nav>button>span svg{width:15px;height:15px}
+.rt>nav>button:nth-child(3){order:-1}.rt>nav>button:first-child{order:-2}
+#sync{bottom:28px}
+.rt .ov{position:fixed!important;align-items:center!important;justify-content:center}
+.rt .ov>div{width:100%;max-width:620px!important;max-height:86dvh!important;border-radius:20px!important}
+.rt img[src$="hero.jpg"]{object-fit:contain!important}
+.rt section:has(>img[src$="hero.jpg"]){background:#F5F6F0!important}
+}
 [hidden]{display:none!important}
 .au{min-height:100dvh;background:#F3F4EF;font-family:'Noto Sans JP',-apple-system,'Hiragino Sans',sans-serif;color:#1D1D1F;display:flex;justify-content:center}
 .au-in{width:100%;max-width:420px;padding:calc(40px + env(safe-area-inset-top)) 22px 40px;box-sizing:border-box}
@@ -103,3 +120,5 @@ html,body{height:100%;background:#F3F4EF}
 .au-sec summary::after{content:"＋";font-weight:400}
 .au-sec details[open] summary::after{content:"−"}
 .au-sec details p{margin:0 0 14px;font-size:13px;line-height:1.8}
+
+@media (min-width:1000px){.ac-open{right:calc((100vw - 940px) / 2 + 110px)}}
