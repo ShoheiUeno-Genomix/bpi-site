@@ -59,3 +59,18 @@
 .ac-d .au-btn{margin-bottom:14px}
 .rec-code{margin:14px 0 10px;padding:16px 12px;background:#F7F8F3;border:2px solid #2F4A3A;border-radius:12px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(15px,4.6vw,19px);font-weight:700;letter-spacing:.04em;line-height:1.6;text-align:center;white-space:pre-wrap;word-break:break-all}
 #b-rec-copy{margin-bottom:12px}
+
+.au-safe{display:flex;gap:10px;align-items:flex-start;margin:0 0 20px;padding:12px 0;border-top:1px solid #DADDD2;border-bottom:1px solid #DADDD2;font-size:13.5px;line-height:1.7;color:#1F3D33;font-weight:700}
+.au-safe svg{width:22px;height:22px;flex:none;margin-top:1px;fill:none;stroke:#2E5547;stroke-width:1.7;stroke-linecap:round}
+.au-sec{margin:36px 0 0;padding-top:20px;border-top:2px solid #2E5547}
+.au-sec h2{margin:0 0 6px;font-size:16px;font-weight:700;color:#1F3D33}
+.au-sec ul{list-style:none;margin:0;padding:0}
+.au-sec li{padding:12px 0;border-bottom:1px solid #DADDD2;font-size:14px;line-height:1.7}
+.au-sec li strong{display:block;color:#1F3D33}
+.au-sec li span{display:block;font-size:13px;color:#3A4038}
+.au-sec details{border-bottom:1px solid #DADDD2}
+.au-sec summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:700;color:#2E5547;cursor:pointer;list-style:none}
+.au-sec summary::-webkit-details-marker{display:none}
+.au-sec summary::after{content:"＋";font-weight:400}
+.au-sec details[open] summary::after{content:"−"}
+.au-sec details p{margin:0 0 14px;font-size:13px;line-height:1.8}

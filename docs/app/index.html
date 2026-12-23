@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="BPI">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/app/app.css?v=f9fbeb0606">
+<link rel="stylesheet" href="/app/app.css?v=1971195c74">
 </head>
 <body>
 <main id="auth" class="au" hidden>
@@ -47,6 +47,7 @@
 <section id="s-signup-m" class="au-s" hidden>
 <h1>新規登録</h1>
 <p class="au-lead">メールアドレスを入れてください。確認のためのURLをお送りします。URLを開いたら、パスワードを決めて登録が完了します。</p>
+<p class="au-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span>記録は会員ごとの鍵で暗号化して保存します。ほかの会員からは見られません。</span></p>
 <form id="f-signup-m" novalidate>
 <label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
 <label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
@@ -55,6 +56,17 @@
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">確認メールを送る</button>
 </form>
+<section class="au-sec" aria-label="入力した情報の守り方">
+<h2>入力した情報の守り方</h2>
+<ul>
+<li><strong>記録と写真は、会員ごとに違う鍵で暗号化して保存</strong><span>方式は AES-256-GCM。データベースを開いても、そのままでは読めません。</span></li>
+<li><strong>ほかの会員からは見られません</strong><span>記録は、そのアカウントでログインした画面にだけ表示します。</span></li>
+<li><strong>パスワードは、元に戻せない形で保存</strong><span>運営にも分かりません。通信もすべて暗号化しています。</span></li>
+<li><strong>健康の記録を、広告や分析に使いません</strong><span>アプリの中に、広告やアクセス解析の外部プログラムは入れていません。</span></li>
+</ul>
+<details><summary>運営は記録を見られますか？</summary><p>記録や写真を日常的に見るための管理画面は、作っていません。障害への対応や、ご本人からの依頼で確認が必要なときに限り、担当者と範囲を必要最小限にして確認します。暗号を解く鍵は、データベースとは別の場所で管理しています。</p></details>
+<details><summary>登録に必要なもの、消したいとき</summary><p>登録に必要なのは、メールアドレスとパスワードだけです。氏名、住所、電話番号、クレジットカードの登録は要りません。メールアドレスも暗号化して保存します。アカウントは画面からいつでも削除でき、保存した記録と写真も一緒に消えます。さらに守りを固めたい方は、登録後に2段階認証を設定できます。</p></details>
+</section>
 <p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
 
@@ -72,6 +84,17 @@
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">登録してはじめる</button>
 </form>
+<section class="au-sec" aria-label="入力した情報の守り方">
+<h2>入力した情報の守り方</h2>
+<ul>
+<li><strong>記録と写真は、会員ごとに違う鍵で暗号化して保存</strong><span>方式は AES-256-GCM。データベースを開いても、そのままでは読めません。</span></li>
+<li><strong>ほかの会員からは見られません</strong><span>記録は、そのアカウントでログインした画面にだけ表示します。</span></li>
+<li><strong>パスワードは、元に戻せない形で保存</strong><span>運営にも分かりません。通信もすべて暗号化しています。</span></li>
+<li><strong>健康の記録を、広告や分析に使いません</strong><span>アプリの中に、広告やアクセス解析の外部プログラムは入れていません。</span></li>
+</ul>
+<details><summary>運営は記録を見られますか？</summary><p>記録や写真を日常的に見るための管理画面は、作っていません。障害への対応や、ご本人からの依頼で確認が必要なときに限り、担当者と範囲を必要最小限にして確認します。暗号を解く鍵は、データベースとは別の場所で管理しています。</p></details>
+<details><summary>登録に必要なもの、消したいとき</summary><p>登録に必要なのは、メールアドレスとパスワードだけです。氏名、住所、電話番号、クレジットカードの登録は要りません。メールアドレスも暗号化して保存します。アカウントは画面からいつでも削除でき、保存した記録と写真も一緒に消えます。さらに守りを固めたい方は、登録後に2段階認証を設定できます。</p></details>
+</section>
 <p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
 
@@ -1114,8 +1137,8 @@
 </div>
 </template>
 </div>
-<script src="/app/bpi.js?v=f9fbeb0606"></script>
-<script src="/app/qrcode.js?v=f9fbeb0606"></script>
-<script src="/app/auth.js?v=f9fbeb0606"></script>
+<script src="/app/bpi.js?v=1971195c74"></script>
+<script src="/app/qrcode.js?v=1971195c74"></script>
+<script src="/app/auth.js?v=1971195c74"></script>
 </body>
 </html>

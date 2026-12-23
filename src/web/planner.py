@@ -13,7 +13,7 @@ ITEMS = [
     (28, 34, None, '産後パパ育休を会社に申し出る', '申出は原則、休業開始の2週間前まで。会社によっては1か月前までのこともある。', 'column-papa-ikukyu.html', '仕事'),
     (30, 36, None, 'チャイルドシートとベビー用品をそろえる', '車で退院するならチャイルドシートは出産前に必要（6歳未満は使用義務）。', 'column-babycar-childseat.html', '準備'),
     (34, 37, None, '陣痛から入院までの段取りを決める', '病院への連絡、移動手段、上の子や仕事の連絡先を、紙1枚にまとめて共有する。時期は目安。', 'column-couple-10.html', '準備'),
-    (None, None, 14, '出生届を出す', '生まれた日から14日以内。父が届出人になれる。平日昼なら母子健康手帳の証明まで1回で済む。', 'column-otto-dairi-setagaya.html', '手続き'),
+    (None, None, 13, '出生届を出す', '生まれた日を1日目と数えて14日以内。父が届出人になれる。平日昼なら母子健康手帳の証明まで1回で済む。', 'column-otto-dairi-setagaya.html', '手続き'),
     (None, None, 15, '児童手当を申請する', '出生日の翌日から15日以内に申請すると、申請した月の分から支給される。', 'column-otto-dairi-setagaya.html', '手続き'),
     (None, None, 14, '赤ちゃん訪問の連絡票を出す・医療証を申請する', '連絡票はできるだけ生後2週間以内（オンライン可）。医療証は出生届のあとすみやかに。', 'column-otto-dairi-setagaya.html', '手続き'),
     (None, None, 365, '世田谷区出産費助成（5万円）を申請する', '出産の日から1年以内。郵送・窓口・電子申請で出せる。', 'column-birth-money-setagaya.html', 'お金'),
@@ -80,7 +80,7 @@ def body():
         if day is not None:
             if not any('予定日' in x for x in lis):
                 lis.append(li(' birth', 'data-s="birth"', '出産予定日', '出産予定日', '前後2週間は、いつ生まれてもおかしくない時期。ここから夫の手続きが始まる。', 'column-first-week.html', '節目').replace('<a href="column-first-week.html">くわしく読む →</a>', ''))
-            w = f'生後{day}日まで' if day < 365 else '出産から1年以内'
+            w = '生まれた日を含めて14日以内' if day == 13 else f'生後{day}日まで' if day < 365 else '出産から1年以内'
             lis.append(li('', f'data-day="{day}"', w, t, d, href, tag))
         else:
             lis.append(li('', f'data-s="{s}" data-e="{e}"', f'妊娠{s}〜{e}週', t, d, href, tag))

@@ -244,6 +244,23 @@ async function sendMail(env, to, subject, text) {
   }
   return false;
 }
+// 新しい登録が完了したら運営へ知らせる。会員のメールアドレスや記録は載せない（日時と人数だけ）。
+// 送信は Cloudflare Email（Resend の1日の枠を使わない）。失敗しても登録には影響しない
+async function notifySignup(env) {
+  try {
+    const members = (await env.DB.prepare('SELECT COUNT(*) AS n FROM users WHERE verified_at IS NOT NULL').first()).n;
+    // 累計は退会しても減らさない。初回は今の会員数から数え始める
+    const total = (await env.DB.prepare('INSERT INTO rl (k, n, reset_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n').bind('signup-total', members, 8640000000000000).first()).n;
+    const at = new Date().toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const to = (env.NOTIFY_TO || '').split(',').map((x) => x.trim()).filter(Boolean);
+    if (!env.EMAIL || !to.length) return;
+    await env.EMAIL.send({
+      from: { email: env.FROM_ADDRESS, name: 'BPI 登録のお知らせ' }, to,
+      subject: `【BPI】新しい登録がありました（累計${total}人）`,
+      text: `BirthPrep Intelligence に新しい登録がありました。\n\n登録日時：${at}\n累計の登録者数：${total}人\n現在の会員数：${members}人（退会した方を除く）\n\n会員のメールアドレスと記録の内容は、このお知らせには載せていません。`,
+    });
+  } catch (e) { console.log('signup notice failed', e && (e.code || e.name)); }
+}
 const FOOT = '\n\n――――――――――\nBirthPrep Intelligence（BPI）\n運営：GENOMIX合同会社\nhttps://bpi.genomix.co.jp/\nこのメールは送信専用です。お問い合わせは https://bpi.genomix.co.jp/info#contact から。\nお心当たりのない場合は、このメールを破棄してください。';
 
 async function issueToken(env, userId, kind, minutes) {
@@ -302,8 +319,8 @@ export async function handleApp(request, env, url, ctx) {
 
   try {
     if (p === '/api/auth/config' && m === 'GET') return json({ ok: true, mail: mailOn(env) });
-    if (p === '/api/auth/signup' && m === 'POST') return mailOn(env) ? await signupMail(request, env, ip) : await signup(request, env, ip);
-    if (p === '/api/auth/verify' && m === 'POST') return await verify(request, env, ip);
+    if (p === '/api/auth/signup' && m === 'POST') return mailOn(env) ? await signupMail(request, env, ip) : await signup(request, env, ip, ctx);
+    if (p === '/api/auth/verify' && m === 'POST') return await verify(request, env, ip, ctx);
     if (p === '/api/auth/resend' && m === 'POST') return await resend(request, env, ip, ctx);
     if (p === '/api/auth/peek' && m === 'POST') return await peek(request, env, ip);
     if (p === '/api/auth/2fa/login' && m === 'POST') return await twofaLogin(request, env, ip);
@@ -399,7 +416,7 @@ async function signupMail(req, env, ip) {
   return json({ ok: true });
 }
 
-async function signup(req, env, ip) {
+async function signup(req, env, ip, ctx) {
   // 2026-12-22：確認メールなし。メールアドレス＋パスワード＋同意で登録し、そのまま使い始める。
   // パスワードを忘れたときのために「復旧コード」を1回だけ表示する
   if (await limited(env, 'signup:' + ip, 10, 3600)) return err('短時間に操作が続いたため、しばらくお待ちください。', 429);
@@ -429,6 +446,7 @@ async function signup(req, env, ip) {
     await env.DB.prepare(`INSERT INTO users (id, email_hmac, email_enc, pw_hash, pw_salt, pw_iter, pw_changed_at, dek_wrapped, dek_iv, verified_at, created_at, consent_ver, consent_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(id, eh, await encryptEmail(env, email), ph, salt, PBKDF2_ITER, t, dek.wrapped, dek.iv, t, t, CONSENT_VERSION, t).run();
   }
+  await later(ctx, notifySignup(env));
   const recovery = await setPwRecovery(env, id);
   return json({ ok: true, recovery }, 200, { 'Set-Cookie': await startSession(env, id) });
 }
@@ -488,12 +506,12 @@ async function useToken(env, raw, kind) {
   return row;
 }
 
-async function verify(req, env, ip) {
+async function verify(req, env, ip, ctx) {
   // 2段目：確認URLを開いた人がパスワードを決めて登録を完了する
   if (await limited(env, 'verify:' + ip, 30, 3600)) return err('しばらくお待ちください。', 429);
   const b = await readJson(req);
   const row0 = typeof b.token === 'string' ? await env.DB.prepare('SELECT user_id FROM tokens WHERE hash = ? AND kind = ?').bind(await sha256(b.token), 'verify').first() : null;
-  const u0 = row0 ? await env.DB.prepare('SELECT email_enc FROM users WHERE id = ?').bind(row0.user_id).first() : null;
+  const u0 = row0 ? await env.DB.prepare('SELECT email_enc, verified_at FROM users WHERE id = ?').bind(row0.user_id).first() : null;
   const email = u0 ? await decryptEmail(env, u0.email_enc) : '';
   const prob = passwordProblem(b.password, email);
   if (prob) return err(prob);
@@ -505,6 +523,7 @@ async function verify(req, env, ip) {
   await env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ?, pw_iter = ?, pw_changed_at = ?, verified_at = COALESCE(verified_at, ?), email_ok_at = ?, failed = 0, locked_until = 0 WHERE id = ?')
     .bind(await hashPassword(env, b.password, salt, PBKDF2_ITER), salt, PBKDF2_ITER, t, t, t, row.user_id).run();
   await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.user_id).run();
+  if (!u0.verified_at) await later(ctx, notifySignup(env));
   return json({ ok: true }, 200, { 'Set-Cookie': await startSession(env, row.user_id) });
 }
 

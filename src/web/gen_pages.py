@@ -3,9 +3,9 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223a" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223a" as="font" type="font/woff2" crossorigin>'
-MENU = [('index.html', 'トップ', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
-        ('hospitals.html', '世田谷区で出産できる病院', ''), ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223b" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223b" as="font" type="font/woff2" crossorigin>'
+MENU = [('index.html', 'トップ', ''), ('hospitals.html', '病院検索（世田谷区）', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
+        ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
 SUB = [('info.html#company', '運営会社'), ('info.html#privacy', 'プライバシーポリシー'), ('info.html#medical', '医療に関するご注意')]
 APP = 'https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc'
@@ -33,7 +33,7 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223a">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223b">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -349,9 +349,12 @@ def hospital_page():
             '</head><body><p><a href="hospitals.html">世田谷区で出産できる病院・産婦人科の一覧へ</a></p></body></html>')
 
 
+INFO_CSS = r'''.pp h3,#privacy h3{margin:20px 0 6px;font-size:15px;color:var(--matcha-900)}#privacy ul{margin:0;padding-left:1.2em}#privacy p,#privacy li{font-size:14px;color:var(--ink-2)}.pp-date{margin-top:20px}.cform label{display:block;margin:0 0 16px}.cform span{display:block;margin-bottom:6px;font-size:14px;font-weight:700}.cform em{font-style:normal;margin-left:8px;font-size:11px;font-weight:500;color:#fff;background:var(--matcha);padding:1px 6px;border-radius:3px}.cform input,.cform select,.cform textarea{width:100%;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #D9D6CC;border-radius:8px}.cform textarea{resize:vertical}.cform button{display:block;width:100%;margin-top:8px;padding:15px;font:inherit;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--matcha-900);border:0;border-radius:999px;cursor:pointer}.cnote{margin:12px 0 0;font-size:12px;color:var(--ink-2)}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}details{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0;color:var(--ink-2)}'''
+
 def info_page():
-    # 2026-12-21: 生成コードを失ったため、現在の info.html をそのまま使う（編集は info.html を直接）
-    return open('info.html', encoding='utf-8').read()
+    from info_body import BODY
+    faq = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>' for q, a in FAQ)
+    return sub_page('よくある質問・お問い合わせ・運営会社', 'BirthPrep Intelligence のよくある質問、お問い合わせフォーム、運営会社、プライバシーポリシー', BODY.replace('@@FAQ@@', faq), INFO_CSS)
 
 def notfound_page():
     return sub_page('ページが見つかりません', 'お探しのページは見つかりませんでした。BirthPrep Intelligence のトップページから、もう一度お探しください。', '<div class="wrap" style="max-width:640px;padding:80px 20px 96px;text-align:center"><h1 style="font-family:var(--serif);font-size:24px;color:var(--matcha-900)">ページが見つかりません</h1><p>お探しのページは、移動したか削除された可能性があります。</p><p style="margin-top:32px"><a href="/">トップへ戻る</a></p></div>').replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
@@ -373,7 +376,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223a">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223b">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -439,3 +442,11 @@ else:
     s = s.replace('</style>', CSS + '</style>', 1)
 open('index.html', 'w').write(s)
 print('done')
+
+
+# 公開前の安全確認：空や極端に短いページがあれば止める（2026-12-21〜23 に info.html が空のまま公開された事故の再発防止）
+import glob
+for f in glob.glob('*.html'):
+    n = os.path.getsize(f)
+    if f not in ('column.html', 'hospital.html') and n < 3000:
+        raise SystemExit(f'NG: {f} が短すぎます（{n}バイト）')
