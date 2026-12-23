@@ -1,6 +1,6 @@
-@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261223l) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261223l) format("woff2");font-weight:100 500;font-display:swap}
-@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261223l) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261224a) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261224a) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261224a) format("woff2");font-weight:600 900;font-display:swap}
 button,input,select,textarea{font-family:inherit}
 /* Shared: header, menu, footer, sub pages */
 :root{
@@ -157,3 +157,46 @@ body:has(.bb){padding-bottom:calc(60px + env(safe-area-inset-bottom))}.menu-open
 .acp{padding:0 0 34px;border-bottom:1px solid #C9C6BB}.acp>:first-child{margin-top:18px}.acp[hidden]{padding:0;border:0}
 .wd .fig figcaption{font-size:14px;line-height:1.8}.wd .cmp td{font-size:14.5px!important}.wd .cmp th{font-size:13.5px!important}.wd .ck li{font-size:16px}
 .wd .afaq summary{font-size:16.5px}}
+.mb{display:none}
+/* スマホのゆとり（2026-12-24） */
+@media (max-width:700px){
+.mb{display:block;height:.85em}
+.wd.art{padding:20px 24px 88px}.gl .crumbs{padding:12px 24px 0}
+.wd.art h1{margin-top:16px;line-height:1.65}.wd.art .ameta{margin-top:16px}
+.wd.art p{line-height:2.05;margin-top:1.6em}.wd.art .lead{line-height:2.05;margin-top:28px}
+.wd.art h3{margin-top:56px}.wd .tw{margin-top:36px}.wd .tw h3{margin-top:32px}.wd .tw p{margin-top:18px}
+/* 検索マップ */
+.wd h2.gh{margin-top:56px}.wd.art .gl-l{display:none}
+.qm,.art .qm{margin-top:26px}.qm-f label>span:first-child{margin-bottom:12px}.qm-i input{height:58px}.qm-i svg{top:16px}
+.qm-c{gap:12px 10px;margin-top:18px}.qm-c button{min-height:44px}
+.qm-h,.art .qm-h,.wd.art .qm-h{margin:44px 0 14px}.qm-t button{min-height:98px;gap:8px}.t2{gap:12px}.t2 button{min-height:70px}
+.qm-m section{margin-top:44px}.qm-m h3,.art .qm-m h3,.wd.art .qm-m h3{margin:0;padding-bottom:14px}
+.qm li a{min-height:92px;padding-top:20px;padding-bottom:20px;gap:0 18px}.qm li i{margin-top:5px;font-size:14.5px;line-height:1.65}
+.qm-r{margin-top:32px}.qm-r em{margin-bottom:3px}.qm-r button{margin-top:24px}
+.qd{padding-left:24px;padding-right:24px}.qd-h{margin:0 -24px;padding-left:24px;padding-right:24px}.qd-t a{min-height:68px;padding-top:20px;padding-bottom:20px}.qd-t a::before{top:19px}.qd-a{margin-top:36px}
+.wd.art .wd-no{margin-top:48px}.wd.art .wd-no summary{padding-top:20px;padding-bottom:20px}
+/* 章 */
+.js .wd .hp{margin-top:72px}.js .wd h2.ac.first{margin-top:16px}
+.ac button{min-height:84px;padding-top:22px;padding-bottom:22px;grid-template-columns:34px 1fr}
+.acp{padding-bottom:64px}.acp>:first-child,.wd.art .acp>p:first-child{margin-top:32px}
+.wd.ws h2{margin-top:72px;padding-top:44px}.wd.ws h2#next{padding-bottom:12px}
+/* 図と表 */
+.wd .fig{margin-top:52px}.wd .fig .fig-t{margin-bottom:22px!important;padding-top:18px;line-height:1.7}
+.wd .fig figcaption{margin-top:24px;padding-top:0;border-top:0;line-height:1.95}.wd.art .fig-src{margin-top:20px!important;font-size:12px!important;line-height:1.8}
+.wd.art .fl li{padding-bottom:44px}.wd.art .fl li::before{top:52px;bottom:12px}.wd.art .fl .w,.wd.art .fl .w{margin:0;line-height:1.7}.wd.art .fl b{margin-top:4px}.wd.art .fl p{margin-top:10px;font-size:15px;line-height:1.9}.wd.art .fl .h{margin-top:12px;font-size:14.5px}
+.wd.art .i3 li{padding:20px 0}.wd.art .i3 span{margin-top:5px;font-size:14.5px}
+.wd.art .tl li{padding-bottom:34px;padding-left:26px}.wd.art .tl b{font-size:14.5px}.wd.art .tl span{margin-top:5px;font-size:15.5px;line-height:1.85}
+.wd.art .s3 li{padding:16px 0 16px 20px}.wd.art .s3 li+li{margin-top:36px}.wd.art .s3 li+li::before{top:-26px}.wd.art .s3 b{margin-top:4px}.wd.art .s3 em{margin-top:6px;font-size:14.5px;line-height:1.85}
+.wd.art .ck li{padding-top:16px;padding-bottom:16px;line-height:1.75}.wd.art .ck li::before{top:22px}.wd.art .ck.x li::before{top:29px}
+.wd.art .rg summary,.wd.art .ml summary,.wd.art .dl summary,.wd.art .ml2 summary,.wd .arefs summary{padding-top:20px;padding-bottom:20px}.wd.art .rg summary b,.wd.art .ml summary b,.wd.art .ml2 summary{font-size:16px}
+.wd.art .rg section+section,.wd.art .rg>div{margin-top:52px}.wd .fig h3{padding-bottom:12px}.wd.art .ml h3{margin-top:40px}.wd.art .ml summary{gap:12px}
+.wd dl{gap:10px 16px;padding:12px 0 26px;font-size:15px;line-height:1.85}.wd.art .rg p,.wd.art .ml2 p{font-size:15.5px;line-height:1.95;margin:4px 0 14px}
+.wd.art .wt2 td{padding-top:18px;padding-bottom:18px;line-height:1.75}.wd.art .wt2 th{padding-bottom:12px}
+.wd.art .wt2:not(.num):not(.cmp) tr{padding:22px 0}.wd.art .wt2:not(.num):not(.cmp) td{padding:5px 0;font-size:15px}.wd.art .wt2:not(.num):not(.cmp) td:first-child{margin-bottom:6px;font-size:16.5px}
+.wd.art .wd-tool{padding:28px 20px 30px}.wd.art .wd-f{gap:24px}.wd.art .wd-f input,.wd.art .wd-f select{height:54px;margin-top:10px}.wd.art .wd-tool .s{margin-top:22px}.wd.art .wd-l li{padding:20px 0;gap:4px}
+.wd .toc{margin-top:48px;padding:24px 22px 22px}.wd .toc ol{margin-top:12px}.wd .toc a{padding:13px 0;font-size:15.5px}
+.wd .afaq summary{padding-top:22px;padding-bottom:22px}.wd.art .wd-src li+li{margin-top:12px}
+.gn a{padding-top:24px;padding-bottom:24px}.gn span{margin-top:6px;font-size:14.5px;line-height:1.8}.qo,.art .qo{margin-top:44px}.qo a{padding-top:20px;padding-bottom:20px}
+.wd.art .nx{margin-top:72px}.wd.art .nx a{padding-top:26px;padding-bottom:26px}.wd.art .nx span{margin-top:10px;font-size:14px;line-height:1.9}
+.wd.art .toc p{margin-top:0}.wd.art .wd-of p,.wd.art .afaq details p{line-height:1.95}.wd.art .afaq details p{margin:4px 0 24px!important;font-size:16px!important}.wd.art .wd-no p{margin:0 0 14px}
+.wd.art .afaq summary::after{top:20px}}

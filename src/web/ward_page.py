@@ -179,7 +179,7 @@ def costs():
     from hospitals_data import HOSPITALS as H, DETAIL as X
     return sorted(float(X[h['navi']]['cost'][0].rstrip('万円')) for h in H)
 
-def body(W):
+def _body(W):
     import ward_map
     from column_overview import I
     F = hosp_facts()
@@ -339,7 +339,7 @@ def subs(W, cur=None):
     P = importlib.import_module(f'ward_{W.SLUG}_sub').PAGES
     return ''.join(f'<a href="tokyo/{W.SLUG}/{p["slug"]}.html"><b>{E(p["nav"])}</b><span>{E(p["card"])}</span></a>' for p in P if p['slug'] != cur)
 
-def sub(W, p):
+def _sub(W, p):
     """区ページの下に置く、悩みごとのページ"""
     img = f'<img class="wi wh" src="img/art-{p["img"][0]}.webp" alt="{p["img"][1]}" width="1280" height="720">' if p['img'] else ''
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in p['body']) + '<li><a href="#faq">よくある質問</a></li>'
@@ -363,6 +363,31 @@ def sub(W, p):
 <section class="arefs"><h2 id="src">参照先情報</h2><ul class="wd-src">{refs}</ul>
 <p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
 </article></div></div>"""
+
+def air(h):
+    """スマホで読みやすいように、長い段落へ区切りを入れる。太字の要点は k1、文の切れ目は <i class="mb">（パソコンでは何も起きない）"""
+    def one(m):
+        a, t = m[1], m[2]
+        if re.search(r'class="(ameta|note|s|p|n|a|w|h|qm|fig|hx|qo|wd-now|gl-l)', a) or len(re.sub('<.*?>', '', t)) < 62: return m[0]
+        k = re.match(r'(<strong class="key">.*?</strong>)(.+)$', t, re.S); head = ''
+        if k: head, t = k[1] + '<i class="mb"></i>', k[2]
+        out, tag, par, n, L = [], 0, 0, 0, len(re.sub('<.*?>', '', t)); seen = 0
+        for i, c in enumerate(t):
+            out.append(c)
+            if c == '<': tag = 1
+            elif c == '>': tag = 0; continue
+            if tag: continue
+            seen += 1; n += 1
+            if c in '（「『': par += 1
+            elif c in '）」』': par -= 1
+            elif c == '。' and par <= 0 and n >= 34 and L - seen >= 16 and not t[i+1:].startswith('</'): out.append('<i class="mb"></i>'); n = 0
+        return f'<p{a}>{head}{"".join(out)}</p>'
+    return re.sub(r'<p((?:\s[^>]*)?)>(.*?)</p>', one, h, flags=re.S)
+
+def body(W):
+    return air(_body(W))
+def sub(W, p):
+    return air(_sub(W, p))
 
 NAVJS = """<script>
 (function(){var n=document.querySelector('.wn'),a=[].slice.call(n.querySelectorAll('a')),b=n.firstChild,cur;
