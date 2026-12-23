@@ -27,6 +27,7 @@ CSS = r'''
 .wi{display:block;width:100%;height:auto;border-radius:8px}.wh{margin-top:20px}
 .wd h2{scroll-margin-top:124px}
 .wd .fig{margin-top:28px}
+.wd h2.gh{margin-top:34px;padding:0;border:0;font-size:20px}.wd h2.gh+.gi{margin-top:8px}
 .wd summary{cursor:pointer;list-style:none}.wd summary::-webkit-details-marker{display:none}
 .wd-no{margin:24px 0 0;border-top:1px solid #806B3E;border-bottom:1px solid #806B3E}
 .wd-no summary{position:relative;padding:13px 30px 13px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:#6B5729}
@@ -210,14 +211,16 @@ def body(W):
     fl = ''.join(f'<li>{ic(k)}<p class="w">{a}</p><b>{b}</b><p>{c}</p><p class="h">夫：{h}</p></li>' for k, a, b, c, h in flow)
     grp_s = [('世田谷区', [x for x in W.SOURCES if x[0].startswith('世田谷区')]), ('東京都・国', [x for x in W.SOURCES if not x[0].startswith('世田谷区')])]
     refs = ''.join(f'<details><summary>{n}（{len(l)}件）</summary><ul class="wd-src">{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in l)}</ul></details>' for n, l in grp_s)
-    s = f"""<div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ 世田谷区の妊娠・出産ガイド</div>
+    import navdata
+    s = f"""<div class="gl">{navdata.side('@hub')}<div><div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ 世田谷区ガイド</div>
 <article class="art wd">
 <h1>世田谷区の妊娠・出産ガイド<br>夫婦で進める手続きと期限</h1>
 <p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
-<img class="wi wh" src="img/art-first-week.webp" alt="カレンダーに予定を書き込む夫と、隣で見守る妊娠中の妻のイラスト" width="1280" height="720">
 <p class="lead">世田谷区で初めての赤ちゃんを迎える、共働きのご夫婦へ。<strong class="key">妊娠届から出生届、児童手当、区の助成金まで、手続きは大きく5つの段階に分かれます。</strong>多くは夫が引き受けられます。いつ、どちらが、どの窓口へ行けばよいかを、順番に見ていきましょう。</p>
+<h2 class="gh" id="guide">知りたいことから探す</h2>
+{navdata.index('@hub')}
 {notice}
-<nav class="toc wt" aria-label="目次"><p>目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
+<nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
 <nav class="wn" aria-label="ページ内の移動"><div>{"".join(f'<a href="#{i}">{t}</a>' for i, _, t in toc)}</div></nav>
 
 {q('flow', '妊娠から産後までの流れ')}
@@ -265,10 +268,10 @@ def body(W):
 <li><b>生後28〜41日</b><span>1か月児健診に、6,000円まで助成</span></li>
 <li><b>生後50日まで</b><span>新生児聴覚検査に、3,000円まで助成</span></li></ul>
 {src('世田谷区の各制度の案内をもとに編集部作成')}</figure>
-<nav class="sp" aria-label="くわしいページ">{subs(W)}</nav>
+<p>くわしい条件と受け方は、<a href="tokyo/setagaya/kenshin-josei.html">健診と検査の助成</a>、<a href="tokyo/setagaya/yobo-sesshu.html">夫婦の予防接種</a>、<a href="tokyo/setagaya/sango-care.html">産後ケア</a>の各ページで紹介しています。</p>
 <figure class="fig"><p class="fig-t">こんなときに使える制度</p><div class="ml2">
 <details><summary>もらった子育て利用券の使い道に迷ったら</summary><p>利用券は500円券14枚と100円券30枚のつづりです。健診や陣痛のときのマタニティタクシー、助産師の訪問、家事の代行、ベビーシッター、産後ケア、親子の教室などに使えます。区に登録された事業者だけが対象で、おむつやミルクの購入には使えません。使える事業者は、区のページにある検索サイトで探せます。</p></details>
-<details><summary>双子や三つ子を授かったら</summary><p>「ツインズプラスサポート」で、家事や育児を手伝うヘルパーが無料で来てくれます。妊娠中から1歳になるまでは240時間、1歳のあいだは180時間、2歳のあいだは120時間まで使えます。平日と土曜の9時から18時、2時間単位で、申請はオンラインです。</p></details>
+<details><summary>双子や三つ子を授かったら</summary><p>「ツインズプラスサポート」で、家事や育児を手伝うヘルパーが無料で来てくれます。妊娠中から1歳になるまでは240時間、1歳のあいだは180時間、2歳のあいだは120時間まで使えます。平日と土曜の9時から18時、2時間単位で、申請はオンラインです。<a href="tokyo/setagaya/futago.html">双子の妊娠と育児</a>のページで、受け取れるお金の違いも紹介しています。</p></details>
 <details><summary>地震が起きたときの避難先は</summary><p>まず、近くの指定避難所へ向かいます。そこでの生活が難しい妊産婦と1歳未満の赤ちゃんのために、区内9か所の高校・大学に専用の避難所が用意されます。開くのは発災から4日目以降の予定なので、自宅にミルクやおむつを備えておくことが大切です。</p></details>
 <details><summary>産後、家事を手伝ってくれる人がいないとき</summary><p>社会福祉協議会の「ふれあいサービス」に、産前産後の家事を手伝う有償の支援があります。世田谷地域の窓口は<a href="tel:0334192311">03-3419-2311</a>です。子育て利用券で使える、家事代行の事業者もあります。</p></details></div>
 {src('世田谷区「せたがや子育て利用券」「ツインズプラスサポート」「妊産婦・乳幼児のための災害への備え」、子育て情報冊子')}</figure>
@@ -324,7 +327,7 @@ def body(W):
 <aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
 <section class="arefs"><h2 id="src">参照先情報</h2>{refs}
 <p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度は変わることがあるため、お手続きの前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。内容の誤りにお気づきの方は、<a href="info.html#contact">お問い合わせ</a>からお知らせいただけると助かります。</p></section>
-</article>"""
+</article></div></div>"""
     of = {k: {x: o[x] for x in ('n', 'place', 'addr', 'tel')} for k, o in W.OFFICES.items()}
     return s + JS.replace('__OF__', json.dumps(of, ensure_ascii=False)) + NAVJS
 
@@ -340,21 +343,25 @@ def sub(W, p):
     secs = ''.join(f'<h2 id="{i}">{t}</h2>{h}' for i, t, h in p['body'])
     faq = ''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in p['faq'])
     refs = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in p['src'])
-    return f"""<div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ <a href="tokyo/{W.SLUG}.html">{W.NAME}の妊娠・出産ガイド</a> ／ {E(p['nav'])}</div>
+    import navdata
+    return f"""<div class="gl">{navdata.side(p['slug'])}<div><div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ <a href="tokyo/{W.SLUG}.html">{W.NAME}ガイド</a> ／ {E(p['nav'])}</div>
+{navdata.strip(p['slug'])}
 <article class="art wd ws">
 <h1>{p['h1']}</h1>
 <p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
 {img}
 <p class="lead">{p['lead']}</p>
-<nav class="toc wt" aria-label="目次"><p>目次</p><ol>{toc}</ol></nav>
+<nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{toc}</ol></nav>
 {secs}
 <section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>
-<h2 id="next">世田谷区のほかの情報</h2>
-<nav class="sp" aria-label="世田谷区のほかのページ"><a href="tokyo/{W.SLUG}.html"><b>妊娠・出産ガイド</b><span>手続きの全体の流れ、担当の窓口、受け取れるお金</span></a><a href="hospitals.html"><b>出産できる病院</b><span>区内11施設を、地図と特徴で見比べる</span></a>{subs(W, p['slug'])}</nav>
+<h2 id="next">次に読む</h2>
+{navdata.nxt(p["slug"])}
+<h2 class="gh">世田谷区ガイドの一覧</h2>
+{navdata.index(p["slug"])}
 <aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
 <section class="arefs"><h2 id="src">参照先情報</h2><ul class="wd-src">{refs}</ul>
 <p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
-</article>"""
+</article></div></div>"""
 
 NAVJS = """<script>
 (function(){var n=document.querySelector('.wn'),a=[].slice.call(n.querySelectorAll('a')),b=n.firstChild,cur;

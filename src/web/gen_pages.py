@@ -3,15 +3,17 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223j" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223j" as="font" type="font/woff2" crossorigin>'
-MENU = [('index.html', 'トップ', ''), ('hospitals.html', '病院検索（世田谷区）', ''), ('tokyo/setagaya.html', '世田谷区の手続きガイド', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
-        ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
-        ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223k" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223k" as="font" type="font/woff2" crossorigin>'
+import navdata
+MENU = [('index.html', 'トップ', ''), ('tokyo/setagaya.html', '世田谷区ガイド', ''), ('hospitals.html', '病院検索（世田谷区）', ''),
+        ('junbi.html', '準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''),
+        ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''), ('index.html#start', 'はじめ方', ''),
+        ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', ''), ('sitemap.html', 'サイトマップ', '')]
 SUB = [('info.html#company', '運営会社'), ('info.html#privacy', 'プライバシーポリシー'), ('info.html#medical', '医療に関するご注意')]
 APP = 'https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc'
 
 def drawer():
-    nav = ''.join(f'<a href="{h}">{t}</a>' for h, t, e in MENU)
+    nav = ''.join(navdata.drawer_group() if t == '世田谷区ガイド' else f'<a href="{h}">{t}</a>' for h, t, e in MENU)
     sub = ''.join(f'<a href="{h}">{t}</a>' for h, t in SUB)
     return f'''<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="メインメニュー">{nav}</nav><a class="drawer-cta" href="https://app.bpi.genomix.co.jp/#signup">BirthPrep Intelligence をはじめる</a><div class="drawer-sub">{sub}</div></div>'''
 
@@ -33,10 +35,10 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223j">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223k">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
-<header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
+<header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><nav class="hn" aria-label="主なページ"><a href="tokyo/setagaya.html">世田谷区ガイド</a><a href="hospitals.html">病院検索</a><a href="junbi.html">準備カレンダー</a><a href="columns.html">コラム</a><a href="sitemap.html">サイトマップ</a></nav>{menu_btn()}</header>
 {drawer()}
 <main>{body}</main>
 {footer()}
@@ -298,7 +300,7 @@ def article_page(a):
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
             '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
-            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2><p><a href="tokyo/setagaya.html">妊娠・出産の手続きガイド</a><a href="hospitals.html">出産できる病院11施設</a><a href="tokyo/setagaya/sango-care.html">産後ケアの料金と予約</a><a href="tokyo/setagaya/kenshin-josei.html">健診と検査の助成</a><a href="tokyo/setagaya/yobo-sesshu.html">妊婦と夫の予防接種</a><a href="tokyo/setagaya/satogaeri.html">里帰り出産の手続き</a><a href="tokyo/setagaya/sitter-azukari.html">ベビーシッターの補助</a><a href="tokyo/setagaya/byoji-hoiku.html">病児保育11施設</a><a href="tokyo/setagaya/yakan-kyujitsu.html">夜間・休日の小児科</a><a href="tokyo/setagaya/papa-hiroba.html">パパと赤ちゃんのひろば</a><a href="tokyo/setagaya/kyodai.html">2人目の出産と上の子</a><a href="tokyo/setagaya/futago.html">双子の支援</a><a href="tokyo/setagaya/futako-tamagawa.html">二子玉川・用賀・等々力</a><a href="tokyo/setagaya/sangenjaya.html">三軒茶屋・池尻・経堂</a></p></div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
+            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2>{navdata.index()}</div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
     return sub_page(a['h1'], a['desc'], body, ART_CSS + (MYNA_CSS if myna(a['slug']) else ''))
 
 
@@ -351,7 +353,10 @@ def hospitals_page():
 <li><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a>（{SANGO_DATE}更新）</li>
 </ul>
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
-<p>あわせて読みたい：<a href="tokyo/setagaya.html">世田谷区の妊娠・出産の手続き（窓口・期限・給付金）</a> ／ <a href="tokyo/setagaya/kenshin-josei.html">妊婦健診・産後健診の助成</a> ／ <a href="tokyo/setagaya/sango-care.html">世田谷区の産後ケア</a> ／ <a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
+<h2>あわせて読みたい</h2>
+<p><a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a></p>
+<h2>世田谷区ガイドの一覧</h2>
+{navdata.index("@hosp")}
 </div>
 '''
     return hosp_page.page(sub_page, notes)
@@ -395,7 +400,7 @@ from planner import planner_page
 import junbihin
 open('junbihin.html', 'w', encoding='utf-8').write(sub_page('出産準備品リスト', '', junbihin.body(), ART_CSS + junbihin.CSS))
 open('junbi.html', 'w').write(planner_page(sub_page))
-for name, fn in [('legal-app.html', legal_app_page), ('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
+for name, fn in [('legal-app.html', legal_app_page), ('sitemap.html', lambda: sub_page('サイトマップ', '', navdata.sitemap_page(ARTICLES, CATS))), ('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
     open(name, 'w').write(fn())
 for a in ARTICLES:
     open(a['slug'] + '.html', 'w').write(article_page(a))
@@ -403,7 +408,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223j">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223k">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -423,6 +428,7 @@ extra = f'''
     <span class="hb-s">11施設を、地図と10の特徴で見比べられます</span>
     <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
+  <div class="hx"><h2>世田谷区ガイドを、目的から探す</h2>{navdata.index()}<p><a href="sitemap.html">サイトマップですべてのページを見る</a></p></div>
 </section>
 
 <section class="columns" id="column">
@@ -448,6 +454,7 @@ CSS = '''
 .hb-t{display:block;margin-top:8px;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.5}
 .hb-s{display:block;margin-top:8px;font-size:13px;color:#DAD7CD;padding-right:56px}
 .hb-go{position:absolute;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold-l);display:flex;align-items:center;justify-content:center;color:var(--ivory)}
+.hx{max-width:760px;margin:44px auto 0;padding:0 8px}.hx h2{margin:0;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.6;color:var(--matcha-900)}.hx>p{margin:18px 0 0;font-size:14.5px}.hx>p a{color:var(--matcha-900);font-weight:700;text-underline-offset:4px}
 .columns{padding:56px 0 96px;background:var(--ivory)}
 .crow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;padding:30px 22px 8px;scrollbar-width:none}
 .crow::-webkit-scrollbar{display:none}

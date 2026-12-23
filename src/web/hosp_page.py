@@ -1,5 +1,5 @@
 # 「世田谷区で出産できる病院」ページ：地図・特徴の早見表・施設ごとのカード
-import html,re,math
+import navdata, html,re,math
 from urllib.parse import quote
 from hospitals_data import HOSPITALS,CHECKED,TOKYO_MUTSU_DATE,SANGO_DATE,DETAIL,TOKYO_MUTSU,SANGO
 from hospitals_extra import POS,FEATS,HAS,ABOUT,ILL_ALT,SITE_CHECKED
@@ -192,7 +192,8 @@ def page(sub_page,old_notes):
     th='<th scope="col">医療機関</th>'+''.join(f'<th scope="col">{svg(p)}{E(s)}</th>' for _,s,_,p in FEATS)
     tr=''.join(f'<tr><th scope="row"><a href="#h{h["navi"]}">{E(h["name"])}</a></th>'+''.join('<td><i role="img" aria-label="あり"></i></td>' if k in HAS[h['navi']].split() else '<td><span aria-label="記載を確認できず">－</span></td>' for k,*_ in FEATS)+'</tr>' for h in HOSPITALS)
     fb=''.join(f'<button type="button" aria-pressed="false" data-f="{k}">{svg(p)}{E(s.replace(chr(10),""))}</button>' for k,s,_,p in FEATS)
-    body=f'''<div class="crumbs"><a href="index.html">トップ</a> ／ 世田谷区で出産できる医療機関</div>
+    body=f'''<div class="crumbs"><a href="index.html">トップ</a> ／ <a href="tokyo/setagaya.html">世田谷区ガイド</a> ／ 出産できる病院</div>
+{navdata.strip("@hosp")}
 <div class="hs-top"><h1>世田谷区で出産できる<br>病院・産婦人科の一覧</h1>
 <p>世田谷区内で分娩を扱う{N}の医療機関を、地図と特徴で見比べられるページです。各施設の公式サイトと厚生労働省「出産なび」で確かめた事実だけを、同じ項目でまとめました（<span style="white-space:nowrap">{SITE_CHECKED}</span>確認）。</p></div>
 <section class="hsec" id="map"><h2>世田谷区の産婦人科マップ</h2><p class="sub">ピンを押すと、その施設の情報と道順が開きます。陣痛が来てから向かう場所なので、家からの近さも確かめておきましょう。</p>

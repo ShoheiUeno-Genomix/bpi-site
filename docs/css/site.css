@@ -1,6 +1,6 @@
-@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261223j) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261223j) format("woff2");font-weight:100 500;font-display:swap}
-@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261223j) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261223k) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261223k) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261223k) format("woff2");font-weight:600 900;font-display:swap}
 button,input,select,textarea{font-family:inherit}
 /* Shared: header, menu, footer, sub pages */
 :root{
@@ -65,3 +65,51 @@ body.menu-open .hdr img.logo-light{display:block!important}
 
 /* PC: 下層ページのパンくずを本文の幅にそろえる */
 @media (min-width:901px){.crumbs{max-width:760px;margin:0 auto;padding:24px 0 0}}
+/* 世田谷区ガイドの案内（navdata.py） */
+.gi{margin:14px 0 0;border-top:2px solid var(--ink)}
+.gi section{padding:14px 0 6px;border-bottom:1px solid #D9D6CC}
+.gi h3,.art .gi h3{margin:0 0 2px;padding:0;border:0;font-family:var(--sans);font-size:13px;font-weight:700;line-height:1.7;color:#6B5729}
+.gi ul,.art .gi ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.gi li,.art .gi li{margin:0;padding:0}.gi li::before{content:none!important}
+.gi a{display:flex;align-items:center;min-height:46px;font-size:15px;font-weight:500;line-height:1.5;color:var(--matcha-900);text-decoration:underline;text-decoration-color:#B9C4B2;text-decoration-thickness:1px;text-underline-offset:5px}
+.gi a:hover{text-decoration-color:currentColor}
+.gi a[aria-current]{font-weight:700;color:var(--ink);text-decoration:none}.gi a[aria-current]::after{content:"表示中";flex:none;margin-left:8px;font-size:11px;font-weight:700;color:#6B5729}
+.gs{max-width:760px;margin:12px 20px 0;border:1px solid #C9CFC0;border-radius:6px;background:#EDF0E8}
+.gs summary{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 40px 0 14px;font-size:14.5px;font-weight:700;color:var(--matcha-900);cursor:pointer;list-style:none}
+.gs summary::-webkit-details-marker{display:none}.gs summary small{flex:none;font-size:12.5px;font-weight:500;color:var(--ink)}
+.gs summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.5px solid var(--matcha-900);border-bottom:1.5px solid var(--matcha-900);transform:rotate(45deg)}.gs[open] summary::after{margin-top:-2px;transform:rotate(225deg)}
+.gs .gi{margin:0 14px;border-top:1px solid #C9CFC0}.gs .gi section{border-color:#D3D9CB}.gs .gi section:last-child{border:0}
+.gn{display:block;border-top:2px solid var(--ink)}
+.gn a{position:relative;display:block;padding:15px 30px 15px 0;border-bottom:1px solid #D9D6CC;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900);text-decoration:none}
+.gn span{display:block;font-family:var(--sans);font-weight:400;font-size:13.5px;line-height:1.7;color:var(--ink)}
+.gn a::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1.5px solid var(--matcha-900);border-right:1.5px solid var(--matcha-900);transform:rotate(45deg)}
+.gl-s{display:none}
+@media (min-width:1160px){
+.gl{display:grid;grid-template-columns:220px minmax(0,760px);gap:0 60px;justify-content:center;padding:0 24px}.gl .crumbs{max-width:none}.gl .art{margin:0;max-width:none}
+.gl .gs{display:none}
+.gl-s{display:block}.gl-s nav{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;margin-top:26px;padding:0 0 24px;scrollbar-width:thin}
+.gl-s p{margin:0 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink);font-family:var(--serif);font-weight:600;font-size:17px;color:var(--matcha-900)}
+.gl-s b{display:block;margin:14px 0 2px;font-size:12.5px;color:#6B5729}
+.gl-s a{display:block;padding:5px 0 5px 12px;border-left:2px solid transparent;font-size:14px;line-height:1.6;color:var(--ink);text-decoration:none}.gl-s a:hover{text-decoration:underline;text-underline-offset:4px}
+.gl-s a[aria-current]{border-color:var(--matcha-900);font-weight:700;color:var(--matcha-900)}
+.gl-s .all{margin-top:16px;padding:12px 0 0;border:0;border-top:1px solid #D9D6CC;color:var(--matcha-900);text-decoration:underline;text-underline-offset:4px}}
+/* メニューの中の世田谷区ガイド */
+.drawer .dg{border-bottom:1px solid rgba(217,196,154,.25)}
+.drawer .dg summary{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding:18px 34px 18px 0;font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.06em;cursor:pointer;list-style:none}
+.drawer .dg summary::-webkit-details-marker{display:none}.drawer .dg small{font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:0;color:var(--gold-l)}
+.drawer .dg summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1.5px solid var(--gold-l);border-bottom:1.5px solid var(--gold-l);transform:rotate(45deg)}.drawer .dg[open] summary::after{margin-top:-2px;transform:rotate(225deg)}
+.drawer .dg p{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--gold-l)}
+.drawer .dg a{padding:11px 0 11px 14px;border:0;font-family:var(--sans);font-weight:500;font-size:16px;letter-spacing:0}.drawer .dg a:last-child{padding-bottom:20px}
+.drawer nav a[aria-current]{color:var(--gold-l)}
+/* サイトマップ */
+.sm{max-width:760px;margin:0 auto;padding:20px 20px 80px}.sm h1{margin:14px 0 10px;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.5;color:var(--matcha-900)}.sm-l{margin:0;font-size:16px;line-height:1.9}
+.sm-f{display:block;margin:22px 0 0;font-size:14px;font-weight:700}.sm-f input{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:1px solid #8C9486;border-radius:6px;background:#fff;color:var(--ink);font:400 16px var(--sans)}
+.sm-n{min-height:24px;margin:8px 0 0;font-size:14px;font-weight:700;color:var(--matcha-900)}
+.sm-s{margin-top:30px}.sm-s h2{margin:0;padding-bottom:8px;border-bottom:2px solid var(--ink);font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.6;color:var(--matcha-900)}.sm-s h2 a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}
+.sm-s h3{margin:20px 0 0;font-size:14px;color:#6B5729}.sm-s ul{list-style:none;margin:0;padding:0}.sm-s li{padding:11px 0;border-bottom:1px solid #E1DED4}
+.sm-s li a{display:block;font-size:16px;font-weight:500;line-height:1.6;color:var(--matcha-900);text-underline-offset:4px;text-decoration-thickness:1px}.sm-s li span{display:block;font-size:13.5px;line-height:1.7}
+.sm [hidden]{display:none}
+@media (min-width:700px){.sm-s ul{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.sm h1{font-size:32px}.gi ul,.art .gi ul{gap:0 32px}}
+.gi li a{padding:5px 0}.gl .crumbs{padding-left:20px}.hn{display:none}
+@media (min-width:901px){.sm{padding-top:8px}body>.sub-hdr+.drawer+main>.crumbs:has(+.sm){padding-left:20px}
+.hn{display:flex;gap:28px;margin-left:auto;margin-right:24px}.hn a{padding:10px 0;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none}.hn a:hover,.hn a[aria-current]{color:var(--matcha-900);text-decoration:underline;text-underline-offset:7px}body.menu-open .hn{visibility:hidden}}

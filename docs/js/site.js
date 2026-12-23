@@ -10,6 +10,10 @@
   btn.addEventListener('click',function(){set(!document.body.classList.contains('menu-open'));});
   drawer.addEventListener('click',function(e){if(e.target.closest('a')) set(false);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') set(false);});
+  /* いま見ているページに印をつけ、世田谷区のページではメニューの一覧を開いておく */
+  var here=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
+  [].forEach.call(document.querySelectorAll('.drawer nav a,.hn a'),function(a){var h=(a.getAttribute('href')||''); if(h.indexOf('#')<0&&(a.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/')===here) a.setAttribute('aria-current','page');});
+  var g=drawer.querySelector('.dg'); if(g&&g.querySelector('a[aria-current]')) g.open=true;
 })();
 /* 画像を先に展開しておき、スクロール中のカクつきと黒い表示を防ぐ */
 (function(){
@@ -31,6 +35,7 @@
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a'); if(!a) return; var h=a.getAttribute('href')||'';
     var where=a.closest('.drawer')?'menu':a.closest('footer')?'footer':a.closest('.nx')?'banner':'body';
+    var gd=a.closest('.gi,.gs,.gl-s,.gn,.dg,.sm'); if(gd) ev('guide_nav',{place:a.closest('.dg')?'menu':a.closest('.gl-s')?'side':a.closest('.gs')?'strip':a.closest('.gn')?'next':a.closest('.sm')?'sitemap':'index',page_path:location.pathname});
     if(h.indexOf('app.bpi.genomix.co.jp')>-1) ev(h.indexOf('#signup')>-1?'signup_click':'login_click',{place:where,page_path:location.pathname});
     else if(h.indexOf('tel:')===0&&h.length>4) ev('tel_click',{page_path:location.pathname});
     else if(/^https?:/.test(h)&&h.indexOf('bpi.genomix.co.jp')<0) ev('official_link_click',{link_domain:a.hostname,page_path:location.pathname});
