@@ -79,13 +79,31 @@ CSS = r'''
 .dp .ax i{position:absolute;bottom:9px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--matcha-900);opacity:.78}
 .dp u{position:absolute;top:0;bottom:0;border-left:1.5px solid #806B3E}
 .dp .tk{position:relative;height:26px;margin-top:6px;font-size:12.5px}.dp .tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}.dp .tk .y{transform:translateX(-14%);font-weight:700;color:#6B5729}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 18px 24px;border-left:1.5px solid var(--matcha-900);margin-left:6px}.tl li:last-child{border-color:transparent;padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--matcha-900)}
+.tl b{display:block;font-size:14px;line-height:1.7;color:#6B5729}.tl span{display:block;font-size:15px;line-height:1.75}
+.sp{margin-top:32px;border-top:2px solid var(--ink)}.sp a{position:relative;display:block;padding:15px 30px 15px 0;border-bottom:1px solid #D9D6CC;color:var(--ink);text-decoration:none}
+.sp a::after{content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:1.5px solid var(--matcha-900);border-right:1.5px solid var(--matcha-900);transform:rotate(45deg)}
+.sp b{display:block;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.6;color:var(--matcha-900)}.sp span{display:block;font-size:13.5px;line-height:1.7}.sp a:hover b{text-decoration:underline;text-underline-offset:4px}
+.ml2 details{border-bottom:1px solid #E1DED4}.ml2 summary{position:relative;padding:14px 28px 14px 0;font-size:15px;font-weight:700;line-height:1.6}
+.ml2 summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.5px solid var(--matcha-900);border-bottom:1.5px solid var(--matcha-900);transform:rotate(45deg)}
+.art .ml2 p{margin:0 0 16px;font-size:14.5px;line-height:1.9}
+.wd-ic{display:block;width:100%;min-height:50px;margin-top:20px;border:1px solid var(--matcha-900);border-radius:6px;background:#fff;color:var(--matcha-900);font:inherit;font-size:15px;font-weight:700;cursor:pointer}.wd-ic[hidden]{display:none}
+.ws h2{scroll-margin-top:84px}
+.wt2{width:100%;border-collapse:collapse}.wt2 th{padding:0 10px 8px 0;font-size:13px;text-align:left;border-bottom:1.5px solid var(--matcha-900);vertical-align:bottom}
+.wt2 td{padding:12px 10px 12px 0;border-bottom:1px solid #E1DED4;font-size:14px;line-height:1.7;vertical-align:top}.wt2 td:first-child{font-weight:700}
+.wt2.num td+td{font-family:var(--serif);font-size:17px;white-space:nowrap}.wt2 td b{color:var(--matcha-900)}.wt2 a{font-weight:700;white-space:nowrap}
+@media (max-width:599px){.wt2:not(.num):not(.cmp) thead{display:none}.wt2:not(.num):not(.cmp) tr{display:block;padding:13px 0;border-bottom:1px solid #E1DED4}.wt2:not(.num):not(.cmp) td{display:grid;grid-template-columns:6.2em 1fr;gap:0 10px;padding:1px 0;border:0}.wt2:not(.num):not(.cmp) td::before{content:attr(data-l);font-size:13px;font-weight:700;color:#6B5729}
+.wt2:not(.num):not(.cmp) td:first-child{display:block;margin-bottom:3px;font-size:15.5px;line-height:1.6}.wt2:not(.num):not(.cmp) td:first-child::before{content:none}
+.cmp td,.cmp th{font-size:13px!important}.cmp td{line-height:1.6;padding-right:8px}}
+@media (min-width:600px){.sp{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}}
 .hs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0 0;padding:0;list-style:none}
 .hs li{padding:12px 10px 12px 0;border-top:1px solid #E3E1D8;font-size:13.5px;line-height:1.6}
 .hs b{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.4;color:var(--matcha-900);font-variant-numeric:tabular-nums}.hs b small{font-size:13px;font-weight:600}
 .arefs summary{position:relative;padding:14px 28px 14px 0;font-size:15px;font-weight:700}
 .arefs h2+details{margin-top:14px}
 .wd-src{margin:0 0 14px!important;padding:0 0 0 1.2em;font-size:13.5px;line-height:1.9}
-@media (min-width:600px){.wh{aspect-ratio:21/9;object-fit:cover}.wd-tool{padding:26px 28px 28px}.wd-f{grid-template-columns:1fr 1fr}.wd-l li{grid-template-columns:190px 1fr}.hs{grid-template-columns:repeat(4,1fr)}.hs li{padding-right:14px}
+@media (min-width:600px){.wh{aspect-ratio:21/9;object-fit:contain;background:#E1E7DC}.wd-tool{padding:26px 28px 28px}.wd-f{grid-template-columns:1fr 1fr}.wd-l li{grid-template-columns:190px 1fr}.hs{grid-template-columns:repeat(4,1fr)}.hs li{padding-right:14px}
 .wt ol{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.wt li:nth-last-child(2) a{border-bottom:0}
 .wn{margin-left:0;margin-right:0}.wn div{padding:0;justify-content:space-between}.wn a{padding:13px 4px 11px}
 .fl{display:grid;grid-template-columns:repeat(5,1fr);gap:0 16px}.fl li{padding:0}.fl .ic{position:static;display:block;margin-bottom:10px}.fl li::before{left:50px;right:-8px;top:20px;bottom:auto;border-left:0;border-top:1.5px solid var(--matcha-900)}
@@ -101,7 +119,7 @@ CSS = r'''
 
 JS = r'''<script>
 (function(){
-var OF=__OF__,due=document.getElementById('wd-due'),tw=document.getElementById('wd-town'),of=document.getElementById('wd-of'),nw=document.getElementById('wd-now'),ls=document.getElementById('wd-list');
+var OF=__OF__,due=document.getElementById('wd-due'),tw=document.getElementById('wd-town'),of=document.getElementById('wd-of'),nw=document.getElementById('wd-now'),ls=document.getElementById('wd-list'),ic=document.getElementById('wd-ics'),CAL=[];
 if(!due)return;var D=864e5;
 function dt(y,m,d){return new Date(y,m,d)}
 function add(d,n){return dt(d.getFullYear(),d.getMonth(),d.getDate()+n)}
@@ -111,7 +129,7 @@ function town(){var o=OF[tw.value];of.hidden=!o;if(!o)return;
  of.querySelector('.n').textContent=o.n+'総合支所 健康づくり課';of.querySelector('.a').textContent=o.place+'／'+o.addr;
  var t=of.querySelector('.tl');t.textContent=o.tel;t.href='tel:'+o.tel.replace(/-/g,'');}
 function run(){
- var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(due.value);ls.innerHTML='';nw.textContent='';if(!m)return;
+ var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(due.value);ls.innerHTML='';nw.textContent='';ic.hidden=true;if(!m)return;
  var B=dt(+m[1],+m[2]-1,+m[3]),L=add(B,-280),n=new Date(),T=dt(n.getFullYear(),n.getMonth(),n.getDate()),g=diff(T,L);
  if(Math.abs(diff(B,T))>400){nw.textContent='出産予定日をもう一度ご確認ください。';return;}
  nw.textContent=g<0?'':(g<=280?'今日は妊娠'+Math.floor(g/7)+'週'+(g%7)+'日。予定日まで、あと'+diff(B,T)+'日です。':'予定日から'+diff(T,B)+'日たっています。');
@@ -119,16 +137,24 @@ function run(){
  while(q<=z){var s=dt(q.getFullYear(),q.getMonth()-1,1),e=dt(q.getFullYear(),q.getMonth()-1,15);if(e>=T)ap.push([s,e,q]);q=dt(q.getFullYear(),q.getMonth()+1,1);}
  it.push([null,add(L,84),'できるだけ早く','妊娠届と、出産する病院の予約','分娩の予約がいつ埋まるかは、病院によって違います。']);
  it.push([a,z,f(a)+'〜'+f(z),'両親学級（対面）に出られる期間',ap.length?'次に申し込めるのは、'+(ap[0][2].getMonth()+1)+'月開催分。受付は'+f(ap[0][0])+'〜'+f(ap[0][1])+'（多いときは抽選）。'+(ap[0][2]>=dt(2027,3,1)?'2027年4月以降の日程は、区の発表をお待ちください。':''):'対面の申込み期間は過ぎています。オンライン講座なら、週数の条件なしで参加できます。']);
+ var rs=add(L,196),re=add(L,258);it.push([rs,re,f(rs)+'〜'+f(re),'RSウイルスの予防接種（妻・無料）','妊娠28週0日から36週6日まで。予診票は妊娠20週を過ぎたころに郵送されます。']);
  var c=add(L,196);it.push([c,add(B,-1),f(c)+'ごろから','産後ケアの利用登録','区の公式LINEで登録します。利用日の申込みは出産後です。']);
  var p=add(B,-56);it.push([p,add(B,-1),f(p)+'から2年','妊婦支援給付金（2回目）の申請期間','出産後の赤ちゃん訪問で案内を受け取り、妻が申請します。']);
  it.push([B,B,f(B,1),'出産予定日','ここから先は、予定日に生まれた場合の日付です。実際に生まれた日によって変わります。']);
  var s1=add(B,13);it.push([B,s1,f(s1)+'まで','出生届','生まれた日を1日目と数えて14日目です。父が提出できます。']);
  var s2=add(B,15);it.push([B,s2,f(s2)+'まで','児童手当の申請','15日目が土日・祝日の場合は、次の開庁日までです。過ぎると、受け取り始めが1か月遅れることがあります。']);
+ var k1=add(B,28),k2=add(B,41);it.push([k1,k2,f(k1)+'〜'+f(k2),'赤ちゃんの1か月児健診（6,000円まで助成）','生まれた日を0日目として、28日から41日までに受けた健診が助成の対象です。']);
  it.push([B,dt(B.getFullYear(),B.getMonth()+3,B.getDate()),'出産から3か月以内','子ども医療証の申請','3か月以内なら、生まれた日までさかのぼって使えます。']);
  var y=dt(B.getFullYear()+1,B.getMonth(),B.getDate()-1);it.push([B,y,'出産から1年以内','世田谷区出産費助成（5万円）','父の名前で申請できます。東京都の無痛分娩費用助成（最大10万円）も1年以内です。']);
+ CAL=it.filter(function(x){return x[0]&&x[1]>=T});ic.hidden=!CAL.length;
  it.forEach(function(x){var li=document.createElement('li');if(x[1]<T)li.className='past';else if(x[0]&&x[0]<=T||!x[0])li.className='now';
   var d=document.createElement('div');d.className='d';d.textContent=x[2];var r=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=x[3];s.textContent=x[4];r.appendChild(b);r.appendChild(s);li.appendChild(d);li.appendChild(r);ls.appendChild(li);});
 }
+function p2(n){return (n<10?'0':'')+n}function ymd(d){return ''+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())}
+ic.addEventListener('click',function(){var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BPI//Setagaya//JA','CALSCALE:GREGORIAN'];
+ CAL.forEach(function(x,i){var d=x[3]==='出生届'||x[3]==='児童手当の申請'||/1年以内|3か月以内/.test(x[2])?x[1]:x[0],q=/以内|まで/.test(x[2])?'【期限】':'';
+ o.push('BEGIN:VEVENT','UID:bpi-setagaya-'+ymd(d)+'-'+i+'@bpi.genomix.co.jp','DTSTAMP:'+ymd(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(add(d,1)),'SUMMARY:'+q+x[3].replace(/,/g,'、'),'DESCRIPTION:'+(x[2]+' '+x[4]).replace(/,/g,'、')+' 予定日から計算した目安です。https://bpi.genomix.co.jp/tokyo/setagaya','END:VEVENT')});
+ o.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='setagaya-shussan.ics';document.body.appendChild(a);a.click();a.remove();if(window.gtag)gtag('event','tool_use',{tool_name:'ward_ics'});});
 tw.addEventListener('change',town);due.addEventListener('input',run);due.addEventListener('change',run);town();run();
 })();
 </script>'''
@@ -172,7 +198,7 @@ def body(W):
     if W.NOTICE:
         nt, nd, nl = W.NOTICE
         notice = f'<details class="wd-no"><summary>{E(nt)}</summary><p>{E(nd)}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in nl)}</ul></details>'
-    toc = [('flow', '妊娠から産後までの流れ', '流れ'), ('tool', '予定日と町名で調べる、期限と窓口', '期限を調べる'), ('first', '妊娠届の出し方と持ち物', '妊娠届'), ('roles', '夫ができる手続き、妻本人の手続き', '夫婦の分担'), ('office', 'お住まいの地域の担当窓口', '窓口'), ('class', '両親学級と産後ケアの申込み', '両親学級'), ('money', '出産で受け取れるお金', 'お金'), ('hospital', '出産できる病院と費用', '病院'), ('after', '生まれたあとの手続き', '出産後'), ('faq', 'よくある質問', '質問')]
+    toc = [('flow', '妊娠から産後までの流れ', '流れ'), ('tool', '予定日と町名で調べる、期限と窓口', '期限を調べる'), ('first', '妊娠届の出し方と持ち物', '妊娠届'), ('roles', '夫ができる手続き、妻本人の手続き', '夫婦の分担'), ('office', 'お住まいの地域の担当窓口', '窓口'), ('more', '見落としやすい世田谷区の制度', '役立つ制度'), ('class', '両親学級と産後ケアの申込み', '両親学級'), ('money', '出産で受け取れるお金', 'お金'), ('hospital', '出産できる病院と費用', '病院'), ('after', '生まれたあとの手続き', '出産後'), ('faq', 'よくある質問', '質問')]
     C = costs(); px = lambda v: (v - 40) / 110 * 100
     dots = ''.join(f'<i style="left:{px(c):.1f}%"></i>' for c in C)
     flow = [('doc', '妊娠がわかったら', '妊娠届を出す', '母子健康手帳と、健診の費用を助成する受診票を受け取ります。', '代わりに提出できる'),
@@ -188,7 +214,7 @@ def body(W):
 <h1>世田谷区の妊娠・出産ガイド<br>夫婦で進める手続きと期限</h1>
 <p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
 <img class="wi wh" src="img/art-first-week.webp" alt="カレンダーに予定を書き込む夫と、隣で見守る妊娠中の妻のイラスト" width="1280" height="720">
-<p class="lead">妊娠届から出生届、児童手当、区の助成金まで、<strong class="key">世田谷区での手続きは大きく5つの段階に分かれます。</strong>多くは夫が引き受けられます。いつ、どちらが、どの窓口へ行けばよいかを、順番に見ていきましょう。</p>
+<p class="lead">世田谷区で初めての赤ちゃんを迎える、共働きのご夫婦へ。<strong class="key">妊娠届から出生届、児童手当、区の助成金まで、手続きは大きく5つの段階に分かれます。</strong>多くは夫が引き受けられます。いつ、どちらが、どの窓口へ行けばよいかを、順番に見ていきましょう。</p>
 {notice}
 <nav class="toc wt" aria-label="目次"><p>目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
 <nav class="wn" aria-label="ページ内の移動"><div>{"".join(f'<a href="#{i}">{t}</a>' for i, _, t in toc)}</div></nav>
@@ -203,7 +229,7 @@ def body(W):
 <label for="wd-town">お住まいの町<select id="wd-town"><option value="">選んでください</option>{opts}</select></label></div>
 <p class="s">入力した内容は、この画面の中だけで使います。送信や保存はしません。</p>
 <div class="wd-o" aria-live="polite"><div class="wd-of" id="wd-of" hidden><p class="p">妊娠届とネウボラ面接の窓口</p><p class="n"></p><p class="a"></p><p>電話 <a class="tl" href="tel:"></a>（平日8時30分〜17時）</p></div>
-<p class="wd-now" id="wd-now"></p><ul class="wd-l" id="wd-list"></ul></div>
+<p class="wd-now" id="wd-now"></p><ul class="wd-l" id="wd-list"></ul><button type="button" class="wd-ic" id="wd-ics" hidden>この予定をカレンダーに入れる</button></div>
 <noscript><p class="s">この機能を使うには、JavaScriptを有効にしてください。期限と窓口は、下の図でもご覧いただけます。</p></noscript>
 </section>
 
@@ -228,6 +254,24 @@ def body(W):
 <figure class="fig"><p class="fig-t">5つの総合支所と担当する地域</p><div class="om">{ward_map.svg(W, towns(W), W.SITES)}<div class="dl">{offs}</div></div>
 <figcaption>地図の色分けは、おおよその範囲です。池尻4丁目は番地、駒沢は丁目によって担当が変わります。窓口は平日の8時30分から17時まで、祝日と12月29日〜1月3日はお休みです。</figcaption>{src('世田谷区「総合支所業務案内　健康づくり課」、国土地理院の位置情報をもとに編集部作成')}</figure>
 
+{q('more', '見落としやすい世田谷区の制度')}
+<p><strong class="key">2026年は、世田谷区で妊娠・出産の助成が大きく増えた年です。</strong>春に妊婦さんのRSウイルスの予防接種、夏に大人のはしか、10月に産婦健診と1か月児健診が加わりました。先に出産した友人の話には、出てこないかもしれません。</p>
+<figure class="fig"><p class="fig-t">時期ごとに使える制度</p><ul class="tl">
+<li><b>妊娠がわかったら</b><span>夫も、はしかの抗体検査が無料。抗体が低ければワクチンも無料（19〜59歳の区民）</span></li>
+<li><b>安定期に入ったら</b><span>妻の歯科健診が無料</span></li>
+<li><b>妊娠28週から</b><span>産後ケアの利用登録。RSウイルスの予防接種も無料（36週6日まで）</span></li>
+<li><b>産後2週間と1か月</b><span>産婦健診に、1回5,000円まで助成</span></li>
+<li><b>生後28〜41日</b><span>1か月児健診に、6,000円まで助成</span></li>
+<li><b>生後50日まで</b><span>新生児聴覚検査に、3,000円まで助成</span></li></ul>
+{src('世田谷区の各制度の案内をもとに編集部作成')}</figure>
+<nav class="sp" aria-label="くわしいページ">{subs(W)}</nav>
+<figure class="fig"><p class="fig-t">こんなときに使える制度</p><div class="ml2">
+<details><summary>もらった子育て利用券の使い道に迷ったら</summary><p>利用券は500円券14枚と100円券30枚のつづりです。健診や陣痛のときのマタニティタクシー、助産師の訪問、家事の代行、ベビーシッター、産後ケア、親子の教室などに使えます。区に登録された事業者だけが対象で、おむつやミルクの購入には使えません。使える事業者は、区のページにある検索サイトで探せます。</p></details>
+<details><summary>双子や三つ子を授かったら</summary><p>「ツインズプラスサポート」で、家事や育児を手伝うヘルパーが無料で来てくれます。妊娠中から1歳になるまでは240時間、1歳のあいだは180時間、2歳のあいだは120時間まで使えます。平日と土曜の9時から18時、2時間単位で、申請はオンラインです。</p></details>
+<details><summary>地震が起きたときの避難先は</summary><p>まず、近くの指定避難所へ向かいます。そこでの生活が難しい妊産婦と1歳未満の赤ちゃんのために、区内9か所の高校・大学に専用の避難所が用意されます。開くのは発災から4日目以降の予定なので、自宅にミルクやおむつを備えておくことが大切です。</p></details>
+<details><summary>産後、家事を手伝ってくれる人がいないとき</summary><p>社会福祉協議会の「ふれあいサービス」に、産前産後の家事を手伝う有償の支援があります。世田谷地域の窓口は<a href="tel:0334192311">03-3419-2311</a>です。子育て利用券で使える、家事代行の事業者もあります。</p></details></div>
+{src('世田谷区「せたがや子育て利用券」「ツインズプラスサポート」「妊産婦・乳幼児のための災害への備え」、子育て情報冊子')}</figure>
+
 {q('class', '両親学級と産後ケアの申込み')}
 <div class="tw">{im('ryoshin-gakkyu', '赤ちゃんの沐浴を練習する夫と、隣で見る妊娠中の妻のイラスト')}<div><h3>両親学級は、前の月に申し込む</h3>
 <p>対面の講座に参加できるのは、開催日に妊娠20〜35週の区民の方です。申込みは受けたい月の前の月、1日から15日まで。夫1人でも参加できます。</p></div></div>
@@ -236,7 +280,8 @@ def body(W):
 <h3>産後ケアは、妊娠28週ごろから登録できる</h3>
 <p>出産後に、泊まり・日帰り・自宅への訪問の3つの形で利用できる区の事業です。家族から十分な支援を受けられず、体調や育児に不安がある方が対象です。妊娠中にできるのは登録までで、利用日の申込みは出産後になります。</p>
 <figure class="fig"><p class="fig-t">産後ケアの利用料</p><ul class="i3 pr"><li>{ic('bed')}<b>泊まり</b><strong>9,000<small>円から</small></strong><span>1泊2日</span></li><li>{ic('clock')}<b>日帰り</b><strong>3,000<small>円</small></strong><span>1日</span></li><li>{ic('home')}<b>自宅への訪問</b><strong>2,000<small>円</small></strong><span>1回</span></li></ul>
-<figcaption>住民税が課税される世帯の場合です。</figcaption>{src('世田谷区「産後ケア事業」')}</figure>
+<figcaption>住民税が課税される世帯の場合です。初めて使う方は、1日2,500円引きのクーポンを5枚もらえます。</figcaption>{src('世田谷区「産後ケア事業」')}</figure>
+<p>クーポンの使い方と施設ごとの違いは、<a href="tokyo/setagaya/sango-care.html">世田谷区の産後ケアのページ</a>で紹介しています。</p>
 
 {q('money', '出産で受け取れるお金')}
 <p><strong class="key">子ども1人の出産で、国・東京都・世田谷区から合わせて29万円分ほどを受け取れます。</strong>2027年3月31日までに生まれ、それぞれの条件を満たした場合の金額です。健康保険から出る出産育児一時金（原則50万円）は、これとは別に受け取れます。</p>
@@ -281,6 +326,34 @@ def body(W):
 </article>"""
     of = {k: {x: o[x] for x in ('n', 'place', 'addr', 'tel')} for k, o in W.OFFICES.items()}
     return s + JS.replace('__OF__', json.dumps(of, ensure_ascii=False)) + NAVJS
+
+def subs(W, cur=None):
+    import importlib
+    P = importlib.import_module(f'ward_{W.SLUG}_sub').PAGES
+    return ''.join(f'<a href="tokyo/{W.SLUG}/{p["slug"]}.html"><b>{E(p["nav"])}</b><span>{E(p["card"])}</span></a>' for p in P if p['slug'] != cur)
+
+def sub(W, p):
+    """区ページの下に置く、悩みごとのページ"""
+    img = f'<img class="wi wh" src="img/art-{p["img"][0]}.webp" alt="{p["img"][1]}" width="1280" height="720">' if p['img'] else ''
+    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in p['body']) + '<li><a href="#faq">よくある質問</a></li>'
+    secs = ''.join(f'<h2 id="{i}">{t}</h2>{h}' for i, t, h in p['body'])
+    faq = ''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in p['faq'])
+    refs = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in p['src'])
+    return f"""<div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ <a href="tokyo/{W.SLUG}.html">{W.NAME}の妊娠・出産ガイド</a> ／ {E(p['nav'])}</div>
+<article class="art wd ws">
+<h1>{p['h1']}</h1>
+<p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
+{img}
+<p class="lead">{p['lead']}</p>
+<nav class="toc wt" aria-label="目次"><p>目次</p><ol>{toc}</ol></nav>
+{secs}
+<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>
+<h2 id="next">世田谷区のほかの情報</h2>
+<nav class="sp" aria-label="世田谷区のほかのページ"><a href="tokyo/{W.SLUG}.html"><b>妊娠・出産ガイド</b><span>手続きの全体の流れ、担当の窓口、受け取れるお金</span></a><a href="hospitals.html"><b>出産できる病院</b><span>区内11施設を、地図と特徴で見比べる</span></a>{subs(W, p['slug'])}</nav>
+<aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
+<section class="arefs"><h2 id="src">参照先情報</h2><ul class="wd-src">{refs}</ul>
+<p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
+</article>"""
 
 NAVJS = """<script>
 (function(){var n=document.querySelector('.wn'),a=[].slice.call(n.querySelectorAll('a')),b=n.firstChild,cur;

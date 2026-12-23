@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools import subset
 chars = set()
-for p in glob.glob('*.html') + glob.glob('tokyo/*.html') + glob.glob('../content/*.html'):
+for p in glob.glob('*.html') + glob.glob('tokyo/**/*.html', recursive=True) + glob.glob('../content/*.html'):
     t = open(p, encoding='utf-8').read()
     t = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', t, flags=re.S)
     chars |= set(html.unescape(re.sub(r'<[^>]+>', ' ', t)))

@@ -1,6 +1,6 @@
-@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261223g) format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261223g) format("woff2");font-weight:100 500;font-display:swap}
-@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261223g) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Noto Serif JP";src:url(serif.woff2?v=20261223h) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-400.woff2?v=20261223h) format("woff2");font-weight:100 500;font-display:swap}
+@font-face{font-family:"Noto Sans JP";src:url(sans-700.woff2?v=20261223h) format("woff2");font-weight:600 900;font-display:swap}
 button,input,select,textarea{font-family:inherit}
 /* Shared: header, menu, footer, sub pages */
 :root{

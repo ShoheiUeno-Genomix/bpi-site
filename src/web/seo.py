@@ -30,8 +30,8 @@ HOSP_LD = {"@type": "ItemList", "name": "世田谷区で出産できる医療機
      "geo": {"@type": "GeoCoordinates", "latitude": _P[h['navi']][0], "longitude": _P[h['navi']][1]}, "url": BASE + f"/hospitals#h{h['navi']}"}} for i, h in enumerate(_H)]}
 PAGES = {
     'index.html': dict(path='/', index=True,
-        title='BirthPrep Intelligence｜AIによる伴走型バース支援サービス',
-        desc='仕事には自信がある。でも妊娠・出産は分からない。そんな男性のための、AIによる伴走型バース支援サービス。やることの全体像、病院の予約の期限、給付金の手続きまで、AIと一緒に段取りできます。',
+        title='妻の妊娠・出産、夫は何をする？ 準備と手続きをAIと進める無料サービス｜BPI（世田谷区対応）',
+        desc='妊娠・出産の準備を、夫がAIと一緒に進めるための無料サービス、BirthPrep Intelligence（BPI）。やることの全体像、病院の予約、給付金や出生届の期限を、予定日に合わせて毎日3つに絞ってお知らせします。まずは世田谷区に対応。',
         ld=[ORG, SITE, {"@type": "Service", "name": NAME, "serviceType": "妊娠・出産準備の支援サービス",
              "description": "妊娠・出産の準備を、AIと一緒に段取りする男性向けのサービス。",
              "provider": {"@id": "https://www.genomix.co.jp/#org"}, "areaServed": "JP", "url": BASE + "/"}]),
@@ -42,14 +42,14 @@ PAGES = {
     'junbi.html': dict(path='/junbi', index=True,
         title='出産予定日から逆算する準備カレンダー【世田谷区版】やることと締切が日付でわかる｜BPI',
         desc='出産予定日を入れると、妊娠届、病院の予約、両親学級、産後パパ育休の申出、出生届（14日以内）、児童手当（15日以内）、出産費助成まで、やることの時期を日付で表示。世田谷区の制度に対応。',
-        ld=[crumbs(('トップ', '/'), ('準備カレンダー', '/junbi'))]),
+        ld=[crumbs(('トップ', '/'), ('準備カレンダー', '/junbi')), {"@type": "WebApplication", "name": "出産予定日から逆算する準備カレンダー（世田谷区版）", "url": BASE + '/junbi', "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "JPY"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"}}, ORG]),
     'junbihin.html': dict(path='/junbihin', index=True, lastmod='2026-12-23',
         title='出産準備品リスト｜夫が買う物・2人で決める物・買わなくていい物【チェック表】｜BPI',
         desc='出産前に必要な物を「入院する日」「退院する日」「家に帰った日」の順に整理したチェックリスト。数の目安、夫の担当、選び方、生まれてから買えば間に合う物まで。印は端末に残り、買い忘れを防げます。',
         ld=[crumbs(('トップ', '/'), ('出産準備品リスト', '/junbihin'))]),
     'columns.html': dict(path='/columns', index=True,
-        title='コラム｜BirthPrep Intelligence',
-        desc='妊娠・出産の準備と段取り、お金と手続き、健診と病院選び、仕事と育休、パートナーとの関わり方、AIの活用まで。男性が知っておきたいことをコラムにまとめます。',
+        title='夫のための妊娠・出産コラム｜手続き・お金・育休・健診・つわりのサポート｜BPI',
+        desc='妻が妊娠した夫のためのコラム集。妊娠届や出生届の代理提出、出産でもらえるお金、産後パパ育休、妊婦健診の付き添い、つわりの時期の家事、保活まで。世田谷区の制度は公式情報をもとに、図解でわかりやすく紹介します。',
         ld=[crumbs(('トップ', '/'), ('コラム', '/columns'))]),
     'info.html': dict(path='/info', index=True,
         title='よくある質問・お問い合わせ・運営会社｜BirthPrep Intelligence',
@@ -71,7 +71,7 @@ import importlib
 for w in ['ward_setagaya']:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
     PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, lastmod=W.MODIFIED,
-        title=f'{W.NAME}の妊娠・出産ガイド｜夫婦で進める手続きと期限・窓口・給付金【2026年12月版】',
+        title=f'{W.NAME}の妊娠・出産ガイド｜夫婦で進める手続きと期限・窓口・もらえるお金【2026年12月版】',
         desc=f'{W.NAME}の妊娠・出産の手続きを、図でわかりやすく紹介。妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫ができることと妻本人が受けるものに分けました。予定日と町名を入れると、期限と担当窓口がわかります。',
         ld=[crumbs(('トップ', '/'), (f'{W.NAME}の妊娠・出産ガイド', u)),
             {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産ガイド 夫婦で進める手続きと期限', "inLanguage": "ja",
@@ -79,6 +79,26 @@ for w in ['ward_setagaya']:
              "about": [{"@type": "Thing", "name": "妊娠・出産の手続き"}, {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}],
              "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"},
              "citation": [x for _, x in W.SOURCES]}, ORG])
+
+def faq_of(f):
+    """ページに表示している「よくある質問」から、同じ内容の構造化データを作る"""
+    import html as _h
+    b = re.search(r'<section class="afaq">(.*?)</section>', open(f, encoding='utf-8').read(), re.S)[1]
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _h.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": _h.unescape(re.sub('<.*?>', '', x))}}
+            for q, x in re.findall(r'<summary>(.*?)</summary><p>(.*?)</p>', b, re.S)]}
+SUBS = []
+for w in ['ward_setagaya']:
+    W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
+    PAGES[f'tokyo/{W.SLUG}.html']['ld'].append(faq_of(f'tokyo/{W.SLUG}.html'))
+    for p in importlib.import_module(w + '_sub').PAGES:
+        f = f'tokyo/{W.SLUG}/{p["slug"]}.html'; v = f'{u}/{p["slug"]}'; h = re.sub('<.*?>', ' ', p['h1']); SUBS.append((v, h, p['desc']))
+        og = BASE + '/img/art-' + p['img'][0] + '.jpg' if p['img'] else None
+        PAGES[f] = dict(path=v, index=True, lastmod=W.MODIFIED, title=p['title'], desc=p['desc'], **({'og': og} if og else {}),
+            ld=[crumbs(('トップ', '/'), (f'{W.NAME}の妊娠・出産ガイド', u), (p['nav'], v)),
+                {"@type": "Article", "@id": BASE + v, "headline": h, "description": p['desc'], "mainEntityOfPage": BASE + v, "inLanguage": "ja", "image": og or OGP,
+                 "datePublished": "2026-12-23", "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + u}, "audience": {"@type": "Audience", "audienceType": f'{W.NAME}で出産を迎える夫婦'},
+                 "spatialCoverage": {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}, "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"},
+                 "publisher": {"@id": "https://www.genomix.co.jp/#org"}, "citation": [x for _, x in p['src']]}, faq_of(f), ORG])
 
 CATN = {'prep': '準備・段取り', 'money': 'お金・手続き', 'ken': '健診・病院', 'work': '仕事と育休', 'partner': 'パートナー', 'ai': 'AI活用'}
 EDITOR = {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}
@@ -146,6 +166,7 @@ lines = ['# BirthPrep Intelligence（BPI）', '',
          '## ページ',
          f'- [トップ]({BASE}/): サービスの概要、夫の関わりと家族への影響に関する公的データ',
          f'- [世田谷区の妊娠・出産の手続きガイド]({BASE}/tokyo/setagaya): 妊娠届から出生後まで、夫が出せる手続きと妻本人の手続き、5地域の担当窓口、給付金の一覧。予定日と町名から締切と窓口を表示',
+         *[f'- [{h}]({BASE}{v}): {d}' for v, h, d in SUBS],
          f'- [世田谷区で出産できる病院・産婦人科の一覧]({BASE}/hospitals): 世田谷区内で分娩を扱う医療機関（厚生労働省「出産なび」に基づく、五十音順、評価や順位はなし）',
          f'- [予定日から逆算する準備カレンダー]({BASE}/junbi): 出産予定日を入れると、妊娠中と産後の手続き・準備の時期を日付で表示（世田谷区の制度に対応）',
          f'- [出産準備品リスト]({BASE}/junbihin): 入院・退院・帰宅後に必要な物を、数の目安と夫婦の担当つきで一覧にしたチェック表',

@@ -12,7 +12,7 @@ def page(m):
 def srcset(m):
     return 'srcset="' + ', '.join(x if re.match(r'(https?:|/|data:)', x) else '/' + x for x in re.split(r',\s*', m[1])) + '"'
 n = 0
-for f in glob.glob('*.html') + glob.glob('tokyo/*.html'):
+for f in glob.glob('*.html') + glob.glob('tokyo/**/*.html', recursive=True):
     s = open(f, encoding='utf-8').read()
     parts = re.split(r'(<script\b[^>]*>.*?</script>|<style>.*?</style>)', s, flags=re.S)
     for i, x in enumerate(parts):
