@@ -32,8 +32,7 @@
 <p class="au-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span>記録は会員ごとの鍵で暗号化して保存します。ほかの会員からは見られません。</span></p>
 <form id="f-signup-m" novalidate>
 <label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-<label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
-<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナーご本人の同意を当社が確認してから入力します</span></label>
+<label class="au-chk"><input type="checkbox" name="agree"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意し、妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します</span></label>
 <div class="ts" data-action="signup" data-k="signup-m"></div>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">確認メールを送る</button>
@@ -60,8 +59,7 @@
 <label>パスワード（8文字以上、大文字と小文字を両方）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
 <p class="au-hint">英字の大文字と小文字を、それぞれ1文字以上入れてください。長いほど安全です。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
-<label class="au-chk"><input type="checkbox" name="agreeTerms"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意します</span></label>
-<label class="au-chk"><input type="checkbox" name="agreeHealth"><span>妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します。パートナーの情報は、パートナーご本人の同意を当社が確認してから入力します</span></label>
+<label class="au-chk"><input type="checkbox" name="agree"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意し、妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します</span></label>
 <div class="ts" data-action="signup"></div>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">登録してはじめる</button>
@@ -161,16 +159,7 @@
 <div class="ac-sh" role="dialog" aria-modal="true" aria-labelledby="ac-t">
 <div class="ac-head"><h2 id="ac-t">アカウント</h2><button type="button" class="ac-x" aria-label="閉じる">×</button></div>
 <p class="ac-mail"></p>
-<section class="ac-pc">
-<h3>パートナーご本人の同意</h3>
-<p class="ac-pc-st"></p>
-<div class="ac-pc-how">
-<p>健診・体重・食事・医療費などパートナーの記録を保存するには、パートナーご本人の同意が必要です。パートナーご本人のメールから、下の同意用コードを書いて当社に送っていただくと、確認のうえ保存できるようになります。</p>
-<p class="ac-code">同意用コード：<strong class="pc-code"></strong></p>
-<a class="au-btn au-btn-o pc-mail" href="#">パートナーのメールで同意を送る</a>
-<p class="au-hint">送る前に、パートナーご本人に <a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">プライバシーポリシー</a> を読んでいただいてください。同意はいつでも撤回でき、撤回や記録の削除は、会員を通さずに info@genomix.co.jp へ直接申し出ていただけます。</p>
-</div>
-</section>
+<p class="au-hint">パートナーの記録は、本人の了承を得て入力してください。本人からの削除の申出は info@genomix.co.jp で受け付けます。</p>
 <details class="ac-d" id="d-2fa"><summary>2段階認証（認証アプリ）<span class="ac-badge" id="tf-badge"></span></summary>
 <div id="tf-off">
 <p class="au-hint">ログインのときに、パスワードに加えてスマホの認証アプリ（Google Authenticator、Microsoft Authenticator、1Password など）の6桁のコードを求めるようにします。パスワードが漏れても、他人がログインしにくくなります。</p>

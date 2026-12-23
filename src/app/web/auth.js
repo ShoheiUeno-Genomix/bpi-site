@@ -83,7 +83,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
     if (pwBad(f.password.value)) { er.textContent = PW_RULE; return; }
     if (f.password.value !== f.password2.value) { er.textContent = '確認用のパスワードが一致しません。'; return; }
-    if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
+    if (!f.agree.checked) { er.textContent = '同意にチェックを入れてください。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/signup', { email, password: f.password.value, agreeTerms: true, agreeHealth: true, turnstile: await tsToken('signup') }); busy(f, false); tsReset('signup');
     if (!r.ok) { er.textContent = errOf(r); return; }
     f.reset(); showRec(r.j.recovery, '登録が完了しました', true);
@@ -106,7 +106,7 @@
     e.preventDefault(); const f = e.target; const er = $('.au-err', f);
     const email = f.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'メールアドレスの形式を確認してください。'; return; }
-    if (!f.agreeTerms.checked || !f.agreeHealth.checked) { er.textContent = '2つの同意にチェックを入れてください。'; return; }
+    if (!f.agree.checked) { er.textContent = '同意にチェックを入れてください。'; return; }
     busy(f, true); const r = await api('POST', '/api/auth/signup', { email, agreeTerms: true, agreeHealth: true, turnstile: await tsToken('signup-m') }); busy(f, false); tsReset('signup-m');
     if (!r.ok) { er.textContent = errOf(r); return; }
     lastEmail = email; f.reset(); $('.sent-to').textContent = email; show('s-sent');
@@ -186,15 +186,9 @@
     const tick = () => { const st = window.__bpi && window.__bpi.state; $('#acct-open').hidden = !(st && st.onboarded); };
     tick(); setInterval(tick, 800);
     $('.ac-mail').textContent = 'ログイン中：' + me.j.email;
-    const pc = !!me.j.partnerConsent;
-    $('.ac-pc-st').textContent = pc ? '確認済みです。パートナーの記録を保存できます。' : 'まだ確認できていません。確認できるまで、パートナーの記録は保存されません。';
-    $('.ac-pc-how').hidden = pc;
-    $('.pc-code').textContent = me.j.partnerCode || '';
     tfState(me.j.twofa, me.j.recoveryLeft);
     $('#rec-badge').textContent = me.j.hasPwRecovery ? '発行済み' : '未発行';
     if (!me.j.hasPwRecovery && !me.j.emailOk) $('#d-rec').open = true;
-    const body = 'BPI（BirthPrep Intelligence）の個人情報の取扱いについて\n\n私は、BPIのプライバシーポリシーを読み、次のことに同意します。\n・パートナー（会員）が、私の妊娠・出産や健康に関する情報（出産予定日、出産予定の医療機関、働き方、体重、食事、妊婦健診の結果、医師の説明、医療費、写真など）をBPIに記録し、会員のアカウントで閲覧すること\n・GENOMIX合同会社が、BPIの提供と安全な運営のためにこれらの情報を取り扱うこと\n・保存と処理に米国のCloudflare, Inc.のサービスが使われ、日本国外で保存または処理されることがあること\n\n同意用コード：' + (me.j.partnerCode || '') + '\nお名前：\n会員の呼び方（例：夫）：\n\n同意はいつでも撤回できることを理解しています。';
-    $('.pc-mail').setAttribute('href', 'mailto:info@genomix.co.jp?subject=' + encodeURIComponent('【BPI】パートナー本人の同意（' + (me.j.partnerCode || '') + '）') + '&body=' + encodeURIComponent(body));
     if (!started) { started = true; FT.start(Component); }
   }
 
