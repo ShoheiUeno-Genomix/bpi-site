@@ -72,6 +72,27 @@
   addEventListener('hashchange',function(){if(D.querySelector('.ac')) go(decodeURIComponent(location.hash.slice(1)));});
   D.addEventListener('click',function(e){var a=e.target.closest('main a[href*="#"]'); if(a&&a.pathname===location.pathname&&a.hash) reveal(decodeURIComponent(a.hash.slice(1)));});
 
+  /* 戻る：サイト内の前の画面へ。検索やSNSから直接来たときは、1つ上のページへ */
+  var bk=D.querySelector('.bb [data-back]'), inside=false;
+  try{inside=!!D.referrer&&new URL(D.referrer).origin===location.origin&&history.length>1;}catch(e){}
+  if(bk){
+    if(!inside&&bk.parentNode.hasAttribute('data-top')) bk.hidden=true;
+    bk.addEventListener('click',function(e){if(inside&&!e.metaKey&&!e.ctrlKey){e.preventDefault(); history.back();}});
+  }
+  /* 前の画面に戻ったとき、開いていた章・選んでいた時期・検索・読んでいた位置を元に戻す */
+  var KEY='bpi-pos:'+location.pathname, mq=D.querySelector('main .qm, .hx .qm');
+  addEventListener('pagehide',function(){try{sessionStorage.setItem(KEY,JSON.stringify({y:scrollY,o:[].map.call(D.querySelectorAll('.ac button[aria-expanded=true]'),function(b){return b.parentNode.id;}),
+    g:mq&&(mq.querySelector('.qm-t [aria-pressed=true]')||{dataset:{}}).dataset.g,q:mq&&mq.querySelector('input').value}));}catch(e){}});
+  try{
+    var nt=performance.getEntriesByType('navigation')[0], sv=nt&&nt.type==='back_forward'&&JSON.parse(sessionStorage.getItem(KEY)||'null');
+    if(sv){
+      [].forEach.call(D.querySelectorAll('.ac'),function(h){var b=h.querySelector('button'); if((sv.o.indexOf(h.id)>-1)!==(b.getAttribute('aria-expanded')==='true')) b.click();});
+      if(mq&&sv.g){[].forEach.call(mq.querySelectorAll('.qm-t button'),function(b){b.setAttribute('aria-pressed',b.dataset.g===sv.g?'true':'false');}); [].forEach.call(mq.querySelectorAll('.qm-m section'),function(s){s.toggleAttribute('data-off',s.dataset.g!==sv.g);});}
+      if(mq&&sv.q){var qi=mq.querySelector('input'); qi.value=sv.q; qi.dispatchEvent(new Event('input'));}
+      var rs=function(){scrollTo(0,sv.y);}; rs(); addEventListener('load',function(){rs(); if(sv.q) setTimeout(rs,350);});
+    }
+  }catch(e){}
+
   /* 開いて使う画面：戻るボタンでも閉じる */
   var map=D.getElementById('qd-map'), toc=D.getElementById('qd-toc'), after=null;
   if(!map||!map.showModal) return;

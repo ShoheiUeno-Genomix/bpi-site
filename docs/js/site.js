@@ -35,7 +35,7 @@
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a'); if(!a) return; var h=a.getAttribute('href')||'';
     var where=a.closest('.drawer')?'menu':a.closest('footer')?'footer':a.closest('.nx')?'banner':'body';
-    var gd=a.closest('.qm,.bb,.gl-s,.gn,.dg,.sm'); if(gd) ev('guide_nav',{place:a.closest('.dg')?'menu':a.closest('.gl-s')?'side':a.closest('.qd')?'sheet':a.closest('.bb')?'bar':a.closest('.gn')?'next':a.closest('.sm')?'sitemap':'index',page_path:location.pathname});
+    var gd=a.closest('.qm,.bb,.gl-s,.gn,.dg,.sm'); if(gd) ev('guide_nav',{place:a.closest('.dg')?'menu':a.closest('.gl-s')?'side':a.closest('.qd')?'sheet':a.closest('.bb')?(a.hasAttribute('data-back')?'back':'bar'):a.closest('.gn')?'next':a.closest('.sm')?'sitemap':'index',page_path:location.pathname});
     if(h.indexOf('app.bpi.genomix.co.jp')>-1) ev(h.indexOf('#signup')>-1?'signup_click':'login_click',{place:where,page_path:location.pathname});
     else if(h.indexOf('tel:')===0&&h.length>4) ev('tel_click',{page_path:location.pathname});
     else if(/^https?:/.test(h)&&h.indexOf('bpi.genomix.co.jp')<0) ev('official_link_click',{link_domain:a.hostname,page_path:location.pathname});

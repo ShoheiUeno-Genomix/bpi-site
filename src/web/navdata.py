@@ -36,6 +36,7 @@ def _a(t, s, cur, desc=False, cls=''):
 from column_overview import I as _I
 ICON = dict(_I, pin='<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
   shot='<path d="m14.5 3.5 6 6M17.5 6.5 9 15l-4 .5.5-4L14 3M5.5 15 3 20.5M9.5 9l3 3"/>', temp='<path d="M10 14V5.5a2 2 0 0 1 4 0V14a4 4 0 1 1-4 0zM12 9v7"/>', map='<path d="m3.5 6 5.5-2 6 2 5.5-2v14L15 20l-6-2-5.5 2zM9 4v14M15 6v14"/>',
+  back='<path d="M19 12H5M11 6l-6 6 6 6"/>',
   list='<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>')
 ic = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>'
 GI = {'妊娠中に': ('heart', '妊娠中'), '生まれたら': ('baby', '生まれたら'), '子どもを預ける': ('bag', '預ける・復職'), '2人目・双子': ('pair', '2人目・双子'), '住んでいる街': ('pin', '街から探す')}
@@ -69,9 +70,10 @@ def where(cur):
 
 OPEN = f'<p class="qo"><a href="sitemap.html" data-open="map">{ic("map")}<span><b>検索マップを開く</b><i>言葉や時期から、ほかのページを探せます</i></span></a></p>'
 
-def bar(cur=None):
-    """スマホの下に固定する3つのボタンと、開いて使う検索マップ"""
-    return f'''<nav class="bb" aria-label="ページを移動する"><a href="{HUB}">{ic('home')}<span>世田谷区ガイド</span></a><a href="sitemap.html" data-open="map">{ic('map')}<span>検索マップ</span></a><button type="button" data-open="toc" hidden>{ic('list')}<span>このページの目次</span></button></nav>
+def bar(cur=None, up=None):
+    """スマホの下に固定するボタンと、開いて使う検索マップ。「戻る」はサイト内の前の画面へ。検索などから直接来た人は up（1つ上のページ）へ"""
+    up = up or (HUB if cur and cur != '@hub' else 'index.html')
+    return f'''<nav class="bb" aria-label="ページを移動する"><a href="{up}" data-back>{ic('back')}<span>戻る</span></a><a href="{HUB}">{ic('home')}<span>区のガイド</span></a><a href="sitemap.html" data-open="map">{ic('map')}<span>検索マップ</span></a><button type="button" data-open="toc" hidden>{ic('list')}<span>目次</span></button></nav>
 <dialog class="qd" id="qd-map" aria-labelledby="qd-mt"><div class="qd-h"><h2 id="qd-mt">検索マップ</h2><button type="button" data-close>閉じる</button></div>{finder(True, cur)}<p class="qd-a"><a href="sitemap.html">すべてのページの一覧を見る</a></p></dialog>
 <dialog class="qd" id="qd-toc" aria-labelledby="qd-tt"><div class="qd-h"><h2 id="qd-tt">このページの目次</h2><button type="button" data-close>閉じる</button></div><ol class="qd-t"></ol></dialog>'''
 
