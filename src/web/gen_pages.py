@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223i" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223i" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223j" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223j" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', ''), ('hospitals.html', '病院検索（世田谷区）', ''), ('tokyo/setagaya.html', '世田谷区の手続きガイド', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
         ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
@@ -33,7 +33,7 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223i">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223j">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -298,7 +298,7 @@ def article_page(a):
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
             '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
-            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2><p><a href="tokyo/setagaya.html">妊娠・出産の手続きガイド</a><a href="hospitals.html">出産できる病院11施設</a><a href="tokyo/setagaya/sango-care.html">産後ケアの料金と予約</a><a href="tokyo/setagaya/kenshin-josei.html">健診と検査の助成</a><a href="tokyo/setagaya/yobo-sesshu.html">妊婦と夫の予防接種</a><a href="tokyo/setagaya/satogaeri.html">里帰り出産の手続き</a><a href="tokyo/setagaya/sitter-azukari.html">ベビーシッターの補助</a><a href="tokyo/setagaya/byoji-hoiku.html">病児保育11施設</a><a href="tokyo/setagaya/yakan-kyujitsu.html">夜間・休日の小児科</a><a href="tokyo/setagaya/papa-hiroba.html">パパと赤ちゃんのひろば</a></p></div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
+            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2><p><a href="tokyo/setagaya.html">妊娠・出産の手続きガイド</a><a href="hospitals.html">出産できる病院11施設</a><a href="tokyo/setagaya/sango-care.html">産後ケアの料金と予約</a><a href="tokyo/setagaya/kenshin-josei.html">健診と検査の助成</a><a href="tokyo/setagaya/yobo-sesshu.html">妊婦と夫の予防接種</a><a href="tokyo/setagaya/satogaeri.html">里帰り出産の手続き</a><a href="tokyo/setagaya/sitter-azukari.html">ベビーシッターの補助</a><a href="tokyo/setagaya/byoji-hoiku.html">病児保育11施設</a><a href="tokyo/setagaya/yakan-kyujitsu.html">夜間・休日の小児科</a><a href="tokyo/setagaya/papa-hiroba.html">パパと赤ちゃんのひろば</a><a href="tokyo/setagaya/kyodai.html">2人目の出産と上の子</a><a href="tokyo/setagaya/futago.html">双子の支援</a><a href="tokyo/setagaya/futako-tamagawa.html">二子玉川・用賀・等々力</a><a href="tokyo/setagaya/sangenjaya.html">三軒茶屋・池尻・経堂</a></p></div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
     return sub_page(a['h1'], a['desc'], body, ART_CSS + (MYNA_CSS if myna(a['slug']) else ''))
 
 
@@ -403,7 +403,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223i">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223j">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
