@@ -69,6 +69,13 @@ for w in FORBID:
         m = re.search(r'(?<![\d/])' + re.escape(w) + r'(?!\d)', y)
         assert not m, (w, y[max(0, m.start() - 80):m.end() + 60])
 
+# 2026-12-19〜 マイナポータルの電子申請が停止中。復旧したら False にして作り直す（サイト側は src/web/gen_pages.py の MYNA_STOP と ward_*.py の NOTICE）
+MYNA_STOP = True
+if MYNA_STOP:
+    for x in ('遅れるとさかのぼって受け取れない月が出る。', '赤ちゃんの医療費の自己負担を助成。', '出産の日から1年以内に、郵送・窓口・電子申請で申請。'):
+        assert js.count(x) == 1, (x, js.count(x))
+        js = js.replace(x, x + '（マイナポータルの電子申請は停止中：2026年12月23日時点。急ぐときは窓口か郵送で）')
+
 # ---- runtime: server storage, nothing in localStorage ----
 rt = open(os.path.join(HERE, 'runtime.js'), encoding='utf-8').read()
 rt = rt.replace("const KEY = 'dayzero:v1';", "const KEY = null; // ブラウザ版はこの端末に保存しない")

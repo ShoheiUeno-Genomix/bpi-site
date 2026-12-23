@@ -24,3 +24,16 @@
   }
   if(document.readyState==='complete') run(); else addEventListener('load',run);
 })();
+
+/* アクセス解析（GA4）：押された場所だけを数える。入力した予定日・町名は送らない */
+(function(){
+  function ev(n,p){try{if(window.gtag) window.gtag('event',n,p||{});}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a'); if(!a) return; var h=a.getAttribute('href')||'';
+    var where=a.closest('.drawer')?'menu':a.closest('footer')?'footer':a.closest('.nx')?'banner':'body';
+    if(h.indexOf('app.bpi.genomix.co.jp')>-1) ev(h.indexOf('#signup')>-1?'signup_click':'login_click',{place:where,page_path:location.pathname});
+    else if(h.indexOf('tel:')===0&&h.length>4) ev('tel_click',{page_path:location.pathname});
+    else if(/^https?:/.test(h)&&h.indexOf('bpi.genomix.co.jp')<0) ev('official_link_click',{link_domain:a.hostname,page_path:location.pathname});
+  });
+  ['wd-due','wd-town','due'].forEach(function(id){var x=document.getElementById(id),d=0;if(x) x.addEventListener('change',function(){if(!d&&x.value){d=1;ev('tool_use',{tool:id==='due'?'calendar':id==='wd-due'?'ward_date':'ward_town',page_path:location.pathname});}});});
+})();

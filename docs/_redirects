@@ -3,3 +3,5 @@
 /hospital /hospitals 301
 /hospital.html /hospitals 301
 /legal/app /legal-app 301
+/setagaya /tokyo/setagaya 301
+/tokyo /tokyo/setagaya 302

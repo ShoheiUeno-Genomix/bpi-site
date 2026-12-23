@@ -63,6 +63,19 @@ PAGES = {
         ld=[]),
 }
 
+import importlib
+for w in ['ward_setagaya']:
+    W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
+    PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, lastmod=W.MODIFIED,
+        title=f'{W.NAME}の妊娠・出産の手続き｜夫婦の分担・窓口・給付金と期限【2026年12月確認】',
+        desc=f'{W.NAME}で妊娠がわかったら、何を、いつまでに、どこへ出す？ 妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫が出せる手続きと妻本人の手続きに分けて整理。予定日と町名から、締切と担当窓口が分かります。',
+        ld=[crumbs(('トップ', '/'), (f'{W.NAME}の妊娠・出産ガイド', u)),
+            {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産の手続き 夫婦で何を、いつまでに？', "inLanguage": "ja",
+             "datePublished": "2026-12-23", "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + "/#website"},
+             "about": [{"@type": "Thing", "name": "妊娠・出産の手続き"}, {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}],
+             "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"},
+             "citation": [x for _, x in W.SOURCES]}, ORG])
+
 CATN = {'prep': '準備・段取り', 'money': 'お金・手続き', 'ken': '健診・病院', 'work': '仕事と育休', 'partner': 'パートナー', 'ai': 'AI活用'}
 EDITOR = {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}
 def WC(a):
@@ -116,11 +129,11 @@ for f, p in PAGES.items():
     open(f, 'w').write(s)
 
 # sitemap / robots / llms
-idx = [(BASE + p['path']) for f, p in PAGES.items() if p['index']]
+idx = [(BASE + p['path'], p.get('lastmod', '2026-12-22')) for f, p in PAGES.items() if p['index']]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{u}</loc><lastmod>2026-12-22</lastmod></url>\n' for u in idx) + '</urlset>\n')
+    ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in idx) + '</urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n')
-print('ok', idx)
+print('ok', len(idx))
 
 # llms.txt（生成AI向けのサイト案内）
 lines = ['# BirthPrep Intelligence（BPI）', '',
@@ -128,6 +141,7 @@ lines = ['# BirthPrep Intelligence（BPI）', '',
          'BPIは、妊娠がわかってから出産・産後までに必要な準備（病院の予約、健診、給付金や自治体の手続き、職場との調整、入院準備）を、AIと一緒に段取りするためのサービスです。医療の診断や治療の判断は行いません。コラムの事実は世田谷区・東京都・国の公式情報で確認し、各記事の末尾に出典を記載しています。', '',
          '## ページ',
          f'- [トップ]({BASE}/): サービスの概要、夫の関わりと家族への影響に関する公的データ',
+         f'- [世田谷区の妊娠・出産の手続きガイド]({BASE}/tokyo/setagaya): 妊娠届から出生後まで、夫が出せる手続きと妻本人の手続き、5地域の担当窓口、給付金の一覧。予定日と町名から締切と窓口を表示',
          f'- [世田谷区で出産できる病院・産婦人科の一覧]({BASE}/hospitals): 世田谷区内で分娩を扱う医療機関（厚生労働省「出産なび」に基づく、五十音順、評価や順位はなし）',
          f'- [予定日から逆算する準備カレンダー]({BASE}/junbi): 出産予定日を入れると、妊娠中と産後の手続き・準備の時期を日付で表示（世田谷区の制度に対応）',
          f'- [コラム一覧]({BASE}/columns)',
@@ -136,4 +150,4 @@ lines = ['# BirthPrep Intelligence（BPI）', '',
 for a in ARTICLES:
     lines.append(f'- [{a["h1"]}]({BASE}/{a["slug"]}): {a["desc"]}')
 open('llms.txt', 'w').write('\n'.join(lines) + '\n')
-open('_redirects', 'w').write('/column /column-first-week 301\n/column.html /column-first-week 301\n/hospital /hospitals 301\n/hospital.html /hospitals 301\n/legal/app /legal-app 301\n')
+open('_redirects', 'w').write('/column /column-first-week 301\n/column.html /column-first-week 301\n/hospital /hospitals 301\n/hospital.html /hospitals 301\n/legal/app /legal-app 301\n/setagaya /tokyo/setagaya 301\n/tokyo /tokyo/setagaya 302\n')

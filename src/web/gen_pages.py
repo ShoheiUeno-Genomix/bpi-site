@@ -3,8 +3,8 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223b" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223b" as="font" type="font/woff2" crossorigin>'
-MENU = [('index.html', 'トップ', ''), ('hospitals.html', '病院検索（世田谷区）', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223d" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223d" as="font" type="font/woff2" crossorigin>'
+MENU = [('index.html', 'トップ', ''), ('hospitals.html', '病院検索（世田谷区）', ''), ('tokyo/setagaya.html', '世田谷区の手続きガイド', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
         ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
 SUB = [('info.html#company', '運営会社'), ('info.html#privacy', 'プライバシーポリシー'), ('info.html#medical', '医療に関するご注意')]
@@ -33,7 +33,7 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223b">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223d">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -267,6 +267,19 @@ NEXT = {'ken': ('hospitals.html', '世田谷区の産婦人科を、地図と特
         'any': ('junbi.html', '予定日を入れて、締切を日付で見る', '妊娠届、病院の予約、育休の申出、出生届、児童手当まで。世田谷区の制度に合わせて並べます。')}
 
 
+# 2026-12-19〜 マイナポータルの電子申請が停止中。復旧したら MYNA_STOP = False にして作り直す（アプリは src/app/build_web.py の MYNA_STOP）
+MYNA_STOP = True
+MYNA_SLUGS = {'column-ninshin-todoke-otto': '妊娠届のオンライン提出はできません。急ぐ場合は窓口で届け出てください。', 'column-otto-dairi-setagaya': 'マイナポータルからの児童手当・医療証・出産費助成の申請はできません。急ぐ場合は窓口か郵送で出してください。',
+              'column-first-week': '妊娠届のオンライン提出はできません。急ぐ場合は窓口で届け出てください。', 'column-birth-money-setagaya': 'マイナポータルからの児童手当・出産費助成の申請はできません。急ぐ場合は窓口か郵送で出してください。',
+              'column-ai-form-agent': 'マイナポータルを使う申請は、いまは窓口か郵送で出してください。', 'column-ai-paperwork': 'マイナポータルを使う申請は、いまは窓口か郵送で出してください。'}
+MYNA_CSS = '.wd-no{margin:24px 0 0;padding:14px 16px;border-left:3px solid #806B3E;background:#F1ECDF}.art .wd-no p{margin:0;font-size:14px;line-height:1.85}'
+
+
+def myna(slug):
+    if not (MYNA_STOP and slug in MYNA_SLUGS): return ''
+    return f'<aside class="wd-no" aria-label="お知らせ"><p><strong>マイナポータルの電子申請が止まっています（2026年12月23日時点）。</strong>{MYNA_SLUGS[slug]}<a href="https://myna.go.jp/html/info/index.html" target="_blank" rel="noopener">復旧の状況（マイナポータル）</a></p></aside>'
+
+
 def article_page(a):
     here = os.path.dirname(os.path.abspath(__file__))
     text = open(os.path.join(here, '..', 'content', a['slug'] + '.html'), encoding='utf-8').read()
@@ -280,12 +293,12 @@ def article_page(a):
     body = (f'<div class="crumbs" style="max-width:680px"><a href="index.html">トップ</a> ／ <a href="columns.html">コラム</a> ／ <a href="columns.html?cat={a["cat"]}">{cat}</a></div>\n'
             f'<article class="art">\n<span class="acat">{cat}</span>\n<h1>{html.escape(a["h1"])}</h1>\n'
             f'<p class="ameta"><time datetime="{DATE.replace('.', '-')}">{DATE}</time> 更新 ・ {a["min"]}分で読める ・ BPI編集部</p>\n'
-            f'<img class="ahero" src="img/{a["img"]}?v=2" alt="{html.escape(a["alt"])}" width="1280" height="720" fetchpriority="high">\n{text}\n'
+            f'<img class="ahero" src="img/{a["img"]}?v=2" alt="{html.escape(a["alt"])}" width="1280" height="720" fetchpriority="high">\n{myna(a["slug"])}{text}\n'
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
             '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
-            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><p class="back"><a href="columns.html">コラム一覧へ</a></p></section>')
-    return sub_page(a['h1'], a['desc'], body, ART_CSS)
+            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><p class="back"><a href="tokyo/setagaya.html">世田谷区の手続きガイドを見る</a></p><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
+    return sub_page(a['h1'], a['desc'], body, ART_CSS + (MYNA_CSS if myna(a['slug']) else ''))
 
 
 def column_redirect():
@@ -337,7 +350,7 @@ def hospitals_page():
 <li><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a>（{SANGO_DATE}更新）</li>
 </ul>
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
-<p>あわせて読みたい：<a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
+<p>あわせて読みたい：<a href="tokyo/setagaya.html">世田谷区の妊娠・出産の手続き（窓口・期限・給付金）</a> ／ <a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a> ／ <a href="column-birth-money-setagaya.html">出産でもらえるお金の一覧</a></p>
 </div>
 '''
     return hosp_page.page(sub_page, notes)
@@ -366,6 +379,14 @@ def legal_app_page():
     from legal_app import LEGAL_CSS, LEGAL_BODY
     return sub_page('ブラウザ版 利用規約・プライバシーポリシー', 'BirthPrep Intelligence ブラウザ版アプリの利用規約とプライバシーポリシー。お預かりする情報、利用目的、安全管理、削除の方法。', LEGAL_BODY, LEGAL_CSS).replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
 
+# 区ごとのページ（docs/tokyo/<区>）。区を足すときは ward_<区>.py を作り、WARDS に加える
+import importlib, ward_page
+WARDS = ['ward_setagaya']
+os.makedirs('tokyo', exist_ok=True)
+for w in WARDS:
+    W = importlib.import_module(w)
+    open(f'tokyo/{W.SLUG}.html', 'w', encoding='utf-8').write(sub_page(f'{W.NAME}の妊娠・出産ガイド', '', ward_page.body(W), ART_CSS + ward_page.CSS))
+
 from planner import planner_page
 open('junbi.html', 'w').write(planner_page(sub_page))
 for name, fn in [('legal-app.html', legal_app_page), ('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
@@ -376,7 +397,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223b">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223d">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -386,9 +407,14 @@ s = re.sub(r'<div class="drawer" id="drawer".*?</div></div>', drawer(), s, count
 col_cards = ''.join(col_card(ARTICLES[k]) for k in (0, 2, 4, 6, 8, 10, 3, 7))
 extra = f'''
 <section class="hospbanner" id="hospitals">
+  <a class="hb" href="tokyo/setagaya.html" style="margin-bottom:14px">
+    <span class="hb-t">世田谷区の妊娠・出産の手続き</span>
+    <span class="hb-s">予定日と町名を入れると、締切と担当の窓口が出ます</span>
+    <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
   <a class="hb" href="hospitals.html">
     <span class="hb-t">世田谷区で出産できる病院</span>
-    <span class="hb-s">分娩を扱う医療機関の一覧と、公的情報へのリンク</span>
+    <span class="hb-s">11施設を、地図と10の特徴で見比べられます</span>
     <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
 </section>
