@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223k" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223k" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223l" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223l" as="font" type="font/woff2" crossorigin>'
 import navdata
 MENU = [('index.html', 'トップ', ''), ('tokyo/setagaya.html', '世田谷区ガイド', ''), ('hospitals.html', '病院検索（世田谷区）', ''),
         ('junbi.html', '準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''),
@@ -28,21 +28,22 @@ def footer():
   <div><ul class="ft-nav">{nav}</ul><div class="ft-sub">{sub}</div></div>
 </div><p class="ft-copy">© 2026 GENOMIX LLC. All rights reserved.</p></div></footer>'''
 
-def sub_page(title, desc, body, extra_css=''):
+def sub_page(title, desc, body, extra_css='', cur=None):
     return f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}｜BirthPrep Intelligence</title><meta name="description" content="{desc}"><meta name="theme-color" content="#F5F3EC">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223k">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223l">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><nav class="hn" aria-label="主なページ"><a href="tokyo/setagaya.html">世田谷区ガイド</a><a href="hospitals.html">病院検索</a><a href="junbi.html">準備カレンダー</a><a href="columns.html">コラム</a><a href="sitemap.html">サイトマップ</a></nav>{menu_btn()}</header>
 {drawer()}
 <main>{body}</main>
 {footer()}
-<script src="js/site.js"></script>
+{navdata.bar(cur)}
+<script src="js/site.js"></script><script src="js/guide.js?v=20261223l" defer></script>
 </body></html>'''
 
 # ---------------- columns ----------------
@@ -300,7 +301,7 @@ def article_page(a):
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
             '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
-            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2>{navdata.index()}</div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
+            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2>{navdata.OPEN}</div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
     return sub_page(a['h1'], a['desc'], body, ART_CSS + (MYNA_CSS if myna(a['slug']) else ''))
 
 
@@ -356,10 +357,10 @@ def hospitals_page():
 <h2>あわせて読みたい</h2>
 <p><a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a></p>
 <h2>世田谷区ガイドの一覧</h2>
-{navdata.index("@hosp")}
+{navdata.OPEN}
 </div>
 '''
-    return hosp_page.page(sub_page, notes)
+    return hosp_page.page(lambda *a: sub_page(*a, cur='@hosp'), notes)
 
 
 def hospital_page():
@@ -391,10 +392,10 @@ WARDS = ['ward_setagaya']
 os.makedirs('tokyo', exist_ok=True)
 for w in WARDS:
     W = importlib.import_module(w)
-    open(f'tokyo/{W.SLUG}.html', 'w', encoding='utf-8').write(sub_page(f'{W.NAME}の妊娠・出産ガイド', '', ward_page.body(W), ART_CSS + ward_page.CSS))
+    open(f'tokyo/{W.SLUG}.html', 'w', encoding='utf-8').write(sub_page(f'{W.NAME}の妊娠・出産ガイド', '', ward_page.body(W), ART_CSS + ward_page.CSS, '@hub'))
     os.makedirs(f'tokyo/{W.SLUG}', exist_ok=True)
     for p in importlib.import_module(w + '_sub').PAGES:
-        open(f'tokyo/{W.SLUG}/{p["slug"]}.html', 'w', encoding='utf-8').write(sub_page(re.sub('<.*?>', ' ', p['h1']), '', ward_page.sub(W, p), ART_CSS + ward_page.CSS))
+        open(f'tokyo/{W.SLUG}/{p["slug"]}.html', 'w', encoding='utf-8').write(sub_page(re.sub('<.*?>', ' ', p['h1']), '', ward_page.sub(W, p), ART_CSS + ward_page.CSS, p['slug']))
 
 from planner import planner_page
 import junbihin
@@ -404,11 +405,12 @@ for name, fn in [('legal-app.html', legal_app_page), ('sitemap.html', lambda: su
     open(name, 'w').write(fn())
 for a in ARTICLES:
     open(a['slug'] + '.html', 'w').write(article_page(a))
+navdata.build_search(ARTICLES)
 
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223k">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223l">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -428,7 +430,7 @@ extra = f'''
     <span class="hb-s">11施設を、地図と10の特徴で見比べられます</span>
     <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </a>
-  <div class="hx"><h2>世田谷区ガイドを、目的から探す</h2>{navdata.index()}<p><a href="sitemap.html">サイトマップですべてのページを見る</a></p></div>
+  <div class="hx"><h2>検索マップ</h2><p class="hx-l">知りたいことを、言葉や時期から探せます。</p>{navdata.finder()}<p><a href="sitemap.html">サイトマップですべてのページを見る</a></p></div>
 </section>
 
 <section class="columns" id="column">
@@ -444,8 +446,10 @@ s = re.sub(r'\n<section class="hospbanner".*?</section>\n\n<section class="colum
 s = re.sub(r'\n<footer class="ft">.*?</footer>', '', s, flags=re.S)
 idx = s.index('<script', s.index('<section class="start"'))
 s = s[:idx] + extra + '\n' + footer() + '\n' + s[idx:]
+s = s.replace('\n<script src="js/guide.js?v=20261223l" defer></script>', '')
 if 'js/site.js' not in s: s = s.replace('<script>', '<script src="js/site.js"></script>\n<script>', 1)
 s = s.replace('\n<script src="js/site.js"></script>\n<script src="js/site.js"></script>', '\n<script src="js/site.js"></script>')
+s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20261223l" defer></script>', 1)
 CSS = '''
 /* hospitals banner + columns (index) */
 .hospbanner{padding:0 14px 40px;background:var(--ivory)}

@@ -216,14 +216,17 @@ def body(W):
 <article class="art wd">
 <h1>世田谷区の妊娠・出産ガイド<br>夫婦で進める手続きと期限</h1>
 <p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
-<p class="lead">世田谷区で初めての赤ちゃんを迎える、共働きのご夫婦へ。<strong class="key">妊娠届から出生届、児童手当、区の助成金まで、手続きは大きく5つの段階に分かれます。</strong>多くは夫が引き受けられます。いつ、どちらが、どの窓口へ行けばよいかを、順番に見ていきましょう。</p>
-<h2 class="gh" id="guide">知りたいことから探す</h2>
-{navdata.index('@hub')}
+<p class="lead">世田谷区で赤ちゃんを迎えるご夫婦へ。いつ、どちらが、どこへ行けばよいかを紹介します。</p>
+<h2 class="gh" id="guide">検索マップ</h2>
+<p class="gl-l">知りたいことを、言葉や時期から探せます。</p>
+{navdata.finder(True, '@hub')}
 {notice}
 <nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
 <nav class="wn" aria-label="ページ内の移動"><div>{"".join(f'<a href="#{i}">{t}</a>' for i, _, t in toc)}</div></nav>
 
+<h2 class="gh hp">世田谷区の手続きを、順番に</h2>
 {q('flow', '妊娠から産後までの流れ')}
+<p><strong class="key">妊娠届から出生届、児童手当、区の助成金まで、手続きは大きく5つの段階に分かれます。</strong>多くは夫が引き受けられます。</p>
 <figure class="fig"><p class="fig-t">世田谷区での5つの段階</p><ol class="fl">{fl}</ol>
 {src('世田谷区、東京都福祉局の案内をもとに編集部作成')}</figure>
 
@@ -344,8 +347,7 @@ def sub(W, p):
     faq = ''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in p['faq'])
     refs = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in p['src'])
     import navdata
-    return f"""<div class="gl">{navdata.side(p['slug'])}<div><div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ <a href="tokyo/{W.SLUG}.html">{W.NAME}ガイド</a> ／ {E(p['nav'])}</div>
-{navdata.strip(p['slug'])}
+    return f"""<div class="gl">{navdata.side(p['slug'])}<div>{navdata.where(p['slug'])}
 <article class="art wd ws">
 <h1>{p['h1']}</h1>
 <p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
@@ -356,8 +358,7 @@ def sub(W, p):
 <section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>
 <h2 id="next">次に読む</h2>
 {navdata.nxt(p["slug"])}
-<h2 class="gh">世田谷区ガイドの一覧</h2>
-{navdata.index(p["slug"])}
+{navdata.OPEN}
 <aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
 <section class="arefs"><h2 id="src">参照先情報</h2><ul class="wd-src">{refs}</ul>
 <p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
