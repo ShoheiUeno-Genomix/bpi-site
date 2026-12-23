@@ -3,9 +3,9 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223d" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223d" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261223e" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261223e" as="font" type="font/woff2" crossorigin>'
 MENU = [('index.html', 'トップ', ''), ('hospitals.html', '病院検索（世田谷区）', ''), ('tokyo/setagaya.html', '世田谷区の手続きガイド', ''), ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''),
-        ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
+        ('junbi.html', '予定日から逆算する準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', '')]
 SUB = [('info.html#company', '運営会社'), ('info.html#privacy', 'プライバシーポリシー'), ('info.html#medical', '医療に関するご注意')]
 APP = 'https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc'
@@ -33,7 +33,7 @@ def sub_page(title, desc, body, extra_css=''):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223d">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261223e">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>{menu_btn()}</header>
@@ -388,6 +388,8 @@ for w in WARDS:
     open(f'tokyo/{W.SLUG}.html', 'w', encoding='utf-8').write(sub_page(f'{W.NAME}の妊娠・出産ガイド', '', ward_page.body(W), ART_CSS + ward_page.CSS))
 
 from planner import planner_page
+import junbihin
+open('junbihin.html', 'w', encoding='utf-8').write(sub_page('出産準備品リスト', '', junbihin.body(), ART_CSS + junbihin.CSS))
 open('junbi.html', 'w').write(planner_page(sub_page))
 for name, fn in [('legal-app.html', legal_app_page), ('404.html', notfound_page), ('thanks.html', thanks_page), ('columns.html', columns_page), ('column.html', column_redirect), ('hospitals.html', hospitals_page), ('hospital.html', hospital_page), ('info.html', info_page)]:
     open(name, 'w').write(fn())
@@ -397,7 +399,7 @@ for a in ARTICLES:
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223d">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261223e">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
