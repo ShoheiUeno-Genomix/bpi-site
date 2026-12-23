@@ -6,13 +6,10 @@ CSS = r'''
 .wd{max-width:760px}
 .wd h1{text-wrap:balance}
 .wd .chk{margin:12px 0 0;font-size:13px;color:var(--ink-2)}
-.wd-no{margin:28px 0 0;padding:16px 18px;border-left:3px solid #806B3E;background:#F1ECDF}
-.art .wd-no p{margin:0;font-size:14.5px;line-height:1.85}.art .wd-no .t{font-weight:700;font-size:15.5px;margin-bottom:4px}
-.wd-no ul{margin:8px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.9}
 .wd-tool{margin:36px 0 0;padding:22px 18px 24px;background:#fff;border:1px solid #C9D1C5;border-radius:8px}
 .wd-tool .h{margin:0;font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.6;color:var(--matcha-900)}
-.art .wd-tool .s{margin:4px 0 0;font-size:13px;line-height:1.8;color:var(--ink-2)}
-.wd-f{display:grid;gap:14px;margin-top:16px}
+.art .wd-tool .s{margin:14px 0 0;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.wd-f{display:grid;gap:14px;margin-top:0}
 .wd-f label{display:block;font-size:14px;font-weight:700}
 .wd-f input,.wd-f select{display:block;width:100%;height:50px;margin-top:6px;padding:0 12px;border:1px solid #A9B1A5;border-radius:6px;background:#fff;font:inherit;font-size:16px;font-weight:400;color:var(--ink)}
 .wd-f input:focus,.wd-f select:focus{outline:2px solid var(--matcha-900);outline-offset:1px}
@@ -26,28 +23,80 @@ CSS = r'''
 .wd-l .d{font-size:14px;font-weight:700;color:var(--matcha-900);font-variant-numeric:tabular-nums;line-height:1.7}
 .wd-l b{display:block;font-size:15px;line-height:1.7}.wd-l span{display:block;font-size:13px;line-height:1.75;color:var(--ink-2)}
 .wd-l li.past{opacity:.62}.wd-l li.now .d::after{content:"いま";margin-left:8px;padding:1px 7px;background:#806B3E;color:#fff;font-size:11px;border-radius:3px}
-.rl{width:100%;border-collapse:collapse}
-.rl th{padding:6px 8px 8px 0;font-family:var(--serif);font-weight:600;font-size:13.5px;text-align:left;border-bottom:1px solid var(--ink)}
-.rl td{padding:13px 8px 13px 0;border-bottom:1px solid #E3E1D8;vertical-align:top;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
-.rl td:first-child{font-weight:700;color:var(--ink);font-size:14.5px}
-.rl .k{white-space:nowrap;font-weight:700;color:var(--matcha-900)}
-.rl .k.x{color:#6A6F6B}
-.of-l{margin:0;padding:0}
-.of-l>div{padding:14px 0;border-bottom:1px solid #E3E1D8}
-.of-l dt{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--matcha-900)}
-.of-l dd{margin:4px 0 0;font-size:14px;line-height:1.8}.of-l dd.t{color:var(--ink-2);font-size:13px}
-.of-l a{font-weight:700}
-.hs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
-.hs li{padding:12px 10px 12px 0;border-top:1px solid #E3E1D8;font-size:13px;line-height:1.6;color:var(--ink-2)}
-.hs b{display:block;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.4;color:var(--matcha-900);font-variant-numeric:tabular-nums}.hs b small{font-size:13px;font-weight:600}
-.wd-src{margin:14px 0 0;padding:0 0 0 1.2em;font-size:13px;line-height:1.9}
-@media (max-width:599px){
-.rl thead{display:none}.rl tr{display:block;padding:14px 0;border-bottom:1px solid #E3E1D8}.rl td{display:block;padding:0;border:0}
-.rl td:first-child{font-family:var(--serif);font-size:16.5px}
-.rl td[data-l]::before{content:attr(data-l) "：";color:var(--ink);font-weight:700}
-.rl td.k{margin:2px 0}
-}
-@media (min-width:600px){.wd-tool{padding:26px 28px 28px}.wd-f{grid-template-columns:1fr 1fr}.wd-l li{grid-template-columns:190px 1fr}.hs{grid-template-columns:repeat(4,1fr)}.hs li{padding-right:14px}}
+.wd .ameta{margin-top:12px}
+.wi{display:block;width:100%;height:auto;border-radius:8px}.wh{margin-top:20px}
+.wd h2{scroll-margin-top:124px}
+.wd .fig{margin-top:28px}
+.wd summary{cursor:pointer;list-style:none}.wd summary::-webkit-details-marker{display:none}
+.wd-no{margin:24px 0 0;border-top:1px solid #806B3E;border-bottom:1px solid #806B3E}
+.wd-no summary{position:relative;padding:13px 30px 13px 0;font-size:14.5px;font-weight:700;line-height:1.7;color:#6B5729}
+.wd-no summary::after,.rg summary::after,.ml summary::after,.dl summary::after,.arefs summary::after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:1.5px solid var(--matcha-900);border-bottom:1.5px solid var(--matcha-900);transform:rotate(45deg)}
+.wd details[open]>summary::after{margin-top:-2px;transform:rotate(225deg)}
+.wd .afaq summary::after,.wd .afaq details[open]>summary::after{margin:0;transform:none}
+.art .wd-no p{margin:0 0 8px;font-size:14.5px;line-height:1.9}.wd-no ul{margin:0 0 14px;padding:0;list-style:none;font-size:13.5px;line-height:2}
+.wt ol{counter-reset:none}
+.wn{position:sticky;top:67px;z-index:6;margin:28px -20px 0;background:var(--ivory);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wn div{position:relative;display:flex;gap:4px;overflow-x:auto;padding:0 12px;scrollbar-width:none}.wn div::-webkit-scrollbar{display:none}
+.wn a{flex:none;padding:12px 9px 10px;font-size:13.5px;line-height:1.4;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent}
+.wn a[aria-current]{font-weight:700;color:var(--matcha-900);border-color:var(--matcha-900)}
+.ic{width:40px;height:40px;fill:none;stroke:var(--matcha-900);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{position:relative;padding:0 0 24px 62px}.fl li:last-child{padding-bottom:4px}
+.fl li::before{content:"";position:absolute;left:20px;top:46px;bottom:4px;border-left:1.5px solid var(--matcha-900)}.fl li:last-child::before{content:none}
+.fl .ic{position:absolute;left:0;top:0}
+.art .fl p{margin:2px 0 0;font-size:14px;line-height:1.75}.art .fl .w{margin:0;font-size:13px;font-weight:700;color:#6B5729}
+.fl b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.6;color:var(--matcha-900)}
+.art .fl .h{margin-top:4px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.i3{list-style:none;margin:0;padding:0}.i3 li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:12px 0;border-top:1px solid #E1DED4;align-items:center}.i3 li:first-child{border-top:0;padding-top:0}
+.i3 .ic{grid-row:1/4}.i3 b{font-size:15.5px;line-height:1.6}.i3 span{font-size:13.5px;line-height:1.7;color:var(--ink)}
+.i3 strong{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.35;color:var(--matcha-900);font-variant-numeric:tabular-nums}.i3 strong small{margin-left:2px;font-size:13px}
+.ck{list-style:none;margin:0;padding:0}.ck li{position:relative;padding:9px 0 9px 32px;border-top:1px solid #E1DED4;font-size:15px;line-height:1.7}.ck li:first-child{border-top:0}
+.ck li::before{content:"";position:absolute;left:2px;top:14px;width:15px;height:15px;border:1.5px solid var(--matcha-900);border-radius:2px}
+.wd .fig h3{margin:0;padding:0 0 8px;font-family:var(--serif);font-weight:600;font-size:16px;line-height:1.6;color:var(--matcha-900);border-bottom:1.5px solid var(--matcha-900)}
+.wd .fig h3 small{font-size:12.5px;font-weight:400}
+.rg section+section,.rg>div{margin-top:28px}
+.rg details,.ml details,.dl details,.arefs details{border-bottom:1px solid #E1DED4}
+.rg summary{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 28px 13px 0}
+.rg summary b,.ml summary b{font-size:15px;line-height:1.6}.rg summary span{flex:none;font-size:13px;color:#6B5729;font-weight:700}
+.art details p{line-height:1.85}.art .rg p{margin:0;font-size:14px}
+.wd dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;padding:8px 0 16px;font-size:14px;line-height:1.75}.wd dt{font-weight:700;white-space:nowrap}.wd dd{margin:0}
+.wm{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.wm text{font-family:var(--serif);font-weight:600;font-size:24px;fill:#17261F;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.dl{margin-top:16px;border-top:1px solid #E1DED4}
+.dl summary{position:relative;display:grid;grid-template-columns:16px auto 1fr;gap:0 10px;align-items:center;padding:13px 28px 13px 0}.dl summary i{width:16px;height:16px;border:1px solid var(--matcha-900)}
+.dl summary b{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--matcha-900)}.dl summary span{font-size:13px;line-height:1.6}
+.dl a{font-weight:700}
+.tw{margin-top:24px}.wd .tw h3{margin-top:18px}.wd .tw p{margin-top:12px}
+.s3{list-style:none;margin:0;padding:0}.s3 li{position:relative;padding:12px 0 12px 16px;border-left:3px solid var(--matcha-900)}.s3 li+li{margin-top:26px}
+.s3 li+li::before{content:"";position:absolute;left:-7px;top:-20px;width:9px;height:9px;border-right:1.5px solid var(--matcha-900);border-bottom:1.5px solid var(--matcha-900);transform:rotate(45deg)}
+.s3 span{display:block;font-size:13.5px;font-weight:700;color:#6B5729;line-height:1.6}.s3 b{display:block;font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.6;color:var(--matcha-900)}.s3 em{display:block;font-style:normal;font-size:14px;line-height:1.75}
+.sb{display:flex;height:46px;font-size:13px;font-weight:700}.sb i{display:flex;align-items:center;justify-content:center;font-style:normal;background:var(--matcha-900);color:#fff}.sb i+i{background:#C3CFB4;color:#17261F}
+.wd .ml h3{display:flex;justify-content:space-between;margin-top:24px}
+.ml summary{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 28px 12px 0}
+.ml .br{grid-column:1/3;grid-row:2;height:7px;background:#E8E5DA}.ml .br i{display:block;height:7px;background:var(--matcha-900)}.ml h3~h3~details .br i{background:#8FA37C}
+.ml .am{font-family:var(--serif);font-weight:600;font-size:17px;color:var(--matcha-900)}
+.dp{padding:6px 0 4px}.dp .ax{position:relative;height:46px;border-bottom:1.5px solid var(--ink)}
+.dp .ax i{position:absolute;bottom:9px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--matcha-900);opacity:.78}
+.dp u{position:absolute;top:0;bottom:0;border-left:1.5px solid #806B3E}
+.dp .tk{position:relative;height:26px;margin-top:6px;font-size:12.5px}.dp .tk span{position:absolute;transform:translateX(-50%);white-space:nowrap}.dp .tk .y{transform:translateX(-14%);font-weight:700;color:#6B5729}
+.hs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0 0;padding:0;list-style:none}
+.hs li{padding:12px 10px 12px 0;border-top:1px solid #E3E1D8;font-size:13.5px;line-height:1.6}
+.hs b{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.4;color:var(--matcha-900);font-variant-numeric:tabular-nums}.hs b small{font-size:13px;font-weight:600}
+.arefs summary{position:relative;padding:14px 28px 14px 0;font-size:15px;font-weight:700}
+.arefs h2+details{margin-top:14px}
+.wd-src{margin:0 0 14px!important;padding:0 0 0 1.2em;font-size:13.5px;line-height:1.9}
+@media (min-width:600px){.wh{aspect-ratio:21/9;object-fit:cover}.wd-tool{padding:26px 28px 28px}.wd-f{grid-template-columns:1fr 1fr}.wd-l li{grid-template-columns:190px 1fr}.hs{grid-template-columns:repeat(4,1fr)}.hs li{padding-right:14px}
+.wt ol{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.wt li:nth-last-child(2) a{border-bottom:0}
+.wn{margin-left:0;margin-right:0}.wn div{padding:0;justify-content:space-between}.wn a{padding:13px 4px 11px}
+.fl{display:grid;grid-template-columns:repeat(5,1fr);gap:0 16px}.fl li{padding:0}.fl .ic{position:static;display:block;margin-bottom:10px}.fl li::before{left:50px;right:-8px;top:20px;bottom:auto;border-left:0;border-top:1.5px solid var(--matcha-900)}
+.fl b{font-size:16px;line-height:1.5}.art .fl p{font-size:13px}.art .fl .w{min-height:3.5em;display:flex;align-items:flex-end}
+.i3{display:grid;grid-template-columns:repeat(3,1fr)}.i3 li,.i3 li:first-child{display:block;padding:2px 18px;border-top:0;border-left:1px solid #E1DED4}.i3 li:first-child{border-left:0;padding-left:0}.i3 b,.i3 span,.i3 strong{display:block}.i3 .ic{display:block;margin-bottom:6px}
+.ck{columns:2;column-gap:32px}.ck li{break-inside:avoid}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:start}.rg>div{margin-top:0}
+.om{display:grid;grid-template-columns:320px 1fr;gap:0 28px;align-items:start}.dl{margin-top:0}.dl summary span{font-size:12.5px}
+.tw{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}.wd .tw h3{margin-top:0}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 34px}.s2{grid-template-columns:repeat(2,1fr)}.s3 li+li{margin-top:0}.s3 li{padding:12px 0 0;border-left:0;border-top:3px solid var(--matcha-900)}.s3 li+li::before{left:-24px;top:30px;transform:rotate(-45deg)}
+.ml summary{grid-template-columns:200px 1fr 90px}.ml .br{grid-column:2;grid-row:1}.ml .am{text-align:right}}
 '''
 
 JS = r'''<script>
@@ -64,19 +113,19 @@ function town(){var o=OF[tw.value];of.hidden=!o;if(!o)return;
 function run(){
  var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(due.value);ls.innerHTML='';nw.textContent='';if(!m)return;
  var B=dt(+m[1],+m[2]-1,+m[3]),L=add(B,-280),n=new Date(),T=dt(n.getFullYear(),n.getMonth(),n.getDate()),g=diff(T,L);
- if(Math.abs(diff(B,T))>400){nw.textContent='出産予定日を確かめてください。';return;}
+ if(Math.abs(diff(B,T))>400){nw.textContent='出産予定日をもう一度ご確認ください。';return;}
  nw.textContent=g<0?'':(g<=280?'今日は妊娠'+Math.floor(g/7)+'週'+(g%7)+'日。予定日まで、あと'+diff(B,T)+'日です。':'予定日から'+diff(T,B)+'日たっています。');
  var it=[],a=add(L,140),z=add(L,251),ap=[],q=dt(a.getFullYear(),a.getMonth(),1);
  while(q<=z){var s=dt(q.getFullYear(),q.getMonth()-1,1),e=dt(q.getFullYear(),q.getMonth()-1,15);if(e>=T)ap.push([s,e,q]);q=dt(q.getFullYear(),q.getMonth()+1,1);}
- it.push([null,add(L,84),'できるだけ早く','妊娠届と、出産する病院の予約','病院の分娩予約には締切がある。時期は施設ごとに違う。']);
- it.push([a,z,f(a)+'〜'+f(z),'両親学級（対面）に出られる期間',ap.length?'次に申し込めるのは'+(ap[0][2].getMonth()+1)+'月開催分。受付は'+f(ap[0][0])+'〜'+f(ap[0][1])+'（多いときは抽選）。'+(ap[0][2]>=dt(2027,3,1)?'2027年4月以降の日程は、区の発表後に確かめてください。':''):'対面の申込みは終わっています。オンライン講座は週数の条件がありません。']);
- var c=add(L,196);it.push([c,add(B,-1),f(c)+'ごろから','産後ケアの利用登録','区の公式LINEで登録。利用日の申込みは、出産のあとから。']);
- var p=add(B,-56);it.push([p,add(B,-1),f(p)+'から2年','妊婦支援給付金（2回目）の申請期間','案内は、出産後の赤ちゃん訪問で受け取る。受け取るのは妻。']);
- it.push([B,B,f(B,1),'出産予定日','ここから下は、予定日に生まれた場合の日付。生まれた日が変われば、締切も動く。']);
- var s1=add(B,13);it.push([B,s1,f(s1)+'まで','出生届','生まれた日を1日目と数えて14日目。父が出せる。']);
- var s2=add(B,15);it.push([B,s2,f(s2)+'まで','児童手当の申請','15日目が土日・祝日なら、次に開く日まで。過ぎると、もらい始めが1か月遅れることがある。']);
- it.push([B,dt(B.getFullYear(),B.getMonth()+3,B.getDate()),'出産から3か月以内','子ども医療証の申請','3か月以内なら、生まれた日にさかのぼって使える。']);
- var y=dt(B.getFullYear()+1,B.getMonth(),B.getDate()-1);it.push([B,y,'出産から1年以内','世田谷区出産費助成（5万円）','父の名前でも申請できる。無痛分娩の費用助成（都、最大10万円）も1年以内。']);
+ it.push([null,add(L,84),'できるだけ早く','妊娠届と、出産する病院の予約','分娩の予約がいつ埋まるかは、病院によって違います。']);
+ it.push([a,z,f(a)+'〜'+f(z),'両親学級（対面）に出られる期間',ap.length?'次に申し込めるのは、'+(ap[0][2].getMonth()+1)+'月開催分。受付は'+f(ap[0][0])+'〜'+f(ap[0][1])+'（多いときは抽選）。'+(ap[0][2]>=dt(2027,3,1)?'2027年4月以降の日程は、区の発表をお待ちください。':''):'対面の申込み期間は過ぎています。オンライン講座なら、週数の条件なしで参加できます。']);
+ var c=add(L,196);it.push([c,add(B,-1),f(c)+'ごろから','産後ケアの利用登録','区の公式LINEで登録します。利用日の申込みは出産後です。']);
+ var p=add(B,-56);it.push([p,add(B,-1),f(p)+'から2年','妊婦支援給付金（2回目）の申請期間','出産後の赤ちゃん訪問で案内を受け取り、妻が申請します。']);
+ it.push([B,B,f(B,1),'出産予定日','ここから先は、予定日に生まれた場合の日付です。実際に生まれた日によって変わります。']);
+ var s1=add(B,13);it.push([B,s1,f(s1)+'まで','出生届','生まれた日を1日目と数えて14日目です。父が提出できます。']);
+ var s2=add(B,15);it.push([B,s2,f(s2)+'まで','児童手当の申請','15日目が土日・祝日の場合は、次の開庁日までです。過ぎると、受け取り始めが1か月遅れることがあります。']);
+ it.push([B,dt(B.getFullYear(),B.getMonth()+3,B.getDate()),'出産から3か月以内','子ども医療証の申請','3か月以内なら、生まれた日までさかのぼって使えます。']);
+ var y=dt(B.getFullYear()+1,B.getMonth(),B.getDate()-1);it.push([B,y,'出産から1年以内','世田谷区出産費助成（5万円）','父の名前で申請できます。東京都の無痛分娩費用助成（最大10万円）も1年以内です。']);
  it.forEach(function(x){var li=document.createElement('li');if(x[1]<T)li.className='past';else if(x[0]&&x[0]<=T||!x[0])li.className='now';
   var d=document.createElement('div');d.className='d';d.textContent=x[2];var r=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=x[3];s.textContent=x[4];r.appendChild(b);r.appendChild(s);li.appendChild(d);li.appendChild(r);ls.appendChild(li);});
 }
@@ -98,99 +147,147 @@ def hosp_facts():
     has = lambda k: sum(k in v.split() for v in HAS.values())
     return dict(n=len(H), lo=min(c), hi=max(c), h24=has('h24'), first=has('first'), nicu=has('nicu'), tm=len(TOKYO_MUTSU), room=has('room'))
 
+def costs():
+    from hospitals_data import HOSPITALS as H, DETAIL as X
+    return sorted(float(X[h['navi']]['cost'][0].rstrip('万円')) for h in H)
+
 def body(W):
+    import ward_map
+    from column_overview import I
     F = hosp_facts()
+    ic = lambda k: f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{I[k]}</svg>'
     q = lambda i, t: f'<h2 id="{i}">{t}</h2>'
-    src = lambda t: f'<p class="fig-src">出所：{t}</p>'
-    pos = {'出': ('自分の名前で出せる', ''), '代': ('代わりに出せる', ''), '支': ('支える側', ' x')}
-    roles = ''.join(f'<tr><td>{E(a)}</td><td class="k{pos[b][1]}">{pos[b][0]}</td><td>{E(c)}</td><td data-l="いつまで">{E(d)}</td><td data-l="どこへ">{E(e)}</td></tr>' for a, b, c, d, e in W.ROLES)
-    money = ''.join(f'<tr><td>{E(a)}</td><td data-l="金額"><strong>{E(b)}</strong>（{E(c)}）</td><td data-l="受け取る人">{E(d)}</td><td data-l="期限">{E(e)}</td><td data-l="どこの制度">{E(f)}</td></tr>' for a, b, c, d, e, f in W.MONEY)
-    offs = ''.join(f'<div><dt>{o["n"]}</dt><dd>{E(o["place"])}　{E(o["addr"])}<br>電話 <a href="tel:{o["tel"].replace("-","")}">{o["tel"]}</a></dd><dd class="t">担当する町：{E(o["towns"])}</dd></div>' for o in W.OFFICES.values())
+    src = lambda t: f'<p class="fig-src">参照：{t}</p>'
+    im = lambda n, a: f'<img class="wi" src="img/art-{n}.webp" alt="{a}" width="1280" height="720" loading="lazy">'
+    def role(x):
+        return f'<details><summary><b>{E(x[0])}</b><span>{E(x[2])}</span></summary><p>{E(x[3])}</p><dl><dt>期限</dt><dd>{E(x[4])}</dd><dt>窓口</dt><dd>{E(x[5])}</dd></dl></details>'
+    grp = lambda c: ''.join(role(x) for x in W.ROLES if x[1] == c)
+    def money(kind):
+        return ''.join(f'<details><summary><b>{E(a)}</b><span class="br"><i style="width:{n*10}%"></i></span><span class="am">{E(t)}</span></summary><dl><dt>受け取る人</dt><dd>{E(w)}</dd><dt>期限</dt><dd>{E(d)}</dd><dt>制度</dt><dd>{E(o)}</dd></dl></details>' for a, n, t, c, w, d, o in W.MONEY if c == kind)
+    tot = lambda kind: sum(m[1] for m in W.MONEY if m[3] == kind)
+    assert (tot('現金'), tot('ギフト')) == (15, 14)
+    offs = ''.join(f'<details><summary><i style="background:{ward_map.FILL[n]}"></i><b>{o["n"]}</b><span>{E(o["place"])}</span></summary><dl><dt>住所</dt><dd>{E(o["addr"])}</dd><dt>電話</dt><dd><a href="tel:{o["tel"].replace("-","")}">{o["tel"]}</a></dd><dt>担当する町</dt><dd>{E(o["towns"])}</dd></dl></details>' for n, o in enumerate(W.OFFICES.values()))
     opts = ''.join(f'<option value="{k}">{E(t)}</option>' for t, k in sorted(towns(W), key=lambda x: YOMI[x[0].split('丁目')[0].rstrip('0123456789〜')] + x[0]))
-    nt, nd, nl = W.NOTICE if W.NOTICE else ('', '', [])
-    notice = f'<aside class="wd-no" aria-label="お知らせ"><p class="t">{E(nt)}</p><p>{E(nd)}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in nl)}</ul></aside>' if nt else ''
-    toc = [('first', '妊娠がわかったら、最初にすること'), ('roles', '夫が出せる手続き、妻本人の手続き'), ('office', '5つの地域の担当窓口'), ('class', '両親学級と産後ケアの申込み時期'), ('money', 'もらえるお金'), ('hospital', '出産できる病院と費用'), ('after', '赤ちゃんが生まれたあとの手続き'), ('faq', 'よくある質問')]
-    s = f'''<div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ 世田谷区の妊娠・出産ガイド</div>
+    notice = ''
+    if W.NOTICE:
+        nt, nd, nl = W.NOTICE
+        notice = f'<details class="wd-no"><summary>{E(nt)}</summary><p>{E(nd)}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in nl)}</ul></details>'
+    toc = [('flow', '妊娠から産後までの流れ', '流れ'), ('tool', '予定日と町名で調べる、期限と窓口', '期限を調べる'), ('first', '妊娠届の出し方と持ち物', '妊娠届'), ('roles', '夫ができる手続き、妻本人の手続き', '夫婦の分担'), ('office', 'お住まいの地域の担当窓口', '窓口'), ('class', '両親学級と産後ケアの申込み', '両親学級'), ('money', '出産で受け取れるお金', 'お金'), ('hospital', '出産できる病院と費用', '病院'), ('after', '生まれたあとの手続き', '出産後'), ('faq', 'よくある質問', '質問')]
+    C = costs(); px = lambda v: (v - 40) / 110 * 100
+    dots = ''.join(f'<i style="left:{px(c):.1f}%"></i>' for c in C)
+    flow = [('doc', '妊娠がわかったら', '妊娠届を出す', '母子健康手帳と、健診の費用を助成する受診票を受け取ります。', '代わりに提出できる'),
+            ('talk', '妊娠中', 'ネウボラ面接を受ける', '保健師などと話しながら、出産までの準備を相談します。', '予約と同席'),
+            ('pair', '妊娠20〜35週', '両親学級に参加する', '沐浴や抱っこを2人で練習できます。申込みは前の月です。', '1人でも参加できる'),
+            ('pen', '生まれてすぐ（14日以内）', '出生届と児童手当を出す', '子ども医療証と出産費助成も、同じ日にまとめられます。', '夫の名前で手続きできる'),
+            ('yen', '生まれて1年以内', '助成金を受け取る', '区の出産費助成と、都の無痛分娩費用助成の期限です。', '期限の管理')]
+    fl = ''.join(f'<li>{ic(k)}<p class="w">{a}</p><b>{b}</b><p>{c}</p><p class="h">夫：{h}</p></li>' for k, a, b, c, h in flow)
+    grp_s = [('世田谷区', [x for x in W.SOURCES if x[0].startswith('世田谷区')]), ('東京都・国', [x for x in W.SOURCES if not x[0].startswith('世田谷区')])]
+    refs = ''.join(f'<details><summary>{n}（{len(l)}件）</summary><ul class="wd-src">{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in l)}</ul></details>' for n, l in grp_s)
+    s = f"""<div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ 世田谷区の妊娠・出産ガイド</div>
 <article class="art wd">
-<h1>世田谷区の妊娠・出産の手続き<br>夫婦で何を、いつまでに？</h1>
-<p class="chk">{W.CHECKED}に、区と都の公式ページで確認 ・ BPI編集部</p>
-<p class="lead"><strong class="key">世田谷区で妊娠がわかったら、病院で妊娠を確認したあとに妊娠届を出し、母子健康手帳と妊婦健診の受診票を受け取ります。</strong>妊娠届は、夫が代わりに出すこともできます。そのあとは、妻が受けるネウボラ面接、両親学級、出生届、児童手当、区の出産費助成（5万円）と続きます。このページでは、夫婦のどちらが、いつまでに、どこへ出すのかをまとめました。</p>
+<h1>世田谷区の妊娠・出産ガイド<br>夫婦で進める手続きと期限</h1>
+<p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
+<img class="wi wh" src="img/art-first-week.webp" alt="カレンダーに予定を書き込む夫と、隣で見守る妊娠中の妻のイラスト" width="1280" height="720">
+<p class="lead">妊娠届から出生届、児童手当、区の助成金まで、<strong class="key">世田谷区での手続きは大きく5つの段階に分かれます。</strong>多くは夫が引き受けられます。いつ、どちらが、どの窓口へ行けばよいかを、順番に見ていきましょう。</p>
 {notice}
-<section class="wd-tool" id="tool" style="scroll-margin-top:72px" aria-labelledby="tool-h">
-<h2 class="h" id="tool-h" style="padding:0;border:0">予定日と町名から、締切と窓口を出す</h2>
-<p class="s">入力した内容はこの画面の中だけで計算します。送信も保存もしません。</p>
+<nav class="toc wt" aria-label="目次"><p>目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
+<nav class="wn" aria-label="ページ内の移動"><div>{"".join(f'<a href="#{i}">{t}</a>' for i, _, t in toc)}</div></nav>
+
+{q('flow', '妊娠から産後までの流れ')}
+<figure class="fig"><p class="fig-t">世田谷区での5つの段階</p><ol class="fl">{fl}</ol>
+{src('世田谷区、東京都福祉局の案内をもとに編集部作成')}</figure>
+
+{q('tool', '予定日と町名で調べる、期限と窓口')}
+<section class="wd-tool" aria-label="期限と窓口を調べる">
 <div class="wd-f"><label for="wd-due">出産予定日<input type="date" id="wd-due" min="2026-01-01" max="2029-12-31"></label>
-<label for="wd-town">住んでいる町<select id="wd-town"><option value="">選んでください</option>{opts}</select></label></div>
-<div class="wd-o" aria-live="polite"><div class="wd-of" id="wd-of" hidden><p class="p">妊娠届とネウボラ面接の担当</p><p class="n"></p><p class="a"></p><p>電話 <a class="tl" href="tel:"></a>（平日8時30分〜17時）</p></div>
+<label for="wd-town">お住まいの町<select id="wd-town"><option value="">選んでください</option>{opts}</select></label></div>
+<p class="s">入力した内容は、この画面の中だけで使います。送信や保存はしません。</p>
+<div class="wd-o" aria-live="polite"><div class="wd-of" id="wd-of" hidden><p class="p">妊娠届とネウボラ面接の窓口</p><p class="n"></p><p class="a"></p><p>電話 <a class="tl" href="tel:"></a>（平日8時30分〜17時）</p></div>
 <p class="wd-now" id="wd-now"></p><ul class="wd-l" id="wd-list"></ul></div>
-<noscript><p class="s">この機能にはJavaScriptが必要です。下の表でも、同じ期限と窓口を確認できます。</p></noscript>
+<noscript><p class="s">この機能を使うには、JavaScriptを有効にしてください。期限と窓口は、下の図でもご覧いただけます。</p></noscript>
 </section>
-<nav class="toc" aria-label="目次"><p>目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc)}</ol></nav>
 
-{q('first', '妊娠がわかったら、最初にすること')}
-<p><strong class="key">最初にするのは、妊娠届と、出産する病院の予約の2つです。</strong>妊娠届を出すと、母子健康手帳と、健診の費用を助成する受診票（14回分など）が入った「母と子の保健バッグ」を受け取れます。受診票は次の健診から使えるので、早めに出しておくと安心です。</p>
-<h3>夫だけで母子健康手帳を受け取れる？</h3>
-<p><strong class="key">受け取れます。妻が窓口に行けないとき、同じ世帯の夫なら委任状なしで代理の届出ができます。</strong>世帯が別の場合は委任状が必要です。夫の本人確認書類と、妻のマイナンバーが分かるもの、妊娠週数、出産予定日、診断を受けた病院名と医師名を用意します。くわしい持ち物は<a href="column-ninshin-todoke-otto.html">妊娠届を夫が出すときの記事</a>にまとめています。</p>
-<h3>ネウボラ面接には、夫も行ける？</h3>
-<p><strong class="key">面接を受けるのは妻ですが、夫も同席できます。</strong>世田谷区の「ネウボラ面接」は、保健師などと40分ほど話す、妊婦全員が対象の面接です。健康づくり課の窓口で妻が妊娠届を出せば、その日に受けられます。ほかの窓口で出した場合や夫が代理で出した場合は、あとで妻の予約を取ります。予約は区の公式LINEから、希望日の28日前から取れます。面接では、産前・産後のサービスに使える「せたがや子育て利用券」（1万円分）を受け取ります。</p>
+{q('first', '妊娠届の出し方と持ち物')}
+<p><strong class="key">病院で妊娠が確認できたら、まず妊娠届を出します。</strong>同じ世帯の夫なら、委任状がなくても代わりに出せます。あわせて、出産する病院の予約も早めに進めましょう。</p>
+<figure class="fig"><p class="fig-t">妊娠届を出すと受け取れるもの</p><ul class="i3"><li>{ic('doc')}<b>母子健康手帳</b><span>妊娠中から子どもの成長まで記録します</span></li><li>{ic('hosp')}<b>妊婦健診の受診票</b><span>14回分など。次の健診から使えます</span></li><li>{ic('talk')}<b>ネウボラ面接の案内</b><span>妻が健康づくり課で出せば、その日に受けられます</span></li></ul></figure>
+<figure class="fig"><p class="fig-t">夫が代わりに出すときの持ち物</p><ul class="ck"><li>夫の本人確認書類</li><li>妻のマイナンバーがわかるもの</li><li>妊娠週数と出産予定日のメモ</li><li>診断を受けた病院名と医師名のメモ</li><li>委任状（世帯が別の場合だけ）</li></ul>
+{src('世田谷区「母子健康手帳（親子健康手帳）と母と子の保健バッグについて」')}</figure>
+<p>窓口での流れは、<a href="column-ninshin-todoke-otto.html">妊娠届を夫が出すときの記事</a>でくわしく紹介しています。</p>
+<h3>ネウボラ面接とは？</h3>
+<p>保健師などと40分ほど話す、すべての妊婦さんが対象の面接です。受けるのは妻ですが、夫も同席できます。夫が代わりに妊娠届を出した場合は、区の公式LINEで妻の予約を取ってください。面接を受けると、1万円分の「せたがや子育て利用券」がもらえます。</p>
 
-{q('roles', '夫が出せる手続き、妻本人の手続き')}
-<p><strong class="key">出生届、児童手当、世田谷区出産費助成は、夫が自分の名前で出せます。妊婦支援給付金を受け取れるのは、妻本人だけです。</strong>「代わりに持って行ける」のと「自分の名前で申請できる」のは別の話なので、分けて整理しました。</p>
-<figure class="fig"><p class="fig-t">世田谷区の手続き：夫婦の分担</p>
-<table class="rl"><thead><tr><th>手続き</th><th>夫の立場</th><th>夫ができること</th><th>いつまで</th><th>どこへ</th></tr></thead><tbody>{roles}</tbody></table>
-<figcaption>通常の出産の場合。流産・死産（妊娠85日以上）のときの出産費助成は、出産した母だけが申請できます。</figcaption>{src('世田谷区の各手続きの案内をもとに編集部作成')}</figure>
-<h3>平日に1日だけ休むなら、いつがいい？</h3>
-<p><strong class="key">夫が平日に1日休むなら、出生届を出す日にするのが効率的です。</strong>出生届、児童手当、子ども医療証、出産費助成は、どれも総合支所の窓口で扱っています。平日の昼間なら、出生届を出して母子健康手帳に証明をもらい、そのまま子ども家庭支援課で残りを申請できます。土曜日の戸籍の窓口は届書の受け取りだけなので、1回では終わりません。</p>
+{q('roles', '夫ができる手続き、妻本人の手続き')}
+<p><strong class="key">出産後の手続きは、ほとんどを夫の名前で進められます。</strong>一方、ネウボラ面接と妊婦支援給付金は、妻本人が対象です。項目を押すと、くわしい期限と窓口が開きます。</p>
+<figure class="fig"><p class="fig-t">夫婦の分担</p><div class="rg">
+<section><h3>夫が自分でできる</h3>{grp('出')}</section>
+<div><section><h3>夫が代わりに出せる</h3>{grp('代')}</section><section><h3>妻本人が受ける<small>（夫はサポート）</small></h3>{grp('支')}</section></div></div>
+<figcaption>通常の出産の場合です。妊娠85日以上の流産・死産では、出産費助成を申請できるのは出産した母だけです。</figcaption>{src('世田谷区の各手続きの案内をもとに編集部作成')}</figure>
 
-{q('office', '5つの地域の担当窓口')}
-<p><strong class="key">世田谷区の妊娠・出産の相談は、住んでいる町によって、世田谷・北沢・玉川・砧・烏山の5つの総合支所に分かれています。</strong>担当は健康づくり課です。池尻4丁目と駒沢は、番地や丁目で担当が変わるので気をつけてください。</p>
-<figure class="fig"><p class="fig-t">総合支所 健康づくり課の一覧</p><dl class="of-l">{offs}</dl>
-<figcaption>窓口は平日8時30分〜17時（祝日と12月29日〜1月3日は休み）。電話は保健相談の番号です。</figcaption>{src('世田谷区「総合支所業務案内　健康づくり課」、各総合支所の案内')}</figure>
+{q('office', 'お住まいの地域の担当窓口')}
+<p><strong class="key">妊娠・出産の窓口は、総合支所の健康づくり課です。</strong>区内は5つの地域に分かれていて、お住まいの町によって担当が決まっています。</p>
+<figure class="fig"><p class="fig-t">5つの総合支所と担当する地域</p><div class="om">{ward_map.svg(W, towns(W), W.SITES)}<div class="dl">{offs}</div></div>
+<figcaption>地図の色分けは、おおよその範囲です。池尻4丁目は番地、駒沢は丁目によって担当が変わります。窓口は平日の8時30分から17時まで、祝日と12月29日〜1月3日はお休みです。</figcaption>{src('世田谷区「総合支所業務案内　健康づくり課」、国土地理院の位置情報をもとに編集部作成')}</figure>
 
-{q('class', '両親学級と産後ケアの申込み時期')}
-<h3>両親学級は、いつ申し込む？</h3>
-<p><strong class="key">世田谷区の両親学級は、受けたい月の前の月の1日から15日までに申し込みます。</strong>対面の講座は、開催日に妊娠20週から35週までの区民が対象です。平日と休日があり、休日は各回25組。多いときは抽選になります。月1回のオンライン講座は週数の条件がなく、各回100組です。2027年2月開催分の受付は1月1日から15日まで、結果は1月22日に届きます。夫だけでも参加できます。</p>
-<h3>産後ケアは、妊娠中に予約できる？</h3>
-<p><strong class="key">妊娠中にできるのは利用登録までで、日にちの申込みは出産のあとです。</strong>登録は妊娠28週ごろから、区の公式LINEでできます。泊まりは1泊2日9,000円から、日帰りは1日3,000円、自宅への訪問は1回2,000円（どれも住民税が課税される世帯の場合）。家族から十分な支援を受けられず、体調や育児に不安がある方が対象です。</p>
+{q('class', '両親学級と産後ケアの申込み')}
+<div class="tw">{im('ryoshin-gakkyu', '赤ちゃんの沐浴を練習する夫と、隣で見る妊娠中の妻のイラスト')}<div><h3>両親学級は、前の月に申し込む</h3>
+<p>対面の講座に参加できるのは、開催日に妊娠20〜35週の区民の方です。申込みは受けたい月の前の月、1日から15日まで。夫1人でも参加できます。</p></div></div>
+<figure class="fig"><p class="fig-t">2027年2月に受けたい場合</p><ol class="s3"><li><span>1月1日〜15日</span><b>申し込む</b></li><li><span>1月22日</span><b>結果が届く</b></li><li><span>2月</span><b>受講する</b></li></ol>
+<figcaption>休日の講座は各回25組で、希望者が多いときは抽選です。月1回のオンライン講座は各回100組で、妊娠週数の条件はありません。</figcaption>{src('世田谷区「両親学級へのおさそい」、区の申込みサイト')}</figure>
+<h3>産後ケアは、妊娠28週ごろから登録できる</h3>
+<p>出産後に、泊まり・日帰り・自宅への訪問の3つの形で利用できる区の事業です。家族から十分な支援を受けられず、体調や育児に不安がある方が対象です。妊娠中にできるのは登録までで、利用日の申込みは出産後になります。</p>
+<figure class="fig"><p class="fig-t">産後ケアの利用料</p><ul class="i3 pr"><li>{ic('bed')}<b>泊まり</b><strong>9,000<small>円から</small></strong><span>1泊2日</span></li><li>{ic('clock')}<b>日帰り</b><strong>3,000<small>円</small></strong><span>1日</span></li><li>{ic('home')}<b>自宅への訪問</b><strong>2,000<small>円</small></strong><span>1回</span></li></ul>
+<figcaption>住民税が課税される世帯の場合です。</figcaption>{src('世田谷区「産後ケア事業」')}</figure>
 
-{q('money', '世田谷区で出産すると、もらえるお金')}
-<p><strong class="key">世田谷区で子どもを1人出産すると、区・都・国から、現金15万円とギフトなど14万円分、合わせて29万円分ほどを受け取れます（2027年3月31日までに生まれ、各制度の条件を満たす場合）。</strong>これとは別に、健康保険から出産育児一時金（原則50万円）が出ます。</p>
+{q('money', '出産で受け取れるお金')}
+<p><strong class="key">子ども1人の出産で、国・東京都・世田谷区から合わせて29万円分ほどを受け取れます。</strong>2027年3月31日までに生まれ、それぞれの条件を満たした場合の金額です。健康保険から出る出産育児一時金（原則50万円）は、これとは別に受け取れます。</p>
 <figure class="fig"><p class="fig-t">一度だけ受け取るお金とギフト（子ども1人の場合）</p>
-<table class="rl"><thead><tr><th>制度</th><th>金額</th><th>受け取る人</th><th>期限</th><th>どこの制度</th></tr></thead><tbody>{money}</tbody></table>
-<figcaption>赤ちゃんファースト＋は、2026年1月1日〜2027年3月31日に生まれた子どもが対象です。2027年4月以降に生まれる場合の都の支援は、東京都の発表を確かめてください。</figcaption>{src('世田谷区、東京都福祉局の各制度の案内（' + W.CHECKED + '確認）をもとに編集部作成')}</figure>
-<p>毎月もらえるお金もあります。児童手当は3歳になるまで月1万5,000円（第3子からは月3万円）、東京都の018サポートは月5,000円です。無痛分娩にした場合は、東京都の助成（最大10万円）もあります。申請の順番や注意点は<a href="column-birth-money-setagaya.html">出産でもらえるお金の記事</a>で説明しています。</p>
-<h3>世田谷区の外の病院で産んでも、区の5万円はもらえる？</h3>
-<p><strong class="key">もらえます。条件は病院の場所ではなく、生まれた日に子どもの住所が世田谷区にあることです。</strong>里帰り出産でも同じです。申請は出産の日から1年以内で、振込まで1〜2か月ほどかかります。この5万円は、所得税では一時所得に入ります。</p>
+<div class="sb" aria-hidden="true"><i style="width:{15/29*100:.1f}%">現金 15万円</i><i style="width:{14/29*100:.1f}%">ギフトなど 14万円分</i></div>
+<div class="ml"><h3>現金<span>15万円</span></h3>{money('現金')}<h3>ギフト・利用券<span>14万円分</span></h3>{money('ギフト')}</div>
+<figcaption>項目を押すと、受け取る人と期限が開きます。2027年4月以降に生まれる場合の東京都のギフトは、まだ発表されていません。</figcaption>{src('世田谷区、東京都福祉局の各制度の案内をもとに編集部作成')}</figure>
+<figure class="fig"><p class="fig-t">毎月受け取れるお金と、無痛分娩の助成</p><ul class="i3 pr"><li>{ic('baby')}<b>児童手当</b><strong>15,000<small>円／月</small></strong><span>3歳になるまで。第3子からは月3万円</span></li><li>{ic('yen')}<b>018サポート</b><strong>5,000<small>円／月</small></strong><span>東京都。0〜18歳が対象</span></li><li>{ic('hosp')}<b>無痛分娩の助成</b><strong>最大10<small>万円</small></strong><span>東京都。対象の病院での出産が条件</span></li></ul></figure>
+<p>申請の順番と注意点は、<a href="column-birth-money-setagaya.html">出産でもらえるお金の記事</a>にまとめています。</p>
 
-{q('hospital', '世田谷区で出産できる病院と費用')}
-<p><strong class="key">世田谷区内で出産を扱っている病院・産婦人科は{F["n"]}施設あり、出産費用の総額は、施設ごとの中央値で{F["lo"]}万円から{F["hi"]}万円まで差があります。</strong>一時金の50万円を引いた残りが、窓口で払う金額の目安です。</p>
-<figure class="fig"><p class="fig-t">世田谷区の{F["n"]}施設を数えると</p><ul class="hs"><li><b>{F["h24"]}<small>施設</small></b>無痛分娩に24時間対応</li><li><b>{F["first"]}<small>施設</small></b>初産婦も無痛分娩の対象</li><li><b>{F["tm"]}<small>施設</small></b>都の無痛分娩費用助成の対象</li><li><b>{F["nicu"]}<small>施設</small></b>NICU（新生児集中治療室）がある</li></ul>
-<figcaption>公式サイトか出産なびで確認できた数です。無痛分娩の体制は変わることがあるため、予約の前に各施設へ確認してください。</figcaption>{src('各施設の公式サイト、厚生労働省「出産なび」、東京都福祉局をもとに編集部集計')}</figure>
-<aside class="nx"><a href="hospitals.html"><b>{F["n"]}施設を、地図と特徴で見比べる</b><span>町を選ぶと、車での時間の目安も出ます。費用、無痛分娩、個室、産後ケアなど10項目を同じ基準でまとめました。</span></a></aside>
+{q('hospital', '出産できる病院と費用')}
+<p><strong class="key">世田谷区内で出産できる病院・産婦人科は{F["n"]}施設あり、費用は施設によって大きく変わります。</strong>総額の中央値は、いちばん低い施設で{F["lo"]}万円、いちばん高い施設で{F["hi"]}万円です。出産育児一時金の50万円を引いた残りが、窓口で支払う金額の目安になります。</p>
+<figure class="fig"><p class="fig-t">{F["n"]}施設の出産費用（総額の中央値）</p>
+<div class="dp" role="img" aria-label="{F["n"]}施設の中央値は{F["lo"]}万円から{F["hi"]}万円に分布"><div class="ax"><u style="left:{px(50):.1f}%"></u>{dots}</div><div class="tk"><span class="y" style="left:{px(50):.1f}%">一時金50万円</span><span style="left:{px(100):.1f}%">100万円</span><span style="left:{px(140):.1f}%">140万円</span></div></div>
+<ul class="hs"><li><b>{F["h24"]}<small>施設</small></b>24時間、無痛分娩に対応</li><li><b>{F["first"]}<small>施設</small></b>初産でも無痛分娩ができる</li><li><b>{F["tm"]}<small>施設</small></b>都の無痛分娩費用助成の対象</li><li><b>{F["nicu"]}<small>施設</small></b>NICU（新生児集中治療室）がある</li></ul>
+<figcaption>点の1つが1施設です。公式サイトと出産なびに載っている情報から数えました。無痛分娩の体制は変わることがあるので、予約の前に各施設へお問い合わせください。</figcaption>{src('各施設の公式サイト、厚生労働省「出産なび」、東京都福祉局をもとに編集部集計')}</figure>
+<aside class="nx"><a href="hospitals.html"><b>{F["n"]}施設を地図と特徴で見比べる</b><span>お住まいの町から車での時間の目安もわかります。費用、無痛分娩、個室、産後ケアなど10項目を並べています。</span></a></aside>
 
-{q('after', '赤ちゃんが生まれたあとの手続き')}
-<p><strong class="key">急ぐのは、生まれた日を含めて14日以内の出生届と、出生日の翌日から15日以内の児童手当の2つです。</strong>児童手当は、15日を過ぎるともらい始めが1か月遅れることがあります。子ども医療証は、3か月以内に申請すれば、生まれた日にさかのぼって使えます。</p>
-<figure class="fig"><p class="fig-t">生まれてから1年の締切</p><div class="gt"><div class="gt-head"><span></span><span>〜2週</span><span>〜3か月</span><span>〜1年</span></div>
+{q('after', '生まれたあとの手続き')}
+<div class="tw">{im('otto-dairi-setagaya', '書類の入ったかばんを持って役所へ向かう夫のイラスト')}<div><p><strong class="key">急ぐのは、14日以内の出生届と、15日以内の児童手当です。</strong>平日に1日休めれば、総合支所で4つの手続きをまとめて済ませられます。</p></div></div>
+<figure class="fig"><p class="fig-t">平日1日で終わらせる回り方</p><ol class="s3 s2"><li><span>くみん窓口</span><b>出生届を出す</b><em>母子健康手帳に、届出済みの証明をもらいます</em></li><li><span>子ども家庭支援課</span><b>残りの3つを申請する</b><em>児童手当、子ども医療証、出産費助成</em></li></ol>
+<figcaption>土曜日のくみん窓口では、出生届を受け取ってもらえますが、ほかの手続きは平日にあらためて必要です。</figcaption></figure>
+<figure class="fig"><p class="fig-t">生まれてから1年間の期限</p><div class="gt"><div class="gt-head"><span></span><span>〜2週間</span><span>〜3か月</span><span>〜1年</span></div>
 <div class="gt-row"><span class="gt-l">出生届</span><div class="gt-t"><i class="gt-b gt-gold" style="left:0;width:31%"></i><em>14日以内</em></div></div>
 <div class="gt-row"><span class="gt-l">児童手当</span><div class="gt-t"><i class="gt-b gt-gold" style="left:0;width:33%"></i><em>翌日から15日以内</em></div></div>
 <div class="gt-row"><span class="gt-l">赤ちゃん訪問の連絡票</span><div class="gt-t"><i class="gt-b" style="left:0;width:31%"></i><em>2週間以内が目安</em></div></div>
 <div class="gt-row"><span class="gt-l">子ども医療証</span><div class="gt-t"><i class="gt-b" style="left:0;width:57%"></i><em>3か月以内</em></div></div>
 <div class="gt-row"><span class="gt-l">出産費助成・無痛分娩の助成</span><div class="gt-t"><i class="gt-b gt-soft" style="left:0;width:100%"></i><em>1年以内</em></div></div></div>
-<figcaption>横の長さは日数に比例していません。</figcaption>{src('世田谷区、東京都福祉局の案内をもとに編集部作成')}</figure>
-<p>窓口での順番と持ち物は<a href="column-otto-dairi-setagaya.html">産後の手続きを夫が進める記事</a>、保育園の申込みは<a href="column-hokatsu-setagaya.html">世田谷区の保活の記事</a>で説明しています。</p>
+<figcaption>線の長さは、日数に比例していません。児童手当は15日を過ぎると、受け取り始めが1か月遅れることがあります。</figcaption>{src('世田谷区、東京都福祉局の案内をもとに編集部作成')}</figure>
+<p>窓口ごとの持ち物は<a href="column-otto-dairi-setagaya.html">産後の手続きを夫が進める記事</a>、保育園の申込みは<a href="column-hokatsu-setagaya.html">世田谷区の保活の記事</a>をご覧ください。</p>
 
 <section class="afaq"><h2 id="faq">よくある質問</h2>
-<details><summary>土曜日や夜でも、手続きはできますか？</summary><p>総合支所のくみん窓口は、第3土曜日と祝日を除く土曜日の9時から17時も開いています。出生届は時間外の窓口でも出せますが、母子健康手帳への証明は、あとで平日の窓口でもらいます。児童手当や医療証を扱う子ども家庭支援課は平日だけです。</p></details>
-<details><summary>里帰り出産でも、健診の助成は使えますか？</summary><p>都外の病院では、世田谷区の受診票をそのまま使えません。いったん自分で払い、出産から1年以内に区へ申請すると、受診票と同じ額まで助成されます。領収書と、使わなかった受診票を取っておいてください。</p></details>
-<details><summary>4月の保育園は、生まれる前に申し込めますか？</summary><p>4月入園の選考に限り、生まれる前の仮申込みができます。2027年4月入園の第一次選考の受付は、2026年11月に終わりました。日程と条件は年度ごとに変わるので、次の年度の案内は区の発表を確かめてください。</p></details>
-<details><summary>引っ越してきた場合は、どうなりますか？</summary><p>世田谷区出産費助成は、生まれた日に子どもの住所が世田谷区にあることが条件です。妊娠中に面接を受けていない方は、産後の面接で子育て利用券を受け取れます。妊婦健診の受診票の扱いは前の住所によって違うので、転入の届出のときに健康づくり課へ確かめてください。</p></details>
+<details><summary>世田谷区の外で出産しても、区の5万円はもらえますか？</summary><p>もらえます。条件は病院の場所ではなく、生まれた日に子どもの住所が世田谷区にあることです。里帰り出産も対象になります。出産の日から1年以内に申請すると、1〜2か月ほどで振り込まれます。所得税では一時所得として扱われます。</p></details>
+<details><summary>土曜日や夜でも、手続きはできますか？</summary><p>総合支所のくみん窓口は、第3土曜日と祝日を除く土曜日の9時から17時も開いています。出生届は時間外の窓口でも出せますが、母子健康手帳への証明は、後日、平日の窓口で受けます。児童手当や医療証を扱う子ども家庭支援課は、平日だけの受付です。</p></details>
+<details><summary>里帰り出産でも、健診の助成は使えますか？</summary><p>都外の病院では、世田谷区の受診票をそのまま使えません。いったん自己負担で支払い、出産から1年以内に区へ申請すると、受診票と同じ額を上限に助成を受けられます。領収書と、使わなかった受診票は捨てずに保管しておきましょう。</p></details>
+<details><summary>4月入園の保育園は、出産前に申し込めますか？</summary><p>4月入園の選考に限り、出産前の仮申込みができます。2027年4月入園の第一次選考は、2026年11月に受付が終わりました。日程と条件は年度ごとに変わるため、次の年度については区の発表をお待ちください。</p></details>
+<details><summary>妊娠中に世田谷区へ引っ越してきた場合は？</summary><p>生まれた日に子どもの住所が世田谷区にあれば、区の出産費助成を受けられます。妊娠中にネウボラ面接を受けていない方は、産後の面接で子育て利用券を受け取れます。妊婦健診の受診票の扱いは前の住所によって違うので、転入届を出すときに健康づくり課でお尋ねください。</p></details>
 </section>
-<aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>この締切を、毎日の「今日やること」に変える</b><span>BPIは、予定日に合わせて夫のやることを毎日3つに絞って届ける、無料のサービスです。メールアドレスだけで始められます。</span></a></aside>
-<section class="arefs"><h2 id="src">確認した資料</h2><ul class="wd-src">{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in W.SOURCES)}</ul>
-<p class="note">このページは、BPI編集部（GENOMIX合同会社）が{W.CHECKED}時点の公的な情報をもとに作りました。世田谷区の公式ページではありません。制度は変わることがあるので、手続きの前に各窓口の最新の案内を確かめてください。間違いを見つけた方は<a href="info.html#contact">お問い合わせ</a>からお知らせください。体調や治療については、医師・助産師に相談してください。</p></section>
-</article>'''
+<aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
+<section class="arefs"><h2 id="src">参照先情報</h2>{refs}
+<p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度は変わることがあるため、お手続きの前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。内容の誤りにお気づきの方は、<a href="info.html#contact">お問い合わせ</a>からお知らせいただけると助かります。</p></section>
+</article>"""
     of = {k: {x: o[x] for x in ('n', 'place', 'addr', 'tel')} for k, o in W.OFFICES.items()}
-    return s + JS.replace('__OF__', json.dumps(of, ensure_ascii=False))
+    return s + JS.replace('__OF__', json.dumps(of, ensure_ascii=False)) + NAVJS
+
+NAVJS = """<script>
+(function(){var n=document.querySelector('.wn'),a=[].slice.call(n.querySelectorAll('a')),b=n.firstChild,cur;
+function r(){var i,x=a[0];for(i=0;i<a.length;i++){var h=document.getElementById(a[i].getAttribute('href').slice(1));if(h.getBoundingClientRect().top<150)x=a[i];}
+if(x!==cur){cur=x;a.forEach(function(y){if(y===x)y.setAttribute('aria-current','true');else y.removeAttribute('aria-current')});b.scrollLeft=x.offsetLeft-b.clientWidth/2+x.offsetWidth/2;}}
+addEventListener('scroll',r,{passive:true});r();})();
+</script>"""
 
 YOMI = dict(zip('赤堤 池尻 宇奈根 梅丘 大蔵 大原 岡本 奥沢 尾山台 粕谷 鎌田 上馬 上北沢 上祖師谷 上野毛 上用賀 北烏山 北沢 喜多見 砧 砧公園 給田 経堂 豪徳寺 駒沢 駒沢公園 桜 桜丘 桜上水 桜新町 三軒茶屋 下馬 新町 成城 世田谷 瀬田 祖師谷 太子堂 代沢 代田 玉川 玉川台 玉川田園調布 玉堤 千歳台 弦巻 等々力 豪 中町 野毛 野沢 八幡山 羽根木 東玉川 深沢 船橋 松原 三宿 南烏山 宮坂 用賀 若林'.split(),
  'あかづつみ いけじり うなね うめがおか おおくら おおはら おかもと おくさわ おやまだい かすや かまた かみうま かみきたざわ かみそしがや かみのげ かみようが きたからすやま きたざわ きたみ きぬた きぬたこうえん きゅうでん きょうどう ごうとくじ こまざわ こまざわこうえん さくら さくらがおか さくらじょうすい さくらしんまち さんげんぢゃや しもうま しんまち せいじょう せたがや せた そしがや たいしどう だいざわ だいた たまがわ たまがわだい たまがわでんえんちょうふ たまづつみ ちとせだい つるまき とどろき ん なかまち のげ のざわ はちまんやま はねぎ ひがしたまがわ ふかさわ ふなばし まつばら みしゅく みなみからすやま みやさか ようが わかばやし'.split()))

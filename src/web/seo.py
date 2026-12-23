@@ -71,10 +71,10 @@ import importlib
 for w in ['ward_setagaya']:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
     PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, lastmod=W.MODIFIED,
-        title=f'{W.NAME}の妊娠・出産の手続き｜夫婦の分担・窓口・給付金と期限【2026年12月確認】',
-        desc=f'{W.NAME}で妊娠がわかったら、何を、いつまでに、どこへ出す？ 妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫が出せる手続きと妻本人の手続きに分けて整理。予定日と町名から、締切と担当窓口が分かります。',
+        title=f'{W.NAME}の妊娠・出産ガイド｜夫婦で進める手続きと期限・窓口・給付金【2026年12月版】',
+        desc=f'{W.NAME}の妊娠・出産の手続きを、図でわかりやすく紹介。妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫ができることと妻本人が受けるものに分けました。予定日と町名を入れると、期限と担当窓口がわかります。',
         ld=[crumbs(('トップ', '/'), (f'{W.NAME}の妊娠・出産ガイド', u)),
-            {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産の手続き 夫婦で何を、いつまでに？', "inLanguage": "ja",
+            {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産ガイド 夫婦で進める手続きと期限', "inLanguage": "ja",
              "datePublished": "2026-12-23", "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + "/#website"},
              "about": [{"@type": "Thing", "name": "妊娠・出産の手続き"}, {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}],
              "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"},
