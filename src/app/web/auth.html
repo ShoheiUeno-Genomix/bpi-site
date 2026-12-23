@@ -28,25 +28,25 @@
 
 <section id="s-signup-m" class="au-s" hidden>
 <h1>新規登録</h1>
-<p class="au-lead">メールアドレスを入れてください。確認のためのURLをお送りします。URLを開いたら、パスワードを決めて登録が完了します。</p>
-<p class="au-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span>記録は会員ごとの鍵で暗号化して保存します。ほかの会員からは見られません。</span></p>
+<p class="au-lead">メールアドレスを入力してください。確認用のURLをお送りします。URLを開いてパスワードを設定すると、登録が完了します。</p>
+<p class="au-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg><span>記録は会員ごとに異なる鍵で暗号化して保存します。ほかの会員には表示されません。</span></p>
 <form id="f-signup-m" novalidate>
 <label>メールアドレス（ログインIDになります）<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
-<label class="au-chk"><input type="checkbox" name="agree"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意し、妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します</span></label>
+<label class="au-chk"><input type="checkbox" name="agree"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>の内容と、妊娠・健診・体重など健康に関する情報を出産準備のために保存することに同意します</span></label>
 <div class="ts" data-action="signup" data-k="signup-m"></div>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">確認メールを送る</button>
 </form>
-<section class="au-sec" aria-label="入力した情報の守り方">
-<h2>入力した情報の守り方</h2>
+<section class="au-sec" aria-label="お預かりする情報の管理について">
+<h2>お預かりする情報の管理について</h2>
 <ul>
-<li><strong>記録と写真は、会員ごとに違う鍵で暗号化して保存</strong><span>方式は AES-256-GCM。データベースを開いても、そのままでは読めません。</span></li>
-<li><strong>ほかの会員からは見られません</strong><span>記録は、そのアカウントでログインした画面にだけ表示します。</span></li>
-<li><strong>パスワードは、元に戻せない形で保存</strong><span>運営にも分かりません。通信もすべて暗号化しています。</span></li>
-<li><strong>健康の記録を、広告や分析に使いません</strong><span>アプリの中に、広告やアクセス解析の外部プログラムは入れていません。</span></li>
+<li><strong>記録と写真を暗号化して保存します</strong><span>会員ごとに異なる鍵を使い、AES-256-GCM方式で暗号化しています。</span></li>
+<li><strong>ほかの会員には表示されません</strong><span>記録と写真は、登録したご本人のアカウントにのみ表示されます。</span></li>
+<li><strong>パスワードは復元できない形で保存します</strong><span>当社がパスワードを確認することはできません。通信もすべて暗号化しています。</span></li>
+<li><strong>健康に関する記録を広告や分析に利用しません</strong><span>アプリには、広告配信やアクセス解析のための外部プログラムを設置していません。</span></li>
 </ul>
-<details><summary>運営は記録を見られますか？</summary><p>記録や写真を日常的に見るための管理画面は、作っていません。障害への対応や、ご本人からの依頼で確認が必要なときに限り、担当者と範囲を必要最小限にして確認します。暗号を解く鍵は、データベースとは別の場所で管理しています。</p></details>
-<details><summary>登録に必要なもの、消したいとき</summary><p>登録に必要なのは、メールアドレスとパスワードだけです。氏名、住所、電話番号、クレジットカードの登録は要りません。メールアドレスも暗号化して保存します。アカウントは画面からいつでも削除でき、保存した記録と写真も一緒に消えます。さらに守りを固めたい方は、登録後に2段階認証を設定できます。</p></details>
+<details><summary>運営スタッフが記録を見ることはありますか？</summary><p>会員の記録や写真を日常的に閲覧することはなく、そのための管理画面も設けていません。障害対応やご本人からのご依頼で確認が必要な場合に限り、担当者と確認範囲を必要最小限にとどめて対応します。暗号化の解除に必要な鍵は、データベースとは別の場所で管理しています。</p></details>
+<details><summary>登録に必要な情報と、退会後のデータについて</summary><p>登録に必要な情報は、メールアドレスとパスワードのみです。氏名、住所、電話番号、クレジットカード情報は必要ありません。メールアドレスも暗号化して保存します。退会の手続きは、アプリの「アカウント」からいつでも行えます。退会すると、保存した記録と写真は削除されます。障害復旧用の記録には、削除後も最大30日間、情報が残る場合があります。登録後に2段階認証を設定すると、より安全にご利用いただけます。</p></details>
 </section>
 <p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
@@ -59,21 +59,21 @@
 <label>パスワード（8文字以上、大文字と小文字を両方）<span class="pw"><input type="password" name="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-t" aria-label="パスワードを表示">表示</button></span></label>
 <p class="au-hint">英字の大文字と小文字を、それぞれ1文字以上入れてください。長いほど安全です。ほかのサービスと同じパスワードは使わないでください。パスワード管理アプリの自動生成も使えます。</p>
 <label>確認のためもう一度<input type="password" name="password2" autocomplete="new-password" required></label>
-<label class="au-chk"><input type="checkbox" name="agree"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>に同意し、妊娠・健診・体重などの健康に関する情報を、出産準備に使うために保存することに同意します</span></label>
+<label class="au-chk"><input type="checkbox" name="agree"><span><a href="https://bpi.genomix.co.jp/legal-app" target="_blank" rel="noopener">利用規約とプライバシーポリシー</a>の内容と、妊娠・健診・体重など健康に関する情報を出産準備のために保存することに同意します</span></label>
 <div class="ts" data-action="signup"></div>
 <p class="au-err" role="alert"></p>
 <button class="au-btn" type="submit">登録してはじめる</button>
 </form>
-<section class="au-sec" aria-label="入力した情報の守り方">
-<h2>入力した情報の守り方</h2>
+<section class="au-sec" aria-label="お預かりする情報の管理について">
+<h2>お預かりする情報の管理について</h2>
 <ul>
-<li><strong>記録と写真は、会員ごとに違う鍵で暗号化して保存</strong><span>方式は AES-256-GCM。データベースを開いても、そのままでは読めません。</span></li>
-<li><strong>ほかの会員からは見られません</strong><span>記録は、そのアカウントでログインした画面にだけ表示します。</span></li>
-<li><strong>パスワードは、元に戻せない形で保存</strong><span>運営にも分かりません。通信もすべて暗号化しています。</span></li>
-<li><strong>健康の記録を、広告や分析に使いません</strong><span>アプリの中に、広告やアクセス解析の外部プログラムは入れていません。</span></li>
+<li><strong>記録と写真を暗号化して保存します</strong><span>会員ごとに異なる鍵を使い、AES-256-GCM方式で暗号化しています。</span></li>
+<li><strong>ほかの会員には表示されません</strong><span>記録と写真は、登録したご本人のアカウントにのみ表示されます。</span></li>
+<li><strong>パスワードは復元できない形で保存します</strong><span>当社がパスワードを確認することはできません。通信もすべて暗号化しています。</span></li>
+<li><strong>健康に関する記録を広告や分析に利用しません</strong><span>アプリには、広告配信やアクセス解析のための外部プログラムを設置していません。</span></li>
 </ul>
-<details><summary>運営は記録を見られますか？</summary><p>記録や写真を日常的に見るための管理画面は、作っていません。障害への対応や、ご本人からの依頼で確認が必要なときに限り、担当者と範囲を必要最小限にして確認します。暗号を解く鍵は、データベースとは別の場所で管理しています。</p></details>
-<details><summary>登録に必要なもの、消したいとき</summary><p>登録に必要なのは、メールアドレスとパスワードだけです。氏名、住所、電話番号、クレジットカードの登録は要りません。メールアドレスも暗号化して保存します。アカウントは画面からいつでも削除でき、保存した記録と写真も一緒に消えます。さらに守りを固めたい方は、登録後に2段階認証を設定できます。</p></details>
+<details><summary>運営スタッフが記録を見ることはありますか？</summary><p>会員の記録や写真を日常的に閲覧することはなく、そのための管理画面も設けていません。障害対応やご本人からのご依頼で確認が必要な場合に限り、担当者と確認範囲を必要最小限にとどめて対応します。暗号化の解除に必要な鍵は、データベースとは別の場所で管理しています。</p></details>
+<details><summary>登録に必要な情報と、退会後のデータについて</summary><p>登録に必要な情報は、メールアドレスとパスワードのみです。氏名、住所、電話番号、クレジットカード情報は必要ありません。メールアドレスも暗号化して保存します。退会の手続きは、アプリの「アカウント」からいつでも行えます。退会すると、保存した記録と写真は削除されます。障害復旧用の記録には、削除後も最大30日間、情報が残る場合があります。登録後に2段階認証を設定すると、より安全にご利用いただけます。</p></details>
 </section>
 <p class="au-links"><a href="#login">ログイン画面に戻る</a></p>
 </section>
