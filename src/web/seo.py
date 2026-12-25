@@ -22,23 +22,34 @@ def crumbs(*items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 
-from hospitals_data import HOSPITALS as _H
-from hospitals_extra import POS as _P
-HOSP_LD = {"@type": "ItemList", "name": "世田谷区で出産できる医療機関（五十音順）", "numberOfItems": len(_H), "itemListElement": [
+import hosp_sets
+from wards import WARDS as WL
+def hosp_ld(slug):
+    D = hosp_sets.get(slug)
+    return {"@type": "ItemList", "name": D.NAME + "で出産できる医療機関（五十音順）", "numberOfItems": len(D.HOSPITALS), "itemListElement": [
     {"@type": "ListItem", "position": i + 1, "item": {"@type": "Hospital" if h['kind'].startswith('病院') else "MedicalClinic", "name": h['name'], "telephone": h['tel'],
-     "address": {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": "東京都", "addressLocality": "世田谷区", "streetAddress": h['addr'].replace('東京都世田谷区', '')},
-     "geo": {"@type": "GeoCoordinates", "latitude": _P[h['navi']][0], "longitude": _P[h['navi']][1]}, "url": BASE + f"/hospitals#h{h['navi']}"}} for i, h in enumerate(_H)]}
+     "address": {"@type": "PostalAddress", "addressCountry": "JP", "addressRegion": "東京都", "addressLocality": D.NAME, "streetAddress": h['addr'].replace('東京都' + D.NAME, '')},
+     "geo": {"@type": "GeoCoordinates", "latitude": D.POS[h['navi']][0], "longitude": D.POS[h['navi']][1]}, "url": BASE + f"{D.PAGE}#h{h['navi']}"}} for i, h in enumerate(D.HOSPITALS)]}
+TK = ('区から選ぶ', '/tokyo')
 PAGES = {
     'index.html': dict(path='/', index=True,
-        title='妻の妊娠・出産、夫は何をする？ 準備と手続きをAIと進める無料サービス｜BPI（世田谷区対応）',
-        desc='妊娠・出産の準備を、夫がAIと一緒に進めるための無料サービス、BirthPrep Intelligence（BPI）。やることの全体像、病院の予約、給付金や出生届の期限を、予定日に合わせて毎日3つに絞ってお知らせします。まずは世田谷区に対応。',
+        title='妻の妊娠・出産、夫は何をする？ 準備と手続きをAIと進める無料サービス｜BPI（世田谷区・港区対応）',
+        desc='妊娠・出産の準備を、夫がAIと一緒に進めるための無料サービス、BirthPrep Intelligence（BPI）。やることの全体像、病院の予約、給付金や出生届の期限を、予定日に合わせて毎日3つに絞ってお知らせします。世田谷区と港区の手続き・病院検索に対応。',
         ld=[ORG, SITE, {"@type": "Service", "name": NAME, "serviceType": "妊娠・出産準備の支援サービス",
              "description": "妊娠・出産の準備を、AIと一緒に段取りする男性向けのサービス。",
              "provider": {"@id": "https://www.genomix.co.jp/#org"}, "areaServed": "JP", "url": BASE + "/"}]),
     'hospitals.html': dict(path='/hospitals', index=True,
         title='世田谷区で出産できる病院・産婦人科11施設の地図と比較【無痛分娩・個室・産後ケア】｜BPI',
         desc='世田谷区内で分娩を扱う病院・産婦人科11施設を地図で表示。無痛分娩の24時間対応、初産婦の無痛、NICU、全室個室、上の子の立ち会い、産後ケア入院など10項目で比べられます。町を選ぶと車での時間の目安も。2026年12月確認。',
-        ld=[crumbs(('トップ', '/'), ('世田谷区ガイド', '/tokyo/setagaya'), ('出産できる病院', '/hospitals')), HOSP_LD]),
+        ld=[crumbs(('トップ', '/'), TK, ('世田谷区ガイド', '/tokyo/setagaya'), ('出産できる病院', '/hospitals')), hosp_ld('setagaya')]),
+    'tokyo/minato/hospitals.html': dict(path='/tokyo/minato/hospitals', index=True, lastmod='2026-12-25', og=BASE + '/img/h-minato.jpg',
+        title='港区で出産できる病院・産婦人科6施設の地図と比較【費用・無痛分娩・産後ケア】｜BPI',
+        desc='港区内で分娩を扱う愛育病院、山王病院、山王バースセンター、慈恵医大病院、済生会中央病院、虎の門病院を地図で表示。出産費用の中央値、最大31万円の区の助成を引いた目安、24時間の無痛分娩、NICU、産後ケアなどで比べられます。2026年12月確認。',
+        ld=[crumbs(('トップ', '/'), TK, ('港区ガイド', '/tokyo/minato'), ('出産できる病院', '/tokyo/minato/hospitals')), hosp_ld('minato')]),
+    'tokyo.html': dict(path='/tokyo', index=True, lastmod='2026-12-25', og=BASE + '/img/h-minato.jpg',
+        title='東京の区から選ぶ妊娠・出産ガイド｜世田谷区・港区の手続き・助成・病院の違い｜BPI',
+        desc='お住まいの区を選ぶと、妊娠届や出生届の期限と窓口、出産できる病院を調べられます。区独自の出産の助成（世田谷区5万円、港区最大31万円）、産後ケアの料金、両親学級、病児保育の違いも一覧で比べられます。',
+        ld=[crumbs(('トップ', '/'), TK), {"@type": "ItemList", "name": "区ごとの妊娠・出産ガイド", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": w.name + "の妊娠・出産ガイド", "url": BASE + "/tokyo/" + w.slug} for i, w in enumerate(WL)]}]),
     'junbi.html': dict(path='/junbi', index=True,
         title='出産予定日から逆算する準備カレンダー【世田谷区版】やることと締切が日付でわかる｜BPI',
         desc='出産予定日を入れると、妊娠届、病院の予約、両親学級、産後パパ育休の申出、出生届（14日以内）、児童手当（15日以内）、出産費助成まで、やることの時期を日付で表示。世田谷区の制度に対応。',
@@ -58,8 +69,8 @@ PAGES = {
             {"@type": "ContactPage", "name": "お問い合わせ", "url": BASE + "/info#contact"},
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for q, x in FAQ]}]),
     'sitemap.html': dict(path='/sitemap', index=True, lastmod='2026-12-23',
-        title='サイトマップ｜世田谷区ガイド・コラム・準備リストの全ページ一覧｜BPI',
-        desc='BirthPrep Intelligence（BPI）の全ページを目的ごとに並べた一覧です。世田谷区の手続き、病院、産後ケア、病児保育、双子の支援、コラム、準備カレンダーまで、言葉を入れて探せます。',
+        title='サイトマップ｜世田谷区・港区ガイド、コラム、準備リストの全ページ一覧｜BPI',
+        desc='BirthPrep Intelligence（BPI）の全ページを目的ごとに並べた一覧です。世田谷区と港区の手続き、病院、産後ケア、病児保育、双子の支援、コラム、準備カレンダーまで、言葉を入れて探せます。',
         ld=[crumbs(('トップ', '/'), ('サイトマップ', '/sitemap'))]),
     'thanks.html': dict(path='/thanks', index=False,
         title='送信しました｜BirthPrep Intelligence',
@@ -72,14 +83,14 @@ PAGES = {
 }
 
 import importlib
-for w in ['ward_setagaya']:
+for w in ['ward_' + x.slug for x in WL]:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
     PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, lastmod=W.MODIFIED,
-        title=f'{W.NAME}の妊娠・出産ガイド｜夫婦で進める手続きと期限・窓口・もらえるお金【2026年12月版】',
-        desc=f'{W.NAME}の妊娠・出産の手続きを、図でわかりやすく紹介。妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫ができることと妻本人が受けるものに分けました。予定日と町名を入れると、期限と担当窓口がわかります。',
-        ld=[crumbs(('トップ', '/'), (f'{W.NAME}ガイド', u)),
+        title=getattr(W, 'TITLE', None) or f'{W.NAME}の妊娠・出産ガイド｜夫婦で進める手続きと期限・窓口・もらえるお金【2026年12月版】',
+        desc=getattr(W, 'DESC', None) or f'{W.NAME}の妊娠・出産の手続きを、図でわかりやすく紹介。妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫ができることと妻本人が受けるものに分けました。予定日と町名を入れると、期限と担当窓口がわかります。',
+        ld=[crumbs(('トップ', '/'), TK, (f'{W.NAME}ガイド', u)),
             {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産ガイド 夫婦で進める手続きと期限', "inLanguage": "ja",
-             "datePublished": "2026-12-23", "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + "/#website"},
+             "datePublished": getattr(W, "PUBLISHED", W.MODIFIED), "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + "/#website"},
              "about": [{"@type": "Thing", "name": "妊娠・出産の手続き"}, {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}],
              "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"},
              "citation": [x for _, x in W.SOURCES]}, ORG])
@@ -91,16 +102,16 @@ def faq_of(f):
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _h.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": _h.unescape(re.sub('<.*?>', '', x))}}
             for q, x in re.findall(r'<summary>(.*?)</summary><p>(.*?)</p>', b, re.S)]}
 SUBS = []
-for w in ['ward_setagaya']:
+for w in ['ward_' + x.slug for x in WL]:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
     PAGES[f'tokyo/{W.SLUG}.html']['ld'].append(faq_of(f'tokyo/{W.SLUG}.html'))
     for p in importlib.import_module(w + '_sub').PAGES:
         f = f'tokyo/{W.SLUG}/{p["slug"]}.html'; v = f'{u}/{p["slug"]}'; h = re.sub('<.*?>', ' ', p['h1']); SUBS.append((v, h, p['desc']))
-        og = BASE + '/img/art-' + p['img'][0] + '.jpg' if p['img'] else None
+        og = BASE + '/img/' + ('' if p['img'][0].startswith('h-') else 'art-') + p['img'][0] + '.jpg' if p['img'] else None
         PAGES[f] = dict(path=v, index=True, lastmod=W.MODIFIED, title=p['title'], desc=p['desc'], **({'og': og} if og else {}),
-            ld=[crumbs(('トップ', '/'), (f'{W.NAME}ガイド', u), (p['nav'], v)),
+            ld=[crumbs(('トップ', '/'), TK, (f'{W.NAME}ガイド', u), (p['nav'], v)),
                 {"@type": "Article", "@id": BASE + v, "headline": h, "description": p['desc'], "mainEntityOfPage": BASE + v, "inLanguage": "ja", "image": og or OGP,
-                 "datePublished": "2026-12-23", "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + u}, "audience": {"@type": "Audience", "audienceType": f'{W.NAME}で出産を迎える夫婦'},
+                 "datePublished": getattr(W, "PUBLISHED", W.MODIFIED), "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + u}, "audience": {"@type": "Audience", "audienceType": f'{W.NAME}で出産を迎える夫婦'},
                  "spatialCoverage": {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}, "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"},
                  "publisher": {"@id": "https://www.genomix.co.jp/#org"}, "citation": [x for _, x in p['src']]}, faq_of(f), ORG])
 
@@ -165,13 +176,16 @@ print('ok', len(idx))
 
 # llms.txt（生成AI向けのサイト案内）
 lines = ['# BirthPrep Intelligence（BPI）', '',
-         '> 東京都世田谷区で妊娠・出産を迎える男性（夫）のための、AIによる伴走型バース支援サービス。運営は GENOMIX合同会社（https://www.genomix.co.jp/）。', '',
-         'BPIは、妊娠がわかってから出産・産後までに必要な準備（病院の予約、健診、給付金や自治体の手続き、職場との調整、入院準備）を、AIと一緒に段取りするためのサービスです。医療の診断や治療の判断は行いません。コラムの事実は世田谷区・東京都・国の公式情報で確認し、各記事の末尾に出典を記載しています。', '',
+         '> 東京都世田谷区・港区で妊娠・出産を迎える男性（夫）のための、AIによる伴走型バース支援サービス。運営は GENOMIX合同会社（https://www.genomix.co.jp/）。', '',
+         'BPIは、妊娠がわかってから出産・産後までに必要な準備（病院の予約、健診、給付金や自治体の手続き、職場との調整、入院準備）を、AIと一緒に段取りするためのサービスです。医療の診断や治療の判断は行いません。コラムと区のページの事実は、区・東京都・国の公式情報で確認し、各記事の末尾に出典を記載しています。', '',
          '## ページ',
          f'- [トップ]({BASE}/): サービスの概要、夫の関わりと家族への影響に関する公的データ',
          f'- [世田谷区の妊娠・出産の手続きガイド]({BASE}/tokyo/setagaya): 妊娠届から出生後まで、夫が出せる手続きと妻本人の手続き、5地域の担当窓口、給付金の一覧。予定日と町名から締切と窓口を表示',
+         f'- [区から選ぶ]({BASE}/tokyo): 世田谷区と港区の入口。区独自の助成、産後ケア、両親学級などの違いの一覧',
+         f'- [港区の妊娠・出産の手続きガイド]({BASE}/tokyo/minato): 妊娠届から出生後まで、夫が出せる手続きと妻本人の手続き、5地区の担当窓口、最大31万円の出産費用の助成',
          *[f'- [{h}]({BASE}{v}): {d}' for v, h, d in SUBS],
          f'- [世田谷区で出産できる病院・産婦人科の一覧]({BASE}/hospitals): 世田谷区内で分娩を扱う医療機関（厚生労働省「出産なび」に基づく、五十音順、評価や順位はなし）',
+         f'- [港区で出産できる病院・産婦人科の一覧]({BASE}/tokyo/minato/hospitals): 港区内で分娩を扱う6つの医療機関（厚生労働省「出産なび」に基づく、五十音順、評価や順位はなし）',
          f'- [予定日から逆算する準備カレンダー]({BASE}/junbi): 出産予定日を入れると、妊娠中と産後の手続き・準備の時期を日付で表示（世田谷区の制度に対応）',
          f'- [出産準備品リスト]({BASE}/junbihin): 入院・退院・帰宅後に必要な物を、数の目安と夫婦の担当つきで一覧にしたチェック表',
          f'- [コラム一覧]({BASE}/columns)',
@@ -180,4 +194,4 @@ lines = ['# BirthPrep Intelligence（BPI）', '',
 for a in ARTICLES:
     lines.append(f'- [{a["h1"]}]({BASE}/{a["slug"]}): {a["desc"]}')
 open('llms.txt', 'w').write('\n'.join(lines) + '\n')
-open('_redirects', 'w').write('/column /column-first-week 301\n/column.html /column-first-week 301\n/hospital /hospitals 301\n/hospital.html /hospitals 301\n/legal/app /legal-app 301\n/setagaya /tokyo/setagaya 301\n/tokyo /tokyo/setagaya 302\n')
+open('_redirects', 'w').write('/column /column-first-week 301\n/column.html /column-first-week 301\n/hospital /hospitals 301\n/hospital.html /hospitals 301\n/legal/app /legal-app 301\n/setagaya /tokyo/setagaya 301\n/minato /tokyo/minato 301\n/hospitals-minato /tokyo/minato/hospitals 301\n')

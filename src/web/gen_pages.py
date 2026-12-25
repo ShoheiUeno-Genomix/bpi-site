@@ -3,17 +3,17 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261224b" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261224b" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261225a" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261225a" as="font" type="font/woff2" crossorigin>'
 import navdata
-MENU = [('index.html', 'トップ', ''), ('tokyo/setagaya.html', '世田谷区ガイド', ''), ('hospitals.html', '病院検索（世田谷区）', ''),
+MENU = [('index.html', 'トップ', ''), ('tokyo.html', '区から選ぶ', ''),
         ('junbi.html', '準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''),
         ('index.html#features', 'サービス詳細', ''), ('index.html#ai', 'AIに任せる', ''), ('index.html#start', 'はじめ方', ''),
         ('info.html#faq', 'よくある質問', ''), ('info.html#contact', 'お問い合わせ', ''), ('sitemap.html', 'サイトマップ', '')]
 SUB = [('info.html#company', '運営会社'), ('info.html#privacy', 'プライバシーポリシー'), ('info.html#medical', '医療に関するご注意')]
 APP = 'https://claude.ai/artifact/Xg6tZXiMjMor8o7eTMJEdc'
 
-def drawer():
-    nav = ''.join(navdata.drawer_group() if t == '世田谷区ガイド' else f'<a href="{h}">{t}</a>' for h, t, e in MENU)
+def drawer(cur=None):
+    nav = ''.join(navdata.drawer_group(cur) if h == 'tokyo.html' else f'<a href="{h}">{t}</a>' for h, t, e in MENU)
     sub = ''.join(f'<a href="{h}">{t}</a>' for h, t in SUB)
     return f'''<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="メインメニュー">{nav}</nav><a class="drawer-cta" href="https://app.bpi.genomix.co.jp/#signup">BirthPrep Intelligence をはじめる</a><div class="drawer-sub">{sub}</div></div>'''
 
@@ -21,7 +21,8 @@ def menu_btn():
     return '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span></button>'
 
 def footer():
-    nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, e in MENU)
+    wl = [x for w in navdata.WARDS[:4] for x in ((navdata.hub(w), w.name + 'ガイド', ''), (w.hosp, w.name + 'の病院検索', ''))]
+    nav = ''.join(f'<li><a href="{h}">{t}</a></li>' for h, t, e in MENU[:2] + wl + MENU[2:])
     sub = ''.join(f'<a href="{h}">{t}</a>' for h, t in SUB)
     return f'''<footer class="ft"><div class="wrap"><div class="ft-inner">
   <div class="ft-brand"><img class="ft-logo" src="img/logo-white.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="ft-catch" src="img/catch-white.webp" alt="仕事には自信あり。妊娠出産には自信なし。そんなあなたを家族のヒーローにします" width="1429" height="718"><p>AIによる伴走型バース支援サービス</p></div>
@@ -35,15 +36,15 @@ def sub_page(title, desc, body, extra_css='', cur=None, up=None):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261224b">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261225a">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
-<header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><nav class="hn" aria-label="主なページ"><a href="tokyo/setagaya.html">世田谷区ガイド</a><a href="hospitals.html">病院検索</a><a href="junbi.html">準備カレンダー</a><a href="columns.html">コラム</a><a href="sitemap.html">サイトマップ</a></nav>{menu_btn()}</header>
-{drawer()}
+<header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><nav class="hn" aria-label="主なページ">{navdata.head_links(cur)}</nav>{menu_btn()}</header>
+{drawer(cur)}
 <main>{body}</main>
 {footer()}
 {navdata.bar(cur, up)}
-<script src="js/site.js"></script><script src="js/guide.js?v=20261224b" defer></script>
+<script src="js/site.js"></script><script src="js/guide.js?v=20261225a" defer></script>
 </body></html>'''
 
 # ---------------- columns ----------------
@@ -301,7 +302,7 @@ def article_page(a):
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
             '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
-            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>世田谷区にお住まいの方へ</h2>{navdata.OPEN}</div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
+            f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>お住まいの区の手続きを調べる</h2>{navdata.OPEN}</div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
     return sub_page(a['h1'], a['desc'], body, ART_CSS + (MYNA_CSS if myna(a['slug']) else ''), up='columns.html')
 
 
@@ -311,35 +312,31 @@ def column_redirect():
             '</head><body><p><a href="column-first-week.html">記事はこちらに移動しました</a></p></body></html>')
 
 # ---------------- hospitals ----------------
-def hospitals_page():
-    from hospitals_data import CHECKED, TOKYO_MUTSU_DATE, SANGO_DATE
-    from hospitals_extra import SITE_CHECKED
-    import hosp_map, hosp_page
-    hosp_map.build()
+def hospitals_page(slug='setagaya'):
+    import hosp_map, hosp_page, hosp_sets
+    D = hosp_sets.get(slug); CHECKED, TOKYO_MUTSU_DATE, SANGO_DATE, SITE_CHECKED = D.CHECKED, D.TOKYO_MUTSU_DATE, D.SANGO_DATE, D.SITE_CHECKED
+    hosp_map.build(slug)
     notes = f'''<div class="hs-note hs-pub">
 <h2>この一覧と合わせて知っておきたい公的な支援</h2>
 <h3>東京都の無痛分娩費用助成（最大10万円）</h3>
 <p>東京都が公表する対象医療機関で、硬膜外麻酔などによる無痛分娩をした場合に、無痛分娩にかかった費用を最大10万円まで助成する制度です。都内の区市町村で妊娠届を出して母子健康手帳を受け取り、申請日まで都内に住んでいることが条件です。都外で母子健康手帳を受け取った後に転入した場合は対象になりません。個室料や食事代、保険が適用された費用は対象外です。申請は出産日の翌日から1年以内です。</p>
 <p>各施設の「都の無痛分娩費用助成」は、東京都福祉局の「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」に掲載があるかどうかを示しています。リストは随時更新されるため、出産する施設が対象かどうかは東京都福祉局のホームページで最新の一覧を確認してください。</p>
-<h3>世田谷区の産後ケア（ショートステイ・デイケア・訪問）</h3>
-<p>出産後4か月未満で、心身の不調や育児の不安があり、家族などから十分な支援を受けられない区民が利用できる区の事業です。家族と同居していても、事情により支援を受けられなければ対象になります。区の公式LINEで利用登録と申し込みをします。料金は住民税課税世帯の場合、ショートステイが1泊2日9,000円（以後1日4,500円）、デイケアが1日3,000円、訪問が1回2,000円です（非課税世帯などは減免あり）。</p>
-<p>ショートステイ（宿泊）は、区立産後ケアセンター（桜新町）と、各施設の情報で「区の産後ケア（宿泊）」が「利用できる」となっている施設で利用できます。デイケア（日帰り）は区立産後ケアセンターとママズルーム（下馬）です（{SANGO_DATE}更新の区ホームページによる）。</p>
-<p><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a></p>
+{D.PUB}
 </div>
 <div class="hs-note">
 <h2>掲載方針</h2>
-<p>このページは、世田谷区内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。掲載の対象は、厚生労働省「出産なび」で世田谷区内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。並びは五十音順で、評価や順位を表すものではありません。</p>
+<p>このページは、{D.NAME}内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。掲載の対象は、厚生労働省「出産なび」で{D.NAME}内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。並びは五十音順で、評価や順位を表すものではありません。</p>
 <p>当社は、掲載している医療機関から掲載料や紹介料を受け取っていません。特定の医療機関の受診をすすめるものではありません。</p>
 <h2>情報の見方</h2>
 <ul>
-<li>各施設の帯グラフは、全施設で同じ目盛りにそろえています。出産費用は40万〜150万円の目盛りで、濃い縦線が中央値、帯が半数の分娩が収まる幅、点線が出産育児一時金（50万円）の位置です。年間の経腟分娩は件数の差が大きいため10倍ごとに等間隔の目盛りにしています。</li>
+<li>各施設の帯グラフは、全施設で同じ目盛りにそろえています。出産費用は40万〜{D.CMAX}万円の目盛りで、濃い縦線が中央値、帯が半数の分娩が収まる幅、点線が出産育児一時金（50万円）の位置です。年間の経腟分娩は件数の差が大きいため10倍ごとに等間隔の目盛りにしています。</li>
 <li>「出産費用の総額」は、出産なびが2025年10月〜2026年3月の出産育児一時金（直接支払制度）の請求データから算出した値です。保険診療を行った分娩は含みません。入院料・分娩料・室料差額・産科医療補償制度の掛金・お祝い膳などを含む総額で、中央値と、半数の分娩が収まる幅を示しています。出産育児一時金（50万円）を差し引く前の金額です。無痛分娩の費用や個室の利用で金額は大きく変わるため、施設どうしの単純な比較には向きません。</li>
 <li>「無痛分娩」「立ち会い出産」「個室の差額」「医師・助産師の人数」「里帰り出産の分娩予約」「妊婦健診14回の総額」などは、出産なびに各施設が登録した内容です（多くは2026年10月更新）。医師・助産師の人数は常勤換算のため小数になることがあります。「里帰り出産の分娩予約」は、里帰り出産を希望する人の予約期限として登録された週数です。</li>
 <li>「特徴」の10項目と、各施設の紹介文は、公式サイトの記載（{SITE_CHECKED}確認）と出産なびの登録内容をもとに、当社が同じ基準でまとめたものです。医療機関から依頼や原稿の提供は受けていません。色がついていない項目は、記載を確認できなかったもので、対応していないという意味ではありません。対象の部屋、時間帯、費用などの条件は施設に確認してください。「産後ケア入院」には、その施設で出産した方に限るものを含みます。</li>
 <li>各施設の絵は、特徴をもとに描いたイメージイラストです。実際の建物・部屋・食事を写したものではありません。</li>
-<li>地図の「車で約◯分」は、選んだ町の中心（または現在地）から施設までの直線距離を1.35倍し、時速18kmで走った場合の計算です。渋滞、信号、一方通行は含みません。</li>
-<li>「JALAの無痛分娩施設一覧」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 世田谷区 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
-<li>「都の無痛分娩費用助成」と「区の産後ケア（宿泊）」は、それぞれ東京都福祉局と世田谷区が公表している情報をもとにしています。助成や区の事業の対象であることは、医療の内容や安全性を保証するものではありません。</li>
+<li>地図の「車で約◯分」は、選んだ町の中心（または現在地）から施設までの直線距離を1.35倍し、時速18kmで走った場合の計算です。渋滞、信号、一方通行は含みません。{D.GEO}</li>
+<li>「JALAの無痛分娩施設一覧」は、無痛分娩関係学会・団体連絡協議会（JALA）の「無痛分娩 {D.NAME} 一覧」への掲載の有無です。実施の条件や対応時間は施設によって違います。</li>
+<li>「都の無痛分娩費用助成」と「区の産後ケア（宿泊）」は、それぞれ東京都福祉局と{D.NAME}が公表している情報をもとにしています。助成や区の事業の対象であることは、医療の内容や安全性を保証するものではありません。</li>
 <li>「年間の経腟分娩」「産科病床」「NICU」、アクセス、電話番号も、出産なびに掲載された値です。分娩件数は区分で示された直近の実績で、施設によって集計の時点が異なります。件数の多い少ないは医療の質を表すものではありません。NICUは病院のみ表示しています。</li>
 <li>一部の施設は、公式サイトのリンクに関する規定に配慮し、公式サイトへのリンクを載せていません。</li>
 <li>分娩の受け入れ状況、費用、診療内容は変わることがあります。最新の情報は各医療機関に直接ご確認ください。出産方法や医療機関の選び方は、担当の医師にご相談ください。</li>
@@ -348,19 +345,19 @@ def hospitals_page():
 <ul>
 <li>各医療機関の公式サイト（{SITE_CHECKED}確認）</li>
 <li>地図：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院「地理院タイル」</a>、区の境界：国土交通省「国土数値情報（行政区域データ）」を加工、町の位置：<a href="https://geolonia.github.io/japanese-addresses/" target="_blank" rel="noopener">Geolonia 住所データ</a>（CC BY 4.0）を加工</li>
-<li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（世田谷区・出産施設の検索結果と各施設のページ、{CHECKED}確認）</li>
-<li><a href="https://www.jalasite.org/area/3_13_13112_0" target="_blank" rel="noopener">無痛分娩関係学会・団体連絡協議会（JALA）「無痛分娩 世田谷区 一覧」</a>（{CHECKED}確認）</li>
+<li><a href="https://birth-navi.mhlw.go.jp/" target="_blank" rel="noopener">厚生労働省「出産なび」</a>（{D.NAME}・出産施設の検索結果と各施設のページ、{CHECKED}確認）</li>
+<li><a href="{D.JALA}" target="_blank" rel="noopener">無痛分娩関係学会・団体連絡協議会（JALA）「無痛分娩 {D.NAME} 一覧」</a>（{CHECKED}確認）</li>
 <li><a href="https://www.fukushi.metro.tokyo.lg.jp/" target="_blank" rel="noopener">東京都福祉局</a>「東京都無痛分娩費用助成事業の対象となる医療機関リスト（{TOKYO_MUTSU_DATE}時点）」「無痛分娩費用の助成」（福祉局トップページから検索）</li>
-<li><a href="https://www.city.setagaya.lg.jp/03648/1213.html" target="_blank" rel="noopener">世田谷区「【産後ケア事業】産後のお母さんを応援します」</a>（{SANGO_DATE}更新）</li>
+<li><a href="{D.C}" target="_blank" rel="noopener">{D.CT}</a>（{SANGO_DATE}更新）</li>
 </ul>
 <p>掲載内容の訂正をご希望の医療機関の方は、<a href="info.html#contact">お問い合わせフォーム</a>からご連絡ください。</p>
 <h2>あわせて読みたい</h2>
-<p><a href="column-mutsu-bunben.html">無痛分娩を選ぶなら何週までに何を決めるか</a></p>
-<h2>世田谷区ガイドの一覧</h2>
+{D.READ}
+<h2>{D.NAME}ガイドの一覧</h2>
 {navdata.OPEN}
 </div>
 '''
-    return hosp_page.page(lambda *a: sub_page(*a, cur='@hosp'), notes)
+    return hosp_page.page(lambda *a: sub_page(*a, cur=slug + '/@hosp'), notes, slug)
 
 
 def hospital_page():
@@ -388,14 +385,17 @@ def legal_app_page():
 
 # 区ごとのページ（docs/tokyo/<区>）。区を足すときは ward_<区>.py を作り、WARDS に加える
 import importlib, ward_page
-WARDS = ['ward_setagaya']
+WARDS = ['ward_' + w.slug for w in navdata.WARDS]
 os.makedirs('tokyo', exist_ok=True)
 for w in WARDS:
     W = importlib.import_module(w)
-    open(f'tokyo/{W.SLUG}.html', 'w', encoding='utf-8').write(sub_page(f'{W.NAME}の妊娠・出産ガイド', '', ward_page.body(W), ART_CSS + ward_page.CSS, '@hub'))
+    open(f'tokyo/{W.SLUG}.html', 'w', encoding='utf-8').write(sub_page(f'{W.NAME}の妊娠・出産ガイド', '', ward_page.body(W), ART_CSS + ward_page.CSS, W.SLUG + '/@hub'))
     os.makedirs(f'tokyo/{W.SLUG}', exist_ok=True)
     for p in importlib.import_module(w + '_sub').PAGES:
-        open(f'tokyo/{W.SLUG}/{p["slug"]}.html', 'w', encoding='utf-8').write(sub_page(re.sub('<.*?>', ' ', p['h1']), '', ward_page.sub(W, p), ART_CSS + ward_page.CSS, p['slug']))
+        open(f'tokyo/{W.SLUG}/{p["slug"]}.html', 'w', encoding='utf-8').write(sub_page(re.sub('<.*?>', ' ', p['h1']), '', ward_page.sub(W, p), ART_CSS + ward_page.CSS, W.SLUG + '/' + p['slug']))
+    if W.SLUG != 'setagaya': open(f'tokyo/{W.SLUG}/hospitals.html', 'w', encoding='utf-8').write(hospitals_page(W.SLUG))
+import tokyo_page
+open('tokyo.html', 'w', encoding='utf-8').write(sub_page('区から選ぶ', '', tokyo_page.body(), tokyo_page.CSS))
 
 from planner import planner_page
 import junbihin
@@ -410,7 +410,7 @@ navdata.build_search(ARTICLES)
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261224b">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261225a">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -420,16 +420,9 @@ s = re.sub(r'<div class="drawer" id="drawer".*?</div></div>', drawer(), s, count
 col_cards = ''.join(col_card(ARTICLES[k]) for k in (0, 2, 4, 6, 8, 10, 3, 7))
 extra = f'''
 <section class="hospbanner" id="hospitals">
-  <a class="hb" href="tokyo/setagaya.html" style="margin-bottom:14px">
-    <span class="hb-t">世田谷区の妊娠・出産の手続き</span>
-    <span class="hb-s">予定日と町名を入れると、締切と担当の窓口が出ます</span>
-    <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
-  <a class="hb" href="hospitals.html">
-    <span class="hb-t">世田谷区で出産できる病院</span>
-    <span class="hb-s">11施設を、地図と10の特徴で見比べられます</span>
-    <span class="hb-go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-  </a>
+  <div class="wc-h"><h2>お住まいの区から選ぶ</h2><p>手続きの期限と窓口、出産できる病院を、区ごとに調べられます。</p></div>
+  {navdata.ward_cards()}
+  <p class="wc-n"><a href="tokyo.html">区ごとの制度の違いを見る</a></p>
   <div class="hx"><h2>検索マップ</h2><p class="hx-l">知りたいことを、言葉や時期から探せます。</p>{navdata.finder()}<p><a href="sitemap.html">サイトマップですべてのページを見る</a></p></div>
 </section>
 
@@ -448,10 +441,10 @@ idx = s.index('<script', s.index('<section class="start"'))
 s = re.sub(r'<nav class="bb".*?</dialog>\n<dialog.*?</dialog>\n', '', s, flags=re.S)
 idx = s.index('<script', s.index('<section class="start"'))
 s = s[:idx] + extra + '\n' + footer() + '\n' + navdata.bar().replace('<nav class="bb"', '<nav class="bb" data-top') + '\n' + s[idx:]
-s = s.replace('\n<script src="js/guide.js?v=20261224b" defer></script>', '')
+s = s.replace('\n<script src="js/guide.js?v=20261225a" defer></script>', '')
 if 'js/site.js' not in s: s = s.replace('<script>', '<script src="js/site.js"></script>\n<script>', 1)
 s = s.replace('\n<script src="js/site.js"></script>\n<script src="js/site.js"></script>', '\n<script src="js/site.js"></script>')
-s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20261224b" defer></script>', 1)
+s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20261225a" defer></script>', 1)
 CSS = '''
 /* hospitals banner + columns (index) */
 .hospbanner{padding:0 14px 40px;background:var(--ivory)}

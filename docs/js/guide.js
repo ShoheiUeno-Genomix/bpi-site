@@ -25,37 +25,54 @@
     if(i<0){f.appendChild(D.createTextNode(s.slice(0,46)+(s.length>46?'…':''))); return f;}
     var a=Math.max(0,i-14); f.appendChild(D.createTextNode((a?'…':'')+s.slice(a,i))); f.appendChild(el('mark','',s.substr(i,w.length))); f.appendChild(D.createTextNode(s.substr(i+w.length,32)+'…')); return f;
   }
+  /* 区の切り替え：選んだ区はこの端末だけに覚え、次に来たときも同じ区を出す */
+  var WK='bpi-ward', NAV={};
+  function mem(v){try{if(v) localStorage.setItem(WK,v); return localStorage.getItem(WK);}catch(e){return null;}}
+  function ward(m,v){
+    var s=m.querySelector('.qm-w select'), box=m.querySelector('.qm-m'); if(!s||s.dataset.v===v||![].some.call(s.options,function(o){return o.value===v;})) return Promise.resolve();
+    s.value=v; s.dataset.v=v; if(!box) return Promise.resolve();
+    return (NAV[v]||(NAV[v]=fetch('/js/nav-'+v+'.txt?'+V).then(function(r){if(!r.ok) throw 0; return r.text();}))).then(function(t){
+      if(s.value!==v) return; box.innerHTML=t; [].forEach.call(box.querySelectorAll('a'),function(a){if(a.pathname===location.pathname) a.setAttribute('aria-current','page');});
+    }).catch(function(){NAV[v]=null; location.href='/tokyo';});
+  }
+  function home(v){var h=D.querySelector('.bb [data-home]'), o=v&&D.querySelector('.qm-w option[value="'+v+'"]'); if(h&&o){h.href='/tokyo/'+v; h.querySelector('span').textContent=o.textContent;}}
   function setup(m){
+    var ws=m.querySelector('.qm-w select'), all=false; ws.dataset.v=ws.value;
+    ws.addEventListener('change',function(){var v=ws.value; ws.dataset.v=''; mem(v); home(v); all=false; ev('ward_select',{ward:v,page_path:location.pathname}); ward(m,v); [].forEach.call(D.querySelectorAll('.qm'),function(x){if(x!==m) ward(x,v);}); show();});
     var f=m.querySelector('form'), i=m.querySelector('input'), r=m.querySelector('.qm-r'), map=m.querySelector('.qm-m'), t=0, sent=0;
     function show(){
       var q=i.value.trim(); if(!q){r.hidden=true; if(map) map.hidden=false; return;}
       load().then(function(){
-        if(i.value.trim()!==q) return; var R=find(q), n=R.length; r.textContent=''; r.hidden=false; if(map) map.hidden=true;
-        r.appendChild(el('p','',n?'「'+q+'」が載っているページ：'+n+'件':'「'+q+'」は見つかりませんでした。短い言葉に変えるか、下の時期から選んでください。'));
+        if(i.value.trim()!==q) return; var A=find(q), R=all?A:A.filter(function(x){return !x.p.w||x.p.w===ws.value;}), n=R.length, oth=A.length-n, wn=ws.options[ws.selectedIndex].textContent; r.textContent=''; r.hidden=false; if(map) map.hidden=true;
+        r.appendChild(el('p','',n?(all?'すべての区':wn)+'の「'+q+'」：'+n+'件':wn+'のページに「'+q+'」は見つかりませんでした。短い言葉に変えるか、下の時期から選んでください。'));
         if(!n&&map) map.hidden=false;
         var ul=el('ul'), lim=6;
         R.forEach(function(x,k){var li=el('li'), a=el('a'), sp=el('span'); a.href=x.p.u+(x.s?'#'+x.s[0]:''); sp.appendChild(el('em','',x.p.g)); sp.appendChild(el('b','',x.p.t));
           var d=el('i'); if(x.s){d.appendChild(D.createTextNode(x.s[1]+'：')); d.appendChild(snip(x.s[2],q));} else d.textContent=x.p.d; sp.appendChild(d); a.appendChild(sp); li.appendChild(a); if(k>=lim) li.hidden=true; ul.appendChild(li);});
         r.appendChild(ul);
         if(n>lim){var b=el('button','','残りの'+(n-lim)+'件を見る'); b.type='button'; b.onclick=function(){[].forEach.call(ul.children,function(l){l.hidden=false;}); b.remove();}; r.appendChild(b);}
+        if(oth>0){var ob=el('button','oth','ほかの区のページも見る（'+oth+'件）'); ob.type='button'; ob.onclick=function(){all=true; show();}; r.appendChild(ob);}
         clearTimeout(sent); sent=setTimeout(function(){ev('guide_search',{hits:n,page_path:location.pathname});},1500);
       }).catch(function(){r.hidden=false; r.textContent=''; r.appendChild(el('p','','検索を読み込めませんでした。下の一覧から選んでください。'));});
     }
     i.addEventListener('focus',function(){load().catch(function(){});},{once:true});
-    i.addEventListener('input',function(){clearTimeout(t); t=setTimeout(show,120);});
+    i.addEventListener('input',function(){all=false; clearTimeout(t); t=setTimeout(show,120);});
     f.addEventListener('submit',function(e){e.preventDefault(); show(); i.blur();});
     [].forEach.call(m.querySelectorAll('.qm-c button'),function(b){b.addEventListener('click',function(){i.value=i.value===b.textContent?'':b.textContent; show();});});
-    [].forEach.call(m.querySelectorAll('.qm-t button'),function(b){b.addEventListener('click',function(){
-      [].forEach.call(m.querySelectorAll('.qm-t button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-      [].forEach.call(m.querySelectorAll('.qm-m section'),function(s){s.toggleAttribute('data-off',s.dataset.g!==b.dataset.g);});
+    if(map) map.addEventListener('click',function(e){var b=e.target.closest('.qm-t button'); if(!b) return; pick(m,b.dataset.g);
       ev('guide_tab',{page_path:location.pathname});
       var s=m.querySelector('.qm-m section:not([data-off])'), y=s.getBoundingClientRect(); if(y.top>innerHeight-190) s.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-    });});
+    });
   }
+  function pick(m,g){if(![].some.call(m.querySelectorAll('.qm-m section'),function(s){return s.dataset.g===g;})) return;
+    [].forEach.call(m.querySelectorAll('.qm-t button'),function(b){b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false');}); [].forEach.call(m.querySelectorAll('.qm-m section'),function(s){s.toggleAttribute('data-off',s.dataset.g!==g);});}
   [].forEach.call(D.querySelectorAll('.qm'),setup);
+  var pw=location.pathname.match(/^\/tokyo\/([a-z]+)/), ready=Promise.resolve();
+  if(pw||location.pathname==='/hospitals') mem(pw?pw[1]:'setagaya');
+  else if(mem()){home(mem()); ready=Promise.all([].map.call(D.querySelectorAll('.qm[data-free]'),function(m){return ward(m,mem());}));}
   var q0=new URLSearchParams(location.search).get('q'); if(q0){var i0=D.querySelector('main .qm input'); if(i0){i0.value=q0; i0.dispatchEvent(new Event('input'));}}
 
-  /* スマホの章の開閉（世田谷区ガイド）。見出しを押すと開く */
+  /* スマホの章の開閉（区のガイド）。見出しを押すと開く */
   var art=D.querySelector('.wd:not(.ws)');
   if(art&&matchMedia('(max-width:700px)').matches){
     var hs=[].filter.call(art.children,function(e){return e.tagName==='H2'&&e.id&&e.id!=='guide';}), n=0;
@@ -87,7 +104,7 @@
     var nt=performance.getEntriesByType('navigation')[0], sv=nt&&nt.type==='back_forward'&&JSON.parse(sessionStorage.getItem(KEY)||'null');
     if(sv){
       [].forEach.call(D.querySelectorAll('.ac'),function(h){var b=h.querySelector('button'); if((sv.o.indexOf(h.id)>-1)!==(b.getAttribute('aria-expanded')==='true')) b.click();});
-      if(mq&&sv.g){[].forEach.call(mq.querySelectorAll('.qm-t button'),function(b){b.setAttribute('aria-pressed',b.dataset.g===sv.g?'true':'false');}); [].forEach.call(mq.querySelectorAll('.qm-m section'),function(s){s.toggleAttribute('data-off',s.dataset.g!==sv.g);});}
+      if(mq&&sv.g) ready.then(function(){pick(mq,sv.g);});
       if(mq&&sv.q){var qi=mq.querySelector('input'); qi.value=sv.q; qi.dispatchEvent(new Event('input'));}
       var rs=function(){scrollTo(0,sv.y);}; rs(); addEventListener('load',function(){rs(); if(sv.q) setTimeout(rs,350);});
     }

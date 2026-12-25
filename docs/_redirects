@@ -4,4 +4,5 @@
 /hospital.html /hospitals 301
 /legal/app /legal-app 301
 /setagaya /tokyo/setagaya 301
-/tokyo /tokyo/setagaya 302
+/minato /tokyo/minato 301
+/hospitals-minato /tokyo/minato/hospitals 301

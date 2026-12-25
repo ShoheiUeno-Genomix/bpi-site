@@ -1,11 +1,11 @@
 # 病院ページの地図のデータとスクリプト（js/hospmap.js）を作る
 import json,re,os
 from shapely.geometry import shape
-from hospitals_data import HOSPITALS
-from hospitals_extra import POS
+import hosp_sets
 SRC='/home/claude/map/'
-def build():
-    town=json.load(open(SRC+'town.json')); g=json.load(open(SRC+'s.json'))
+def build(slug):
+    D=hosp_sets.get(slug); HOSPITALS,POS=D.HOSPITALS,D.POS
+    town=json.load(open(SRC+f'town-{slug}.json')); g=json.load(open(SRC+f's-{slug}.json'))
     geo=shape(g['features'][0]['geometry']).simplify(.00018)
     polys=list(geo.geoms) if geo.geom_type=='MultiPolygon' else [geo]
     ring=[[[round(y,5),round(x,5)] for x,y in p.exterior.coords] for p in polys if p.area>1e-6]
@@ -16,7 +16,7 @@ def build():
     H=[dict(i=h['navi'],n=h['name'],s=POS[h['navi']][2],p=[POS[h['navi']][0],POS[h['navi']][1]],d=POS[h['navi']][3]) for h in HOSPITALS]
     J=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
     os.makedirs('js',exist_ok=True)
-    open('js/hospmap.js','w').write(f'(function(){{var H={J(H)},T={J(tw)},B={J(ring)};\n'+JS+'})();')
+    open('js/'+D.MAPJS,'w').write(f'(function(){{var H={J(H)},T={J(tw)},B={J(ring)};\n'+JS+'})();')
     return tw
 JS=r'''
 var $=function(s){return document.querySelector(s)},el=$('#hmap');

@@ -19,9 +19,9 @@ def match(name, cho, rules):
 
 def svg(W, rules, sites):
     """sites: {担当: (町名, 丁目)} 総合支所のある丁目"""
-    town = [t for t in json.load(open(SRC + 'town.json')) if not t.get('koaza')]
-    geo = shape(json.load(open(SRC + 's.json'))['features'][0]['geometry']).simplify(.0002)
-    kx = np.cos(np.radians(35.64)); S = 6600
+    town = [t for t in json.load(open(SRC + f'town-{W.SLUG}.json')) if not t.get('koaza')]
+    geo = shape(json.load(open(SRC + f's-{W.SLUG}.json'))['features'][0]['geometry']).simplify(.0002)
+    kx = np.cos(np.radians(35.64)); S = getattr(W, 'MAP_S', 6600)
     f = lambda lng, lat: ((lng - 139.58) * kx * S, (35.69 - lat) * S)
     P, K, site = [], [], {}
     for t in town:
@@ -31,7 +31,7 @@ def svg(W, rules, sites):
         P.append(f(t['lng'], t['lat'])); K.append(k)
         for o, (a, b) in sites.items():
             if a == nm and b == c: site[o] = P[-1]
-    ward = affinity.affine_transform(geo, [kx * S, 0, 0, -S, -139.58 * kx * S, 35.69 * S])
+    ward = affinity.affine_transform(geo, [kx * S, 0, 0, -S, -139.58 * kx * S, 35.69 * S]).buffer(0)
     pts = np.array(P); far = np.array([[-5e3, -5e3], [5e3, -5e3], [-5e3, 5e3], [5e3, 5e3]])
     v = Voronoi(np.vstack([pts, far])); out = []
     x0, y0, x1, y1 = ward.bounds; lab = []

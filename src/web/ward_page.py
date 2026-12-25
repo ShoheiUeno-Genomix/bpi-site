@@ -128,7 +128,7 @@ function add(d,n){return dt(d.getFullYear(),d.getMonth(),d.getDate()+n)}
 function f(d,y){return (y?d.getFullYear()+'年':'')+(d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'}
 function diff(a,b){return Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/D)}
 function town(){var o=OF[tw.value];of.hidden=!o;if(!o)return;
- of.querySelector('.n').textContent=o.n+'総合支所 健康づくり課';of.querySelector('.a').textContent=o.place+'／'+o.addr;
+ of.querySelector('.n').textContent=o.n+'__DESK__';of.querySelector('.a').textContent=o.place+'／'+o.addr;
  var t=of.querySelector('.tl');t.textContent=o.tel;t.href='tel:'+o.tel.replace(/-/g,'');}
 function run(){
  var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(due.value);ls.innerHTML='';nw.textContent='';ic.hidden=true;if(!m)return;
@@ -153,10 +153,10 @@ function run(){
   var d=document.createElement('div');d.className='d';d.textContent=x[2];var r=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=x[3];s.textContent=x[4];r.appendChild(b);r.appendChild(s);li.appendChild(d);li.appendChild(r);ls.appendChild(li);});
 }
 function p2(n){return (n<10?'0':'')+n}function ymd(d){return ''+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())}
-ic.addEventListener('click',function(){var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BPI//Setagaya//JA','CALSCALE:GREGORIAN'];
+ic.addEventListener('click',function(){var o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//BPI//__CAP__//JA','CALSCALE:GREGORIAN'];
  CAL.forEach(function(x,i){var d=x[3]==='出生届'||x[3]==='児童手当の申請'||/1年以内|3か月以内/.test(x[2])?x[1]:x[0],q=/以内|まで/.test(x[2])?'【期限】':'';
- o.push('BEGIN:VEVENT','UID:bpi-setagaya-'+ymd(d)+'-'+i+'@bpi.genomix.co.jp','DTSTAMP:'+ymd(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(add(d,1)),'SUMMARY:'+q+x[3].replace(/,/g,'、'),'DESCRIPTION:'+(x[2]+' '+x[4]).replace(/,/g,'、')+' 予定日から計算した目安です。https://bpi.genomix.co.jp/tokyo/setagaya','END:VEVENT')});
- o.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='setagaya-shussan.ics';document.body.appendChild(a);a.click();a.remove();if(window.gtag)gtag('event','tool_use',{tool_name:'ward_ics'});});
+ o.push('BEGIN:VEVENT','UID:bpi-__SLUG__-'+ymd(d)+'-'+i+'@bpi.genomix.co.jp','DTSTAMP:'+ymd(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(add(d,1)),'SUMMARY:'+q+x[3].replace(/,/g,'、'),'DESCRIPTION:'+(x[2]+' '+x[4]).replace(/,/g,'、')+' 予定日から計算した目安です。https://bpi.genomix.co.jp/tokyo/__SLUG__','END:VEVENT')});
+ o.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o.join('\r\n')],{type:'text/calendar'}));a.download='__SLUG__-shussan.ics';document.body.appendChild(a);a.click();a.remove();if(window.gtag)gtag('event','tool_use',{tool_name:'ward_ics'});});
 tw.addEventListener('change',town);due.addEventListener('input',run);due.addEventListener('change',run);town();run();
 })();
 </script>'''
@@ -167,22 +167,23 @@ def towns(W):
         for t in o['towns'].split('、'): out.append((t, k))
     return out
 
-def hosp_facts():
-    from hospitals_data import HOSPITALS as H, DETAIL as X, TOKYO_MUTSU
-    from hospitals_extra import HAS
-    lo = min(H, key=lambda h: float(X[h['navi']]['cost'][0].rstrip('万円'))); hi = max(H, key=lambda h: float(X[h['navi']]['cost'][0].rstrip('万円')))
+def hosp_facts(W):
+    import hosp_sets
+    D = hosp_sets.get(W.SLUG); H, X = D.HOSPITALS, D.DETAIL
     c = [float(X[h['navi']]['cost'][0].rstrip('万円')) for h in H]
-    has = lambda k: sum(k in v.split() for v in HAS.values())
-    return dict(n=len(H), lo=min(c), hi=max(c), h24=has('h24'), first=has('first'), nicu=has('nicu'), tm=len(TOKYO_MUTSU), room=has('room'))
+    has = lambda k: sum(k in v.split() for v in D.HAS.values())
+    return dict(n=len(H), lo=min(c), hi=max(c), h24=has('h24'), first=has('first'), nicu=has('nicu'), tm=len(D.TOKYO_MUTSU), room=has('room'), care=has('care'))
 
-def costs():
-    from hospitals_data import HOSPITALS as H, DETAIL as X
-    return sorted(float(X[h['navi']]['cost'][0].rstrip('万円')) for h in H)
+def costs(W):
+    import hosp_sets
+    D = hosp_sets.get(W.SLUG)
+    return sorted(float(D.DETAIL[h['navi']]['cost'][0].rstrip('万円')) for h in D.HOSPITALS)
 
-def _body(W):
+def parts(W):
+    """区の案内ページで使う部品（絵、分担、お金、窓口、町の選択肢、参照先）"""
     import ward_map
     from column_overview import I
-    F = hosp_facts()
+    F = hosp_facts(W)
     ic = lambda k: f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{I[k]}</svg>'
     q = lambda i, t: f'<h2 id="{i}">{t}</h2>'
     src = lambda t: f'<p class="fig-src">参照：{t}</p>'
@@ -193,15 +194,24 @@ def _body(W):
     def money(kind):
         return ''.join(f'<details><summary><b>{E(a)}</b><span class="br"><i style="width:{n*10}%"></i></span><span class="am">{E(t)}</span></summary><dl><dt>受け取る人</dt><dd>{E(w)}</dd><dt>期限</dt><dd>{E(d)}</dd><dt>制度</dt><dd>{E(o)}</dd></dl></details>' for a, n, t, c, w, d, o in W.MONEY if c == kind)
     tot = lambda kind: sum(m[1] for m in W.MONEY if m[3] == kind)
-    assert (tot('現金'), tot('ギフト')) == (15, 14)
     offs = ''.join(f'<details><summary><i style="background:{ward_map.FILL[n]}"></i><b>{o["n"]}</b><span>{E(o["place"])}</span></summary><dl><dt>住所</dt><dd>{E(o["addr"])}</dd><dt>電話</dt><dd><a href="tel:{o["tel"].replace("-","")}">{o["tel"]}</a></dd><dt>担当する町</dt><dd>{E(o["towns"])}</dd></dl></details>' for n, o in enumerate(W.OFFICES.values()))
     opts = ''.join(f'<option value="{k}">{E(t)}</option>' for t, k in sorted(towns(W), key=lambda x: YOMI[x[0].split('丁目')[0].rstrip('0123456789〜')] + x[0]))
     notice = ''
     if W.NOTICE:
         nt, nd, nl = W.NOTICE
         notice = f'<details class="wd-no"><summary>{E(nt)}</summary><p>{E(nd)}</p><ul>{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in nl)}</ul></details>'
+    grp_s = [(W.NAME, [x for x in W.SOURCES if x[0].startswith(W.NAME)]), ('東京都・国', [x for x in W.SOURCES if not x[0].startswith(W.NAME)])]
+    refs = ''.join(f'<details><summary>{n}（{len(l)}件）</summary><ul class="wd-src">{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in l)}</ul></details>' for n, l in grp_s)
+    from types import SimpleNamespace
+    return SimpleNamespace(**{k: v for k, v in locals().items() if k in 'F ic q src im grp money tot offs opts notice refs ward_map'.split()})
+
+def _body(W):
+    if hasattr(W, 'body'): return shell(W)
+    import ward_map
+    p = parts(W); F, ic, q, src, im, grp, money, tot, offs, opts, notice, refs = p.F, p.ic, p.q, p.src, p.im, p.grp, p.money, p.tot, p.offs, p.opts, p.notice, p.refs
+    assert (tot('現金'), tot('ギフト')) == (15, 14)
     toc = [('flow', '妊娠から産後までの流れ', '流れ'), ('tool', '予定日と町名で調べる、期限と窓口', '期限を調べる'), ('first', '妊娠届の出し方と持ち物', '妊娠届'), ('roles', '夫ができる手続き、妻本人の手続き', '夫婦の分担'), ('office', 'お住まいの地域の担当窓口', '窓口'), ('more', '見落としやすい世田谷区の制度', '役立つ制度'), ('class', '両親学級と産後ケアの申込み', '両親学級'), ('money', '出産で受け取れるお金', 'お金'), ('hospital', '出産できる病院と費用', '病院'), ('after', '生まれたあとの手続き', '出産後'), ('faq', 'よくある質問', '質問')]
-    C = costs(); px = lambda v: (v - 40) / 110 * 100
+    C = costs(W); px = lambda v: (v - 40) / 110 * 100
     dots = ''.join(f'<i style="left:{px(c):.1f}%"></i>' for c in C)
     flow = [('doc', '妊娠がわかったら', '妊娠届を出す', '母子健康手帳と、健診の費用を助成する受診票を受け取ります。', '代わりに提出できる'),
             ('talk', '妊娠中', 'ネウボラ面接を受ける', '保健師などと話しながら、出産までの準備を相談します。', '予約と同席'),
@@ -209,17 +219,15 @@ def _body(W):
             ('pen', '生まれてすぐ（14日以内）', '出生届と児童手当を出す', '子ども医療証と出産費助成も、同じ日にまとめられます。', '夫の名前で手続きできる'),
             ('yen', '生まれて1年以内', '助成金を受け取る', '区の出産費助成と、都の無痛分娩費用助成の期限です。', '期限の管理')]
     fl = ''.join(f'<li>{ic(k)}<p class="w">{a}</p><b>{b}</b><p>{c}</p><p class="h">夫：{h}</p></li>' for k, a, b, c, h in flow)
-    grp_s = [('世田谷区', [x for x in W.SOURCES if x[0].startswith('世田谷区')]), ('東京都・国', [x for x in W.SOURCES if not x[0].startswith('世田谷区')])]
-    refs = ''.join(f'<details><summary>{n}（{len(l)}件）</summary><ul class="wd-src">{"".join(f"<li><a href={chr(34)}{u}{chr(34)} target=_blank rel=noopener>{E(t)}</a></li>" for t, u in l)}</ul></details>' for n, l in grp_s)
     import navdata
-    s = f"""<div class="gl">{navdata.side('@hub')}<div><div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ 世田谷区ガイド</div>
+    s = f"""<div class="gl">{navdata.side('setagaya/@hub')}<div>{crumb(W)}
 <article class="art wd">
 <h1>世田谷区の妊娠・出産ガイド<br>夫婦で進める手続きと期限</h1>
 <p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
 <p class="lead">世田谷区で赤ちゃんを迎えるご夫婦へ。いつ、どちらが、どこへ行けばよいかを紹介します。</p>
 <h2 class="gh" id="guide">検索マップ</h2>
 <p class="gl-l">知りたいことを、言葉や時期から探せます。</p>
-{navdata.finder(True, '@hub')}
+{navdata.finder(True, 'setagaya/@hub')}
 {notice}
 <nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
 <nav class="wn" aria-label="ページ内の移動"><div>{"".join(f'<a href="#{i}">{t}</a>' for i, _, t in toc)}</div></nav>
@@ -331,8 +339,44 @@ def _body(W):
 <section class="arefs"><h2 id="src">参照先情報</h2>{refs}
 <p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度は変わることがあるため、お手続きの前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。内容の誤りにお気づきの方は、<a href="info.html#contact">お問い合わせ</a>からお知らせいただけると助かります。</p></section>
 </article></div></div>"""
+    return s + tool_js(W) + NAVJS
+
+def crumb(W):
+    return f'<div class="crumbs" style="max-width:760px"><a href="index.html">トップ</a> ／ <a href="tokyo.html">区から選ぶ</a> ／ {W.NAME}ガイド</div>'
+
+def tool_js(W):
     of = {k: {x: o[x] for x in ('n', 'place', 'addr', 'tel')} for k, o in W.OFFICES.items()}
-    return s + JS.replace('__OF__', json.dumps(of, ensure_ascii=False)) + NAVJS
+    j = JS.replace('__OF__', json.dumps(of, ensure_ascii=False)).replace('__SLUG__', W.SLUG).replace('__CAP__', W.SLUG.capitalize()).replace('__DESK__', getattr(W, 'DESK', '総合支所 健康づくり課'))
+    ev = getattr(W, 'EVENTS', None)
+    if ev: a, b = j.index(' var it=[]'), j.index(' CAL=it.filter'); j = j[:a] + ev.strip('\n') + '\n' + j[b:]
+    return j
+
+def shell(W):
+    """新しい区の案内ページ。中身は ward_<区>.py の body(部品) が返す dict(h1, lead, toc, sec, faq)"""
+    import navdata
+    p = parts(W); b = W.body(p); cur = W.SLUG + '/@hub'
+    secs = ''.join(f'{p.q(i, t)}\n{h}\n' for i, t, _, h in b['sec'])
+    faq = ''.join(f'<details><summary>{E(a)}</summary><p>{E(x)}</p></details>' for a, x in b['faq'])
+    toc = [(i, t, n) for i, t, n, _ in b['sec']] + [('faq', 'よくある質問', '質問')]
+    return f"""<div class="gl">{navdata.side(cur)}<div>{crumb(W)}
+<article class="art wd">
+<h1>{b['h1']}</h1>
+<p class="ameta">{W.MODIFIED.replace('-', '.')} 更新 ・ BPI編集部</p>
+<p class="lead">{b['lead']}</p>
+<h2 class="gh" id="guide">検索マップ</h2>
+<p class="gl-l">知りたいことを、言葉や時期から探せます。</p>
+{navdata.finder(True, cur)}
+{p.notice}
+<nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in toc)}</ol></nav>
+<nav class="wn" aria-label="ページ内の移動"><div>{"".join(f'<a href="#{i}">{t}</a>' for i, _, t in toc)}</div></nav>
+
+<h2 class="gh hp">{W.NAME}の手続きを、順番に</h2>
+{secs}
+<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>
+<aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
+<section class="arefs"><h2 id="src">参照先情報</h2>{p.refs}
+<p class="note">BPI編集部（GENOMIX合同会社）が、{W.CHECKED}時点の公的な情報をもとに作成しました。{W.NAME}の公式ページではありません。制度は変わることがあるため、お手続きの前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。内容の誤りにお気づきの方は、<a href="info.html#contact">お問い合わせ</a>からお知らせいただけると助かります。</p></section>
+</article></div></div>""" + tool_js(W) + NAVJS
 
 def subs(W, cur=None):
     import importlib
@@ -341,27 +385,28 @@ def subs(W, cur=None):
 
 def _sub(W, p):
     """区ページの下に置く、悩みごとのページ"""
-    img = f'<img class="wi wh" src="img/art-{p["img"][0]}.webp" alt="{p["img"][1]}" width="1280" height="720">' if p['img'] else ''
+    img = f'<img class="wi wh" src="img/{"" if p["img"][0].startswith("h-") else "art-"}{p["img"][0]}.webp" alt="{p["img"][1]}" width="1280" height="720">' if p['img'] else ''
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in p['body']) + '<li><a href="#faq">よくある質問</a></li>'
     secs = ''.join(f'<h2 id="{i}">{t}</h2>{h}' for i, t, h in p['body'])
     faq = ''.join(f'<details><summary>{E(a)}</summary><p>{E(b)}</p></details>' for a, b in p['faq'])
     refs = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in p['src'])
     import navdata
-    return f"""<div class="gl">{navdata.side(p['slug'])}<div>{navdata.where(p['slug'])}
+    cur = f'{W.SLUG}/{p["slug"]}'
+    return f"""<div class="gl">{navdata.side(cur)}<div>{navdata.where(cur)}
 <article class="art wd ws">
 <h1>{p['h1']}</h1>
-<p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
+<p class="ameta">{W.MODIFIED.replace("-", ".")} 更新 ・ BPI編集部</p>
 {img}
 <p class="lead">{p['lead']}</p>
 <nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{toc}</ol></nav>
 {secs}
 <section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>
 <h2 id="next">次に読む</h2>
-{navdata.nxt(p["slug"])}
+{navdata.nxt(cur)}
 {navdata.OPEN}
 <aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
 <section class="arefs"><h2 id="src">参照先情報</h2><ul class="wd-src">{refs}</ul>
-<p class="note">BPI編集部（GENOMIX合同会社）が、2026年12月23日時点の公的な情報をもとに作成しました。世田谷区の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
+<p class="note">BPI編集部（GENOMIX合同会社）が、{W.CHECKED}時点の公的な情報をもとに作成しました。{W.NAME}の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
 </article></div></div>"""
 
 def air(h):
@@ -398,3 +443,6 @@ addEventListener('scroll',r,{passive:true});r();})();
 
 YOMI = dict(zip('赤堤 池尻 宇奈根 梅丘 大蔵 大原 岡本 奥沢 尾山台 粕谷 鎌田 上馬 上北沢 上祖師谷 上野毛 上用賀 北烏山 北沢 喜多見 砧 砧公園 給田 経堂 豪徳寺 駒沢 駒沢公園 桜 桜丘 桜上水 桜新町 三軒茶屋 下馬 新町 成城 世田谷 瀬田 祖師谷 太子堂 代沢 代田 玉川 玉川台 玉川田園調布 玉堤 千歳台 弦巻 等々力 豪 中町 野毛 野沢 八幡山 羽根木 東玉川 深沢 船橋 松原 三宿 南烏山 宮坂 用賀 若林'.split(),
  'あかづつみ いけじり うなね うめがおか おおくら おおはら おかもと おくさわ おやまだい かすや かまた かみうま かみきたざわ かみそしがや かみのげ かみようが きたからすやま きたざわ きたみ きぬた きぬたこうえん きゅうでん きょうどう ごうとくじ こまざわ こまざわこうえん さくら さくらがおか さくらじょうすい さくらしんまち さんげんぢゃや しもうま しんまち せいじょう せたがや せた そしがや たいしどう だいざわ だいた たまがわ たまがわだい たまがわでんえんちょうふ たまづつみ ちとせだい つるまき とどろき ん なかまち のげ のざわ はちまんやま はねぎ ひがしたまがわ ふかさわ ふなばし まつばら みしゅく みなみからすやま みやさか ようが わかばやし'.split()))
+
+YOMI.update(zip('芝 三田 海岸 東新橋 新橋 西新橋 浜松町 芝大門 芝公園 虎ノ門 愛宕 東麻布 麻布台 麻布狸穴町 麻布永坂町 麻布十番 南麻布 元麻布 西麻布 六本木 元赤坂 赤坂 南青山 北青山 高輪 白金 白金台 芝浦 港南 台場'.split(),
+ 'しば みた かいがん ひがししんばし しんばし にししんばし はままつちょう しばだいもん しばこうえん とらのもん あたご ひがしあざぶ あざぶだい あざぶまみあなちょう あざぶながさかちょう あざぶじゅうばん みなみあざぶ もとあざぶ にしあざぶ ろっぽんぎ もとあかさか あかさか みなみあおやま きたあおやま たかなわ しろかね しろかねだい しばうら こうなん だいば'.split()))
