@@ -124,3 +124,16 @@
   D.addEventListener('click',function(e){var b=e.target.closest('[data-open]'); if(!b||e.metaKey||e.ctrlKey) return; e.preventDefault(); if(b.dataset.open==='map') return open(map);
     var c=null; L.forEach(function(x){var t=D.getElementById(x[0]); if(t&&t.getBoundingClientRect().top<160) c=x[0];}); [].forEach.call(T.querySelectorAll('a'),function(a){if(a.hash==='#'+encodeURIComponent(c)||a.hash==='#'+c) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');}); open(toc);});
 })();
+/* 期限を過ぎた案内を隠す。<i data-until="日付"> は、表の行・箇条書き、または見出し（h2）の直後に置くとその章を、その日の翌日から隠す。data-from は、その日から出す */
+(function(){
+  var D=document, n=new Date(Date.now()+324e5).toISOString().slice(0,10);
+  function hide(e){e.hidden=true; e.style.display='none';}
+  [].forEach.call(D.querySelectorAll('[data-from]'),function(e){if(n>=e.dataset.from) e.hidden=false;});
+  [].forEach.call(D.querySelectorAll('[data-until]'),function(e){if(n<=e.dataset.until) return;
+    var h=e.previousElementSibling, t, x;
+    if(e.tagName!=='I') return hide(e);
+    if(h&&h.tagName==='H2'){for(x=h.nextElementSibling;x&&x.tagName!=='H2';x=x.nextElementSibling) hide(x); hide(h);
+      [].forEach.call(D.querySelectorAll('a[href$="#'+h.id+'"]'),function(a){hide(a.closest('li')||a);}); return;}
+    t=e.closest('tr,li'); if(!t) return; hide(t);
+    x=t.closest('figure'); if(x&&![].some.call(x.querySelectorAll('tbody tr,ol>li'),function(r){return !r.hidden;})) hide(x);});
+})();
