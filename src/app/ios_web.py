@@ -91,8 +91,8 @@ def template(t):
     return recolor(t)
 
 BASE = 'https://bpi.genomix.co.jp'
-LINKS = [('世田谷区のガイド（制度・窓口）', '/tokyo/setagaya'), ('病院を地図でさがす', '/hospitals'), ('産後ケアの施設', '/tokyo/setagaya/sango-care'),
-         ('一時預かり・シッター', '/tokyo/setagaya/sitter-azukari'), ('夜間・休日の診療', '/tokyo/setagaya/yakan-kyujitsu'), ('コラム', '/columns')]
+LINKS = {'setagaya': [('世田谷区のガイド（制度・窓口）', '/tokyo/setagaya'), ('病院を地図でさがす', '/hospitals'), ('産後ケアの施設', '/tokyo/setagaya/sango-care'), ('一時預かり・シッター', '/tokyo/setagaya/sitter-azukari'), ('夜間・休日の診療', '/tokyo/setagaya/yakan-kyujitsu'), ('コラム', '/columns')],
+         'minato': [('港区のガイド（制度・窓口）', '/tokyo/minato'), ('病院を地図でさがす', '/tokyo/minato/hospitals'), ('出産費用の助成（最大31万円）', '/tokyo/minato/shussan-josei'), ('産後ケアの施設', '/tokyo/minato/sango-care'), ('一時預かり・シッター', '/tokyo/minato/sitter-azukari'), ('夜間・休日の診療', '/tokyo/minato/yakan-kyujitsu'), ('コラム', '/columns')]}
 
 def script(js):
     js = one(js, '7月出産なのでダブルガーゼや綿100%。', '素材はダブルガーゼや綿100%。')
@@ -108,12 +108,12 @@ def script(js):
     js = one(js, old, """const pMe=LOC.me||'自分',pPt=LOC.pt||'パートナー',pT={all:()=>true,todo:x=>!x.done,me:x=>!x.done&&(x.who===LOC.me||x.who==='ふたり'),pt:x=>!x.done&&(x.who===LOC.pt||x.who==='ふたり')},pF=pT[s.procF]?s.procF:'all';
     const pDone=procItems.filter(x=>x.done).length,pf={d:pDone,t:procItems.length,pc:Math.round(pDone/procItems.length*100),empty:!procItems.some(pT[pF]),chips:[['all','すべて'],['todo','未完了'],['me',pMe+'がやる'],['pt',pPt+'がやる']].map(([k,l])=>({l,n:procItems.filter(pT[k]).length,on:pF===k?'true':'false',pick:()=>set({procF:k})}))};
     const procGroups=group(procItems.filter(pT[pF]),'g')""")
-    links = '[' + ','.join("{t:'%s',u:'%s'}" % (a, BASE + b) for a, b in LINKS) + ']'
+    links = '({' + ','.join(k + ':[' + ','.join("{t:'%s',u:'%s'}" % (a, BASE + b) for a, b in v) + ']' for k, v in LINKS.items()) + '})[WD]'
     srch = """pf,srch:(()=>{const nz=x=>String(x||'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\\s・（）()「」]/g,'');
         const AL={'だっこ':'抱っこ','ぼしてちょう':'母子手帳','いくきゅう':'育休','さんきゅう':'産休','けんしん':'健診','じんつう':'陣痛','むつう':'無痛'},q0=nz(s.searchQ),q=AL[q0]||q0,off={searchOpen:null,searchQ:''};
         const o={on:!!s.searchOpen,links:%s,open:()=>{set({searchOpen:true,searchQ:''});Promise.resolve().then(()=>{const e=document.getElementById('sr-q');if(e)e.focus();});},close:()=>set(off),type:e=>set({searchQ:e.target.value}),acct:()=>{const b=document.getElementById('acct-open');if(b)b.click();},groups:[],none:false};
         if(!o.on)return o;
-        const SC=[['今日やること・予定','home',{},'ほーむ 今日 予定日 週数'],['買い物リスト','prep',{phase:'preg'},'準備品 購入'],['入院バッグ','prep',{phase:'bag'},'入院 持ち物 陣痛'],['産後に買うもの','prep',{phase:'stock'},'出産後 おむつ'],['申請・手続き','proc',{},'届出 給付金 お金 助成'],['もらえるお金','proc',{},'給付金 助成 一時金 児童手当'],['AIデスク','ai',{},'依頼文 claude chatgpt'],['健診メモ','ken',{kView:'rec'},'エコー 受診 記録'],['検査のスケジュール','ken',{kView:'test'},'血液 貧血 nipt'],['健診で聞くこと','ken',{kView:'ask'},'質問'],['医療費の記録','ken',{kView:'money'},'領収書 医療費控除 確定申告'],['体重の記録','body',{bodyView:'w'},'体調'],['食事の記録','body',{bodyView:'f'},'カロリー ごはん'],['全体ロードマップ','road',{},'予定 スケジュール 時期'],['育児ガイド','guide',{},'沐浴 授乳 ミルク げっぷ 抱っこ'],['設定（予定日・病院・町名）','set',{},'名前 アカウント パスワード ログアウト']];
+        const SC=[['今日やること・予定','home',{},'ほーむ 今日 予定日 週数'],['買い物リスト','prep',{phase:'preg'},'準備品 購入'],['入院バッグ','prep',{phase:'bag'},'入院 持ち物 陣痛'],['産後に買うもの','prep',{phase:'stock'},'出産後 おむつ'],['申請・手続き','proc',{},'届出 給付金 お金 助成'],['もらえるお金','proc',{},'給付金 助成 一時金 児童手当'],['AIデスク','ai',{},'依頼文 claude chatgpt'],['健診メモ','ken',{kView:'rec'},'エコー 受診 記録'],['検査のスケジュール','ken',{kView:'test'},'血液 貧血 nipt'],['健診で聞くこと','ken',{kView:'ask'},'質問'],['医療費の記録','ken',{kView:'money'},'領収書 医療費控除 確定申告'],['体重の記録','body',{bodyView:'w'},'体調'],['食事の記録','body',{bodyView:'f'},'カロリー ごはん'],['全体ロードマップ','road',{},'予定 スケジュール 時期'],['育児ガイド','guide',{},'沐浴 授乳 ミルク げっぷ 抱っこ'],['設定（予定日・病院・区と町名）','set',{},'名前 アカウント パスワード ログアウト']];
         const go=(t,x)=>()=>set({...off,tab:t,...x}),sc=SC.map(([n,t,x,k])=>({n,k,go:go(t,x)}));
         if(!q){o.groups=[{t:'画面から選ぶ',l:sc}];return o;}
         const hit=(n,k)=>{const a=nz(n);return a.indexOf(q)>=0?2:nz(k).indexOf(q)>=0?1:0;};

@@ -130,6 +130,8 @@ rt = rt.replace("if (hadData && !st.onboarded) o.onboarded = true;", "// ブラ�
 rt = rt.replace("comp = new Component({});", "comp = new Component({}); window.__bpi = comp;")
 assert 'localStorage.setItem' not in rt and 'localStorage.getItem' not in rt
 
+import ward_app
+js = ward_app.script(js, MYNA_STOP); tpl, js = ward_app.money(tpl, js); tpl = ward_app.template(tpl)
 import ios_web
 tpl = ios_web.template(tpl); js = ios_web.script(js); rt = ios_web.runtime(rt)
 
