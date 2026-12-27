@@ -48,7 +48,7 @@ PAGES = {
         ld=[crumbs(('トップ', '/'), TK, ('港区ガイド', '/tokyo/minato'), ('出産できる病院', '/tokyo/minato/hospitals')), hosp_ld('minato')]),
     'tokyo/chuo/hospitals.html': dict(path='/tokyo/chuo/hospitals', index=True, lastmod='2026-12-28', og=BASE + '/img/h-chuo.jpg',
         title='中央区で出産するなら｜聖路加国際病院と近くの産院8施設の地図と比較【費用・無痛分娩】｜BPI',
-        desc='中央区内の分娩施設は聖路加国際病院の1か所。三井記念、永寿総合、東峯婦人クリニック、昭和医科大学江東豊洲、慈恵医大、愛育など近くの8施設と合わせて、出産費用の中央値、24時間の無痛分娩、個室、NICU、産後ケアを地図で比べられます。2026年12月確認。',
+        desc='中央区内で出産できる病院は聖路加国際病院の1か所。三井記念、永寿総合、東峯婦人クリニック、昭和医科大学江東豊洲、慈恵医大、愛育など近くの8施設と合わせて、出産費用の中央値、24時間の無痛分娩、個室、NICU、産後ケアを地図で比べられます。2026年12月確認。',
         ld=[crumbs(('トップ', '/'), TK, ('中央区ガイド', '/tokyo/chuo'), ('出産できる病院', '/tokyo/chuo/hospitals')), hosp_ld('chuo')]),
     'tokyo.html': dict(path='/tokyo', index=True, lastmod='2026-12-28', og=BASE + '/img/h-minato.jpg',
         title='東京の区から選ぶ妊娠・出産ガイド｜世田谷区・港区・中央区の手続き・助成・病院の違い｜BPI',
