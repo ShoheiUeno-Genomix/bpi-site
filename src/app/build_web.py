@@ -130,14 +130,17 @@ rt = rt.replace("if (hadData && !st.onboarded) o.onboarded = true;", "// ブラ�
 rt = rt.replace("comp = new Component({});", "comp = new Component({}); window.__bpi = comp;")
 assert 'localStorage.setItem' not in rt and 'localStorage.getItem' not in rt
 
+import ios_web
+tpl = ios_web.template(tpl); js = ios_web.script(js); rt = ios_web.runtime(rt)
+
 morph = open(os.path.join(HERE, 'vendor', 'morphdom-umd.min.js'), encoding='utf-8').read()
-web = open(os.path.join(HERE, 'web', 'web.js'), encoding='utf-8').read()
+web = open(os.path.join(HERE, 'web', 'web.js'), encoding='utf-8').read() + '\n' + open(os.path.join(HERE, 'web', 'nav.js'), encoding='utf-8').read()
 auth_js = open(os.path.join(HERE, 'web', 'auth.js'), encoding='utf-8').read()
 auth_html = open(os.path.join(HERE, 'web', 'auth.html'), encoding='utf-8').read()
 auth_css = open(os.path.join(HERE, 'web', 'auth.css'), encoding='utf-8').read()
 
 bundle = morph + '\n' + web + '\n' + rt + '\n' + js + '\n'
-ver = hashlib.sha256((bundle + auth_js + auth_css).encode()).hexdigest()[:10]
+ver = hashlib.sha256((bundle + auth_js + auth_css + tpl + ios_web.CSS).encode()).hexdigest()[:10]
 
 # The mock's helmet: drop inline <style> into the page's style file so CSP needs no inline script.
 styles = '\n'.join(re.findall(r'<style>(.*?)</style>', helmet, re.S))
@@ -192,16 +195,16 @@ html,body{height:100%;background:#F3F4EF}
 #sync{bottom:28px}
 .rt .ov{position:fixed!important;align-items:center!important;justify-content:center}
 .rt .ov>div{width:100%;max-width:620px!important;max-height:86dvh!important;border-radius:20px!important}
-.rt img[src$="hero.jpg"]{object-fit:contain!important}
-.rt section:has(>img[src$="hero.jpg"]){background:#F5F6F0!important}
+.rt img[src*="hero.jpg"]{object-fit:contain!important}
+.rt section:has(>img[src*="hero.jpg"]){background:#F5F6F0!important}
 }
-''' + auth_css
+''' + auth_css + ios_web.CSS
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 os.makedirs(os.path.join(OUT, 'img'))
 # 画面は / で表示されるので、写真は絶対パス（/app/img/）で指定する
-page = page.replace('src="img/', 'src="/app/img/')
+page = re.sub(r'src="img/([^"]+)"', lambda m: f'src="/app/img/{m.group(1)}?v={ver}"', page)
 assert 'src="img/' not in page and 'url(img/' not in page + css and '"img/' not in bundle
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(page)
 open(os.path.join(OUT, 'app.css'), 'w', encoding='utf-8').write(css)
@@ -209,6 +212,6 @@ open(os.path.join(OUT, 'bpi.js'), 'w', encoding='utf-8').write(bundle)
 open(os.path.join(OUT, 'auth.js'), 'w', encoding='utf-8').write(auth_js)
 shutil.copy(os.path.join(HERE, 'web', 'qrcode.js'), os.path.join(OUT, 'qrcode.js'))  # MIT, Kazuhiko Arase
 for f in sorted(set(re.findall(r'src="(img/[^"]+)"', tpl))):
-    shutil.copy(os.path.join(os.path.dirname(SRC), f), os.path.join(OUT, f))
+    ios_web.image(os.path.join(os.path.dirname(SRC), f), os.path.join(OUT, f))
 os.system('python3 /tmp/bpi-pub/src/icon/make_icons.py')  # ホーム画面用アイコン
 print('built', OUT, 'selects', nsel, 'ver', ver, 'bundle', len(bundle))
