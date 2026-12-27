@@ -1,9 +1,11 @@
 """ブラウザ版の区の切り替え（2026-12-28）。区ごとの違いはここだけに書く。
 中身は 2026-12-25〜28 に港区の公式ページで確認（サイトの ward_minato*.py と同じ出典）。
-会員の設定 prof.ward が 'minato' のときだけ使う。無いときは世田谷区。"""
+中央区（2026-12-28 追加）はサイトの ward_chuo*.py と同じ出典。
+会員の設定 prof.ward が 'minato' か 'chuo' のときに使う。無いときは世田谷区。
+区を足すとき：procs_<区> と OFFICE/PLACE の1行、money() の一覧、ios_web.py の LINKS を足す。"""
 import re, json, sys
 sys.path.insert(0, '/home/claude/bpi-site/web')
-import ward_minato as M, hospitals_minato as H
+import ward_minato as M, hospitals_minato as H, ward_chuo as CH, hospitals_chuo as HCH
 
 def one(x, a, b):
     assert x.count(a) == 1, (x.count(a), a[:90])
@@ -56,52 +58,106 @@ def procs(myna):
     dict(id='m1', ph=1, n='ちぃばすの無料乗車券', where=HF, who=ME, due='母子健康手帳を受け取ったら', w='母子健康手帳を持って行くと、その場で発行される。ちぃばすとお台場レインボーバスが無料。一緒に乗る家族も1人まで無料。', ol=0, ai=1, aiText='妊娠届と同じ日に済ませられるよう、お知らせします。', steps=['母子健康手帳を持って、総合支所の区民課 保健福祉係か台場分室へ', 'その場で乗車券を受け取る'], need=['母子健康手帳'], ref=r('コミュニティバス乗車券発行', '/kodomokyufu/kenko/ninshin/community-bus.html')),
     ]
 
+CC = 'https://www.city.chuo.lg.jp'
+rc = lambda l, u: [dict(l='中央区 ' + l, u=CC + u)]
+def procs_chuo(myna):
+    SH, SA = '/a0031/kosodate/shussan/shussanshien/', '/a0020/kosodate/shussan/shussanshien/'
+    KU = '区役所6階か、日本橋・月島・晴海の特別出張所'
+    stop = 'マイナポータルの電子申請は停止中です（2026年12月21日の区の案内）。窓口か郵送で。' if myna else ''
+    kn = [dict(l='中央区 出生届・児童手当・医療証（BPIのガイド）', u='https://bpi.genomix.co.jp/tokyo/chuo')]
+    return {
+    'p1': dict(where='区役所、保健所・保健センター、特別出張所', who=ME, due='早めに', w='区内のどの窓口でも出せる。夫が代わりに出すときも、妻が自分で書いた委任状が必要。母子健康手帳と、健診の受診票を受け取る。タクシー利用券も同じ日に申請できる。',
+        ol=0, ai=1, aiText='夫が代わりに出すときの持ち物を一覧にし、窓口の場所と受付時間を調べます。', steps=['妻に委任状を書いてもらう', '妻のマイナンバーがわかるもの・病院の診察券と、夫の本人確認書類を用意', '近い窓口へ行き、母子健康手帳と受診票を受け取る'],
+        need=['妻が自分で書いた委任状', '妻のマイナンバーカードなど', '病院の診察券', '夫の本人確認書類'], ref=rc('妊娠届・母子健康手帳の交付', '/a0031/kosodate/shussan/tetyokohu.html')),
+    's1': dict(n='妊婦面談', where='〈窓口〉またはオンライン', who=PT, due='妊娠15週から', w='保健師などの専門職と話す面談。予約制で、妊娠15週以降がすすめられている。終わると、妊婦支援給付金（1回目5万円）の案内を受け取れる。',
+        ol=0, ai=2, aiText='面談で聞くことをメモにまとめ、予約の手順を案内します。', steps=['「ちゅうおう子育てナビ」のアプリから予約', 'オンラインを希望するときは、先に担当の窓口へ電話', '面談を受け、給付金の案内を受け取る'], need=['母子健康手帳'], ref=rc('妊婦等包括相談支援事業', SH + 'ninpunotamenoshienkyufu.html')),
+    'p2': dict(where='中央区', who=PT, due='妊婦面談のあと', w='妊婦1人につき5万円。妊婦面談で受け取る案内から電子申請する。申請できるのも、振込先にできるのも妻本人だけ。毎月末で締め切り、申請した月の2か月後の24日が振込の目安。コールセンター 050-3821-1200。',
+        steps=['妊婦面談で案内を受け取る', '電子申請をする（わからない時は 050-3821-1200）', '振込を確認する'], need=['〈パートナー〉の本人確認書類', '〈パートナー〉名義の口座'], ref=rc('妊婦のための支援給付', SH + 'ninpunotamenoshienkyufu.html')),
+    's2': dict(n='パパママ教室（土曜）', where='保健所・保健センター（回によって違う）', who=BOTH, due='開催の約2か月前に申込', w='初めて出産する区民の夫婦が対象。開催日に妊娠20〜35週で、1家庭1回。午前（9時30分〜12時）か午後（13時30分〜16時）。各回26組ほどで、多いときは抽選。',
+        ol=1, ai=2, aiText='予定日が合う回と申込みの期間を調べ、申込みの画面を開いて、送信の直前で止めます。', steps=['区の年間予定で、予定日が合う回を探す', '申込期間（3週間ほど）に、区の電子申請で申し込む', '期間を過ぎたら、空きがあるか担当の窓口に電話で聞く'], need=['母子健康手帳'], ref=rc('パパママ教室（土曜日開催）', '/a0031/kosodate/shussan/pre-mama/papamama.html')),
+    's3': dict(n='産後ケアの申請', where='中央区（電子申請）', who=BOTH, due='使う日の14日前まで', w='退院後に、泊まりや日帰りで休める区の事業。区に申請して電子クーポンを受け取り、そのあと施設に自分で予約する。退院してすぐ使いたいなら、予定日の2週間前までに申請しておく。',
+        ol=2, ai=2, aiText='出産する病院と赤ちゃんの月齢から使える施設を選び、申請の入力内容を下書きします。', steps=['行きたい施設と対象の月齢を確認', '使いたい日の14日前までに電子申請', 'クーポンが届いたら、施設に予約'], need=['母子健康手帳', '〈パートナー〉の本人確認書類'], ref=rc('産後ケア事業', SH + 'user_fkensu_time_20170323.html')),
+    's4': dict(n='産前・産後の歯科健診（無料）', where='区内の協力歯科医院', who=PT, due='安定期に', w='妊娠中に1回、産後1年未満に1回、無料で受けられる。歯科医院に直接予約する。', ol=1, ai=1, aiText='協力歯科医院を調べて、候補を出します。', steps=['区のページで協力歯科医院を探す', '電話で予約', '受診票と母子健康手帳を持って受診'], need=['受診票', '母子健康手帳'], ref=rc('産前・産後歯科健康診査', '/a0031/kosodate/shussan/kenshin/sanzensango.html')),
+    's5': dict(n='ファミリー・サポート・センターに登録', where='中央区社会福祉協議会（八丁堀4-1-5）', who=ME, due='預けたい日の2週間前まで', w='地域の会員に、送り迎えや短時間の預かりを頼める仕組み。生後57日から小学6年生まで。平日の7〜20時は1時間800円、それ以外は1,000円。電話 03-3206-0120。',
+        steps=['電話（03-3206-0120）で登録の日を予約', '窓口で登録と説明を受ける', '手伝ってくれる会員と顔合わせ'], ref=[dict(l='中央区社会福祉協議会 ファミリー・サポート・センター', u='https://www.shakyo-chuo-city.jp/jigyo/family_s')]),
+    'a1': dict(where='区役所の戸籍係か、日本橋・月島・晴海の特別出張所', w='生まれた日を含めて14日以内。出生証明書（病院が記入）と母子健康手帳を持参。父として署名し、そのまま窓口に出せる。水曜は19時まで、区役所の本庁舎は日曜も開いている（第3土曜の翌日と年末年始を除く）。',
+        steps=['病院で出生証明書つきの出生届を受け取る', '名前を決めて記入（届出人は父か母）', '生まれた日を含め14日以内に、区役所か特別出張所へ', '同じ日に、児童手当・子ども医療証・誕生祝品も申請する'], ref=kn),
+    'a2': dict(where='区役所か特別出張所', w='出生届と一緒に申請すれば赤ちゃんの来庁は不要で、手数料は無料。1歳未満は顔写真なしのカード。', ref=[]),
+    'a4': dict(where=KU, w='出生日の翌日から15日以内。生計の中心になっているほうが申請する（公務員は勤務先へ）。遅れると、その分の手当を受け取れない。' + stop, steps=['認定請求書を記入', '区役所6階か特別出張所へ、または郵送', '出生日の翌日から15日以内に提出'], ref=kn),
+    'a5': dict(n='子ども医療証の申請', where=KU, due='出生届と一緒に', ol=1, ai=2, w='赤ちゃんの医療費の自己負担を助成。所得の制限はない。赤ちゃんの健康保険がわかるものか、マイナンバーカードが必要。' + stop, aiText='申請書の記入内容を下書きします。', steps=['赤ちゃんの健康保険の手続きをする', '申請書を記入し、区役所6階か特別出張所へ', '医療証を受け取る'], ref=kn),
+    'a6': dict(n='出生通知書を送る（赤ちゃん訪問の申込み）', where='〈窓口〉（郵送か電子申請）', who=ME, due='退院したら早めに', ol=0, ai=1, w='出生届とは別に申し込みが必要。助産師などが自宅に来て、体重をはかり、相談に乗ってくれる。生後4か月までが対象で、連絡が来るまで10日から2週間ほど。妊婦支援給付金（2回目）の案内も、このとき受け取れる。', aiText='退院の時期に合わせて、投函をお知らせします。', steps=['はがき（出生通知書）を記入するか、電子申請をする', '担当の窓口へ送る', '訪問日の連絡を待つ'], ref=rc('新生児訪問（赤ちゃん訪問）', SH + 'homonsido.html')),
+    'a7': dict(w='中央区では、生後28日から41日までに受けた1か月児健診に、6,000円まで助成がある。健診でOKが出たら沐浴を卒業して大人と同じお風呂へ。', ref=rc('里帰り出産等に伴う妊産婦健康診査等の費用助成', '/a0031/kosodate/shussan/josei/ninpukennshin.html')),
+    's8': dict(where='中央区', due='赤ちゃん訪問のあと', w='妊娠した子の数×5万円。赤ちゃん訪問のときに受け取る案内から電子申請する。申請できるのは妻本人。コールセンター 050-3821-1200。', ref=rc('妊婦のための支援給付', SH + 'ninpunotamenoshienkyufu.html')),
+    'a9': dict(n='誕生祝品（5万円分の買物券）', where=KU, who=ME, due='1歳になる前日まで', w='区内のお店で使える買物・食事券。通常の3万円分に、いまは2万円分が上乗せされている。生まれた日に保護者と赤ちゃんの住所が中央区にあることが条件。2027年1〜3月に郵送で申請すると、券が届くのは7月になる。子育て給付係 03-3546-5350。' + stop,
+        ol=0, ai=1, aiText='申請の時期ごとに、券の期限と受け取り方を整理します。', steps=['申請書を記入（出生届と同じ日に出せる）', '区役所6階か特別出張所へ、または郵送', '期限を確かめて、対象のお店で使う'], need=['申請書', '夫の本人確認書類'], ref=rc('新生児誕生祝品', SA + 'kaimonokenn.html')),
+    's9': dict(where='助産院・病院など（クーポンで予約した施設）', due='産後（施設で違う）', w='泊まりは1泊7,500〜8,500円が中心で合計6日まで。日帰り（1回3,500〜7,500円）と訪問（1回1,600〜2,000円）は合わせて5回まで。住民税が課税される世帯の料金。施設によって、使える月齢と、出産した病院に限るかどうかが違う。', ref=rc('産後ケア事業', SH + 'user_fkensu_time_20170323.html')),
+    's10': dict(n='ベビーシッター利用支援', where='中央区', w='都の認定事業者のシッターを使うと、7〜22時は1時間2,500円まで補助。子ども1人あたり年144時間、月20時間まで。予約のときに「都の制度を使う」と伝える。申請は毎月締切があり、オンラインでは出せない。', ref=rc('ベビーシッター利用支援事業', '/a0025/kosodate/kosodate/shien/azukeru/babysr8.html')),
+    's11': dict(n='産婦健康診査（1回5,000円まで、2回）', due='産後2週間ごろと1か月ごろ', w='産後2か月以内の健診に、1回5,000円まで助成。', ref=rc('産婦健康診査', '/a0031/kosodate/shussan/kenshin/sanpukenshin.html')),
+    's12': dict(where='中央区', w='都の制度により、認可保育所等の0〜2歳児クラスは、課税世帯の第1子も保育料が無料。2027年4月入園の2回目の受付は、2027年2月1日から12日まで。', ref=[dict(l='BPI 中央区ガイド', u='https://bpi.genomix.co.jp/tokyo/chuo')]),
+    's13': dict(ph=1, n='育児支援ヘルパーに登録', where='子ども家庭支援センター「きらら中央」（明石町12-1）', who=ME, due='使う日の10日前までに', w='家事と育児を手伝うヘルパー。妊娠中から産後6か月まで、1回2〜3時間を合計15回。料金は世帯の所得で0円、2時間2,000円、5,000円の3段階。初回は平日だけ。電話 03-3542-6321。',
+        ol=2, ai=2, aiText='事業者の候補と、当日に頼むことのメモを作ります。', steps=['利用登録申請書を窓口か郵送で出す', '登録カードが届いたら（7〜10日）、事業者に予約', '予約は利用日の3日前の18時まで（土日祝を除く）'], need=['利用登録申請書（保護者全員の署名）', '母子健康手帳'], ref=rc('育児支援ヘルパー', '/a0025/kosodate/shussan/shussanshien/ikujisien.html')),
+    'w5': dict(where='区役所4階 保険年金課'),
+    'w4': dict(where='区役所4階 保険年金課'),
+    }, [
+    dict(id='c1', ph=1, n='タクシー利用券（1万2千円分）', where='区役所6階、特別出張所、保健所・保健センター', who=ME, due='出産の前日まで', w='健診や陣痛のときに使える券。同居の夫なら、委任状なしで申請できる。窓口なら原則その場で受け取れる。生まれたあとは申請できない。双子などは2万4千円分。' + stop, ol=0, ai=1, aiText='妊娠届と同じ日に済ませられるよう、お知らせします。', steps=['母子健康手帳と本人確認書類を持って窓口へ', 'その場で利用券を受け取る', '母子健康手帳と一緒にしまう'], need=['母子健康手帳', '夫の本人確認書類'], ref=rc('出産支援祝品（タクシー利用券）', SA + 'taxi.html')),
+    dict(id='c2', ph=1, n='江戸バスの無料乗車券', where='区役所6階、保健所・保健センター', who=ME, due='母子健康手帳を受け取ったら', w='予定日の2年後の月末まで、江戸バスが無料。1枚で1人が使える。生まれたあとは、父親が1人で乗るときにも使える。特別出張所では受け取れない。', ol=0, ai=1, aiText='妊娠届と同じ日に済ませられるよう、お知らせします。', steps=['本人確認書類を持って窓口へ', 'その場で乗車券を受け取る'], need=['母子健康手帳', '夫の本人確認書類'], ref=rc('妊産婦用江戸バス無料乗車券', SA + 'edobusfreepass.html')),
+    ]
+
+# 区ごとの名前、窓口、病院、文言（世田谷区は元の原稿を使う）
+WARDS2 = {'minato': dict(n='港区', d='shiba', P=procs, M=M, H=H, pre='mn', off=lambda o: o['n'] + '地区総合支所'),
+          'chuo': dict(n='中央区', d='kyobashi', P=procs_chuo, M=CH, H=HCH, pre='ch', off=lambda o: o['place'].replace(' 健康推進課', ''))}
+TOWNS = lambda W: [[t, k] for k, o in W['M'].OFFICES.items() for t in o['towns'].split('、')]
+NM = {'setagaya': '世田谷区', **{k: W['n'] for k, W in WARDS2.items()}}
+
 # 両区とも：妊婦のRSウイルス予防接種（2026年4月から）
 RS = dict(id='r1', ph=1, n='RSウイルスの予防接種（妻・無料）', where='実施医療機関', who=PT, due='28〜36週', ol=0, ai=1, aiText='28週の前に、予約をお知らせします。', steps=['区から予診票が届く', '28週までに病院を予約', '接種する（1回の妊娠につき1回）'], need=['予診票', '母子健康手帳'])
 RSW = {'setagaya': ('妊娠28週0日から36週6日までが対象。区内に住民登録があれば無料。予診票は、20週を過ぎたころに郵送される。届かないときは区へ。', [dict(l='BPI 夫婦の予防接種（世田谷区）', u='https://bpi.genomix.co.jp/tokyo/setagaya/yobo-sesshu')]),
-       'minato': ('妊娠28週0日から36週6日までが対象。区内に住民登録があれば無料。予診票は、みなと保健所から順に郵送される。届かないときは 03-6400-0094。', r('RSウイルス感染症定期予防接種', '/hokenyobou/yobousessyu/rs.html'))}
+       'minato': ('妊娠28週0日から36週6日までが対象。区内に住民登録があれば無料。予診票は、みなと保健所から順に郵送される。届かないときは 03-6400-0094。', r('RSウイルス感染症定期予防接種', '/hokenyobou/yobousessyu/rs.html')),
+       'chuo': ('妊娠28週0日から36週6日までが対象。区内に住民登録があれば無料。予診票は、妊娠届を出したあと1か月以内に届く。なくしたときは、保健所などの窓口で再発行してもらえる。', [dict(l='BPI 夫婦の予防接種（中央区）', u='https://bpi.genomix.co.jp/tokyo/chuo/yobo-sesshu')])}
 
 def script(js, myna):
-    ov, add = procs(myna)
-    towns = [[t, k] for k, o in M.OFFICES.items() for t in o['towns'].split('、')]
-    off = {k: dict(n=o['n'] + '地区総合支所', tel=o['tel']) for k, o in M.OFFICES.items()}
-    hosps = [dict(id='mn%d' % h['navi'], n=h['name'], sh=h['name'], a=h['addr'].replace('東京都港区', '')) for h in H.HOSPITALS] + [dict(id='other', n='その他の病院（区外など）', sh='病院', a='')]
+    PP = {k: W['P'](myna) for k, W in WARDS2.items()}
+    ov = {k: v[0] for k, v in PP.items()}; add = {k: v[1] for k, v in PP.items()}
+    towns = {k: TOWNS(W) for k, W in WARDS2.items()}
+    off = {k: {o: dict(n=W['off'](x), tel=x['tel']) for o, x in W['M'].OFFICES.items()} for k, W in WARDS2.items()}
+    hosps = {k: [dict(id=W['pre'] + str(h['navi']), n=h['name'], sh=h['name'], a=h['addr'].replace('東京都' + W['n'], '').replace('東京都', '')) for h in W['H'].HOSPITALS] + [dict(id='other', n='その他の病院（区外など）', sh='病院', a='')] for k, W in WARDS2.items()}
+    dflt = {'setagaya': '経堂', **{k: v[0][0] for k, v in towns.items()}}
     rs = {k: {**RS, 'w': w, 'ref': rf} for k, (w, rf) in RSW.items()}
-    js = one(js, '  localize(P,items0,procs0){', '''  ward(){const p=this.state&&this.state.prof;return p&&p.ward==='minato'?'minato':'setagaya';}
+    js = one(js, '  localize(P,items0,procs0){', '''  ward(){const p=this.state&&this.state.prof;return p&&%s[p.ward]?p.ward:'setagaya';}
   wardProcs(list){const WD=this.ward(),o=%s,a=%s,rs=%s;
-    if(WD!=='minato')return list.concat([rs.setagaya]);
-    return list.map(x=>o[x.id]?{...x,...o[x.id]}:x).concat(a,[rs.minato]);}
+    if(!o[WD])return list.concat([rs.setagaya]);
+    return list.map(x=>o[WD][x.id]?{...x,...o[WD][x.id]}:x).concat(a[WD],[rs[WD]]);}
   localize(P,items0,procs00){
-    const WD=this.ward(),procs0=this.wardProcs(procs00),MO=%s;''' % (J(ov), J(add), J(rs), J(off)))
-    js = one(js, "const office=OF[P.office||town[1]]||OF.setagaya;", "const office=WD==='minato'?(MO[P.office]||MO[town[1]]||MO.shiba):(OF[P.office]||OF[town[1]]||OF.setagaya);")
+    const WD=this.ward(),procs0=this.wardProcs(procs00),MO=%s[WD]||null;''' % (J(NM), J(ov), J(add), J(rs), J(off)))
+    js = one(js, "const office=OF[P.office||town[1]]||OF.setagaya;", "const office=MO?(MO[P.office]||MO[town[1]]||Object.values(MO)[0]):(OF[P.office]||OF[town[1]]||OF.setagaya);")
     js = one(js, "||['経堂','setagaya'];", "||this.towns()[0];")
     js = one(js, "find(h=>h.id===P.hosp)||this.hosps()[0];", "find(h=>h.id===P.hosp)||this.hosps().slice(-1)[0];")
     js = one(js, "let y=x.split('〈本人〉さん')", "let y=x.split('〈窓口〉').join(office.n).split('〈本人〉さん')")
     # 会社員・自営業で足される手続きも、区ごとの窓口に合わせる
-    js = one(js, "return {items:items0.map(subAll),procs:procs.map(subAll)", "if(WD==='minato'){const wo=%s;procs=procs.map(x=>wo[x.id]?{...x,...wo[x.id]}:x);}\n    return {items:items0.map(subAll),procs:procs.map(subAll)" % J({k: ov[k] for k in ('w4', 'w5')}))
-    js = one(js, "  towns(){", "  towns(){if(this.ward()==='minato')return %s;" % J(towns))
-    js = one(js, "  hosps(){", "  hosps(){if(this.ward()==='minato')return %s;" % J(hosps))
+    js = one(js, "return {items:items0.map(subAll),procs:procs.map(subAll)", "if(MO){const wo=%s[WD];procs=procs.map(x=>wo[x.id]?{...x,...wo[x.id]}:x);}\n    return {items:items0.map(subAll),procs:procs.map(subAll)" % J({w: {k: ov[w][k] for k in ('w4', 'w5')} for w in ov}))
+    js = one(js, "  towns(){", "  towns(){const wt=%s[this.ward()];if(wt)return wt;" % J(towns))
+    js = one(js, "  hosps(){", "  hosps(){const wh=%s[this.ward()];if(wh)return wh;" % J(hosps))
     # 世田谷区の会員向けの読み替えは、世田谷区だけに
-    js = one(js, "const procs=s.ownerData===false?L.procs.filter(x=>['p3','p4','p5'].indexOf(x.id)<0).map(x=>x.id==='s1'", "const WD=this.ward(),WN=WD==='minato'?'港区':'世田谷区';\n    const procs=s.ownerData===false?L.procs.filter(x=>['p3','p4','p5'].indexOf(x.id)<0).map(x=>WD==='minato'&&x.id!=='p12'?x:x.id==='s1'")
+    js = one(js, "const procs=s.ownerData===false?L.procs.filter(x=>['p3','p4','p5'].indexOf(x.id)<0).map(x=>x.id==='s1'", "const WD=this.ward(),WN=%s[WD],MN=WD!=='setagaya';\n    const procs=s.ownerData===false?L.procs.filter(x=>['p3','p4','p5'].indexOf(x.id)<0).map(x=>MN&&x.id!=='p12'?x:x.id==='s1'" % J(NM))
     # 持ち主の予定日に合わせた古い書き方を、だれにでも合う書き方に
     js = one(js, "due:'4月ごろ'", "due:'妊娠8か月ごろ'")
     js = one(js, "due:'6月中'", "due:'休業に入る前に'")
     js = one(js, "due:'2月の健診'", "due:'20週・30週ごろ'")
     js = one(js, '20週（2月中旬）と30週（4月下旬）ごろ', '20週と30週ごろ')
     js = one(js, '（令和8年度生まれは10万円相当。7月生まれ＝令和9年度分の内容は未発表）', '（2027年3月31日までに生まれた場合は、赤ちゃんファースト＋と合わせて13万円分。それより後の内容は未発表）')
-    js = one(js, "・世田谷区・成育・加入している健康保険の公式サイト", "・'+(this.ward()==='minato'?'港区':'世田谷区')+'・病院・加入している健康保険の公式サイト")
+    js = one(js, "・世田谷区・成育・加入している健康保険の公式サイト", "・'+(%s[this.ward()])+'・病院・加入している健康保険の公式サイト" % J(NM))
     js = one(js, "'・住まい：東京都世田谷区'+", "'・住まい：東京都'+WN+")
     js = one(js, "'世田谷区内の病院（名前は伏せています）'", "WN+'に住む人が選んだ病院（名前は伏せています）'")
     js = one(js, "（世田谷区の手続き、成育の健診、会社への申出）", "（'+WN+'の手続き、病院の健診、会社への申出）")
     js = one(js, "4. 世田谷区の子育て支援", "4. '+WN+'の子育て支援")
-    js = one(js, "wk<16?(OWN?", "wk<16?(WD==='minato'?'安定期に入ったら、プレママ面談を予約しましょう。商品券と給付金の入口になります。':OWN?")
-    js = one(js, "const rItemsAll=[", "const LG=WD==='minato'?'両親学級（土曜）':'両親学級（20〜35週）';const rItemsAll=[")
+    js = one(js, "wk<16?(OWN?", "wk<16?(WD==='minato'?'安定期に入ったら、プレママ面談を予約しましょう。商品券と給付金の入口になります。':WD==='chuo'?'15週を過ぎたら、妊婦面談を予約しましょう。給付金5万円の案内を受け取れます。':OWN?")
+    js = one(js, "const rItemsAll=[", "const LG=WD==='minato'?'両親学級（土曜）':WD==='chuo'?'パパママ教室（土曜）':'両親学級（20〜35週）';const rItemsAll=[")
     js = one(js, "[3,RD(1,1),RD(2,27),'両親学級（20〜35週）']", "[3,WD==='minato'?RD(3,1):RD(1,1),WD==='minato'?RD(4,28):RD(2,27),LG]")
     m = re.search(r"'両親学級（20〜35週）':('申込は[^']*')", js)
-    js = js.replace(m.group(0), "[LG]:WD==='minato'?'申込みは前の月の1〜20日で、先着順。予定日の月の3か月前から参加でき、夫1人でもよい。':" + m.group(1))
+    js = js.replace(m.group(0), "[LG]:WD==='minato'?'申込みは前の月の1〜20日で、先着順。予定日の月の3か月前から参加でき、夫1人でもよい。':WD==='chuo'?'開催の約2か月前に、3週間ほどの受付期間がある。初めての出産が対象で、多いときは抽選。':" + m.group(1))
     js = one(js, "{'両親学級（20〜35週）':[", "{[LG]:[")
-    js = one(js, "'区の出産費助成5万円、都の", "WD==='minato'?'港区の出産費用の助成（最大31万円）、都の無痛分娩費用助成（最大10万円）、妊婦支援給付金2回目など。':'区の出産費助成5万円、都の")
-    js = one(js, "/世田谷|区役所/.test(w)", "/世田谷|港区|総合支所|保健所|区役所/.test(w)")
+    js = one(js, "'区の出産費助成5万円、都の", "WD==='minato'?'港区の出産費用の助成（最大31万円）、都の無痛分娩費用助成（最大10万円）、妊婦支援給付金2回目など。':WD==='chuo'?'中央区の誕生祝品（5万円分の買物券）、都の無痛分娩費用助成（最大10万円）、妊婦支援給付金2回目など。':'区の出産費助成5万円、都の")
+    js = one(js, "/世田谷|区役所/.test(w)", "/世田谷|港区|中央区|特別出張所|保健センター|総合支所|保健所|区役所/.test(w)")
     # 成育だけの持ち物の説明を、ほかの病院の会員には出さない
     io = {'docs': dict(w='入院の手続きで使う。必要な書類は病院の入院案内で確認し、母子手帳ケースにまとめて、34週までに玄関近くへ。', ref=[]),
           'deposit': dict(n='入院の預り金（必要な病院だけ）', q='金額は病院に確認', w='預り金の有無と金額、現金かカードか、払う時期は病院によって違う。入院案内か分娩予約のときに確認しておく。', ref=[]),
@@ -111,10 +167,10 @@ def script(js, myna):
     js = one(js, '（7月なら薄手のガーゼ）', '（暑い時期なら薄手のガーゼ）')
     js = one(js, '7月生まれなので肌着1枚＋薄手の服で十分。', '暑い時期は肌着1枚＋薄手の服で十分。寒い時期は短肌着にコンビ肌着を重ねる。')
     # 設定
-    js = one(js, "const OFN={", "const MOFN=%s;const OFN=WD==='minato'?MOFN:{" % J({k: v['n'] for k, v in off.items()}))
-    js = one(js, "on:{name:e=>up({name:e.target.value}),", "on:{ward:e=>set({prof:{...P,ward:e.target.value,town:e.target.value==='minato'?%s:'経堂',office:'',hosp:'other'}}),name:e=>up({name:e.target.value})," % J(towns[0][0]))
-    js = one(js, "towns:opt(this.towns()", "wards:opt([['setagaya','世田谷区'],['minato','港区']],WD),towns:opt(this.towns()")
-    js = one(js, "officeNote:LOC.office.n+' 健康づくり課（ネウボラ面接・母子手帳など）'", "officeNote:LOC.office.n+(WD==='minato'?' 区民課 保健福祉係（妊娠届・児童手当・出産費用の助成など）':' 健康づくり課（ネウボラ面接・母子手帳など）')")
+    js = one(js, "const OFN={", "const MOFN=%s[WD];const OFN=MOFN||{" % J({w: {k: v['n'] for k, v in o.items()} for w, o in off.items()}))
+    js = one(js, "on:{name:e=>up({name:e.target.value}),", "on:{ward:e=>set({prof:{...P,ward:e.target.value,town:%s[e.target.value],office:'',hosp:'other'}}),name:e=>up({name:e.target.value})," % J(dflt))
+    js = one(js, "towns:opt(this.towns()", "wards:opt(%s,WD),towns:opt(this.towns()" % J(list(map(list, NM.items()))))
+    js = one(js, "officeNote:LOC.office.n+' 健康づくり課（ネウボラ面接・母子手帳など）'", "officeNote:LOC.office.n+(WD==='minato'?' 区民課 保健福祉係（妊娠届・児童手当・出産費用の助成など）':WD==='chuo'?'（妊婦面談・健診・赤ちゃん訪問の担当）':' 健康づくり課（ネウボラ面接・母子手帳など）')")
     js = one(js, "{k:'区の窓口',v:LOC.office.n}", "{k:'お住まいの区',v:WN},{k:'区の窓口',v:LOC.office.n}")
     js = one(js, "name:'山田 太郎',", "ward:'setagaya',name:'山田 太郎',")
     return js
@@ -142,12 +198,15 @@ def money(tpl, js):
     mr = "[{n:'妊婦支援給付金',s:'国の給付・区へ申請・現金',v:'5万＋5万'},{n:'赤ちゃんファースト',s:'都・ギフト',v:mnBaby},{n:'子ども商品券',s:'区・プレママ面談のあと',v:'1万円分'},{n:'018サポート',s:'都・0〜18歳',v:'月5,000円'},{n:'出産費用の助成',s:'区・条件あり。合計には入れていません',v:'最大31万'},{n:'無痛分娩費用助成',s:'都・受ける人だけ',v:'最大10万'}]"
     mt = [('総合支所の区民課', None), ('プレママ面談・両親学級（みなと保健所）', '03-6400-0084'), ('妊婦支援給付金', '03-6722-0310'), ('出産費用の助成（子ども給付係）', '03-3578-2433'), ('無痛分娩助成（都）', '0120-620-620'), ('ベビーシッター補助', '0120-505-323')]
     mts = '[' + ','.join("{n:LOC.office.n+' 区民課',t:LOC.office.tel,h:'tel:'+LOC.office.tel.replace(/-/g,'')}" if t is None else J(dict(n=n, t=t, h='tel:' + t.replace('-', ''))) for n, t in mt) + ']'
+    cr = "[{n:'妊婦支援給付金',s:'国の給付・区へ申請・現金',v:'5万＋5万'},{n:'赤ちゃんファースト',s:'都・ギフト',v:mnBaby},{n:'誕生祝品',s:'区・区内で使える買物券',v:'5万円分'},{n:'タクシー利用券',s:'区・出産の前日まで',v:'1.2万円分'},{n:'018サポート',s:'都・0〜18歳',v:'月5,000円'},{n:'無痛分娩費用助成',s:'都・受ける人だけ',v:'最大10万'}]"
+    ct = [('', None), ('児童手当・医療証・誕生祝品（子育て給付係）', '03-3546-5350'), ('妊婦支援給付金', '050-3821-1200'), ('ヘルパー・一時預かり（きらら中央）', '03-3542-6321'), ('無痛分娩助成（都）', '0120-620-620')]
+    cts = '[' + ','.join("{n:LOC.office.n,t:LOC.office.tel,h:'tel:'+LOC.office.tel.replace(/-/g,'')}" if t is None else J(dict(n=n, t=t, h='tel:' + t.replace('-', ''))) for n, t in ct) + ']'
     # build_web.py が入れた世田谷区の合計を、区ごとに
     i = js.index('mnTotal:'); j = js.index("isHome:s.tab==='home',", i)
     old = js[i:j]; assert old.count("'2027-03-31'") == 3, old
-    new = ("...(()=>{const lt=!!(P.edd&&P.edd>'2027-03-31'),mnBaby=lt?'2027年4月以降は未発表':'10万＋3万円分',mn=WD==='minato',te=%s;te[0]=mn?null:{n:LOC.office.n+' 健康づくり課',t:LOC.office.tel,h:'tel:'+LOC.office.tel.replace(/-/g,'')};"
-           "return {wardN:WN,mnBaby,mnTotal:mn?(lt?11:24):(lt?16:29),mnKind:mn?(lt?'現金10万円と商品券1万円分':'現金10万円とギフトなど14万円分'):(lt?'現金15万円とギフト1万円分':'現金15万円とギフトなど14万円分'),"
-           "mnExtra:mn?'これとは別に、条件を満たすと、港区の出産費用の助成（最大31万円）を受け取れます。':'',mnRows:mn?%s:%s,mnTels:mn?%s:te};})()," % (J(st), mr, sr, mts))
+    new = ("...(()=>{const lt=!!(P.edd&&P.edd>'2027-03-31'),mnBaby=lt?'2027年4月以降は未発表':'10万＋3万円分',mn=WD==='minato',ch=WD==='chuo',te=%s;te[0]=MN?null:{n:LOC.office.n+' 健康づくり課',t:LOC.office.tel,h:'tel:'+LOC.office.tel.replace(/-/g,'')};"
+           "return {wardN:WN,mnBaby,mnTotal:ch?(lt?16:29):mn?(lt?11:24):(lt?16:29),mnKind:ch?(lt?'現金10万円と買物券・タクシー券6.2万円分':'現金10万円とギフトなど19.2万円分'):mn?(lt?'現金10万円と商品券1万円分':'現金10万円とギフトなど14万円分'):(lt?'現金15万円とギフト1万円分':'現金15万円とギフトなど14万円分'),"
+           "mnExtra:mn?'これとは別に、条件を満たすと、港区の出産費用の助成（最大31万円）を受け取れます。':'',mnRows:ch?%s:mn?%s:%s,mnTels:ch?%s:mn?%s:te};})()," % (J(st), cr, mr, sr, cts, mts))
     return tpl, js[:i] + new + js[j:]
 
 def template(t):
@@ -155,13 +214,13 @@ def template(t):
     t = one(t, 'https://claude.ai/artifact/XfNVynMT1yCTi7gNTgvUP5', 'https://bpi.genomix.co.jp/junbihin')
     t = one(t, '入院バッグ全47品目のマスターはこちら', '出産準備品リストを見る')
     assert 'claude.ai/artifact' not in t
-    t = one(t, '区の窓口と、病院ごとの手続きに切り替わります。いまは世田谷区に対応しています。', '区の制度・窓口と、病院ごとの手続きに切り替わります。いまは世田谷区と港区に対応しています。')
+    t = one(t, '区の窓口と、病院ごとの手続きに切り替わります。いまは世田谷区に対応しています。', '区の制度・窓口と、病院ごとの手続きに切り替わります。いまは世田谷区・港区・中央区に対応しています。')
     i = t.index('<label style="display:block;font-size:15px;font-weight:600;margin-top:20px">町名（世田谷区）'); j = t.index('</label>', i) + 8
     lab = t[i:j]
     t = t[:i] + lab.replace('町名（世田谷区）', 'お住まいの区').replace('{{set.on.town}}', '{{set.on.ward}}').replace('{{set.towns}}', '{{set.wards}}') + lab.replace('町名（世田谷区）', '町名') + t[j:]
     i = t.index('<div style="display:flex;align-items:center;min-height:50px;font-size:16px;border-top:1px solid #ECECE7"><span style="flex:1">区</span>'); j = t.index('</div>', i) + 6
     k = t.index('<label', j); m = t.index('</label>', k) + 8; lab = t[k:m]; assert '{{set.on.town}}' in lab
     t = t[:i] + lab.replace('>町名', '>区', 1).replace('{{set.on.town}}', '{{set.on.ward}}').replace('{{set.towns}}', '{{set.wards}}') + t[j:]
-    t = one(t, '病院の一覧は、世田谷区内で分娩を扱う施設のうち国の「出産なび」などで確認できたものです。', '病院の一覧は、{{wardN}}内で分娩を扱う施設のうち国の「出産なび」などで確認できたものです。')
-    assert '世田谷' not in re.sub(r'世田谷区と港区', '', t), [t[max(0, m.start() - 60):m.end() + 40] for m in re.finditer('世田谷', t)]
+    t = one(t, '病院の一覧は、世田谷区内で分娩を扱う施設のうち国の「出産なび」などで確認できたものです。', '病院の一覧は、{{wardN}}で出産する方が選びやすい施設を、国の「出産なび」などで確認して載せています。')
+    assert '世田谷' not in re.sub(r'世田谷区・港区・中央区', '', t), [t[max(0, m.start() - 60):m.end() + 40] for m in re.finditer('世田谷', t)]
     return t

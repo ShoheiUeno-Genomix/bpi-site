@@ -92,7 +92,8 @@ def template(t):
 
 BASE = 'https://bpi.genomix.co.jp'
 LINKS = {'setagaya': [('世田谷区のガイド（制度・窓口）', '/tokyo/setagaya'), ('病院を地図でさがす', '/hospitals'), ('産後ケアの施設', '/tokyo/setagaya/sango-care'), ('一時預かり・シッター', '/tokyo/setagaya/sitter-azukari'), ('夜間・休日の診療', '/tokyo/setagaya/yakan-kyujitsu'), ('コラム', '/columns')],
-         'minato': [('港区のガイド（制度・窓口）', '/tokyo/minato'), ('病院を地図でさがす', '/tokyo/minato/hospitals'), ('出産費用の助成（最大31万円）', '/tokyo/minato/shussan-josei'), ('産後ケアの施設', '/tokyo/minato/sango-care'), ('一時預かり・シッター', '/tokyo/minato/sitter-azukari'), ('夜間・休日の診療', '/tokyo/minato/yakan-kyujitsu'), ('コラム', '/columns')]}
+         'minato': [('港区のガイド（制度・窓口）', '/tokyo/minato'), ('病院を地図でさがす', '/tokyo/minato/hospitals'), ('出産費用の助成（最大31万円）', '/tokyo/minato/shussan-josei'), ('産後ケアの施設', '/tokyo/minato/sango-care'), ('一時預かり・シッター', '/tokyo/minato/sitter-azukari'), ('夜間・休日の診療', '/tokyo/minato/yakan-kyujitsu'), ('コラム', '/columns')],
+         'chuo': [('中央区のガイド（制度・窓口）', '/tokyo/chuo'), ('聖路加と近くの病院をさがす', '/tokyo/chuo/hospitals'), ('タクシー券と江戸バス', '/tokyo/chuo/taxi-bus'), ('誕生祝品（5万円分）', '/tokyo/chuo/shussan-okane'), ('産後ケアの施設', '/tokyo/chuo/sango-care'), ('一時預かり・シッター', '/tokyo/chuo/sitter-azukari'), ('夜間・休日の診療', '/tokyo/chuo/yakan-kyujitsu'), ('コラム', '/columns')]}
 
 def script(js):
     js = one(js, '7月出産なのでダブルガーゼや綿100%。', '素材はダブルガーゼや綿100%。')
