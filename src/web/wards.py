@@ -49,7 +49,31 @@ minato = N(slug='minato', name='港区', hosp='tokyo/minato/hospitals.html', n=6
       'yakan-kyujitsu': '熱 発熱 救急 小児科 年末年始 #8000 病気 愛育病院', 'papa-hiroba': 'あっぴぃ 児童館 父親 遊び場 プラザ ポッケ Pokke 父親手帳', 'sitter-azukari': 'シッター 補助 子むすび 一時保育 あっぴぃ あい・ぽーと Pokke 保育', 'byoji-hoiku': '病気 熱 発熱 保育園 病後児', 'satogaeri': '実家 都外 帰省',
       'kyodai': '二人目 第二子 上の子 ショートステイ 緊急一時保育 乳児院 保育園 子どもタクシー', 'futago': 'ふたご 多胎 三つ子 ヘルパー タクシー', 'shibaura-konan': '芝浦 海岸 港南 台場 田町 品川 お台場 愛育病院 あいぷら', 'shirokane-takanawa': '白金 白金台 高輪 三田 泉岳寺 白金高輪 coco 魚籃坂',
       '@hub': '妊娠届 出生届 児童手当 プレママ 窓口 給付金 もらえるお金 母子手帳 商品券 両親学級 保育園', '@hosp': '産院 産婦人科 無痛分娩 個室 費用 愛育 山王 慈恵 虎の門 済生会 地図'})
-WARDS = [setagaya, minato]
+chuo = N(slug='chuo', name='中央区', hosp='tokyo/chuo/hospitals.html', n=9, near=True, img='img/h-chuo.webp', alt='川にかかる橋と、商店や高い建物が並ぶ町のイラスト',
+ catch='5万円分の誕生祝品と、1万2千円分のタクシー利用券。日曜も開いている、無料の子育てサロンがあります。',
+ GROUPS=[
+ ('妊娠中に', ['@hub', '@hosp', 'taxi-bus', 'shussan-okane', 'kenshin-josei', 'yobo-sesshu', 'satogaeri']),
+ ('生まれたら', ['sango-care', 'kaji-shien', 'yakan-kyujitsu', 'papa-hiroba']),
+ ('子どもを預ける', ['sitter-azukari', 'byoji-hoiku']),
+ ('2人目・双子', ['kyodai', 'futago']),
+ ('住んでいる街', ['tsukishima-harumi', 'nihonbashi-ginza'])],
+ NEXT={
+ 'shussan-okane': ['taxi-bus', 'kenshin-josei', '@hosp'], 'taxi-bus': ['shussan-okane', '@hosp', 'kenshin-josei'], 'kaji-shien': ['sango-care', 'sitter-azukari', 'futago'],
+ 'sango-care': ['kaji-shien', 'yakan-kyujitsu', 'papa-hiroba'], 'kenshin-josei': ['yobo-sesshu', 'satogaeri', 'shussan-okane'],
+ 'yobo-sesshu': ['kenshin-josei', 'satogaeri', '@hosp'], 'yakan-kyujitsu': ['byoji-hoiku', 'sango-care', 'papa-hiroba'],
+ 'papa-hiroba': ['tsukishima-harumi', 'nihonbashi-ginza', 'sitter-azukari'], 'sitter-azukari': ['kaji-shien', 'byoji-hoiku', 'kyodai'],
+ 'byoji-hoiku': ['sitter-azukari', 'yakan-kyujitsu', 'kyodai'], 'satogaeri': ['taxi-bus', 'kenshin-josei', 'yobo-sesshu'],
+ 'kyodai': ['sitter-azukari', 'kaji-shien', 'byoji-hoiku'], 'futago': ['kaji-shien', 'sango-care', 'sitter-azukari'],
+ 'tsukishima-harumi': ['@hosp', 'papa-hiroba', 'byoji-hoiku'], 'nihonbashi-ginza': ['@hosp', 'papa-hiroba', 'sango-care']},
+ ASK={'@hub': ('doc', 'いつ、どこに、何を出す？'), '@hosp': ('hosp', '聖路加と、近くの8施設を比べる'), 'shussan-okane': ('yen', '誕生祝品5万円分はどう受け取る？'), 'taxi-bus': ('pin', '1万2千円分の券はどこでもらえる？'), 'kenshin-josei': ('doc', '健診はいくらまで助成される？'), 'yobo-sesshu': ('shot', '夫婦で受けておく予防接種は？'), 'satogaeri': ('home', '実家で産むときの手続きは？'),
+       'sango-care': ('bed', '退院後、妻が休める場所は？'), 'kaji-shien': ('home', '家事を手伝ってもらうには？'), 'yakan-kyujitsu': ('phone', '夜や休日に、具合が悪くなったら？'), 'papa-hiroba': ('pair', '休みの日、赤ちゃんとどこへ行く？'),
+       'sitter-azukari': ('clock', '数時間だけ預けたいときは？'), 'byoji-hoiku': ('temp', '熱で保育園に行けない日は？'), 'kyodai': ('home', '入院中、上の子は誰がみる？'), 'futago': ('baby', '双子なら、何が使える？'),
+       'tsukishima-harumi': ('pin', '月島・勝どき・晴海の病院と窓口'), 'nihonbashi-ginza': ('pin', '日本橋・銀座・築地の病院と窓口')},
+ KW={'shussan-okane': '出産祝い金 誕生祝品 買物券 ハッピー買物券 5万円 給付金 助成金 もらえるお金 出産費用 一時金 赤ちゃんファースト', 'taxi-bus': 'タクシー券 利用券 江戸バス 無料 乗車券 陣痛 通院', 'kaji-shien': '家事 ヘルパー 料理 掃除 産前産後 虹のサービス', 'sango-care': 'さんごケア 宿泊 ショートステイ 日帰り 訪問 聖路加助産院 東峯サライ 母乳 クーポン', 'kenshin-josei': '補助 受診票 補助券 検査 超音波 エコー 1か月児健診 産婦健診 歯科', 'yobo-sesshu': 'ワクチン 風疹 風しん はしか 麻疹 RSウイルス',
+      'yakan-kyujitsu': '熱 発熱 救急 小児科 年末年始 #8000 病気 聖路加 準夜間 休日診療所', 'papa-hiroba': 'パパママ教室 両親学級 プレママ教室 沐浴 あかちゃん天国 児童館 父親 遊び場', 'sitter-azukari': 'シッター 補助 ファミサポ 一時保育 きらら中央 十思 保育 誰でも通園', 'byoji-hoiku': '病気 熱 発熱 保育園 病後児 聖路加ナーサリー ゆめみらい', 'satogaeri': '実家 都外 帰省',
+      'kyodai': '二人目 第二子 上の子 ショートステイ 緊急保育 乳児院 保育園', 'futago': 'ふたご 多胎 三つ子 ツインズクラブ ヘルパー タクシー', 'tsukishima-harumi': '月島 佃 勝どき 豊海町 晴海 晴海フラッグ 豊洲 トリトン', 'nihonbashi-ginza': '日本橋 人形町 浜町 馬喰町 小伝馬町 茅場町 八丁堀 新川 入船 湊 新富 築地 明石町 銀座 京橋 八重洲',
+      '@hub': '妊娠届 委任状 出生届 児童手当 妊婦面談 窓口 給付金 もらえるお金 母子手帳 両親学級 保育園 日曜開庁 国民年金 国民健康保険', '@hosp': '産院 産婦人科 無痛分娩 個室 費用 聖路加 三井記念 永寿 東峯 昭和 江東豊洲 慈恵 愛育 済生会 虎の門 地図'})
+WARDS = [setagaya, minato, chuo]
 def of(cur):
     """'minato/sango-care' のような名前から区を返す。区のページでなければ None"""
     return next((w for w in WARDS if cur and cur.split('/')[0] == w.slug), None)

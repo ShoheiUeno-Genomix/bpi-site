@@ -5,7 +5,7 @@ import hosp_sets
 D=None
 def use(slug):
     """どの区の病院を書き出すか"""
-    global D; D=hosp_sets.get(slug); globals().update({k:v for k,v in vars(D).items() if k!='C'})
+    global D; D=hosp_sets.get(slug); globals().update({'H1':None,'INTRO':None,'TITLE2':None,'QNOTE':''}); globals().update({k:v for k,v in vars(D).items() if k!='C'})
     return D
 E=html.escape
 def svg(p,c='ic'): return f'<svg class="{c}" viewBox="0 0 24 24" aria-hidden="true">{p}</svg>'
@@ -145,7 +145,7 @@ def leaflet_css():  # 地図の装飾はページに組み込む（公開直後�
     return re.sub(r'\s*([{};,:])\s*',r'\1',re.sub(r'\s+',' ',s)).replace(';}','}')
 def card(h):
     n=h['navi']; x=DETAIL[n]; hosp=h['kind'].startswith('病院'); has=HAS[n].split(); ct,pts=ABOUT[n]
-    town=h['addr'].replace('東京都'+NAME,'')
+    ku=re.match('東京都(.+?区)',h['addr'])[1]; town=h['addr'].replace('東京都'+ku,'')
     man=lambda s: float(s.replace('万円',''))
     lo,hi=[man(v) for v in x['cost'][1].split('〜')]; med=man(x['cost'][0]); pct=lambda v:max(0,min(100,(v-40)/(CMAX-40)*100))
     cost=(f'<div class="scale" aria-hidden="true"><span class="band" style="left:{pct(lo):.1f}%;width:{pct(hi)-pct(lo):.1f}%"></span><span class="med" style="left:{pct(med):.1f}%"></span><span class="ref" style="left:{pct(50):.1f}%"></span></div>'
@@ -181,12 +181,12 @@ def card(h):
     web=f'<a href="{h["web"]}" target="_blank" rel="noopener" aria-label="{E(h["name"])}の公式サイト（新しいタブ）">公式サイト ↗</a>' if h['web'] else '<span>公式サイトは施設名で検索</span>'
     acc=f'<span>{E(h["access"])}</span>' if h.get('access') else ''
     return f'''<li class="hcard" id="h{n}" tabindex="-1" data-kind="{'hospital' if hosp else 'clinic'}" data-f="{HAS[n]}{' tm' if n in TOKYO_MUTSU else ''}">
-<div class="hc-h"><h3>{E(h['name'])}</h3><p>{E(h['kind'])}・{E(re.sub(r'[0-9０-９].*$','',town))}</p></div>
+<div class="hc-h"><h3>{E(h['name'])}</h3><p>{E(h['kind'])}・{ku if ku!=NAME else ''}{E(re.sub(r'[0-9０-９].*$','',town))}</p></div>
 <div class="hc-b">
 <figure class="hc-img"><img src="img/h-{n}.webp?v={V}" alt="{ILL_ALT[n]}" width="1280" height="720" loading="lazy"></figure>
 <div class="hc-t"><p class="hc-c">{E(ct)}</p><ul class="hc-p">{''.join(f'<li>{E(p)}</li>' for p in pts)}</ul></div>
 <div class="hc-s hc-f"><h4>特徴（色つきが該当）</h4><ul class="hf">{feats}</ul></div>
-<div class="hc-s hc-a"><h4>場所</h4><p class="hc-ad">{NAME}{E(town)}{acc}<span class="tm" hidden></span></p><a class="go" href="{go}" target="_blank" rel="noopener" aria-label="{E(h['name'])}までの道順をGoogleマップで見る（新しいタブ）">Googleマップで道順を見る ↗</a></div>
+<div class="hc-s hc-a"><h4>場所</h4><p class="hc-ad">{ku}{E(town)}{acc}<span class="tm" hidden></span></p><a class="go" href="{go}" target="_blank" rel="noopener" aria-label="{E(h['name'])}までの道順をGoogleマップで見る（新しいタブ）">Googleマップで道順を見る ↗</a></div>
 <div class="hc-s hc-m"><h4>費用と件数</h4><div class="mets">{mets}</div></div>
 {more}
 <div class="acts"><a class="tel" href="tel:{h['tel'].replace('-','')}" aria-label="{E(h['name'])}に電話する">電話 {h['tel']}</a>{web}<a class="navi" href="https://birth-navi.mhlw.go.jp/facilities/{n}" target="_blank" rel="noopener" aria-label="{E(h['name'])}を出産なびで見る（新しいタブ）">出産なびで見る ↗</a></div>
@@ -198,8 +198,8 @@ def page(sub_page,old_notes,slug):
     tr=''.join(f'<tr><th scope="row"><a href="#h{h["navi"]}">{E(h["name"])}</a></th>'+''.join('<td><i role="img" aria-label="あり"></i></td>' if k in HAS[h['navi']].split() else '<td><span aria-label="記載を確認できず">－</span></td>' for k,*_ in FEATS)+'</tr>' for h in HOSPITALS)
     fb=''.join(f'<button type="button" aria-pressed="false" data-f="{k}">{svg(p)}{E(s.replace(chr(10),""))}</button>' for k,s,_,p in FEATS)
     body=f'''{navdata.where(slug+"/@hosp")}
-<div class="hs-top"><h1>{NAME}で出産できる<br>病院・産婦人科の一覧</h1>
-<p>{NAME}内で分娩を扱う{N}の医療機関を、地図と特徴で見比べられるページです。各施設の公式サイトと厚生労働省「出産なび」で確かめた事実だけを、同じ項目でまとめました（<span style="white-space:nowrap">{SITE_CHECKED}</span>確認）。</p></div>
+<div class="hs-top"><h1>{H1 or NAME+'で出産できる<br>病院・産婦人科の一覧'}</h1>
+<p>{(INTRO or NAME+f'内で分娩を扱う{N}の医療機関を、地図と特徴で見比べられるページです。各施設の公式サイトと厚生労働省「出産なび」で確かめた事実だけを、同じ項目でまとめました（<span style="white-space:nowrap">'+'{SITE_CHECKED}</span>確認）。').replace('{SITE_CHECKED}',SITE_CHECKED)}</p></div>
 <section class="hsec" id="map"><h2>{NAME}の産婦人科マップ</h2><p class="sub">ピンを押すと、その施設の情報と道順が開きます。陣痛が来てから向かう場所なので、家からの近さも確かめておきましょう。</p>
 <div class="hm-wrap"><div id="hmap" role="region" aria-label="{NAME}で出産できる医療機関の地図"></div>
 <div class="hm-side"><div class="hm-pick" hidden><p>住んでいる町を選ぶと、車での時間の目安が出ます</p><div class="hm-row"><select id="hm-town" aria-label="町名"><option value="">町名を選ぶ</option></select><select id="hm-cho" aria-label="丁目" disabled><option value="">丁目</option></select><button type="button" id="hm-geo">現在地から調べる</button></div>
@@ -208,7 +208,7 @@ def page(sub_page,old_notes,slug):
 <p class="hq-n">自宅からの正確な道順と時間は、各施設の「Googleマップで道順を見る」で確かめられます。破水したときや痛みが強いときは、移動の前に施設へ電話して指示を受けてください。</p></section>
 <section class="hsec" id="compare"><h2>特徴の早見表</h2><p class="sub">10の項目を、全施設で同じようにそろえました。施設名を押すと、くわしい情報に移ります。</p>
 <div class="hq" tabindex="0" role="region" aria-label="特徴の早見表（横に動かせます）"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>
-<p class="hq-n">●は、公式サイトか出産なびで確認できた項目です。「－」は記載を確認できなかったもので、対応していないという意味ではありません。条件や対象は施設ごとに違います。</p></section>
+<p class="hq-n">●は、公式サイトか出産なびで確認できた項目です。「－」は記載を確認できなかったもので、対応していないという意味ではありません。条件や対象は施設ごとに違います。{QNOTE}</p></section>
 <section class="hsec" id="list"><h2>施設ごとの情報</h2>
 <div class="hs-filter" role="group" aria-label="絞り込み"><div class="hs-fg"><span>施設の種類</span><button type="button" aria-pressed="true" data-k="all">すべて</button><button type="button" aria-pressed="false" data-k="hospital">病院</button><button type="button" aria-pressed="false" data-k="clinic">診療所</button></div>
 <div class="hs-fg"><span>希望する特徴（いくつでも）</span>{fb}<button type="button" aria-pressed="false" data-f="tm">都の無痛分娩助成の対象</button></div></div>
@@ -226,4 +226,4 @@ window.hospReset=function(){{k='all';K.forEach(function(x){{on(x,x.dataset.k==='
 document.querySelectorAll('.hq a').forEach(function(a){{a.addEventListener('click',function(){{window.hospReset()}})}});}})();
 </script>
 <script src="js/leaflet.js?v=1.9.4" defer></script><script src="js/{MAPJS}?v=2" defer></script>'''
-    return sub_page(NAME+'で出産できる病院・産婦人科の一覧と地図',NAME+'内で分娩を扱う医療機関を地図と特徴で比較',body,leaflet_css()+CSS+'.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hf li{position:relative}')
+    return sub_page(*(TITLE2 or (NAME+'で出産できる病院・産婦人科の一覧と地図',NAME+'内で分娩を扱う医療機関を地図と特徴で比較')),body,leaflet_css()+CSS+'.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hf li{position:relative}')

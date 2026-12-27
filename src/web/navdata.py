@@ -8,7 +8,7 @@ def table(w):
     P = importlib.import_module(f'ward_{w.slug}_sub').PAGES
     t = {p['slug']: (p['nav'], f'tokyo/{w.slug}/{p["slug"]}.html', p['card']) for p in P}
     t['@hub'] = ('手続きと期限', hub(w), '手続きの全体の流れ、担当の窓口、受け取れるお金')
-    t['@hosp'] = ('出産できる病院', w.hosp, f'区内{w.n}施設を、地図と特徴で見比べる')
+    t['@hosp'] = ('出産できる病院', w.hosp, (f'聖路加と近くの区の{w.n}施設を、地図と特徴で見比べる' if getattr(w, 'near', None) else f'区内{w.n}施設を、地図と特徴で見比べる'))
     used = [s for _, l in w.GROUPS for s in l]
     assert sorted(used) == sorted(t), ('案内に入っていないページがあります', w.name, set(t) ^ set(used))
     assert all(k in w.NEXT for k in t if k[0] != '@'), ('「次に読む」がないページがあります', w.name)
@@ -93,7 +93,7 @@ def ward_cards(cls=''):
     ar = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     return f'<div class="wc {cls}">' + ''.join(f'''<section class="wc-c" id="w-{w.slug}"><img src="{w.img}" alt="{w.alt}" width="1280" height="720" loading="lazy"><h3>{w.name}</h3><p>{E(w.catch)}</p>
 <a href="{hub(w)}">{ic('doc')}<span><b>手続きと期限を調べる</b><i>予定日と町名から、締切と窓口がわかる</i></span>{ar}</a>
-<a class="b" href="{w.hosp}">{ic('hosp')}<span><b>{w.name}の病院を探す</b><i>出産できる{w.n}施設を、地図と特徴で比べる</i></span>{ar}</a></section>''' for w in WARDS) + '</div>'
+<a class="b" href="{w.hosp}">{ic('hosp')}<span><b>{w.name}の病院を探す</b><i>{'聖路加と近くの' if getattr(w, 'near', None) else '出産できる'}{w.n - 1 if getattr(w, 'near', None) else w.n}施設を、地図と特徴で比べる</i></span>{ar}</a></section>''' for w in WARDS) + '</div>'
 
 SVC = [('index.html', 'トップ', 'BPIの紹介'), ('index.html#features', 'サービス詳細', 'できることの一覧'), ('index.html#ai', 'AIに任せる', 'AIが手伝う6つのこと'), ('index.html#start', 'はじめ方', '登録から使い始めるまで'),
        ('https://app.bpi.genomix.co.jp/', 'ログイン・新規登録', '会員用のブラウザアプリ')]
@@ -140,7 +140,7 @@ def build_search(articles):
         for g, l in w.GROUPS:
             for s in l: add(t[s][1], t[s][0], GI[g][1], w.ASK[s][1], w.KW.get(s, '') + ' ' + t[s][2], w)
         h = next(x for x in out if x['u'] == path(w.hosp))
-        h['s'] = [[f"h{x['navi']}", x['name'], x['addr'].replace('東京都' + w.name, '') + ' ' + (x['access'] or '')] for x in hosp_sets.get(w.slug).HOSPITALS] + h['s']
+        h['s'] = [[f"h{x['navi']}", x['name'], x['addr'].replace('東京都', '').replace(w.name, '') + ' ' + (x['access'] or '')] for x in hosp_sets.get(w.slug).HOSPITALS] + h['s']
         open(f'js/nav-{w.slug}.txt', 'w', encoding='utf-8').write(re.sub(r'href="([^"]+?)\.html"', r'href="/\1"', ward_menu(w)))
     for f, n, d in TOOL: add(f, n, '準備の道具', d, 'おむつ 肌着 哺乳瓶 ミルク 抱っこひも 入院バッグ 持ち物 買い物' if 'hin' in f else '日程 スケジュール 締切 予定日 いつまで')
     for a in articles: add(a['slug'] + '.html', a['h1'], 'コラム', '')

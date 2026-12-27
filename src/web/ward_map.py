@@ -49,4 +49,4 @@ def svg(W, rules, sites):
         up = sy < cy
         t += f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="6" fill="#1F4A3A" stroke="#fff" stroke-width="2"/><text x="{sx:.0f}" y="{sy-14:.0f}" text-anchor="middle">{n}</text>'
     w, h = x1 - x0, y1 - y0
-    return f'<svg class="wm" viewBox="-6 -6 {w+12:.0f} {h+12:.0f}" role="img" aria-label="{W.NAME}の5つの総合支所と、担当する地域のおおよその範囲">{"".join(out)}<path d="{rim}" fill="none" stroke="#1F4A3A" stroke-width="2"/>{t}</svg>'
+    return f'<svg class="wm" viewBox="-6 -6 {w+12:.0f} {h+12:.0f}" role="img" aria-label="{getattr(W, 'MAP_ARIA', W.NAME + 'の5つの総合支所と、担当する地域のおおよその範囲')}">{"".join(out)}<path d="{rim}" fill="none" stroke="#1F4A3A" stroke-width="2"/>{t}</svg>'

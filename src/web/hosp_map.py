@@ -26,7 +26,8 @@ if(window.ResizeObserver) new ResizeObserver(function(){map.invalidateSize({anim
 map.attributionControl.setPrefix(false);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'}).addTo(map);
 var area=L.polygon(B,{color:'#1F4A3A',weight:2.5,fillColor:'#8FA596',fillOpacity:.12,interactive:false}).addTo(map);
-function fit(){map.fitBounds(area.getBounds(),{padding:[6,6],animate:false})}
+var bb=area.getBounds();H.forEach(function(h){bb.extend(h.p)});
+function fit(){map.fitBounds(bb,{padding:[6,6],animate:false})}
 fit();
 var gurl=function(h){var c=document.getElementById('h'+h.i);return c?c.querySelector('.go').href:'#'};
 var M={};
@@ -45,7 +46,7 @@ function show(p,name){place=name;map.closePopup();
   if(home)map.removeLayer(home);
   home=L.marker(p,{icon:L.divIcon({className:'hhome',html:'<b>'+(name==='現在地'?'現在地':'自宅付近')+'</b><i></i>',iconSize:[0,0]}),zIndexOffset:500,interactive:false}).addTo(map);
   H.forEach(function(h){h.k=dist(p,h.p)*1.35;h.m=Math.max(2,Math.round(h.k/18*60))});
-  map.fitBounds(area.getBounds().extend(p),{padding:[6,6]});
+  map.fitBounds(L.latLngBounds(bb.getSouthWest(),bb.getNorthEast()).extend(p),{padding:[6,6]});
   var by={};H.forEach(function(h){by[h.i]=h});
   orig.slice().sort(function(a,b){return by[a.dataset.i].k-by[b.dataset.i].k}).forEach(function(l){ol.appendChild(l);l.querySelector('.mn').textContent='車で約'+by[l.dataset.i].m+'分'});
   document.querySelectorAll('.hcard').forEach(function(c){var h=by[c.id.slice(1)],t=c.querySelector('.tm');t.hidden=false;t.textContent=name+'から車で約'+h.m+'分（目安）'});

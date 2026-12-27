@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20261227d" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261227d" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20261228a" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20261228a" as="font" type="font/woff2" crossorigin>'
 import navdata
 MENU = [('index.html', 'トップ', ''), ('tokyo.html', '区から選ぶ', ''),
         ('junbi.html', '準備カレンダー', ''), ('junbihin.html', '出産準備品リスト', ''), ('columns.html', 'コラム', ''),
@@ -36,7 +36,7 @@ def sub_page(title, desc, body, extra_css='', cur=None, up=None):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261227d">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20261228a">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><nav class="hn" aria-label="主なページ">{navdata.head_links(cur)}</nav>{menu_btn()}</header>
@@ -44,7 +44,7 @@ def sub_page(title, desc, body, extra_css='', cur=None, up=None):
 <main>{body}</main>
 {footer()}
 {navdata.bar(cur, up)}
-<script src="js/site.js"></script><script src="js/guide.js?v=20261227d" defer></script>
+<script src="js/site.js"></script><script src="js/guide.js?v=20261228a" defer></script>
 </body></html>'''
 
 # ---------------- columns ----------------
@@ -325,7 +325,7 @@ def hospitals_page(slug='setagaya'):
 </div>
 <div class="hs-note">
 <h2>掲載方針</h2>
-<p>このページは、{D.NAME}内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。掲載の対象は、厚生労働省「出産なび」で{D.NAME}内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。並びは五十音順で、評価や順位を表すものではありません。</p>
+<p>このページは、{D.NAME}内で出産を考えている方とそのご家族のために、GENOMIX合同会社が公的機関の公表情報をもとに作成しています。{getattr(D,'SCOPE',None) or f'掲載の対象は、厚生労働省「出産なび」で{D.NAME}内の出産施設として掲載されている病院・診療所です（出張専門の助産師は除いています）。'}並びは五十音順で、評価や順位を表すものではありません。</p>
 <p>当社は、掲載している医療機関から掲載料や紹介料を受け取っていません。特定の医療機関の受診をすすめるものではありません。</p>
 <h2>情報の見方</h2>
 <ul>
@@ -406,12 +406,12 @@ for name, fn in [('legal-app.html', legal_app_page), ('sitemap.html', lambda: su
 for a in ARTICLES:
     open(a['slug'] + '.html', 'w').write(article_page(a))
 navdata.build_search(ARTICLES)
-import ward_css; ward_css.apply('20261227d')
+import ward_css; ward_css.apply('20261228a')
 
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261227d">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20261228a">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -442,10 +442,10 @@ idx = s.index('<script', s.index('<section class="start"'))
 s = re.sub(r'<nav class="bb".*?</dialog>\n<dialog.*?</dialog>\n', '', s, flags=re.S)
 idx = s.index('<script', s.index('<section class="start"'))
 s = s[:idx] + extra + '\n' + footer() + '\n' + navdata.bar().replace('<nav class="bb"', '<nav class="bb" data-top') + '\n' + s[idx:]
-s = s.replace('\n<script src="js/guide.js?v=20261227d" defer></script>', '')
+s = s.replace('\n<script src="js/guide.js?v=20261228a" defer></script>', '')
 if 'js/site.js' not in s: s = s.replace('<script>', '<script src="js/site.js"></script>\n<script>', 1)
 s = s.replace('\n<script src="js/site.js"></script>\n<script src="js/site.js"></script>', '\n<script src="js/site.js"></script>')
-s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20261227d" defer></script>', 1)
+s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20261228a" defer></script>', 1)
 CSS = '''
 /* hospitals banner + columns (index) */
 .hospbanner{padding:0 14px 40px;background:var(--ivory)}
