@@ -3,6 +3,7 @@
 var $=function(s){return document.querySelector(s)},el=$('#hmap');
 if(!el||!window.L)return;
 var map=L.map(el,{scrollWheelZoom:false,zoomSnap:.25,attributionControl:true,minZoom:10,maxZoom:18});
+if(window.ResizeObserver) new ResizeObserver(function(){map.invalidateSize({animate:false})}).observe(el);
 map.attributionControl.setPrefix(false);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">国土地理院</a>'}).addTo(map);
 var area=L.polygon(B,{color:'#1F4A3A',weight:2.5,fillColor:'#8FA596',fillOpacity:.12,interactive:false}).addTo(map);

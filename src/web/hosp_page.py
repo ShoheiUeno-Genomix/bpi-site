@@ -225,5 +225,5 @@ F.forEach(function(b){{b.addEventListener('click',function(){{on(b,b.getAttribut
 window.hospReset=function(){{k='all';K.forEach(function(x){{on(x,x.dataset.k==='all')}});F.forEach(function(x){{on(x,false)}});run()}};
 document.querySelectorAll('.hq a').forEach(function(a){{a.addEventListener('click',function(){{window.hospReset()}})}});}})();
 </script>
-<script src="js/leaflet.js?v=1.9.4" defer></script><script src="js/{MAPJS}?v=1" defer></script>'''
+<script src="js/leaflet.js?v=1.9.4" defer></script><script src="js/{MAPJS}?v=2" defer></script>'''
     return sub_page(NAME+'で出産できる病院・産婦人科の一覧と地図',NAME+'内で分娩を扱う医療機関を地図と特徴で比較',body,leaflet_css()+CSS+'.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hf li{position:relative}')

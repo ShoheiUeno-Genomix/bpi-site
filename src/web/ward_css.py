@@ -80,13 +80,13 @@ h1{font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
 .sp{border:0}
 /* 下の固定ボタン：浮かせる */
 .wd .wn{background:rgba(243,244,241,.9);border:0;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.wn a[aria-current]{border-color:var(--matcha);font-weight:600}
-.gl-s p{border:0;font-weight:700;color:var(--ink)}.gl-s a{border:0;border-radius:10px;padding:7px 12px;margin:0 -12px 0 0}.gl-s p a,.gl-s .all{border:0;padding-left:0}.gl-s a[aria-current]{background:#E4ECE7}
+.gl-s p{border:0;font-weight:700;color:var(--ink)}.gl-s a{border:0;border-radius:10px;padding:7px 12px}.gl-s nav{overflow-x:hidden}.gl-s p a,.gl-s .all{border:0;padding-left:0}.gl-s a[aria-current]{background:#E4ECE7}
 /* 病院ページ */
 .hs-top{text-align:left;max-width:1040px}.hs-top p{margin-left:0;text-align:left;font-size:16px;color:var(--ink)}
 .hsec>h2,.hs-note h2{font-size:24px;font-weight:700;color:var(--ink)}.hsec>.sub{font-size:15.5px;color:var(--ink)}
 .hm-wrap,.hcard{border:0;border-radius:28px;background:var(--c)}.hm-side{padding:22px 20px;border:0}
 .hm-pick>p{font-size:16px;font-weight:600}.hm-row select{min-height:50px;border:0;border-radius:14px;background:#EFF1ED;font-weight:600;color:var(--matcha)}.hm-row select:disabled{color:#5A655F}.hm-row button{min-height:50px;border:0;border-radius:25px;background:#E4ECE7;color:var(--matcha);font-size:16px;font-weight:600}
-.hm-list a{min-height:54px;font-size:16px;font-weight:600}.hm-list li:last-child a{border:0}.hm-list{border:0}
+.hm-pick>p.hm-msg{font-size:14px;font-weight:400;color:var(--sub)}.hm-list a{min-height:54px;font-size:16px;font-weight:600}.hm-list li:last-child a{border:0}.hm-list{border:0}
 .hpin i{background:var(--matcha)}.hpin b{border-radius:8px;padding:2px 7px}#hmap .leaflet-popup-content-wrapper{border-radius:20px}#hmap .pa,#hmap .pb{border-radius:22px}
 .hq table{overflow:hidden;border:0;border-radius:24px}.hq thead th{border-bottom:1px solid var(--line);font-weight:600}.hq tbody th a{font-weight:600;color:var(--ink);padding-left:16px;min-height:54px}.hq td i{background:var(--matcha)}.hq td span{color:#8A948E}
 .hs-fg>span{font-size:15px;font-weight:600;color:var(--sub)}.hs-fg button{border:0;border-radius:22px;padding:0 17px;background:var(--c);font-size:15px}.hs-fg button[aria-pressed=true]{background:var(--matcha)}
