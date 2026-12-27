@@ -162,6 +162,7 @@ def apply(ver):
         s = open(f, encoding='utf-8').read()
         if 'css/ward.css' in s: continue
         s = s.replace('</head>', f'<link rel="stylesheet" href="css/ward.css?v={ver}">\n</head>', 1).replace('<body>', '<body id="hi">', 1)
+        s = re.sub(r'<link rel="preload" href="css/(?:serif|sans-400)[^>]*>', '', s)  # この画面では端末の書体を使うので先読みしない
         def h1(m):
             a, _, b = m[1].partition('<br>')
             if a.endswith(('で', 'できる')): a, b = a + b, ''  # 1つの文を途中で切らない

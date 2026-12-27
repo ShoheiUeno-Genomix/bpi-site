@@ -15,6 +15,7 @@ def body():
     return f'''<div class="crumbs"><a href="index.html">トップ</a> ／ 区から選ぶ</div>
 <div class="tk"><h1>お住まいの区から選ぶ</h1>
 <p>出産の手続きも、受け取れるお金も、区によって違います。お住まいの区を選ぶと、期限と窓口、出産できる病院を調べられます。</p>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">区ごとの妊娠・出産ガイド</h2>
 {navdata.ward_cards()}
 <h2 id="diff">区でこんなに違う、出産の制度</h2>
 <p>引っ越しを考えている方や、どちらの区の案内を見ればよいか迷っている方は、ここで見比べてください。</p>

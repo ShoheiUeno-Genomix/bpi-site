@@ -12,7 +12,7 @@ NAME = 'BirthPrep Intelligence'
 OGP = BASE + '/img/ogp.jpg'
 
 ORG = {"@type": "Organization", "@id": "https://www.genomix.co.jp/#org", "name": "GENOMIX合同会社",
-       "url": "https://www.genomix.co.jp/", "logo": BASE + "/img/favicon.svg",
+       "url": "https://www.genomix.co.jp/", "logo": {"@type": "ImageObject", "url": BASE + "/icon/apple-touch-icon.png", "width": 180, "height": 180},
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support",
                         "url": BASE + "/info#contact", "availableLanguage": "ja"}}
 SITE = {"@type": "WebSite", "@id": BASE + "/#website", "name": NAME, "alternateName": "BPI",
@@ -32,13 +32,13 @@ def hosp_ld(slug):
      "geo": {"@type": "GeoCoordinates", "latitude": D.POS[h['navi']][0], "longitude": D.POS[h['navi']][1]}, "url": BASE + f"{D.PAGE}#h{h['navi']}"}} for i, h in enumerate(D.HOSPITALS)]}
 TK = ('区から選ぶ', '/tokyo')
 PAGES = {
-    'index.html': dict(path='/', index=True,
+    'index.html': dict(path='/', index=True, lastmod='2026-12-27',
         title='妻の妊娠・出産、夫は何をする？ 準備と手続きをAIと進める無料サービス｜BPI（世田谷区・港区対応）',
         desc='妊娠・出産の準備を、夫がAIと一緒に進めるための無料サービス、BirthPrep Intelligence（BPI）。やることの全体像、病院の予約、給付金や出生届の期限を、予定日に合わせて毎日3つに絞ってお知らせします。世田谷区と港区の手続き・病院検索に対応。',
         ld=[ORG, SITE, {"@type": "Service", "name": NAME, "serviceType": "妊娠・出産準備の支援サービス",
              "description": "妊娠・出産の準備を、AIと一緒に段取りする男性向けのサービス。",
              "provider": {"@id": "https://www.genomix.co.jp/#org"}, "areaServed": "JP", "url": BASE + "/"}]),
-    'hospitals.html': dict(path='/hospitals', index=True,
+    'hospitals.html': dict(path='/hospitals', index=True, og=BASE + '/img/h-town.jpg',
         title='世田谷区で出産できる病院・産婦人科11施設の地図と比較【無痛分娩・個室・産後ケア】｜BPI',
         desc='世田谷区内で分娩を扱う病院・産婦人科11施設を地図で表示。無痛分娩の24時間対応、初産婦の無痛、NICU、全室個室、上の子の立ち会い、産後ケア入院など10項目で比べられます。町を選ぶと車での時間の目安も。2026年12月確認。',
         ld=[crumbs(('トップ', '/'), TK, ('世田谷区ガイド', '/tokyo/setagaya'), ('出産できる病院', '/hospitals')), hosp_ld('setagaya')]),
@@ -85,8 +85,8 @@ PAGES = {
 import importlib
 for w in ['ward_' + x.slug for x in WL]:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
-    PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, lastmod=W.MODIFIED,
-        title=getattr(W, 'TITLE', None) or f'{W.NAME}の妊娠・出産ガイド｜夫婦で進める手続きと期限・窓口・もらえるお金【2026年12月版】',
+    PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, og=BASE + ('/img/h-minato.jpg' if W.SLUG == 'minato' else '/img/h-town.jpg'), lastmod=W.MODIFIED,
+        title=getattr(W, 'TITLE', None) or f'{W.NAME}で妊娠したら｜母子手帳・手続きの期限・窓口・もらえるお金を夫婦で確認【2026年12月版】',
         desc=getattr(W, 'DESC', None) or f'{W.NAME}の妊娠・出産の手続きを、図でわかりやすく紹介。妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫ができることと妻本人が受けるものに分けました。予定日と町名を入れると、期限と担当窓口がわかります。',
         ld=[crumbs(('トップ', '/'), TK, (f'{W.NAME}ガイド', u)),
             {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産ガイド 夫婦で進める手続きと期限', "inLanguage": "ja",
@@ -107,7 +107,7 @@ for w in ['ward_' + x.slug for x in WL]:
     PAGES[f'tokyo/{W.SLUG}.html']['ld'].append(faq_of(f'tokyo/{W.SLUG}.html'))
     for p in importlib.import_module(w + '_sub').PAGES:
         f = f'tokyo/{W.SLUG}/{p["slug"]}.html'; v = f'{u}/{p["slug"]}'; h = re.sub('<.*?>', ' ', p['h1']); SUBS.append((v, h, p['desc']))
-        og = BASE + '/img/' + ('' if p['img'][0].startswith('h-') else 'art-') + p['img'][0] + '.jpg' if p['img'] else None
+        og = BASE + '/img/' + ('' if p['img'][0].startswith('h-') else 'art-') + p['img'][0] + '.jpg' if p['img'] else BASE + ('/img/h-minato.jpg' if W.SLUG == 'minato' else '/img/h-town.jpg')
         PAGES[f] = dict(path=v, index=True, lastmod=W.MODIFIED, title=p['title'], desc=p['desc'], **({'og': og} if og else {}),
             ld=[crumbs(('トップ', '/'), TK, (f'{W.NAME}ガイド', u), (p['nav'], v)),
                 {"@type": "Article", "@id": BASE + v, "headline": h, "description": p['desc'], "mainEntityOfPage": BASE + v, "inLanguage": "ja", "image": og or OGP,
@@ -122,7 +122,7 @@ def WC(a):
 for a in ARTICLES:
     url = BASE + '/' + a['slug']
     img = BASE + '/img/' + a['img'].replace('.webp', '.jpg')
-    PAGES[a['slug'] + '.html'] = dict(path='/' + a['slug'], index=True, title=a['title'] + '｜BPI', desc=a['desc'], og=img,
+    PAGES[a['slug'] + '.html'] = dict(path='/' + a['slug'], index=True, title=a['title'] + '｜BPI', desc=a['desc'], og=img, lastmod='2026-12-27',
         ld=[crumbs(('トップ', '/'), ('コラム', '/columns'), (a['h1'], '/' + a['slug'])),
             {"@type": "BlogPosting", "headline": a['h1'], "description": a['desc'], "datePublished": "2026-12-21", "dateModified": "2026-12-22", "wordCount": WC(a),
              "inLanguage": "ja", "image": {"@type": "ImageObject", "url": img, "width": 1280, "height": 720}, "articleSection": CATN[a['cat']], "author": EDITOR,
@@ -147,6 +147,7 @@ for f, p in PAGES.items():
         out.append('<base href="/">')
     if url and p['index']:
         out.append(f'<link rel="canonical" href="{url}">')
+        out.append('<meta name="robots" content="max-image-preview:large, max-snippet:-1">')
     out += [f'<meta property="og:type" content="{"website" if f == "index.html" else "article"}">',
             f'<meta property="og:site_name" content="{NAME}">',
             f'<meta property="og:title" content="{esc(p["title"])}">',
