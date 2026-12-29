@@ -282,7 +282,7 @@ MYNA_CSS = '.wd-no{margin:24px 0 0;padding:14px 16px;border-left:3px solid #806B
 
 def myna(slug):
     if not (MYNA_STOP and slug in MYNA_SLUGS): return ''
-    return f'<aside class="wd-no" aria-label="お知らせ"><p><strong>マイナポータルの電子申請が止まっています（2026年12月23日時点）。</strong>{MYNA_SLUGS[slug]}<a href="https://myna.go.jp/html/info/index.html" target="_blank" rel="noopener">復旧の状況（マイナポータル）</a></p></aside>'
+    return f'<aside class="wd-no" aria-label="お知らせ"><p><strong>マイナポータルの電子申請が止まっています（2026年12月29日時点。12月29日〜1月4日朝は計画停止も予定されています）。</strong>{MYNA_SLUGS[slug]}<a href="https://myna.go.jp/html/info/index.html" target="_blank" rel="noopener">復旧の状況（マイナポータル）</a></p></aside>'
 
 
 def article_page(a):
