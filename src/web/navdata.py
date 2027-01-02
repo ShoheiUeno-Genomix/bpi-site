@@ -143,7 +143,9 @@ def build_search(articles):
         h['s'] = [[f"h{x['navi']}", x['name'], x['addr'].replace('東京都', '').replace(w.name, '') + ' ' + (x['access'] or '')] for x in hosp_sets.get(w.slug).HOSPITALS] + h['s']
         open(f'js/nav-{w.slug}.txt', 'w', encoding='utf-8').write(re.sub(r'href="([^"]+?)\.html"', r'href="/\1"', ward_menu(w)))
     for f, n, d in TOOL: add(f, n, '準備の道具', d, 'おむつ 肌着 哺乳瓶 ミルク 抱っこひも 入院バッグ 持ち物 買い物' if 'hin' in f else '日程 スケジュール 締切 予定日 いつまで')
-    for a in articles: add(a['slug'] + '.html', a['h1'], 'コラム', '')
+    CK = {'column-ninshin-todoke-otto': '世田谷区 母子手帳 母子健康手帳 妊娠届 ネウボラ 委任状', 'column-otto-dairi-setagaya': '世田谷区 出生届 児童手当 医療証 産後の手続き 土曜 夜間', 'column-ryoshin-gakkyu': '世田谷区 両親学級 パパママ教室 父親学級',
+          'column-hokatsu-setagaya': '世田谷区 保活 保育園 入園 申し込み', 'column-birth-money-setagaya': '世田谷区 もらえるお金 給付金 助成金 妊産婦医療費助成 入院'}
+    for a in articles: add(a['slug'] + '.html', a['h1'], 'コラム', '', CK.get(a['slug'], ''), WARDS[0] if a['slug'] in CK and a['slug'] != 'column-birth-money-setagaya' else None)
     add('info.html', 'よくある質問・お問い合わせ', 'ご案内', '運営会社、プライバシーポリシー')
     json.dump(out, open('js/search.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('search', len(out), sum(len(x['s']) for x in out))

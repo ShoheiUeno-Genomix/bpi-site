@@ -223,7 +223,7 @@ def _body(W):
     s = f"""<div class="gl">{navdata.side('setagaya/@hub')}<div>{crumb(W)}
 <article class="art wd">
 <h1>世田谷区の妊娠・出産ガイド<br>夫婦で進める手続きと期限</h1>
-<p class="ameta">2026.12.23 更新 ・ BPI編集部</p>
+<p class="ameta">2027.01.02 更新 ・ BPI編集部</p>
 <p class="lead">世田谷区で赤ちゃんを迎えるご夫婦へ。いつ、どちらが、どこへ行けばよいかを紹介します。</p>
 <h2 class="gh" id="guide">検索マップ</h2>
 <p class="gl-l">知りたいことを、言葉や時期から探せます。</p>
@@ -250,10 +250,10 @@ def _body(W):
 
 {q('first', '妊娠届の出し方と持ち物')}
 <p><strong class="key">病院で妊娠が確認できたら、まず妊娠届を出します。</strong>同じ世帯の夫なら、委任状がなくても代わりに出せます。あわせて、出産する病院の予約も早めに進めましょう。</p>
-<figure class="fig"><p class="fig-t">妊娠届を出すと受け取れるもの</p><ul class="i3"><li>{ic('doc')}<b>母子健康手帳</b><span>妊娠中から子どもの成長まで記録します</span></li><li>{ic('hosp')}<b>妊婦健診の受診票</b><span>14回分など。次の健診から使えます</span></li><li>{ic('talk')}<b>ネウボラ面接の案内</b><span>妻が健康づくり課で出せば、その日に受けられます</span></li></ul></figure>
+<figure class="fig"><p class="fig-t">妊娠届を出すと受け取れるもの</p><ul class="i3"><li>{ic('doc')}<b>母子健康手帳</b><span>妊娠中から子どもの成長まで記録します</span></li><li>{ic('hosp')}<b>妊婦健診の受診票</b><span>14回分など。次の健診から使えます</span></li><li>{ic('talk')}<b>ネウボラ面接の案内</b><span>妻が健康づくり課で出すと、その日に受けられることがあります</span></li></ul></figure>
 <figure class="fig"><p class="fig-t">夫が代わりに出すときの持ち物</p><ul class="ck"><li>夫の本人確認書類</li><li>妻のマイナンバーがわかるもの</li><li>妊娠週数と出産予定日のメモ</li><li>診断を受けた病院名と医師名のメモ</li><li>委任状（世帯が別の場合だけ）</li></ul>
 {src('世田谷区「母子健康手帳（親子健康手帳）と母と子の保健バッグについて」')}</figure>
-<p>窓口での流れは、<a href="column-ninshin-todoke-otto.html">妊娠届を夫が出すときの記事</a>でくわしく紹介しています。</p>
+<p>窓口での流れは、<a href="column-ninshin-todoke-otto.html">世田谷区の母子手帳のもらい方と、夫が妊娠届を出す方法</a>でくわしく紹介しています。</p>
 <h3>ネウボラ面接とは？</h3>
 <p>保健師などと40分ほど話す、すべての妊婦さんが対象の面接です。受けるのは妻ですが、夫も同席できます。夫が代わりに妊娠届を出した場合は、区の公式LINEで妻の予約を取ってください。面接を受けると、1万円分の「せたがや子育て利用券」がもらえます。</p>
 
@@ -292,6 +292,7 @@ def _body(W):
 <p>対面の講座に参加できるのは、開催日に妊娠20〜35週の区民の方です。申込みは受けたい月の前の月、1日から15日まで。夫1人でも参加できます。</p></div></div>
 <figure class="fig"><p class="fig-t">2027年2月に受けたい場合</p><ol class="s3"><li><span>1月1日〜15日</span><b>申し込む</b></li><li><span>1月22日</span><b>結果が届く</b></li><li><span>2月</span><b>受講する</b></li></ol>
 <figcaption>休日の講座は各回25組で、希望者が多いときは抽選です。月1回のオンライン講座は各回100組で、妊娠週数の条件はありません。</figcaption>{src('世田谷区「両親学級へのおさそい」、区の申込みサイト')}</figure>
+<p>講座の種類と当日の持ち物は、<a href="column-ryoshin-gakkyu.html">世田谷区の両親学級の申し込みと、夫だけで参加する方法</a>で紹介しています。</p>
 <h3>産後ケアは、妊娠28週ごろから登録できる</h3>
 <p>出産後に、泊まり・日帰り・自宅への訪問の3つの形で利用できる区の事業です。家族から十分な支援を受けられず、体調や育児に不安がある方が対象です。妊娠中にできるのは登録までで、利用日の申込みは出産後になります。</p>
 <figure class="fig"><p class="fig-t">産後ケアの利用料</p><ul class="i3 pr"><li>{ic('bed')}<b>泊まり</b><strong>9,000<small>円から</small></strong><span>1泊2日</span></li><li>{ic('clock')}<b>日帰り</b><strong>3,000<small>円</small></strong><span>1日</span></li><li>{ic('home')}<b>自宅への訪問</b><strong>2,000<small>円</small></strong><span>1回</span></li></ul>
@@ -326,7 +327,7 @@ def _body(W):
 <div class="gt-row"><span class="gt-l">子ども医療証</span><div class="gt-t"><i class="gt-b" style="left:0;width:57%"></i><em>3か月以内</em></div></div>
 <div class="gt-row"><span class="gt-l">出産費助成・無痛分娩の助成</span><div class="gt-t"><i class="gt-b gt-soft" style="left:0;width:100%"></i><em>1年以内</em></div></div></div>
 <figcaption>線の長さは、日数に比例していません。児童手当は15日を過ぎると、受け取り始めが1か月遅れることがあります。</figcaption>{src('世田谷区、東京都福祉局の案内をもとに編集部作成')}</figure>
-<p>窓口ごとの持ち物は<a href="column-otto-dairi-setagaya.html">産後の手続きを夫が進める記事</a>、保育園の申込みは<a href="column-hokatsu-setagaya.html">世田谷区の保活の記事</a>をご覧ください。</p>
+<p>窓口の時間と持ち物は<a href="column-otto-dairi-setagaya.html">世田谷区の出生届と産後の手続き</a>、保育園の申込みは<a href="column-hokatsu-setagaya.html">世田谷区の保活はいつから？</a>をご覧ください。</p>
 
 <section class="afaq"><h2 id="faq">よくある質問</h2>
 <details><summary>世田谷区の外で出産しても、区の5万円はもらえますか？</summary><p>もらえます。条件は病院の場所ではなく、生まれた日に子どもの住所が世田谷区にあることです。里帰り出産も対象になります。出産の日から1年以内に申請すると、1〜2か月ほどで振り込まれます。所得税では一時所得として扱われます。</p></details>
@@ -361,7 +362,7 @@ def shell(W):
     return f"""<div class="gl">{navdata.side(cur)}<div>{crumb(W)}
 <article class="art wd">
 <h1>{b['h1']}</h1>
-<p class="ameta">{W.MODIFIED.replace('-', '.')} 更新 ・ BPI編集部</p>
+<p class="ameta">{HUBMOD.replace('-', '.')} 更新 ・ BPI編集部</p>
 <p class="lead">{b['lead']}</p>
 <h2 class="gh" id="guide">検索マップ</h2>
 <p class="gl-l">知りたいことを、言葉や時期から探せます。</p>
@@ -395,7 +396,7 @@ def _sub(W, p):
     return f"""<div class="gl">{navdata.side(cur)}<div>{navdata.where(cur)}
 <article class="art wd ws">
 <h1>{p['h1']}</h1>
-<p class="ameta">{W.MODIFIED.replace("-", ".")} 更新 ・ BPI編集部</p>
+<p class="ameta">{p.get("mod", W.MODIFIED).replace("-", ".")} 更新 ・ BPI編集部</p>
 {img}
 <p class="lead">{p['lead']}</p>
 <nav class="toc wt" aria-label="目次"><p>このページの目次</p><ol>{toc}</ol></nav>
@@ -406,7 +407,7 @@ def _sub(W, p):
 {navdata.OPEN}
 <aside class="nx"><a href="https://app.bpi.genomix.co.jp/#signup"><b>予定日に合わせて、夫のやることが毎日届く</b><span>BPIは、手続きや準備を1日3つに絞ってお知らせする無料のサービスです。メールアドレスだけで登録できます。</span></a></aside>
 <section class="arefs"><h2 id="src">参照先情報</h2><ul class="wd-src">{refs}</ul>
-<p class="note">BPI編集部（GENOMIX合同会社）が、{W.CHECKED}時点の公的な情報をもとに作成しました。{W.NAME}の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
+<p class="note">BPI編集部（GENOMIX合同会社）が、{p.get('checked', W.CHECKED)}時点の公的な情報をもとに作成しました。{W.NAME}の公式ページではありません。制度や受付時間は変わることがあるため、ご利用の前に窓口の最新の案内をご覧ください。体調や治療については、医師・助産師にご相談ください。</p></section>
 </article></div></div>"""
 
 def air(h):
@@ -429,8 +430,15 @@ def air(h):
         return f'<p{a}>{head}{"".join(out)}</p>'
     return re.sub(r'<p((?:\s[^>]*)?)>(.*?)</p>', one, h, flags=re.S)
 
+HUBMOD = '2027-01-02'  # 3区の総合ガイドを直した日
+QUICK = {  # 総合ガイドの最初に置く、よく調べられる6つの入口
+ 'setagaya': [('column-ninshin-todoke-otto', '母子手帳をもらう', '妊娠届の窓口と、夫が出すときの持ち物'), ('column-ryoshin-gakkyu', '両親学級に申し込む', '2月と3月の回の申込期間'), ('column-birth-money-setagaya', 'もらえるお金を調べる', '一時金、給付金、区の5万円'), ('hospitals', '出産する病院を探す', '区内11施設を地図と特徴で比べる'), ('column-otto-dairi-setagaya', '出生届を出す', '土曜と夜間の窓口、産後の手続き'), ('column-hokatsu-setagaya', '保育園に申し込む', '生まれる前の仮申込みと締切')],
+ 'minato': [('tokyo/minato/ninshin-todoke', '母子手帳をもらう', '妊娠届の窓口と、夫が出すときの持ち物'), ('tokyo/minato/ryoshin-gakkyu', '両親学級に申し込む', '3月までの日程と申込期間'), ('tokyo/minato/shussan-josei', '出産費用の助成を調べる', '最大31万円の条件と書類'), ('tokyo/minato/hospitals', '出産する病院を探す', '区内6施設を地図と特徴で比べる'), ('tokyo/minato/shussei-todoke', '出生届を出す', '水曜夜間と休日の窓口、産後の手続き'), ('tokyo/minato/hokatsu', '保育園に申し込む', '2027年4月の2次と、入所予約')],
+ 'chuo': [('tokyo/chuo/ninshin-todoke', '母子手帳をもらう', '妊娠届の窓口と、夫が出すときの委任状'), ('tokyo/chuo/papa-hiroba', 'パパママ教室に申し込む', '3月までの日程と申込期間'), ('tokyo/chuo/shussan-okane', 'もらえるお金を調べる', '誕生祝品5万円分、給付金10万円'), ('tokyo/chuo/hospitals', '出産する病院を探す', '聖路加と近くの8施設を比べる'), ('tokyo/chuo/shussei-todoke', '出生届を出す', '日曜と水曜夜間の窓口、産後の手続き'), ('tokyo/chuo/hokatsu', '保育園に申し込む', '生まれる前の申込みと、2月の締切')]}
 def body(W):
-    return air(_body(W))
+    h = _body(W); g = '<h2 class="gh" id="guide">検索マップ</h2>'; assert h.count(g) == 1
+    q = f'<h2 class="gh">よく調べられている手続き</h2><nav class="gn qk" aria-label="よく調べられている手続き">' + ''.join(f'<a href="{u}.html">{E(a)}<span>{E(b)}</span></a>' for u, a, b in QUICK[W.SLUG]) + '</nav>'
+    return air(h.replace(g, q + g))
 def sub(W, p):
     return air(_sub(W, p))
 

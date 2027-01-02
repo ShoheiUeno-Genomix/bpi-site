@@ -3,7 +3,7 @@ import os
 from faq_data import FAQ
 import re, html
 
-FONTS = '<link rel="preload" href="css/serif.woff2?v=20270102a" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20270102a" as="font" type="font/woff2" crossorigin>'
+FONTS = '<link rel="preload" href="css/serif.woff2?v=20270102b" as="font" type="font/woff2" crossorigin><link rel="preload" href="css/sans-400.woff2?v=20270102b" as="font" type="font/woff2" crossorigin>'
 import junbihin
 import navdata
 MENU = [('index.html', 'トップ', ''), ('tokyo.html', '区から選ぶ', ''),
@@ -37,7 +37,7 @@ def sub_page(title, desc, body, extra_css='', cur=None, up=None):
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
 <link rel="manifest" href="/icon/manifest.json">
-<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20270102a">
+<meta name="apple-mobile-web-app-title" content="BPI">{FONTS}<link rel="stylesheet" href="css/site.css?v=20270102b">
 <style>*{{box-sizing:border-box}}html{{-webkit-text-size-adjust:100%}}body{{margin:0;font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.8;-webkit-font-smoothing:antialiased;word-break:auto-phrase;line-break:strict}}img{{display:block;max-width:100%;height:auto}}a{{color:var(--matcha)}}.wrap{{max-width:1120px;margin:0 auto;padding:0 20px}}{extra_css}</style></head>
 <body>
 <header class="sub-hdr hdr"><a href="index.html" aria-label="トップへ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a><nav class="hn" aria-label="主なページ">{navdata.head_links(cur)}</nav>{menu_btn()}</header>
@@ -45,7 +45,7 @@ def sub_page(title, desc, body, extra_css='', cur=None, up=None):
 <main>{body}</main>
 {footer()}
 {navdata.bar(cur, up)}
-<script src="js/site.js"></script><script src="js/guide.js?v=20270102a" defer></script>
+<script src="js/site.js"></script><script src="js/guide.js?v=20270102b" defer></script>
 </body></html>'''
 
 # ---------------- columns ----------------
@@ -59,7 +59,7 @@ DATE = '2026.12.22'
 def col_card(a, i=0):
     return (f'<a class="ccard" href="{a["slug"]}.html" data-cat="{a["cat"]}"><img src="img/{a["img"]}?v=2" alt="" width="640" height="360" loading="lazy">'
             f'<span class="ccat">{CATN[a["cat"]]}</span><span class="ct">{html.escape(a["h1"])}</span>'
-            f'<span class="cm">{DATE} ・ {a["min"]}分で読める</span></a>')
+            f'<span class="cm">{a.get('mod', DATE).replace('-', '.')} ・ {a["min"]}分で読める</span></a>')
 
 
 
@@ -293,17 +293,17 @@ def article_page(a):
     faq = ''.join(f'<details><summary>{html.escape(q)}</summary><p>{html.escape(x)}</p></details>' for q, x in a['faq'])
     refs = ''.join(f'<li><a href="{REFS[k][1]}" target="_blank" rel="noopener">{html.escape(REFS[k][0])}</a></li>' for k in a['refs'])
     rel = ''.join(col_card(ART[s]) for s in a['rel'])
-    cat = CATN[a['cat']]
+    cat = CATN[a['cat']]; day = a.get('mod', DATE.replace('.', '-')); jd = '{}年{}月{}日'.format(*map(int, day.split('-')))
     nh, nt, nd = NEXT['ken' if a['cat'] == 'ken' or a['slug'] == 'column-first-week' else 'any']
     if a['slug'] in ('column-babycar-childseat', 'column-couple-10'): nh, nt, nd = 'junbihin.html', '出産準備品リストで、買う物を確かめる', f'必要な物から順に{junbihin.N}品。数の目安と選び方を見て、Amazonと楽天市場でそのまま探せます。'
     nx = f'<aside class="nx"><a href="{nh}"><b>{nt}</b><span>{nd}</span></a></aside>'
     body = (f'<div class="crumbs" style="max-width:680px"><a href="index.html">トップ</a> ／ <a href="columns.html">コラム</a> ／ <a href="columns.html?cat={a["cat"]}">{cat}</a></div>\n'
             f'<article class="art">\n<span class="acat">{cat}</span>\n<h1>{html.escape(a["h1"])}</h1>\n'
-            f'<p class="ameta"><time datetime="{DATE.replace('.', '-')}">{DATE}</time> 更新 ・ {a["min"]}分で読める ・ BPI編集部</p>\n'
+            f'<p class="ameta"><time datetime="{day}">{day.replace('-', '.')}</time> 更新 ・ {a["min"]}分で読める ・ BPI編集部</p>\n'
             f'<img class="ahero" src="img/{a["img"]}?v=2" alt="{html.escape(a["alt"])}" width="1280" height="720" fetchpriority="high">\n{myna(a["slug"])}{text}\n'
             f'{nx}\n<section class="afaq"><h2 id="faq">よくある質問</h2>{faq}</section>\n'
             f'<section class="arefs"><h2>参考にした資料</h2><ul>{refs}</ul>'
-            '<p class="note">この記事は2026年12月22日時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
+            f'<p class="note">この記事は{jd}時点の公的な情報をもとに、BPI編集部（GENOMIX合同会社）が作成しました。制度の内容や金額は変わることがあります。手続きの前に必ず各機関の最新の案内を確認してください。医療に関する判断は、医師・助産師にご相談ください。</p></section>\n'
             f'</article>\n<section class="arel"><h2>関連する記事</h2><div class="arel-grid">{rel}</div><div class="wl"><h2>お住まいの区の手続きを調べる</h2>{navdata.OPEN}</div><p class="back" style="margin-top:14px"><a href="columns.html">コラム一覧へ</a></p></section>')
     return sub_page(a['h1'], a['desc'], body, ART_CSS + (MYNA_CSS if myna(a['slug']) else ''), up='columns.html')
 
@@ -407,12 +407,12 @@ for name, fn in [('legal-app.html', legal_app_page), ('sitemap.html', lambda: su
 for a in ARTICLES:
     open(a['slug'] + '.html', 'w').write(article_page(a))
 navdata.build_search(ARTICLES)
-import ward_css; ward_css.apply('20270102a')
+import ward_css; ward_css.apply('20270102b')
 
 # ---------------- index patches ----------------
 s = open('index.html').read()
 if 'css/site.css' not in s:
-    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20270102a">\n<style>', 1)
+    s = s.replace('<style>', '<link rel="stylesheet" href="css/site.css?v=20270102b">\n<style>', 1)
 s = re.sub(r'<header class="hdr">.*?</header>', f'''<header class="hdr">
   <a href="./" aria-label="BirthPrep Intelligence トップ"><img class="logo-dark" src="img/logo-green.svg" alt="BirthPrep Intelligence" width="186" height="60"><img class="logo-light" src="img/logo-white.svg" alt="" width="186" height="60" style="display:none"></a>
   <div class="hdr-actions">{menu_btn()}</div>
@@ -445,10 +445,10 @@ idx = s.index('<script', s.index('<section class="start"'))
 s = re.sub(r'<nav class="bb".*?</dialog>\n<dialog.*?</dialog>\n', '', s, flags=re.S)
 idx = s.index('<script', s.index('<section class="start"'))
 s = s[:idx] + extra + '\n' + footer() + '\n' + navdata.bar().replace('<nav class="bb"', '<nav class="bb" data-top') + '\n' + s[idx:]
-s = s.replace('\n<script src="js/guide.js?v=20270102a" defer></script>', '')
+s = s.replace('\n<script src="js/guide.js?v=20270102b" defer></script>', '')
 if 'js/site.js' not in s: s = s.replace('<script>', '<script src="js/site.js"></script>\n<script>', 1)
 s = s.replace('\n<script src="js/site.js"></script>\n<script src="js/site.js"></script>', '\n<script src="js/site.js"></script>')
-s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20270102a" defer></script>', 1)
+s = s.replace('<script src="js/site.js"></script>', '<script src="js/site.js"></script>\n<script src="js/guide.js?v=20270102b" defer></script>', 1)
 CSS = '''
 /* hospitals banner + columns (index) */
 .hospbanner{padding:0 14px 40px;background:var(--ivory)}

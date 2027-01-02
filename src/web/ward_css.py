@@ -75,7 +75,7 @@ h1{font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
 .wd .toc{padding:22px 24px 10px}.wd .toc p{font-size:15px;font-weight:600;color:var(--sub)}.wd .toc ol{margin-top:4px}.wd .toc a{font-size:17px;border-color:var(--line);color:var(--ink)}.wd .toc li:last-child a{padding-bottom:14px}
 .afaq>details{margin-top:12px;padding:0 24px;border-bottom:0}.afaq>h2+details{margin-top:24px}.wd .afaq summary{font-weight:600}.afaq summary::after,.wd .afaq details[open]>summary::after{font-family:var(--sans);font-weight:300;font-size:26px;color:var(--matcha);right:0}
 .arefs>details{margin-top:24px;padding:0 24px;border-bottom:0}.arefs summary{font-weight:600}
-.wd .gn{overflow:hidden}.gn a{padding-left:24px;padding-right:48px;border-color:var(--line);font-weight:600;color:var(--ink)}.gn a:last-child{border:0}.gn span{color:var(--sub)}
+.wd .gn{overflow:hidden}.wd .gn.qk{margin-top:20px}.gn a{padding-left:24px;padding-right:48px;border-color:var(--line);font-weight:600;color:var(--ink)}.gn a:last-child{border:0}.gn span{color:var(--sub)}
 .nx a,.wd.art .nx a{border-radius:24px;background:var(--matcha);padding-left:24px}.nx b{font-weight:700}
 .sp{border:0}
 /* 下の固定ボタン：浮かせる */
