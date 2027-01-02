@@ -58,7 +58,7 @@ PAGES = {
         title='出産予定日から逆算する準備カレンダー【世田谷区版】やることと締切が日付でわかる｜BPI',
         desc='出産予定日を入れると、妊娠届、病院の予約、両親学級、産後パパ育休の申出、出生届（14日以内）、児童手当（15日以内）、出産費助成まで、やることの時期を日付で表示。世田谷区の制度に対応。',
         ld=[crumbs(('トップ', '/'), ('準備カレンダー', '/junbi')), {"@type": "WebApplication", "name": "出産予定日から逆算する準備カレンダー（世田谷区版）", "url": BASE + '/junbi', "applicationCategory": "LifestyleApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "JPY"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"}}, ORG]),
-    'junbihin.html': dict(path='/junbihin', index=True, lastmod='2026-12-23',
+    'junbihin.html': dict(path='/junbihin', index=True, lastmod='2027-01-02',
         title='出産準備品リスト｜夫が買う物・2人で決める物・買わなくていい物【チェック表】｜BPI',
         desc='出産前に必要な物を「入院する日」「退院する日」「家に帰った日」の順に整理したチェックリスト。数の目安、夫の担当、選び方、生まれてから買えば間に合う物まで。印は端末に残り、買い忘れを防げます。',
         ld=[crumbs(('トップ', '/'), ('出産準備品リスト', '/junbihin'))]),

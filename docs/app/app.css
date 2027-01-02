@@ -215,3 +215,7 @@ html,body{background:#F3F4F1}
 #undo{bottom:28px}
 }
 @media (prefers-reduced-motion:reduce){#undo,.pg-b i,.rt>nav>button{transition:none}}
+
+.by-l{display:flex;align-items:center;justify-content:center;height:52px;margin-top:14px;border-radius:14px;background:#2E5547;color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.by-n{margin:8px 0 0;font-size:13px;line-height:1.6;color:#3A3A3C}
+.by-g{flex:none;height:32px;padding:0 12px;border-radius:16px;background:#E8EEEA;color:#1F3D33;font-size:14px;font-weight:600;display:flex;align-items:center}

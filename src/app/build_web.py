@@ -95,11 +95,8 @@ js = one(js, "||'P').slice(0,2),avM", "||'P').slice(0,1),avM")
 import sys
 sys.path.insert(0, '/home/claude/bpi-site/web')
 import aff
-if aff.AMAZON_TAG:
-    js = one(js, "const az=k=>'https://www.amazon.co.jp/s?k='+encodeURIComponent(k);", f"const az=k=>'https://www.amazon.co.jp/s?k='+encodeURIComponent(k)+'&tag={aff.AMAZON_TAG}';")
-    tpl = one(tpl, '>PR</span></div>', '>広告</span></div><div style="font-size:12px;color:#3A3A3C">Amazonのアソシエイトとして、GENOMIX合同会社は適格販売により収入を得ています。</div>')
-if aff.RAKUTEN_ID:
-    js = one(js, "const rk=k=>'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent(k)+'/';", f"const rk=k=>'https://hb.afl.rakuten.co.jp/hgc/{aff.RAKUTEN_ID}/?pc='+encodeURIComponent('https://search.rakuten.co.jp/search/mall/'+encodeURIComponent(k)+'/');")
+import shop_app
+js, tpl = shop_app.apply(js, tpl, one, aff)
 
 # ---- runtime: server storage, nothing in localStorage ----
 rt = open(os.path.join(HERE, 'runtime.js'), encoding='utf-8').read()
@@ -142,7 +139,7 @@ auth_html = open(os.path.join(HERE, 'web', 'auth.html'), encoding='utf-8').read(
 auth_css = open(os.path.join(HERE, 'web', 'auth.css'), encoding='utf-8').read()
 
 bundle = morph + '\n' + web + '\n' + rt + '\n' + js + '\n'
-ver = hashlib.sha256((bundle + auth_js + auth_css + tpl + ios_web.CSS).encode()).hexdigest()[:10]
+ver = hashlib.sha256((bundle + auth_js + auth_css + tpl + ios_web.CSS + shop_app.CSS).encode()).hexdigest()[:10]
 
 # The mock's helmet: drop inline <style> into the page's style file so CSP needs no inline script.
 styles = '\n'.join(re.findall(r'<style>(.*?)</style>', helmet, re.S))
@@ -200,7 +197,7 @@ html,body{height:100%;background:#F3F4EF}
 .rt img[src*="hero.jpg"]{object-fit:contain!important}
 .rt section:has(>img[src*="hero.jpg"]){background:#F5F6F0!important}
 }
-''' + auth_css + ios_web.CSS
+''' + auth_css + ios_web.CSS + shop_app.CSS
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)

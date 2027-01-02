@@ -38,6 +38,7 @@
     var gd=a.closest('.qm,.bb,.gl-s,.gn,.dw,.sm,.wc'); if(gd) ev('guide_nav',{place:a.closest('.dw')?'menu':a.closest('.wc')?'ward_banner':a.closest('.gl-s')?'side':a.closest('.qd')?'sheet':a.closest('.bb')?(a.hasAttribute('data-back')?'back':'bar'):a.closest('.gn')?'next':a.closest('.sm')?'sitemap':'index',page_path:location.pathname});
     if(h.indexOf('app.bpi.genomix.co.jp')>-1) ev(h.indexOf('#signup')>-1?'signup_click':'login_click',{place:where,page_path:location.pathname});
     else if(h.indexOf('tel:')===0&&h.length>4) ev('tel_click',{page_path:location.pathname});
+    else if(a.closest('.jh-b')) ev('shop_click',{shop:a.closest('.rk')?'rakuten':'amazon',item:(a.closest('li')||{}).id||'',page_path:location.pathname});
     else if(/^https?:/.test(h)&&h.indexOf('bpi.genomix.co.jp')<0) ev('official_link_click',{link_domain:a.hostname,page_path:location.pathname});
   });
   ['wd-due','wd-town','due'].forEach(function(id){var x=document.getElementById(id),d=0;if(x) x.addEventListener('change',function(){if(!d&&x.value){d=1;ev('tool_use',{tool:id==='due'?'calendar':id==='wd-due'?'ward_date':'ward_town',page_path:location.pathname});}});});
