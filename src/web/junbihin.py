@@ -82,6 +82,7 @@ CSS = '''
 .jh h2{scroll-margin-top:130px}.jh-i li{scroll-margin-top:130px}.jh-i li.on{background:#E8EEEA;box-shadow:0 0 0 10px #E8EEEA;border-radius:4px}.jh-i li.on .jh-b a{background:var(--matcha-900);border-color:var(--matcha-900);color:#fff}
 .jh-i li.on a[href*="amazon"]:hover{opacity:.9}
 .jh-n{position:sticky;top:68px;z-index:5;margin:28px 0 0;padding:10px 0;background:var(--ivory);border-bottom:1px solid var(--line);font-size:14px;font-weight:700;color:var(--matcha-900)}
+.jh-n small{display:block;font-size:12.5px;font-weight:400;line-height:1.6;color:var(--ink)}
 .art .jh-ad{margin:14px 0 0;padding:10px 0;border-top:1px solid var(--ink-2);border-bottom:1px solid var(--ink-2);font-size:13.5px;line-height:1.8}
 @media print{.jh-n,.hdr,.drawer,.ft,.nx{display:none!important}}
 '''
@@ -112,7 +113,9 @@ def band():
 def body():
     n = sum(len(g[3]) for g in G); must = sum(i[2] == MUST for g in G for i in g[3])
     on = aff.ON
-    ad = f'<p class="jh-ad"><strong>広告</strong>　このページには、商品を買うとBPIの運営会社に紹介料が入るリンクがあります。選び方の内容は、紹介料の有無で変えていません。{"Amazonのアソシエイトとして、GENOMIX合同会社は適格販売により収入を得ています。" if aff.AMAZON_TAG else ""}</p>' if on else ''
+    shop = '、'.join(x for x, f in (('Amazon', aff.AMAZON_TAG), ('楽天市場', aff.RAKUTEN)) if f)
+    ad = f'<p class="jh-ad"><strong>広告</strong>　{shop}のボタンから商品を買うと、BPIの運営会社（GENOMIX合同会社）に紹介料が入ります。選ぶ品と選び方の内容は、紹介料の有無で変えていません。{"Amazonのアソシエイトとして、GENOMIX合同会社は適格販売により収入を得ています。" if aff.AMAZON_TAG else ""}</p>' if on else ''
+    bar = f'<small>広告：{shop}のボタンには紹介料が入ります</small>' if on else ''
     secs = ''; k = 0
     for gid, t, lead, items in G:
         lis = ''
@@ -127,7 +130,7 @@ def body():
 <p class="ameta">2027.1.2 更新 ・ BPI編集部</p>{ad}
 <p class="lead"><strong class="key">出産前にそろえる必要があるのは、このリストの{n}品のうち{must}品です。</strong>残りは、あると楽な物と、生まれてから決めて間に合う物です。「入院する日」「退院する日」「家に帰った日」と、使い始める日の順に並べました。各品の下のボタンから、Amazonと楽天市場でそのまま探せます。重い物と、毎日なくなる物は夫の担当にすると、妻の体への負担が減ります。</p>
 <nav class="toc" aria-label="目次"><p>目次</p><ol>{toc}<li><a href="#not">買わなくてもいい物の見分け方</a></li></ol></nav>
-<p class="jh-n" id="jh-n" aria-live="polite">印を付けると、この端末にだけ残ります</p>
+<div class="jh-n"><span id="jh-n" aria-live="polite">印を付けると、この端末にだけ残ります</span>{bar}</div>
 {secs}
 <h2 id="not">買わなくてもいい物の見分け方</h2>
 <p><strong class="key">迷ったら、「最初の1か月に、毎日使うか」で決めます。</strong>毎日使う物は買い、短い間しか使わない物はレンタルやお下がりを先に考えます。チャイルドシートのお下がりは、事故にあっていないか、説明書があるか、今の安全基準に合うかを確かめてください。</p>
