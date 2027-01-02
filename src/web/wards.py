@@ -5,10 +5,11 @@ GI = {'妊娠中に': ('heart', '妊娠中'), '生まれたら': ('baby', '生�
 CHIPS = ['もらえるお金', '発熱', '保育園', '児童手当', '無痛分娩', '産後ケア']
 setagaya = N(slug='setagaya', name='世田谷区', hosp='hospitals.html', n=11, img='img/h-town.webp', alt='川と線路と家が並ぶ町のイラスト',
  catch='両親学級、区の出産費助成5万円、産後ケア。5つの地域ごとに窓口が分かれています。',
+ EXTRA={'boshi': ('妊娠届と母子手帳', 'column-ninshin-todoke-otto.html', '窓口と持ち物、夫が出す方法、ネウボラ面接'), 'ryoshin': ('両親学級', 'column-ryoshin-gakkyu.html', '申込期間と、夫だけで参加する方法'), 'shussei': ('出生届と産後の手続き', 'column-otto-dairi-setagaya.html', '土曜と夜間の窓口、児童手当、医療証'), 'hokatsu': ('保育園の申込み', 'column-hokatsu-setagaya.html', '生まれる前の仮申込みと、4月入園の締切')},
  GROUPS=[
- ('妊娠中に', ['@hub', '@hosp', 'kenshin-josei', 'yobo-sesshu', 'satogaeri']),
- ('生まれたら', ['sango-care', 'yakan-kyujitsu', 'papa-hiroba']),
- ('子どもを預ける', ['sitter-azukari', 'byoji-hoiku']),
+ ('妊娠中に', ['@hub', '@hosp', 'boshi', 'ryoshin', 'kenshin-josei', 'yobo-sesshu', 'satogaeri']),
+ ('生まれたら', ['shussei', 'sango-care', 'yakan-kyujitsu', 'papa-hiroba']),
+ ('子どもを預ける', ['hokatsu', 'sitter-azukari', 'byoji-hoiku']),
  ('2人目・双子', ['kyodai', 'futago']),
  ('住んでいる街', ['futako-tamagawa', 'sangenjaya'])],
  NEXT={
@@ -18,11 +19,11 @@ setagaya = N(slug='setagaya', name='世田谷区', hosp='hospitals.html', n=11, 
  'byoji-hoiku': ['sitter-azukari', 'yakan-kyujitsu', 'kyodai'], 'satogaeri': ['kenshin-josei', 'yobo-sesshu', 'sango-care'],
  'kyodai': ['sitter-azukari', 'sango-care', 'byoji-hoiku'], 'futago': ['sango-care', 'sitter-azukari', 'kenshin-josei'],
  'futako-tamagawa': ['@hosp', 'papa-hiroba', 'sango-care'], 'sangenjaya': ['@hosp', 'papa-hiroba', 'byoji-hoiku']},
- ASK={'@hub': ('doc', 'いつ、どこに、何を出す？'), '@hosp': ('hosp', 'どこで産む？　11施設を比べる'), 'kenshin-josei': ('yen', '健診はいくらまで助成される？'), 'yobo-sesshu': ('shot', '夫婦で受けておく予防接種は？'), 'satogaeri': ('home', '実家で産むときの手続きは？'),
+ ASK={'boshi': ('doc', '母子手帳はどこでもらえる？'), 'ryoshin': ('pair', '両親学級はいつ、どう申し込む？'), 'shussei': ('doc', '出生届は、いつまでにどこへ？'), 'hokatsu': ('bag', '保育園は、いつ申し込む？'), '@hub': ('doc', 'いつ、どこに、何を出す？'), '@hosp': ('hosp', 'どこで産む？　11施設を比べる'), 'kenshin-josei': ('yen', '健診はいくらまで助成される？'), 'yobo-sesshu': ('shot', '夫婦で受けておく予防接種は？'), 'satogaeri': ('home', '実家で産むときの手続きは？'),
        'sango-care': ('bed', '退院後、妻が休める場所は？'), 'yakan-kyujitsu': ('phone', '夜や休日に、具合が悪くなったら？'), 'papa-hiroba': ('pair', '休みの日、赤ちゃんとどこへ行く？'),
        'sitter-azukari': ('clock', '数時間だけ預けたいときは？'), 'byoji-hoiku': ('temp', '熱で保育園に行けない日は？'), 'kyodai': ('home', '入院中、上の子は誰がみる？'), 'futago': ('baby', '双子なら、何が使える？'),
        'futako-tamagawa': ('pin', '玉川地域の病院・窓口・ひろば'), 'sangenjaya': ('pin', '世田谷地域の病院・窓口・ひろば')},
- KW={'sango-care': 'さんごケア 宿泊 日帰り 訪問 クーポン', 'kenshin-josei': '補助 受診票 検査 1か月児健診 産婦健診', 'yobo-sesshu': 'ワクチン 風疹 風しん はしか 麻疹 RSウイルス', 'yakan-kyujitsu': '熱 発熱 救急 小児科 年末年始 #8000 病気',
+ KW={'boshi': '妊娠届 母子手帳 母子健康手帳 親子手帳 ネウボラ 委任状 代理', 'ryoshin': '両親学級 父親学級 パパママ教室 沐浴 講座', 'shussei': '出生届 児童手当 医療証 マイナンバー 土曜 夜間 休日 出産後 手続き', 'hokatsu': '保活 保育園 入園 申し込み 締切 仮申込み', 'sango-care': 'さんごケア 宿泊 日帰り 訪問 クーポン', 'kenshin-josei': '補助 受診票 検査 1か月児健診 産婦健診', 'yobo-sesshu': 'ワクチン 風疹 風しん はしか 麻疹 RSウイルス', 'yakan-kyujitsu': '熱 発熱 救急 小児科 年末年始 #8000 病気',
       'papa-hiroba': '児童館 父親 遊び場 おでかけひろば パパモ', 'sitter-azukari': 'シッター 補助 ファミサポ 保育 見守りカメラ', 'byoji-hoiku': '病気 熱 発熱 保育園 病後児', 'satogaeri': '実家 都外 帰省', 'kyodai': '二人目 第二子 上の子 ショートステイ 緊急保育 保育園',
       'futago': 'ふたご 多胎 三つ子 ヘルパー タクシー', 'futako-tamagawa': '桜新町 奥沢 上野毛 玉川 瀬田 尾山台 ニコタマ', 'sangenjaya': '太子堂 下馬 上馬 世田谷 若林 三宿 駒沢', '@hub': '妊娠届 出生届 児童手当 ネウボラ 窓口 給付金 もらえるお金 母子手帳', '@hosp': '産院 産婦人科 無痛分娩 個室 費用 成育 地図'})
 minato = N(slug='minato', name='港区', hosp='tokyo/minato/hospitals.html', n=6, img='img/h-minato.webp', alt='運河にかかる橋とビルが並ぶ町のイラスト',

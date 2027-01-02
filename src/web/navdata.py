@@ -9,9 +9,10 @@ def table(w):
     t = {p['slug']: (p['nav'], f'tokyo/{w.slug}/{p["slug"]}.html', p['card']) for p in P}
     t['@hub'] = ('手続きと期限', hub(w), '手続きの全体の流れ、担当の窓口、受け取れるお金')
     t['@hosp'] = ('出産できる病院', w.hosp, (f'聖路加と近くの区の{w.n}施設を、地図と特徴で見比べる' if getattr(w, 'near', None) else f'区内{w.n}施設を、地図と特徴で見比べる'))
+    t.update(getattr(w, 'EXTRA', {}))  # コラムなど、区のフォルダの外にあるページ
     used = [s for _, l in w.GROUPS for s in l]
     assert sorted(used) == sorted(t), ('案内に入っていないページがあります', w.name, set(t) ^ set(used))
-    assert all(k in w.NEXT for k in t if k[0] != '@'), ('「次に読む」がないページがあります', w.name)
+    assert all(k in w.NEXT for k in t if k[0] != '@' and k not in getattr(w, 'EXTRA', {})), ('「次に読む」がないページがあります', w.name)
     return t
 key = lambda cur: cur.split('/')[1] if cur and '/' in cur else None
 
@@ -145,7 +146,7 @@ def build_search(articles):
     for f, n, d in TOOL: add(f, n, '準備の道具', d, 'おむつ 肌着 哺乳瓶 ミルク 抱っこひも 入院バッグ 持ち物 買い物' if 'hin' in f else '日程 スケジュール 締切 予定日 いつまで')
     CK = {'column-ninshin-todoke-otto': '世田谷区 母子手帳 母子健康手帳 妊娠届 ネウボラ 委任状', 'column-otto-dairi-setagaya': '世田谷区 出生届 児童手当 医療証 産後の手続き 土曜 夜間', 'column-ryoshin-gakkyu': '世田谷区 両親学級 パパママ教室 父親学級',
           'column-hokatsu-setagaya': '世田谷区 保活 保育園 入園 申し込み', 'column-birth-money-setagaya': '世田谷区 もらえるお金 給付金 助成金 妊産婦医療費助成 入院'}
-    for a in articles: add(a['slug'] + '.html', a['h1'], 'コラム', '', CK.get(a['slug'], ''), WARDS[0] if a['slug'] in CK and a['slug'] != 'column-birth-money-setagaya' else None)
+    for a in [x for x in articles if x['slug'] + '.html' not in {v[1] for v in WARDS[0].EXTRA.values()}]: add(a['slug'] + '.html', a['h1'], 'コラム', '', CK.get(a['slug'], ''), WARDS[0] if a['slug'] in CK and a['slug'] != 'column-birth-money-setagaya' else None)
     add('info.html', 'よくある質問・お問い合わせ', 'ご案内', '運営会社、プライバシーポリシー')
     json.dump(out, open('js/search.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('search', len(out), sum(len(x['s']) for x in out))
