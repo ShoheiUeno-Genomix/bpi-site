@@ -27,7 +27,7 @@ q.addEventListener('input',filter);
 A('.fq button').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.c;A('.fq button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});filter()})});
 /* 買い物リストを送る */
 var d2=$('#fd2');
-function text(){return '今日、食べられそうなもの\n'+pick.map(function(i){return '・'+F[i].n+(F[i].c==='heat'?'（中まで火を通して）':'')}).join('\n')+(memo!=null?'\n'+J.m[memo]:'')}
+function text(){return '今日、食べられそうなもの\n'+pick.map(function(i){return '・'+F[i].n+(F[i].c==='heat'?'（中まで火を通して）':F[i].c==='amt'?'（'+F[i].h.split('。')[0]+'）':'')}).join('\n')+(memo!=null?'\n'+J.m[memo]:'')}
 function url(){return location.origin+'/tabemono?l='+pick.join('.')+(memo!=null?'&m='+memo:'')+'#got'}
 function list(){var u=$('#pk');u.textContent='';pick.forEach(function(i){var l=el('li');var b=el('button','fb s',F[i].n+' を外す');b.type='button';b.style.width='100%';b.onclick=function(){toggle(i);if(pick.length)list();else d2.close()};l.appendChild(b);u.appendChild(l)})}
 $('#fx button').onclick=function(){list();$('#fd2m').textContent='';d2.showModal()};
@@ -46,7 +46,7 @@ function quiz(n){var x=J.q[n],b=$('#qz');b.textContent='';var g=el('div','big');
   x[1].forEach(function(t,k){var u=el('button','',t);u.type='button';u.onclick=function(){A('button',o).forEach(function(z,m){z.disabled=true;z.classList.add(m===x[2]?'y':'x')});var r=el('p','',(k===x[2]?'そのとおり。':'答えは「'+x[1][x[2]]+'」。')+x[3]);r.setAttribute('aria-live','polite');b.appendChild(r);var l=el('div','fl'),m1=el('button','fb s','図鑑で見る'),m2=el('button','fb','もう1問');m1.type=m2.type='button';m1.onclick=function(){open(x[4])};m2.onclick=function(){quiz((n+1)%J.q.length)};l.appendChild(m1);l.appendChild(m2);b.appendChild(l);ev('food_quiz',{correct:k===x[2]?1:0})};o.appendChild(u)});b.appendChild(o)}
 quiz(qi);
 /* カフェイン */
-var mg=0,cf=$('#cf');function caf(){$('.m i',cf).style.width=Math.min(100,mg/4)+'%';$('.v',cf).textContent=mg===0?'まだ0mgです。':'合計 約'+mg+'mg。'+(mg<=200?'どちらの目安にも収まっています。':mg<=300?'200mgを超えました。次の1杯は、麦茶かデカフェに。':'300mgを超えました。今日はここまでにして、麦茶に替えましょう。')}
+var mg=0,cf=$('#cf');function caf(){$('.m i',cf).style.width=Math.min(100,mg/4)+'%';$('.v',cf).textContent=mg===0?'まだ0mgです。':'入力した分の合計は、約'+mg+'mg。'+(mg<=200?'どちらの目安も、まだ超えていません。':mg<=300?'200mgを超えました。次の1杯は、麦茶かデカフェに。':'300mgを超えました。今日はここまでにして、麦茶に替えましょう。')}
 A('[data-m]',cf).forEach(function(b){b.onclick=function(){mg=Math.min(2000,mg+ +b.dataset.m);caf();if(b.dataset.m==='0'&&!mg)$('.v',cf).textContent='麦茶は0mg。何杯でも増えません。'}});$('[data-z]',cf).onclick=function(){mg=0;caf()};
 save();
 })();

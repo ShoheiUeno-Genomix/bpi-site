@@ -22,7 +22,7 @@ function vote(c){var q=c.dataset.q,v=R&&R.votes[q]||{},open=done(q)||seen[q],who
   $('[data-t]',c).textContent=say(c,who);
   var mx=Math.max.apply(null,J.v[q].map(function(x){return v[x[0]]||0}));
   A('.op button',c).forEach(function(b){var n=v[b.dataset.o]||0,e=$('em',b),i=$('i',b);b.disabled=open;if(open){e.textContent=who<10?num(n)+'票':who<50?num(n)+'票':Math.round(n/who*100)+'%（'+num(n)+'票）';i.style.width=who>=10&&mx?n/mx*100+'%':'0'}if(done(q))b.setAttribute('aria-pressed',(S[q].o||'').split(',').indexOf(b.dataset.o)>-1)});
-  var s=$('[data-see]',c),g=$('[data-go]',c);s.hidden=open;if(g)g.hidden=open}
+  var s=$('[data-see]',c),g=$('[data-go]',c);s.hidden=done(q);s.textContent=seen[q]?'投票に戻る':'答えずに結果を見る';if(g)g.hidden=open;if(!open)A('.op button',c).forEach(function(b){$('em',b).textContent='';$('i',b).style.width='0'})}
 function draw(){sky();A('.vt').forEach(vote);if(R){$('#smp').hidden=!R.demo;words();xcount()}}
 function send(q,o){S[q]={o:o.join(','),d:day};save();
   if(R){R.votes[q]=R.votes[q]||{};o.forEach(function(x){R.votes[q][x]=(R.votes[q][x]||0)+1});R.people=R.people||{};R.people[q]=(R.people[q]||0)+1}draw();ev('minna_vote',{question:q});
@@ -31,7 +31,7 @@ A('#sky .w button').forEach(function(b){b.onclick=function(){if(done('kibun')){$
 A('.vt').forEach(function(c){var q=c.dataset.q,multi=c.dataset.m==='1',sel=[];
   A('.op button',c).forEach(function(b){b.onclick=function(){if(done(q)||seen[q])return;if(!multi)return send(q,[b.dataset.o]);var k=sel.indexOf(b.dataset.o);if(k>-1)sel.splice(k,1);else sel.push(b.dataset.o);b.setAttribute('aria-pressed',k<0);$('[data-go]',c).disabled=!sel.length}});
   var g=$('[data-go]',c);if(g)g.onclick=function(){if(sel.length)send(q,sel)};
-  $('[data-see]',c).onclick=function(){seen[q]=1;vote(c)}});
+  $('[data-see]',c).onclick=function(){seen[q]=!seen[q];vote(c)}});
 function load(){return fetch('/api/voice',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){R=j;draw()}).catch(function(){if(!R){draw();$('#wk').textContent='';$('#wk').appendChild(el('p','n','いまは読み込めません。少し時間をおいて、もう一度開いてください。'))}})}
 /* 言葉の丸 */
 var wd='';function words(){var w=R.wiki,b=$('#wk');if(!w||!w.items||!w.items.length){b.textContent='';b.appendChild(el('p','n','いまは読み込めません。少し時間をおいて、もう一度開いてください。'));return}
