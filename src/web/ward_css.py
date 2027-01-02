@@ -158,7 +158,7 @@ def build():
 
 def apply(ver):
     open('css/ward.css', 'w', encoding='utf-8').write(build())
-    for f in ['tokyo.html', 'hospitals.html'] + glob.glob('tokyo/*.html') + glob.glob('tokyo/*/*.html'):
+    for f in ['tokyo.html', 'hospitals.html', 'tabemono.html', 'minna.html', 'henji.html'] + glob.glob('tokyo/*.html') + glob.glob('tokyo/*/*.html'):
         s = open(f, encoding='utf-8').read()
         if 'css/ward.css' in s: continue
         s = s.replace('</head>', f'<link rel="stylesheet" href="css/ward.css?v={ver}">\n</head>', 1).replace('<body>', '<body id="hi">', 1)

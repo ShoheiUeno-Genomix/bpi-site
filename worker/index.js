@@ -3,6 +3,7 @@
 // フォーム → s.ueno@genomix.co.jp へメール通知 → お礼ページ（/thanks）へ移動。
 
 import { handleApp } from "./app.js";
+import { voice } from "./voice.js";
 
 const SKIP = new Set(["form-name", "bot-field", "_next"]);
 const ALLOWED_NEXT = new Set(["/thanks"]);
@@ -29,6 +30,7 @@ export default {
     if (url.pathname === "/app" || url.pathname.startsWith("/app/")) {
       return Response.redirect("https://" + APP_HOST + "/", 301);
     }
+    if (url.pathname === "/api/voice") return voice(request, env, url, ctx);
     return env.ASSETS.fetch(request);
   },
 };
