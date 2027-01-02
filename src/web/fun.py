@@ -17,7 +17,7 @@ CSS = '''
 .fn :focus-visible{outline:3px solid #806B3E;outline-offset:2px}
 .fl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
 /* 図鑑 */
-.fq{position:sticky;top:60px;z-index:6;margin:28px -20px 0;padding:10px 20px 12px;background:rgba(243,244,241,.94)}
+.fq{position:sticky;top:60px;z-index:6;margin:28px 0 0;padding:10px 0 12px;background:rgba(243,244,241,.96)}
 .fq input{width:100%;height:52px;border:0;border-radius:18px;background:#fff;padding:0 18px;font-size:17px;font-family:inherit;color:#14231D}
 .fq div{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.fq div::-webkit-scrollbar{display:none}
 .fq button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#fff;font-size:15px;font-weight:600}.fq button[aria-pressed=true]{background:var(--matcha-900);color:#fff}
