@@ -22,7 +22,7 @@ A('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.targ
 /* 探す・分類 */
 var q=$('#fq'),cat='all',tm;
 function filter(){var w=norm(q.value),n=0;A('.fg').forEach(function(u){var s=0;A('li',u).forEach(function(l){var f=F[l.dataset.i],ok=(cat==='all'||f.c===cat)&&(!w||norm(f.n+' '+f.k).indexOf(w)>-1);l.hidden=!ok;if(ok)s++});n+=s;u.hidden=!s;$('#'+u.dataset.c).hidden=!s;$('#'+u.dataset.c).nextElementSibling.hidden=!s});
-  var m=$('#fq-n');m.hidden=!w;m.textContent=n?n+'品が見つかりました。':'この図鑑にはまだありません。迷ったら、健診のときに聞いてみてください。';clearTimeout(tm);if(w)tm=setTimeout(function(){ev('food_search',{found:n})},1500)}
+  var m=$('#fq-n');m.hidden=!w;m.textContent=n?n+'品が見つかりました。':'この図鑑では扱っていません。生の魚や肉など、火を通していない物は避けてください。迷う物は食べずに、産院で確かめてください。';clearTimeout(tm);if(w)tm=setTimeout(function(){ev('food_search',{found:n})},1500)}
 q.addEventListener('input',filter);
 A('.fq button').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.c;A('.fq button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});filter()})});
 /* 買い物リストを送る */

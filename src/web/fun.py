@@ -61,7 +61,7 @@ CSS = '''
 .fe a{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:#fff;color:#14231D!important;text-decoration:none!important}.fe svg{flex:none;width:64px;height:64px}.fe b{display:block;font-size:17px;line-height:1.45}.fe span span{display:block;margin-top:3px;font-size:13.5px;line-height:1.6;color:#465049}
 '''
 HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 11.800 2.500 8.400A5 5 0 0 1 12 6.200A5 5 0 0 1 21.500 8.400C21.500 11.800 19 15.500 12 20.500z"/></svg>'
-ENTRY = [('tabemono', 'onigiri', '妊娠中の食べもの図鑑', '52品を、絵でさっと確認。買い物リストも送れます'), ('minna', 'w2', 'みんなの声', '今日の気分や、つわりで食べられた物をワンタップで'), ('henji', 'dots', 'なんて返す？', '妻からの一言に答える、2分の会話ゲーム')]
+ENTRY = [('tabemono', 'onigiri', '妊娠中の食べもの図鑑', '44品を、絵でさっと確認。買い物リストも送れます'), ('minna', 'w2', 'みんなの声', '今日の気分や、つわりで食べられた物をワンタップで'), ('henji', 'dots', 'なんて返す？', '妻からの一言に答える、2分の会話ゲーム')]
 def entries(skip=None): return '<div class="fe">' + ''.join(f'<a href="{s}.html">{svg(i)}<span><b>{t}</b><span>{d}</span></span></a>' for s, i, t, d in ENTRY if s != skip) + '</div>'
 def band():
     return f'<section class="fband" id="fun"><div class="wrap"><h2 class="sec-title"><span class="nb">ひと息つくページ</span></h2><p class="sec-lead">調べものの合間に。夫婦で送り合って楽しめます。</p>{entries()}</div></section>'
@@ -76,17 +76,18 @@ def tabemono():
     def table(k): return f'<h3>{N[k]}</h3><table><tbody>' + ''.join(f'<tr><th scope="row">{E(f[1])}</th><td>{E(f[3])}{E(f[4])}{E(f[5])}</td></tr>' for f in FOODS if f[2] == k) + '</tbody></table>'
     data = dict(f={f[0]: dict(n=f[1], c=f[2], w=f[3], h=f[4], a=f[5], r=[html.unescape(SRC[x][0]) for x in f[6]], k=f[7]) for f in FOODS}, c=N, q=QUIZ)
     cups = [('coffee', 'コーヒー', 120), ('kocha', '紅茶', 60), ('ryokucha', '緑茶（煎茶）', 40), ('mugicha', '麦茶', 0)]
-    return head('tabemono', '妊娠中の食べもの図鑑', '代表的な52品を、絵で確認', f'妊娠中は、ほとんどの物をいつもどおり食べられます。気をつけるのは「生のまま」「量」「お酒」の3つです。絵を押すと、理由と食べ方が出ます。ハートを付けると買い物リストになり、そのまま夫に送れます。') + f'''
+    return head('tabemono', '妊娠中の食べもの図鑑', '代表的な44品を、絵で確認', f'妊娠中は、ほとんどの物をいつもどおり食べられます。気をつけるのは「生のまま」「量」「お酒」の3つです。絵を押すと、理由と食べ方が出ます。ハートを付けると買い物リストになり、そのまま夫に送れます。') + f'''
 <section class="fc got" id="got" hidden><h2>届いた買い物リスト</h2><p id="got-m"></p><ul id="got-l"></ul><p class="n">印を付けながら買えます。棚の前で迷ったら、下の図鑑で確かめられます。</p></section>
-<div class="fw"><div class="fq"><input type="search" id="fq" placeholder="例：寿司、コーヒー、チーズ" aria-label="食べものを探す"><div role="toolbar" aria-label="分類"><button type="button" aria-pressed="true" data-c="all">すべて</button>{''.join(f'<button type="button" aria-pressed="false" data-c="{k}">{n}</button>' for k, n, _ in CAT)}</div></div>
+<div class="fw"><div class="fq"><input type="search" id="fq" placeholder="例：コーヒー、卵、納豆" aria-label="食べものを探す"><div role="toolbar" aria-label="分類"><button type="button" aria-pressed="true" data-c="all">すべて</button>{''.join(f'<button type="button" aria-pressed="false" data-c="{k}">{n}</button>' for k, n, _ in CAT)}</div></div>
 <p id="fq-n" class="n" aria-live="polite" hidden></p>
 {''.join(grid(k) for k, _, _ in CAT)}</div>
+<p>ここに載っていない物でも、生の魚介や肉、生ハムのように火を通していない物は、妊娠中は避けてください。迷う物は食べずに、産院で確かめるのが確実です。</p>
 <h2 id="quiz">今日のクイズ</h2><div class="fc qz" id="qz"><p class="n">読み込み中です。</p></div>
 <h2 id="caffeine">今日のカフェイン、いま何mg？</h2><p>飲んだ分だけ押してください。1杯200mLで計算します。</p>
 <div class="fc cf" id="cf"><div class="op">{''.join(f'<button type="button" data-m="{m}">{svg(i)}<span>{n}</span><small>{m}mg</small></button>' for i, n, m in cups)}</div><div class="m"><i></i><b style="left:50%">200mg</b><b style="left:75%">300mg</b></div><p class="v" aria-live="polite">まだ0mgです。</p><p class="n">200mgは欧州食品安全機関、300mgは世界保健機関とカナダ保健省が示す、妊娠中の1日の目安です。量は商品や淹れ方で変わります。エナジードリンクやココアなど、ここにない物にも入っています。</p><button type="button" class="fb s" data-z>0に戻す</button></div>
 <h2 id="eaten">もう食べてしまったときは</h2><p>自分も相手も責めないでください。発熱、腹痛、下痢、嘔吐があるときや、生肉などを食べて心配なときは、食べた物と日時をメモして、かかりつけの産院に電話で相談してください。</p>
 <p>持病や食物アレルギーがある方、食事の指導を受けている方は、主治医の指示を優先してください。この図鑑は公的な資料をもとに編集部がまとめたもので、医師の監修は受けていません。</p>
-<h2 id="list">52品の一覧</h2><details class="al"><summary>文字の一覧で見る</summary>{''.join(table(k) for k, _, _ in CAT)}</details>
+<h2 id="list">44品の一覧</h2><details class="al"><summary>文字の一覧で見る</summary>{''.join(table(k) for k, _, _ in CAT)}</details>
 {faq('tabemono')}
 <section class="arefs"><h2 id="src">参考にした資料</h2><ul>{''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SRC.values())}</ul><p class="n">2027年1月2日に確認しました。</p></section>
 <h2 id="more">次はこちら</h2>{entries('tabemono')}</article>
