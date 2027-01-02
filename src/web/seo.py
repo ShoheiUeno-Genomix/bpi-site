@@ -62,6 +62,18 @@ PAGES = {
         title='出産準備品リスト｜夫が買う物・2人で決める物・買わなくていい物【チェック表】｜BPI',
         desc='出産前に必要な物を「入院する日」「退院する日」「家に帰った日」の順に整理したチェックリスト。数の目安、夫の担当、選び方、生まれてから買えば間に合う物まで。印は端末に残り、買い忘れを防げます。',
         ld=[crumbs(('トップ', '/'), ('出産準備品リスト', '/junbihin'))]),
+    'tabemono.html': dict(path='/tabemono', index=True, lastmod='2027-01-02', og=BASE + '/img/og-tabemono.jpg',
+        title='妊娠中に食べられるもの・避けるもの44品｜コーヒー・卵・魚・お酒を絵で確認【食べもの図鑑】｜BPI',
+        desc='妊娠中の食べもの44品を「いつもの食べ方でOK」「しっかり火を通して」「量を決めて」「妊娠中は避ける」に分けて絵で紹介。コーヒー、卵、魚、納豆、サプリメントのとり方を公的資料で確認。選んだ物は買い物リストにして夫に送れます。',
+        ld=[crumbs(('トップ', '/'), ('妊娠中の食べもの図鑑', '/tabemono')), {"@type": "Article", "@id": BASE + "/tabemono", "headline": "妊娠中の食べもの図鑑 代表的な44品を、絵で確認", "image": BASE + "/img/og-tabemono.jpg", "inLanguage": "ja", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"}, "citation": [u for _, u in __import__('fun_data').SRC.values()]}, ORG]),
+    'minna.html': dict(path='/minna', index=True, lastmod='2027-01-02', og=BASE + '/img/og-minna.jpg',
+        title='妊娠中のみんなの声｜今日の気分・つわりで食べられた物・うれしい一言をその場で集計｜BPI',
+        desc='妊娠中の方とパートナーが、今日の気分やつわりの時期に食べられた物、言われてうれしい一言をワンタップで投票。結果はその場で集計されます。夫婦でせーので答える今日の一問、いま読まれている言葉、夫ミッションも。',
+        ld=[crumbs(('トップ', '/'), ('みんなの声', '/minna')), ORG]),
+    'henji.html': dict(path='/henji', index=True, lastmod='2027-01-02', og=BASE + '/img/og-henji.jpg',
+        title='妊娠中の妻にかける言葉、なんて返す？｜2分でできる夫の会話ゲーム｜BPI',
+        desc='「今日ごはん何も作れてない」「ちゃんと親になれるかな」。妊娠中の妻からの一言に、3つの返事から選んで答える会話ゲーム。8つの場面で、あなたの返し方のタイプが分かります。点数はつきません。',
+        ld=[crumbs(('トップ', '/'), ('妻からの一言、なんて返す？', '/henji')), ORG]),
     'columns.html': dict(path='/columns', index=True,
         title='夫のための妊娠・出産コラム｜手続き・お金・育休・健診・つわりのサポート｜BPI',
         desc='妻が妊娠した夫のためのコラム集。妊娠届や出生届の代理提出、出産でもらえるお金、産後パパ育休、妊婦健診の付き添い、つわりの時期の家事、保活まで。世田谷区の制度は公式情報をもとに、図解でわかりやすく紹介します。',
@@ -109,6 +121,7 @@ def faq_of(f):
     b = re.search(r'<section class="afaq">(.*?)</section>', open(f, encoding='utf-8').read(), re.S)[1]
     return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": _h.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": _h.unescape(re.sub('<.*?>', '', x))}}
             for q, x in re.findall(r'<summary>(.*?)</summary><p>(.*?)</p>', b, re.S)]}
+for f in ('tabemono.html', 'minna.html'): PAGES[f]['ld'].append(faq_of(f))
 SUBS = []
 for w in ['ward_' + x.slug for x in WL]:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
@@ -199,6 +212,9 @@ lines = ['# BirthPrep Intelligence（BPI）', '',
          f'- [中央区と近くの区で出産できる病院・産婦人科の一覧]({BASE}/tokyo/chuo/hospitals): 聖路加国際病院と、隣り合う区の8つの医療機関（厚生労働省「出産なび」に基づく、五十音順、評価や順位はなし）',
          f'- [予定日から逆算する準備カレンダー]({BASE}/junbi): 出産予定日を入れると、妊娠中と産後の手続き・準備の時期を日付で表示（世田谷区の制度に対応）',
          f'- [出産準備品リスト]({BASE}/junbihin): 入院・退院・帰宅後に必要な物を、数の目安と夫婦の担当つきで一覧にしたチェック表',
+         f'- [妊娠中の食べもの図鑑]({BASE}/tabemono): 44品を、いつもの食べ方でOK・しっかり火を通して・量を決めて・妊娠中は避けるの4つに分けて紹介（食品安全委員会、厚生労働省、農林水産省などの資料に基づく）',
+         f'- [みんなの声]({BASE}/minna): 妊娠中の方とパートナーの、その場で集計される投票',
+         f'- [妻からの一言、なんて返す？]({BASE}/henji): 8つの場面に答える会話ゲーム',
          f'- [コラム一覧]({BASE}/columns)',
          f'- [ご案内]({BASE}/info): よくある質問、お問い合わせ、運営会社、プライバシーポリシー', '',
          '## コラム']
