@@ -99,7 +99,8 @@ def body(p):
 <figcaption>妊娠届出書とアンケートは窓口にあります。区のページから印刷して、書いてから持って行くこともできます。代理で出した場合は、保健師から妻に電話がかかってくることがあります。</figcaption>{src('港区「妊娠届」')}</figure>
 <h3>プレママ面談とは？</h3>
 <p>みなと保健所（三田1-4-10）で助産師と30分ほど話す、すべての妊婦さんが対象の面談です。体調が心配なときは、オンラインでも受けられます。<strong class="key">終わると、1万円分の子ども商品券と、妊婦支援給付金（1回目5万円）の申請書を受け取れます。</strong>安定期に入る妊娠5か月以降がすすめられていて、出産したあとは受けられません。</p>
-<p>予約がいっぱいのときは、専用ダイヤル（<a href="tel:0334554464">03-3455-4464</a>）で、1週間以内のキャンセルが出ていないか聞けます。</p>'''),
+<p>予約がいっぱいのときは、専用ダイヤル（<a href="tel:0334554464">03-3455-4464</a>）で、1週間以内のキャンセルが出ていないか聞けます。</p>
+<p>窓口の一覧と電子申請の注意点は、<a href="tokyo/minato/ninshin-todoke.html">港区の妊娠届と母子手帳のページ</a>にまとめています。</p>'''),
 ('roles', '夫ができる手続き、妻本人の手続き', '夫婦の分担', f'''<p><strong class="key">出産後の手続きは、ほとんどを夫の名前で進められます。</strong>一方、プレママ面談と妊婦支援給付金は、妻本人が対象です。項目を押すと、くわしい期限と窓口が開きます。</p>
 <figure class="fig"><p class="fig-t">夫婦の分担</p><div class="rg">
 <section><h3>夫が自分でできる</h3>{grp('出')}</section>
@@ -130,6 +131,7 @@ def body(p):
 <figure class="fig" data-until="2027-01-20"><p class="fig-t">2027年2月に受けたい場合</p><ol class="s3 s2"><li><span>1月1日〜20日</span><b>申し込む</b><em>みなと母子手帳アプリか、区の予約システムから</em></li><li><span>2月6日か20日</span><b>受講する</b><em>バスタオルと母子健康手帳を持って行きます</em></li></ol>
 <figcaption>2月の回の対象は、2027年2月から5月に出産予定の方です。このように、予定日の月の3か月前から参加できます。妊婦さんは、妊娠35週までに受けるのがおすすめです。</figcaption>{src('港区「両親学級」')}</figure>
 <p>妻だけが対象の母親学級は、金曜の午後に3回続けて開かれます。会場はみなと保健所で、妊娠20週から参加できます。</p>
+<p>2027年3月までの日程と申し込み方は、<a href="tokyo/minato/ryoshin-gakkyu.html">港区の両親学級のページ</a>で紹介しています。</p>
 <h3>産後ケアは、妊娠8か月から登録できる</h3>
 <p>退院したあとに、病院などに泊まったり、日帰りで休んだりできる区の事業です。港区に住民登録のあるお母さんと赤ちゃんが使えます。登録には審査があり、使いたい日の14日前が締切なので、妊娠中に済ませておくと安心です。</p>
 <figure class="fig"><p class="fig-t">産後ケアの利用料（住民税が課税される世帯）</p><ul class="i3 pr"><li>{ic('bed')}<b>泊まり</b><strong>1,000〜10,000<small>円</small></strong><span>1泊2日。施設によって違います</span></li><li>{ic('clock')}<b>日帰り</b><strong>2,000<small>円まで</small></strong><span>1回。料金の1割を負担します</span></li><li>{ic('home')}<b>乳房ケア</b><strong>2,000<small>円まで</small></strong><span>1回。訪問も選べます</span></li></ul>
@@ -156,6 +158,7 @@ def body(p):
 ('after', '生まれたあとの手続き', '出産後', f'''<div class="tw">{im('otto-dairi-setagaya', '書類の入ったかばんを持って役所へ向かう夫のイラスト')}<div><p><strong class="key">急ぐのは、14日以内の出生届と、15日以内の児童手当・子ども医療証です。</strong>どれも総合支所の区民課が窓口なので、平日に1日休めれば、まとめて済ませられます。</p></div></div>
 <figure class="fig"><p class="fig-t">平日1日で終わらせる回り方</p><ol class="s3 s2"><li><span>区民課 窓口サービス係</span><b>出生届を出す</b><em>母子健康手帳も忘れずに。芝地区は戸籍係です</em></li><li><span>区民課 保健福祉係</span><b>残りを申請する</b><em>児童手当と子ども医療証。出産費用の助成は、書類がそろっていれば一緒に</em></li></ol>
 <figcaption>出生届の窓口は、水曜日だけ19時まで開いています（台場分室を除く）。夜間や休日は、区役所本庁舎の宿直室で預かってもらえます。</figcaption></figure>
+<p>窓口の電話番号と持ち物は<a href="tokyo/minato/shussei-todoke.html">港区の出生届のページ</a>、保育園の締切は<a href="tokyo/minato/hokatsu.html">保育園の申込みのページ</a>をご覧ください。</p>
 <figure class="fig"><p class="fig-t">生まれてから1年間の期限</p><div class="gt"><div class="gt-head"><span></span><span>〜2週間</span><span>〜2か月</span><span>〜1年</span></div>
 <div class="gt-row"><span class="gt-l">出生届</span><div class="gt-t"><i class="gt-b gt-gold" style="left:0;width:31%"></i><em>14日以内</em></div></div>
 <div class="gt-row"><span class="gt-l">児童手当・子ども医療証</span><div class="gt-t"><i class="gt-b gt-gold" style="left:0;width:33%"></i><em>15日以内</em></div></div>

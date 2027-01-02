@@ -50,7 +50,7 @@ PAGES = {
         title='中央区で出産するなら｜聖路加国際病院と近くの産院8施設の地図と比較【費用・無痛分娩】｜BPI',
         desc='中央区内で出産できる病院は聖路加国際病院の1か所。三井記念、永寿総合、東峯婦人クリニック、昭和医科大学江東豊洲、慈恵医大、愛育など近くの8施設と合わせて、出産費用の中央値、24時間の無痛分娩、個室、NICU、産後ケアを地図で比べられます。2026年12月確認。',
         ld=[crumbs(('トップ', '/'), TK, ('中央区ガイド', '/tokyo/chuo'), ('出産できる病院', '/tokyo/chuo/hospitals')), hosp_ld('chuo')]),
-    'tokyo.html': dict(path='/tokyo', index=True, lastmod='2026-12-28', og=BASE + '/img/h-minato.jpg',
+    'tokyo.html': dict(path='/tokyo', index=True, lastmod='2027-01-02', og=BASE + '/img/h-minato.jpg',
         title='東京の区から選ぶ妊娠・出産ガイド｜世田谷区・港区・中央区の手続き・助成・病院の違い｜BPI',
         desc='お住まいの区を選ぶと、妊娠届や出生届の期限と窓口、出産できる病院を調べられます。区独自の出産の助成（世田谷区5万円、港区最大31万円、中央区は5万円分の買物券）、産後ケアの料金、両親学級、病児保育の違いも一覧で比べられます。',
         ld=[crumbs(('トップ', '/'), TK), {"@type": "ItemList", "name": "区ごとの妊娠・出産ガイド", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": w.name + "の妊娠・出産ガイド", "url": BASE + "/tokyo/" + w.slug} for i, w in enumerate(WL)]}]),
@@ -90,15 +90,15 @@ PAGES = {
         ld=[]),
 }
 
-import importlib
+import importlib, ward_page
 for w in ['ward_' + x.slug for x in WL]:
     W = importlib.import_module(w); u = f'/tokyo/{W.SLUG}'
-    PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, og=BASE + {'minato': '/img/h-minato.jpg', 'chuo': '/img/h-chuo.jpg'}.get(W.SLUG, '/img/h-town.jpg'), lastmod=W.MODIFIED,
+    PAGES[f'tokyo/{W.SLUG}.html'] = dict(path=u, index=True, og=BASE + {'minato': '/img/h-minato.jpg', 'chuo': '/img/h-chuo.jpg'}.get(W.SLUG, '/img/h-town.jpg'), lastmod=ward_page.HUBMOD,
         title=getattr(W, 'TITLE', None) or f'{W.NAME}で妊娠したら｜母子手帳・手続きの期限・窓口・もらえるお金を夫婦で確認【2026年12月版】',
         desc=getattr(W, 'DESC', None) or f'{W.NAME}の妊娠・出産の手続きを、図でわかりやすく紹介。妊娠届、ネウボラ面接、両親学級、出生届、児童手当、区の出産費助成5万円まで、夫ができることと妻本人が受けるものに分けました。予定日と町名を入れると、期限と担当窓口がわかります。',
         ld=[crumbs(('トップ', '/'), TK, (f'{W.NAME}ガイド', u)),
             {"@type": "WebPage", "@id": BASE + u, "url": BASE + u, "name": f'{W.NAME}の妊娠・出産ガイド 夫婦で進める手続きと期限', "inLanguage": "ja",
-             "datePublished": getattr(W, "PUBLISHED", W.MODIFIED), "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + "/#website"},
+             "datePublished": getattr(W, "PUBLISHED", W.MODIFIED), "dateModified": ward_page.HUBMOD, "isPartOf": {"@id": BASE + "/#website"},
              "about": [{"@type": "Thing", "name": "妊娠・出産の手続き"}, {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}],
              "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"}, "publisher": {"@id": "https://www.genomix.co.jp/#org"},
              "citation": [x for _, x in W.SOURCES]}, ORG])
@@ -116,10 +116,10 @@ for w in ['ward_' + x.slug for x in WL]:
     for p in importlib.import_module(w + '_sub').PAGES:
         f = f'tokyo/{W.SLUG}/{p["slug"]}.html'; v = f'{u}/{p["slug"]}'; h = re.sub('<.*?>', ' ', p['h1']); SUBS.append((v, h, p['desc']))
         og = BASE + '/img/' + ('' if p['img'][0].startswith('h-') else 'art-') + p['img'][0] + '.jpg' if p['img'] else BASE + {'minato': '/img/h-minato.jpg', 'chuo': '/img/h-chuo.jpg'}.get(W.SLUG, '/img/h-town.jpg')
-        PAGES[f] = dict(path=v, index=True, lastmod=W.MODIFIED, title=p['title'], desc=p['desc'], **({'og': og} if og else {}),
+        PAGES[f] = dict(path=v, index=True, lastmod=p.get('mod', W.MODIFIED), title=p['title'], desc=p['desc'], **({'og': og} if og else {}),
             ld=[crumbs(('トップ', '/'), TK, (f'{W.NAME}ガイド', u), (p['nav'], v)),
                 {"@type": "Article", "@id": BASE + v, "headline": h, "description": p['desc'], "mainEntityOfPage": BASE + v, "inLanguage": "ja", "image": og or OGP,
-                 "datePublished": getattr(W, "PUBLISHED", W.MODIFIED), "dateModified": W.MODIFIED, "isPartOf": {"@id": BASE + u}, "audience": {"@type": "Audience", "audienceType": f'{W.NAME}で出産を迎える夫婦'},
+                 "datePublished": p.get('pub', getattr(W, "PUBLISHED", W.MODIFIED)), "dateModified": p.get('mod', W.MODIFIED), "isPartOf": {"@id": BASE + u}, "audience": {"@type": "Audience", "audienceType": f'{W.NAME}で出産を迎える夫婦'},
                  "spatialCoverage": {"@type": "AdministrativeArea", "name": f'東京都{W.NAME}'}, "author": {"@type": "Organization", "name": "BPI編集部（GENOMIX合同会社）", "url": "https://www.genomix.co.jp/"},
                  "publisher": {"@id": "https://www.genomix.co.jp/#org"}, "citation": [x for _, x in p['src']]}, faq_of(f), ORG])
 
@@ -130,9 +130,9 @@ def WC(a):
 for a in ARTICLES:
     url = BASE + '/' + a['slug']
     img = BASE + '/img/' + a['img'].replace('.webp', '.jpg')
-    PAGES[a['slug'] + '.html'] = dict(path='/' + a['slug'], index=True, title=a['title'] + '｜BPI', desc=a['desc'], og=img, lastmod='2026-12-27',
+    PAGES[a['slug'] + '.html'] = dict(path='/' + a['slug'], index=True, title=a['title'] + '｜BPI', desc=a['desc'], og=img, lastmod=a.get('mod', '2026-12-27'),
         ld=[crumbs(('トップ', '/'), ('コラム', '/columns'), (a['h1'], '/' + a['slug'])),
-            {"@type": "BlogPosting", "headline": a['h1'], "description": a['desc'], "datePublished": "2026-12-21", "dateModified": "2026-12-22", "wordCount": WC(a),
+            {"@type": "BlogPosting", "headline": a['h1'], "description": a['desc'], "datePublished": "2026-12-21", "dateModified": a.get('mod', "2026-12-22"), "wordCount": WC(a),
              "inLanguage": "ja", "image": {"@type": "ImageObject", "url": img, "width": 1280, "height": 720}, "articleSection": CATN[a['cat']], "author": EDITOR,
              "publisher": {"@id": "https://www.genomix.co.jp/#org"}, "mainEntityOfPage": url,
              "isAccessibleForFree": True, "spatialCoverage": {"@type": "Place", "name": "東京都世田谷区"}},
