@@ -114,7 +114,7 @@ def body():
     n = sum(len(g[3]) for g in G); must = sum(i[2] == MUST for g in G for i in g[3])
     on = aff.ON
     shop = '、'.join(x for x, f in (('Amazon', aff.AMAZON_TAG), ('楽天市場', aff.RAKUTEN)) if f)
-    ad = f'<p class="jh-ad"><strong>広告</strong>　{shop}のボタンから商品を買うと、BPIの運営会社（GENOMIX合同会社）に紹介料が入ります。選ぶ品と選び方の内容は、紹介料の有無で変えていません。{"Amazonのアソシエイトとして、GENOMIX合同会社は適格販売により収入を得ています。" if aff.AMAZON_TAG else ""}</p>' if on else ''
+    ad = f'<p class="jh-ad"><strong>広告</strong>　{shop}のボタンから商品を買うと、BPIの運営者に紹介料が入ります。選ぶ品と選び方の内容は、紹介料の有無で変えていません。{"Amazonのアソシエイトとして、GENOMIX合同会社は適格販売により収入を得ています。" if aff.AMAZON_TAG else ""}</p>' if on else ''
     bar = f'<small>広告：{shop}のボタンには紹介料が入ります</small>' if on else ''
     secs = ''; k = 0
     for gid, t, lead, items in G:
